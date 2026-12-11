@@ -46,7 +46,7 @@ table th{background:#f5c518;color:#000}
 <button onclick="showTab('prayer',this)">🕌 الصلاة والمساجد</button>
 <button onclick="showTab('ramadan',this)">🌙 رمضان</button>
 </div>
-<div id="radio"><input class="search" id="search" placeholder="ابحث عن إذاعة..." oninput="filterStations()"><div class="grid" id="grid"></div></div>
+<div id="radio"><input class="search" id="search" placeholder="ابحث عن إذاعة..." oninput="filter()"><div class="grid" id="grid"></div></div>
 <div id="quran" style="display:none"><input class="search" placeholder="ابحث عن سورة..." oninput="filterQuran(this.value)"><div class="grid" id="quranGrid"></div><div class="box" id="surahView" style="display:none"></div></div>
 <div id="azkar" style="display:none">
 <div class="box"><h3>🌅 أذكار الصباح</h3>• آية الكرسي<br>• الإخلاص والفلق والناس - 3 مرات<br>• أصبحنا وأصبح الملك لله<br>• سبحان الله وبحمده - 100 مرة</div>
@@ -89,14 +89,14 @@ table th{background:#f5c518;color:#000}
 <audio id="audio" controls style="display:none"></audio>
 <script>
 const stations=[
-{name:"إذاعة القرآن الكريم - مصر",desc:"القاهرة",url:"https://server16.mp3quran.net/quran/128.mp3"},
-{name:"إذاعة القرآن الكريم - السعودية",desc:"مكة",url:"https://server14.mp3quran.net/quran/128.mp3"},
-{name:"مشاري العفاسي",desc:"مرتل",url:"https://server8.mp3quran.net/afs/128.mp3"},
-{name:"ماهر المعيقلي",desc:"مرتل",url:"https://server12.mp3quran.net/maher/128.mp3"},
-{name:"عبد الباسط",desc:"مرتل",url:"https://server7.mp3quran.net/basit/128.mp3"},
-{name:"سعد الغامدي",desc:"مرتل",url:"https://server7.mp3quran.net/s_gmd/128.mp3"},
-{name:"عبد الرحمن السديس",desc:"مرتل",url:"https://server11.mp3quran.net/sds/128.mp3"},
-{name:"سعود الشريم",desc:"مرتل",url:"https://server7.mp3quran.net/shur/128.mp3"},
+{name:"إذاعة القرآن الكريم - مصر",desc:"القاهرة",url:"https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/1.mp3"},
+{name:"إذاعة القرآن الكريم - السعودية",desc:"مكة",url:"https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/2.mp3"},
+{name:"مشاري العفاسي",desc:"مرتل",url:"https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/1.mp3"},
+{name:"ماهر المعيقلي",desc:"مرتل",url:"https://cdn.islamic.network/quran/audio-surah/128/ar.mahermuaiqly/1.mp3"},
+{name:"عبد الباسط",desc:"مرتل",url:"https://cdn.islamic.network/quran/audio-surah/128/ar.abdulbasitmurattal/1.mp3"},
+{name:"سعد الغامدي",desc:"مرتل",url:"https://cdn.islamic.network/quran/audio-surah/128/ar.saoodshuraym/1.mp3"},
+{name:"عبد الرحمن السديس",desc:"مرتل",url:"https://cdn.islamic.network/quran/audio-surah/128/ar.abdullahawadaljuhany/1.mp3"},
+{name:"سعود الشريم",desc:"مرتل",url:"https://cdn.islamic.network/quran/audio-surah/128/ar.saoodshuraym/2.mp3"},
 ];
 let current=null; const grid=document.getElementById('grid'); const audio=document.getElementById('audio');
 function render(list){ grid.innerHTML=''; list.forEach(s=>{ grid.innerHTML+=`<div class="card ${current===s?'active':''}" onclick="play(${stations.indexOf(s)})"><h3>📻 ${s.name}</h3><span>${s.desc}</span><br><button class="btn">تشغيل</button></div>` }); }
