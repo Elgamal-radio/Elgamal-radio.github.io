@@ -98,8 +98,7 @@ const stations=[
 {name:"عبد الرحمن السديس",desc:"مرتل كامل",url:"x"},
 {name:"سعود الشريم",desc:"مرتل كامل",url:"x"},
 ];
-const reciters=['ar.alafasy','ar.alafasy','ar.alafasy','ar.mahermuaiqly','ar.abdulbasitmurattal','ar.saoodshuraym','ar.abdullahawadaljuhany','ar.saoodshuraym'];
-let current=null; let currentSurah=1; let currentReciter='ar.alafasy';
+const reciters=['ar.alafasy','ar.alafasy','ar.alafasy','ar.mahermuaiqly','ar.abdulbasitmurattal','ar.husary','ar.abdullahawadaljuhany','ar.saoodshuraym'];
 const grid=document.getElementById('grid'); const audio=document.getElementById('audio');
 const surahs=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
 function render(list){ grid.innerHTML=''; list.forEach(s=>{ grid.innerHTML+=`<div class="card ${current===s?'active':''}" onclick="play(${stations.indexOf(s)})"><h3>📻 ${s.name}</h3><span>${s.desc}</span><br><button class="btn">تشغيل</button></div>` }); }
