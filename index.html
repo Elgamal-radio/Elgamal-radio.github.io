@@ -64,8 +64,7 @@ label{display:block;margin:10px 4% 0;color:#f5c518;font-weight:bold}
 <select id="sheikhSelect" onchange="onSheikhChange()"></select>
 <label>📖 اختار السورة</label>
 <select id="surahSelect" onchange="openSurahFromSelect()"></select>
-<button class="btn" onclick="playSurahAyahByAyah()">▶️ تشغيل السورة آية آية - مع الظل</button>
-<button class="btn2" onclick="playSelectedSurah()">▶️ تشغيل السورة كاملة</button>
+<button class="btn" onclick="playSurahAyahByAyah()">▶️ تشغيل السورة - الظل هيتحرك لوحده مع الشيخ</button>
 <button class="btn2" onclick="goToBookmark()">📌 ارجع لمكاني</button>
 <p id="bookmarkInfo" style="padding:0 4%;color:#f5c518"></p>
 <div class="mushaf" id="surahView" style="display:none"></div>
@@ -168,6 +167,7 @@ async function playSurahAyahByAyah(){
   playCurrentAyah();
  }catch(e){ playSelectedSurah(); }
 }
+let nextAudio = new Audio();
 function playCurrentAyah(){
  if(currentAyahIndex>=currentAyahs.length){ ayahMode=false; clearHighlight(); return; }
  let ayah=currentAyahs[currentAyahIndex];
@@ -177,7 +177,11 @@ function playCurrentAyah(){
  document.getElementById('nowPlaying').innerText=sheikhs[currentIdx].name+' - سورة '+surahs[currentSurah-1]+' - آية '+ayah.numberInSurah;
  audio.src=`https://cdn.islamic.network/quran/audio/128/${sheikhs[currentIdx].ayahBase}/${ayah.number}.mp3`;
  audio.play();
-}
+ // جهز الآية اللي بعدها من دلوقتي عشان ميقفش
+ if(currentAyahIndex+1 < currentAyahs.length){
+  let nextAyah=currentAyahs[currentAyahIndex+1];
+  nextAudio.src=`https://cdn.islamic.network/quran/audio/128/${sheikhs[currentIdx].ayahBase}/${nextAyah.number}.mp3`;
+ }
 function playNextAyah(){ currentAyahIndex++; playCurrentAyah(); }
 function clearHighlight(){ document.querySelectorAll('.ayah.playing').forEach(e=>e.classList.remove('playing')); document.querySelectorAll('.ayah.selected').forEach(e=>e.classList.remove('selected')); }
 // القايمة اللي بتطلع لما تدوس على آية
@@ -198,10 +202,23 @@ function menuPlayAyah(){
  // ظل على الآية
  let el=document.getElementById('ayah-'+selectedAyah.ayah); if(el) el.classList.add('playing');
 }
-function menuShowTafsir(){
+async function menuShowTafsir(){
  if(!selectedAyah) return;
- let s=selectedAyah; closeAyahMenu();
- showTafsir(s.global, s.surah, s.ayah, s.text);
+ let s=selectedAyah;
+ document.getElementById('ayahMenu').innerHTML=`<b style="color:#f5c518">📖 تفسير آية ${s.ayah} - سورة ${surahs[s.surah-1]}</b><br><div style="background:#fdf6e3;color:#000;padding:10px;border-radius:10px;margin:8px 0">${s.text}</div><div id="tafsirText" style="color:#fff;text-align:right;line-height:2">جاري تحميل التفسير...</div><button class="btn2" onclick="location.reload()">✖️ اقفل</button>`;
+ document.getElementById('ayahMenu').style.display='block';
+ try{
+  let res=await fetch(`https://api.alquran.cloud/v1/ayah/${s.global}/ar.muyassar`);
+  let data=await res.json();
+  document.getElementById('tafsirText').innerText=data.data.text;
+ }catch(e){
+  try{
+   let res2=await fetch(`https://api.alquran.cloud/v1/ayah/${s.global}/ar.jalalayn`);
+   let data2=await res2.json();
+   document.getElementById('tafsirText').innerText='تفسير الجلالين: '+data2.data.text;
+  }catch(e2){ document.getElementById('tafsirText').innerText='التفسير مش راضي يتحمل، النت ضعيف، جرب تاني'; }
+ }
+}
 }
 function menuSaveBookmark(){
  if(!selectedAyah) return;
