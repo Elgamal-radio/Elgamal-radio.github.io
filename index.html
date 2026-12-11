@@ -86,7 +86,7 @@ table th{background:#f5c518;color:#000}
 <div class="box"><h3>🤲 دعاء الإفطار</h3><p style="font-size:20px">ذهب الظمأ وابتلت العروق وثبت الأجر إن شاء الله</p><h3>🌙 دعاء ليلة القدر</h3><p style="font-size:20px">اللهم إنك عفو تحب العفو فاعف عني</p></div>
 </div>
 <div class="player"><button onclick="togglePlay()">⏯️</button><div><b id="nowPlaying">اختر إذاعة</b><br><small style="color:#aaa">الجمل راديو - بث مباشر</small></div></div>
-<audio id="audio"></audio>
+<audio id="audio" controls style="display:none"></audio>
 <script>
 const stations=[
 {name:"إذاعة القرآن الكريم - مصر",desc:"القاهرة",url:"https://server16.mp3quran.net/quran/128.mp3"},
@@ -100,7 +100,7 @@ const stations=[
 ];
 let current=null; const grid=document.getElementById('grid'); const audio=document.getElementById('audio');
 function render(list){ grid.innerHTML=''; list.forEach(s=>{ grid.innerHTML+=`<div class="card ${current===s?'active':''}" onclick="play(${stations.indexOf(s)})"><h3>📻 ${s.name}</h3><span>${s.desc}</span><br><button class="btn">تشغيل</button></div>` }); }
-function play(i){ current=stations[i]; document.getElementById('nowPlaying').innerText=current.name; audio.src=current.url; audio.play(); render(stations); }
+function play(i){ current=stations[i]; document.getElementById('nowPlaying').innerText=current.name; audio.src=current.url; audio.play().catch(e=>{alert('اضغط تشغيل مرة تانية، الآيفون بيمنع التشغيل التلقائي')}); render(stations); }
 function togglePlay(){ audio.paused?audio.play():audio.pause(); }
 function filterStations(){ let q=document.getElementById('search').value; render(stations.filter(s=>s.name.includes(q))); }
 render(stations);
