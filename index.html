@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الجمل راديو</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma}
+body{background:#0f0f0f;color:#fff;padding-bottom:120px}
+header{text-align:center;padding:18px;background:#1a1a1a}
+header h1{color:#f5c518;font-size:30px}
+header p{color:#aaa;font-size:13px}
+.tabs{display:flex;gap:8px;padding:12px;overflow:auto}
+.tabs button{padding:10px 16px;border:none;border-radius:20px;background:#222;color:#fff;white-space:nowrap}
+.tabs button.active{background:#f5c518;color:#000;font-weight:bold}
+.search,.inp{width:92%;margin:6px 4%;padding:12px;border-radius:12px;border:none;background:#222;color:#fff;outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:12px}
+.card{background:#1e1e1e;border-radius:16px;padding:14px;text-align:center;cursor:pointer}
+.box{background:#1e1e1e;margin:12px;padding:15px;border-radius:16px;line-height:2}
+.box h3{color:#f5c518;margin-bottom:8px}
+.btn{background:#f5c518;border:none;padding:10px 15px;border-radius:10px;font-weight:bold;cursor:pointer;margin:5px}
+.btn2{background:#222;color:#fff;border:1px solid #f5c518;padding:10px 15px;border-radius:10px;cursor:pointer;margin:5px}
+.player{position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;padding:12px;display:flex;gap:12px;border-top:2px solid #f5c518;z-index:99}
+.player button{background:#f5c518;border:none;width:55px;height:55px;border-radius:50%;font-size:22px}
+.prayer{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prayer div{background:#222;padding:12px;border-radius:12px;text-align:center}
+.check{display:flex;gap:10px;align-items:center;background:#222;padding:12px;border-radius:12px;margin:8px 0}
+.check input{width:22px;height:22px;accent-color:#f5c518}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+table th,table td{border:1px solid #333;padding:8px;text-align:center}
+table th{background:#f5c518;color:#000}
+.switch{font-size:14px;background:#222;padding:12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>🐪 الجمل راديو</h1>
+<p>قرآن • أذكار • صلاة • رمضان | بدون إعلانات</p>
+<button class="btn" onclick="shareApp()">📤 مشاركة التطبيق</button>
+</header>
+<div class="tabs">
+<button class="active" onclick="showTab('radio',this)">📻 الراديو</button>
+<button onclick="showTab('quran',this)">📖 القرآن</button>
+<button onclick="showTab('azkar',this)">🤲 الأذكار</button>
+<button onclick="showTab('prayer',this)">🕌 الصلاة والمساجد</button>
+<button onclick="showTab('ramadan',this)">🌙 رمضان</button>
+</div>
+<div id="radio"><input class="search" id="search" placeholder="ابحث عن إذاعة..." oninput="filterStations()"><div class="grid" id="grid"></div></div>
+<div id="quran" style="display:none"><input class="search" placeholder="ابحث عن سورة..." oninput="filterQuran(this.value)"><div class="grid" id="quranGrid"></div><div class="box" id="surahView" style="display:none"></div></div>
+<div id="azkar" style="display:none">
+<div class="box"><h3>🌅 أذكار الصباح</h3>• آية الكرسي<br>• الإخلاص والفلق والناس - 3 مرات<br>• أصبحنا وأصبح الملك لله<br>• سبحان الله وبحمده - 100 مرة</div>
+<div class="box"><h3>🌙 أذكار المساء</h3>• آية الكرسي<br>• الإخلاص والفلق والناس - 3 مرات<br>• أمسينا وأمسى الملك لله<br>• أستغفر الله - 100 مرة</div>
+</div>
+<div id="prayer" style="display:none">
+<div class="box">
+<h3>🕌 أوقات الصلاة - أي بلد وأي مدينة</h3>
+<input class="inp" id="countryInput" placeholder="البلد - مثال: Egypt" value="Egypt">
+<input class="inp" id="cityInput" placeholder="المدينة - مثال: Cairo" value="Cairo">
+<button class="btn" onclick="getPrayerCustom()">عرض المواعيد</button>
+<button class="btn2" onclick="useMyLocation()">📍 استخدم موقعي الحالي</button>
+<div class="prayer" id="prayerTimes" style="margin-top:12px"></div>
+<p id="prayerDate" style="color:#aaa;font-size:13px"></p>
+<p id="nextPrayer" style="color:#f5c518;font-weight:bold"></p>
+</div>
+<div class="box">
+<h3>🕌 المساجد القريبة منك</h3>
+<button class="btn" onclick="findMosques()">📍 طلع المساجد القريبة</button>
+<button class="btn2" onclick="openMapsMosque()">🗺️ افتح في خرائط جوجل</button>
+<div id="mosquesList"></div>
+</div>
+</div>
+<div id="ramadan" style="display:none">
+<div class="box">
+<h3>⏰ تنبيهات رمضان</h3>
+<div class="switch"><span>🔔 تنبيه الفطار - وقت المغرب</span><input type="checkbox" id="notifIftar" onchange="saveNotif()" style="width:22px;height:22px"></div>
+<div class="switch"><span>⏰ تنبيه السحور - قبل الفجر بـ 30 دقيقة</span><input type="checkbox" id="notifSuhoor" onchange="saveNotif()" style="width:22px;height:22px"></div>
+<div class="switch"><span>🌙 تنبيه التراويح - وقت العشاء</span><input type="checkbox" id="notifTaraweeh" onchange="saveNotif()" style="width:22px;height:22px"></div>
+<button class="btn" onclick="testNotif()">🔔 جرب التنبيه دلوقتي</button>
+<p id="notifStatus" style="color:#aaa;font-size:13px"></p>
+</div>
+<div class="box">
+<h3>📅 إمساكية رمضان - 30 يوم</h3>
+<button class="btn" onclick="getImsakia()">عرض إمساكية مدينتك</button>
+<button class="btn2" onclick="useMyLocation()">📍 استخدم موقعي للإمساكية</button>
+<div id="imsakiaTable"></div>
+</div>
+<div class="box">
+<h3>📖 الورد اليومي</h3>
+<label>اليوم الكام في رمضان؟</label>
+<input class="inp" type="number" id="ramadanDay" value="1" min="1" max="30" oninput="updateRamadan()">
+<p id="wirdText" style="font-size:18px;color:#f5c518"></p>
+<button class="btn" onclick="markWird()">✅ خلصت ورد النهاردة</button>
+</div>
+<div class="box">
+<h3>🕌 متابعة التراويح والتهجد</h3>
+<div class="check"><input type="checkbox" id="c1" onchange="saveCheck()"> <label>صليت التراويح</label></div>
+<div class="check"><input type="checkbox" id="c2" onchange="saveCheck()"> <label>صليت التهجد / قيام الليل</label></div>
+<div class="check"><input type="checkbox" id="c3" onchange="saveCheck()"> <label>قرأت الورد اليومي</label></div>
+<div class="check"><input type="checkbox" id="c4" onchange="saveCheck()"> <label>قولت أذكار الصباح والمساء</label></div>
+<div class="check"><input type="checkbox" id="c5" onchange="saveCheck()"> <label>تصدقت النهاردة</label></div>
+<div class="check"><input type="checkbox" id="c6" onchange="saveCheck()"> <label>دعيت دعاء الإفطار</label></div>
+<p id="todayScore
