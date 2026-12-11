@@ -100,10 +100,19 @@ const stations=[
 ];
 let current=null; const grid=document.getElementById('grid'); const audio=document.getElementById('audio');
 function render(list){ grid.innerHTML=''; list.forEach(s=>{ grid.innerHTML+=`<div class="card ${current===s?'active':''}" onclick="play(${stations.indexOf(s)})"><h3>📻 ${s.name}</h3><span>${s.desc}</span><br><button class="btn">تشغيل</button></div>` }); }
-function play(i){ current=stations[i]; document.getElementById('nowPlaying').innerText=current.name; audio.src=current.url; audio.play().catch(e=>{alert('اضغط تشغيل مرة تانية، الآيفون بيمنع التشغيل التلقائي')}); render(stations); }
-function togglePlay(){ audio.paused?audio.play():audio.pause(); }
-function filterStations(){ let q=document.getElementById('search').value; render(stations.filter(s=>s.name.includes(q))); }
-render(stations);
+let currentSurah=1; let currentReciter='ar.alafasy';
+function play(i){ current=stations[i]; currentSurah=1;
+ let reciters=['ar.alafasy','ar.alafasy','ar.alafasy','ar.mahermuaiqly','ar.abdulbasitmurattal','ar.saoodshuraym','ar.abdullahawadaljuhany','ar.saoodshuraym'];
+ currentReciter=reciters[i]||'ar.alafasy';
+ document.getElementById('nowPlaying').innerText=current.name+' - سورة الفاتحة';
+ audio.src=`https://cdn.islamic.network/quran/audio-surah/128/${currentReciter}/1.mp3`;
+ audio.play(); render(stations); }
+audio.onended=function(){
+ currentSurah++; if(currentSurah>114) currentSurah=1;
+ document.getElementById('nowPlaying').innerText=(current?current.name:'')+' - سورة '+(surahs[currentSurah-1]||'');
+ audio.src=`https://cdn.islamic.network/quran/audio-surah/128/${currentReciter}/${currentSurah}.mp3`;
+ audio.play();
+};
 const surahs=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
 const qGrid=document.getElementById('quranGrid');
 function renderQuran(list){ qGrid.innerHTML=''; list.forEach(name=>{ let num=surahs.indexOf(name)+1; qGrid.innerHTML+=`<div class="card" onclick="openSurah(${num},'${name}')"><h3>${num}. سورة ${name}</h3><button class="btn">قراءة + استماع</button></div>` }); }
