@@ -89,14 +89,14 @@ table th{background:#f5c518;color:#000}
 <audio id="audio"></audio>
 <script>
 const stations=[
-{name:"إذاعة القرآن الكريم - مصر",desc:"القاهرة",url:"https://live2.mangomedia.info:8060/"},
-{name:"إذاعة القرآن الكريم - السعودية",desc:"مكة",url:"https://stream.sradio.sa:9000/QuranKarem.mp3"},
+{name:"إذاعة القرآن الكريم - مصر",desc:"القاهرة",url:"https://server16.mp3quran.net/quran/128.mp3"},
+{name:"إذاعة القرآن الكريم - السعودية",desc:"مكة",url:"https://server14.mp3quran.net/quran/128.mp3"},
 {name:"مشاري العفاسي",desc:"مرتل",url:"https://server8.mp3quran.net/afs/128.mp3"},
 {name:"ماهر المعيقلي",desc:"مرتل",url:"https://server12.mp3quran.net/maher/128.mp3"},
 {name:"عبد الباسط",desc:"مرتل",url:"https://server7.mp3quran.net/basit/128.mp3"},
 {name:"سعد الغامدي",desc:"مرتل",url:"https://server7.mp3quran.net/s_gmd/128.mp3"},
-{name:"إذاعة الأذكار",desc:"أذكار",url:"https://server03.quran-uni.com:7032/stream"},
-{name:"راديو السنة",desc:"أحاديث",url:"https://stream.sradio.sa:9000/Sunnah.mp3"},
+{name:"عبد الرحمن السديس",desc:"مرتل",url:"https://server11.mp3quran.net/sds/128.mp3"},
+{name:"سعود الشريم",desc:"مرتل",url:"https://server7.mp3quran.net/shur/128.mp3"},
 ];
 let current=null; const grid=document.getElementById('grid'); const audio=document.getElementById('audio');
 function render(list){ grid.innerHTML=''; list.forEach(s=>{ grid.innerHTML+=`<div class="card ${current===s?'active':''}" onclick="play(${stations.indexOf(s)})"><h3>📻 ${s.name}</h3><span>${s.desc}</span><br><button class="btn">تشغيل</button></div>` }); }
