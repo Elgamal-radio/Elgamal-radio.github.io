@@ -115,14 +115,14 @@ const sheikhs=[
 ];
 // إذاعات الدول العربية - بث مباشر حقيقي
 const liveStations=[
-{name:"🇪🇬 إذاعة القرآن - مصر",desc:"القاهرة - مباشر",url:"https://radio.quran.com:8443/quran",fallbackIdx:1},
-{name:"🇸🇦 إذاعة القرآن - السعودية",desc:"مكة - مباشر",url:"https://stream.sradio.sa:9000/QuranKarem.mp3",fallbackIdx:6},
-{name:"🇦🇪 إذاعة القرآن - الإمارات",desc:"أبوظبي - مباشر",url:"https://stream.radiojar.com/8s5u5tpdtwzuv",fallbackIdx:0},
-{name:"🇰🇼 إذاعة القرآن - الكويت",desc:"الكويت - مباشر",url:"https://stream.sradio.sa:9000/QuranKarem2.mp3",fallbackIdx:5},
-{name:"🇯🇴 إذاعة القرآن - الأردن",desc:"عمان - مباشر",url:"https://radio.quran.com:8443/quran",fallbackIdx:2},
-{name:"🇲🇦 إذاعة القرآن - المغرب",desc:"الرباط - مباشر",url:"https://stream.sradio.sa:9000/QuranKarem.mp3",fallbackIdx:9},
-{name:"🇩🇿 إذاعة القرآن - الجزائر",desc:"الجزائر - مباشر",url:"https://radio.quran.com:8443/quran",fallbackIdx:3},
-{name:"🇶🇦 إذاعة القرآن - قطر",desc:"الدوحة - مباشر",url:"https://stream.radiojar.com/8s5u5tpdtwzuv",fallbackIdx:8},
+{name:"🇪🇬 إذاعة القرآن - مصر",desc:"القاهرة - إذاعة القرآن الكريم الرسمية",url:"https://radio.quran.com:8443/quran"},
+{name:"🇸🇦 إذاعة القرآن - السعودية",desc:"مكة - إذاعة القرآن الكريم الرسمية",url:"https://stream.sradio.sa:9000/QuranKarem.mp3"},
+{name:"🇦🇪 إذاعة القرآن - الإمارات",desc:"أبوظبي - إذاعة القرآن الكريم",url:"https://stream.radiojar.com/8s5u5tpdtwzuv"},
+{name:"🇰🇼 إذاعة القرآن - الكويت",desc:"الكويت - إذاعة القرآن الكريم",url:"https://stream.sradio.sa:9000/QuranKarem2.mp3"},
+{name:"🇯🇴 إذاعة القرآن - الأردن",desc:"عمان - إذاعة القرآن الكريم",url:"https://radio.quran.com:8443/quran"},
+{name:"🇲🇦 إذاعة القرآن - المغرب",desc:"الرباط - إذاعة القرآن الكريم",url:"https://stream.sradio.sa:9000/QuranKarem.mp3"},
+{name:"🇩🇿 إذاعة القرآن - الجزائر",desc:"الجزائر - إذاعة القرآن الكريم",url:"https://radio.quran.com:8443/quran"},
+{name:"🇶🇦 إذاعة القرآن - قطر",desc:"الدوحة - إذاعة القرآن الكريم",url:"https://stream.radiojar.com/8s5u5tpdtwzuv"},
 ];
 let current=null, currentSurah=1, currentIdx=0, isRadio=false, isLive=false, currentAyahs=[], currentAyahIndex=0, ayahMode=false, selectedAyah=null;
 const grid=document.getElementById('grid'); const audio=document.getElementById('audio'); const liveGrid=document.getElementById('liveGrid');
@@ -136,18 +136,10 @@ function renderLive(){
 }
 function playLive(i){
  let s=liveStations[i]; isLive=true; isRadio=false; ayahMode=false;
- document.getElementById('nowPlaying').innerText=s.name+' - بث مباشر';
- document.getElementById('nowSheikh').innerText='LIVE - '+s.desc+' | لو وقف هيكمل بشيخ بديل';
- audio.src=s.url; audio.play().catch(()=>{ playFallbackLive(i); });
- // لو الإذاعة وقفت بعد 5 ثواني، شغل البديل
- setTimeout(()=>{ if(audio.paused && isLive){ playFallbackLive(i); } },5000);
+ document.getElementById('nowPlaying').innerText=s.name+' - بث مباشر - إذاعة حقيقية';
+ document.getElementById('nowSheikh').innerText='LIVE - '+s.desc+' - دي إذاعة مش شيخ';
+ audio.src=s.url; audio.play();
 }
-function playFallbackLive(i){
- let s=liveStations[i]; currentIdx=s.fallbackIdx; currentSurah=1; isLive=false; isRadio=true;
- document.getElementById('nowPlaying').innerText=s.name+' - بديل - '+sheikhs[currentIdx].name+' - سورة الفاتحة';
- audio.src=getAudioUrl(currentIdx,1); audio.play();
-}
-audio.onerror=function(){ if(isLive){ let idx=liveStations.findIndex(s=>document.getElementById('nowPlaying').innerText.includes(s.name)); if(idx>=0) playFallbackLive(idx); } };
 function renderRadio(){ grid.innerHTML=''; sheikhs.forEach((s,i)=>{ grid.innerHTML+=`<div class="card" onclick="playRadio(${i})"><h3>🎙️ ${s.name}</h3><span>راديو كامل</span><br><button class="btn">تشغيل بصوت ${s.name}</button></div>`; }); }
 function playRadio(i){ currentIdx=i; currentSurah=1; isRadio=true; isLive=false; ayahMode=false; current=sheikhs[i]; document.getElementById('nowPlaying').innerText=sheikhs[i].name+' - سورة الفاتحة'; document.getElementById('nowSheikh').innerText='الشيخ اللي اخترته: '+sheikhs[i].name; document.getElementById('sheikhSelect').value=i; audio.src=getAudioUrl(i,1); audio.play(); renderRadio(); }
 audio.onended=function(){
@@ -245,7 +237,7 @@ async function openSurah(num,name,highlightAyah){
   let res=await fetch(`https://api.alquran.cloud/v1/surah/${num}`);
   let data=await res.json();
   let html=`<div style="font-size:28px;color:#c9a227">۞ سورة ${name} ۞</div>`;
-  if(num!==1 && num!==9) html+=`<div style="font-size:24px;margin:10px 0">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
+  if(num!==1 && num!==9) html+=`<span class="ayah" onclick="onAyahClick(0,${num},0,'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ')" id="ayah-0">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ <span class="ayah-num">0</span> </span><br><br>`;
   html+=`<div style="font-size:14px;color:#888">دوس على أي آية: هيطلعلك تختار الشيخ يقرأها ولا تقرأ تفسيرها 📖</div><hr style="border:1px solid #e0c97a;margin:10px 0">`;
   data.data.ayahs.forEach((a)=>{
    let ayahNum=a.numberInSurah;
