@@ -1,1 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0A1628">
+<link rel="manifest" href="manifest.json">
+<title>RASED GIS - راصد v4 FINAL</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0A1628;color:#fff;padding-bottom:95px}
+.top{background:#12233F;padding:14px;border-bottom:3px solid #FF7A00;position:sticky;top:0;z-index:20}
+.logo{font-size:24px;font-weight:900}.logo span{color:#FF7A00}
+.top p{color:#B8C6D9;font-size:12px}
+.search{margin:12px;background:#162E4D;border:1px solid #2A4A73;border-radius:14px;padding:10px;display:flex;gap:8px}
+.search input{flex:1;background:#0A1628;border:1px solid #2A4A73;color:#fff;padding:13px;border-radius:10px;font-size:15px}
+.search button{background:#FF7A00;border:none;padding:10px 16px;border-radius:10px;font-weight:900;color:#fff;cursor:pointer;width:auto}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:8px;padding:0 12px}
+.stat{background:#162E4D;border:1px solid #2A4A73;border-radius:14px;padding:12px;text-align:center;cursor:pointer}
+.stat.active{border:2px solid #FF7A00;background:#2A1A00}
+.stat b{font-size:22px;display:block}.stat span{font-size:11px;color:#B8C6D9}
+.sec{padding:14px 12px 4px;font-weight:900;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.sec small{color:#FFB800;cursor:pointer}
+.card{background:#162E4D;border:1px solid #2A4A73;border-radius:18px;padding:14px;margin:10px 12px}
+.card.late{border:2px solid #FF1744}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #2A4A73;background:#0A1628;color:#fff;margin:5px 0;font-size:14px}
+label{font-size:12px;color:#FFB800;font-weight:700;display:block;margin-top:8px}
+.btn,.btn-green,.btn-red,.btn2{width:auto !important;min-width:110px;max-width:220px;padding:9px 16px !important;font-size:13px !important;display:inline-block;margin:4px;cursor:pointer;border-radius:10px;font-weight:700;text-align:center}
+.btn{background:#FF7A00;border:none;color:#fff}
+.btn-green{background:#00C853;border:none;color:#fff}
+.btn-red{background:#D32F2F;border:none;color:#fff;min-width:90px;max-width:130px}
+.btn2{background:#0A1628;border:1px solid #FF7A00;color:#fff}
+.btn-undo{background:#FFB800 !important;color:#000 !important;border:none}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.actions button{flex:1;min-width:100px;max-width:160px}
+.saveRow{text-align:center;margin:12px 0}
+.tableWrap{overflow:auto;margin:10px 12px;background:#162E4D;border:1px solid #2A4A73;border-radius:14px}
+table{width:100%;min-width:1050px;border-collapse:collapse;font-size:13px}
+th,td{padding:10px;border-bottom:1px solid #2A4A73;text-align:right;white-space:nowrap;transition:background 0.15s}
+th{background:#0A1628;color:#FFB800;cursor:pointer}
+td input,td select{background:#0A1628;border:1px solid #2A4A73;padding:8px;font-size:13px}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:#2A3A0A !important}
+tbody tr.selected td{background:#3A2A00 !important;border-top:2px solid #FFB800;border-bottom:2px solid #FFB800}
+tbody tr.selected td input, tbody tr.selected td select{background:#2A1A00}
+td.colHover, th.colHover{background:#2A3A0A !important;color:#FFB800}
+.filterRow td{background:#0F2038}
+.serial{font-weight:900;color:#FFB800;text-align:center;font-size:15px;background:#0F2038}
+th:first-child, td.serial{position:sticky;right:0;background:#0F2038;z-index:5;min-width:55px;max-width:60px;text-align:center}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px}
+.toolbar button,.toolbar label{flex:1 1 auto;min-width:110px;max-width:180px}
+.pill{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.pill.orange{background:#4A2200;color:#FFB800}.pill.green{background:#003E1A;color:#7CFF9A}.pill.blue{background:#0A2A4A;color:#7CC4FF}.pill.red{background:#4A0000;color:#FF8A80}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0A1628;border-top:1px solid #2A4A73;display:flex;justify-content:space-around;padding:10px 0;z-index:50}
+.bottom div{text-align:center;color:#8A9BB5;font-size:11px;cursor:pointer}.bottom div.active{color:#FF7A00;font-weight:900}.bottom div span{font-size:22px;display:block}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:#000000D9;z-index:100;display:none;padding:16px;overflow:auto}
+.modal .in{background:#12233F;border:1px solid #2A4A73;border-radius:18px;padding:16px;max-width:520px;margin:auto}
+.qrImg{width:160px;height:160px;background:#fff;border-radius:10px;display:block;margin:10px auto}
+.pdfIcon{background:#FF1744;color:#fff;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer;margin-right:4px;display:inline-block}
+.checkRow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.checkRow label{background:#0A1628;border:1px solid #2A4A73;border-radius:10px;padding:8px 10px;font-size:13px;color:#fff;display:flex;align-items:center;gap:6px;width:auto}
+.checkRow input{width:auto;margin:0}
+.nextSerialBox{background:#0F2038;border:1px solid #FFB800;border-radius:10px;padding:10px;text-align:center;font-weight:900;color:#FFB800;margin:5px 0}
+.xBtn{background:#D32F2F;border:none;color:#fff;padding:4px 9px;border-radius:8px;font-size:12px;font-weight:900;cursor:pointer;margin-right:4px}
+.managerBar{padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#1A0A0A;border:1px solid #FF1744;border-radius:12px;margin:0 12px}
+.loginScreen{position:fixed;top:0;left:0;right:0;bottom:0;background:#0A1628;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
+.loginBox{background:#12233F;border:2px solid #FF7A00;border-radius:20px;padding:24px;width:100%;max-width:400px;text-align:center}
+.deleteLocked{background:#555 !important;color:#AAA !important;cursor:not-allowed !important}
+.deleteOpen{background:#D32F2F !important;color:#fff !important}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+<div id="loginScreen" class="loginScreen">
+<div class="loginBox">
+<div style="font-size:36px;font-weight:900">📡 RASED <span style="color:#FF7A00">GIS</span></div>
+<p style="color:#B8C6D9;margin:8px 0">سجل دخول - Login</p>
+<div style="background:#0A1628;border:1px solid #FF7A00;border-radius:12px;padding:10px;margin:10px 0"><span style="color:#FFB800;font-size:13px">تطبيق المدير</span><br><b style="color:#fff;font-size:15px">Mmeljamal@gmail.com</b><br><small style="color:#B8C6D9">Eng. Elgamal - RASED GIS</small></div>
+<label style="text-align:right">الإيميل / Email</label><input id="loginEmail" placeholder="اكتب ايميلك" type="email">
+<label style="text-align:right">الرقم السري / PIN - 4 ارقام</label><input id="loginPin" placeholder="••••" type="password" maxlength="4" inputmode="numeric">
+<button class="btn-green" style="width:100% !important;max-width:none;margin-top:12px" onclick="doLogin()">🔓 دخول / Login</button>
+<button onclick="openForgot()" style="background:none;border:none;color:#FFB800;cursor:pointer;margin-top:10px;font-weight:700;text-decoration:underline">نسيت الرقم؟ هيجيلك كود على الإيميل / Forgot PIN?</button>
+<p style="color:#B8C6D9;font-size:12px;margin-top:12px">اكتب ايميلك ورقمك السري الخاص بيك</p>
+<p id="loginMsg" style="color:#FF1744;margin-top:8px"></p>
+</div>
+</div>
 
+<div id="forgotModal" class="modal"><div class="in"><h3>نسيت الرقم؟ - هيجيلك كود على الإيميل</h3><label>اكتب ايميلك</label><input id="forgotEmail" placeholder="Mmeljamal@gmail.com" type="email"><div class="actions"><button class="btn-green" onclick="sendResetCode()">📧 ابعت الكود على الإيميل</button><button class="btn2" onclick="closeModal()">إلغاء</button></div><div id="forgotStep2" style="display:none;margin-top:12px"><label>اكتب الكود اللي جالك على الإيميل</label><input id="resetCodeInput" placeholder="6 ارقام" maxlength="6" inputmode="numeric"><label>الرقم السري الجديد - 4 ارقام</label><input id="newPinInput" placeholder="••••" type="password" maxlength="4" inputmode="numeric"><div class="actions"><button class="btn-green" onclick="confirmResetCode()">💾 غير الرقم</button></div></div><p id="forgotMsg" style="color:#7CFF9A;margin-top:8px"></p></div></div>
+
+<div id="mainApp" style="display:none">
+<div class="top"><div style="display:flex;justify-content:space-between"><div class="logo">📡 RASED <span>GIS</span> - راصد v4</div><div style="background:#FF7A00;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700" id="userBadge">مدير</div></div><p>Work Orders / أوامر العمل - Arc Pro - Electricity | <span id="currentUserName"></span> - <button onclick="doLogout()" style="background:none;border:none;color:#FFB800;cursor:pointer;font-weight:900">خروج / Logout</button></p></div>
+
+<div id="homePage">
+<div class="search"><input id="searchInput" placeholder="🔍 بحث / Search - رقم الأمر - Code" oninput="render(this.value)"><button onclick="render(document.getElementById('searchInput').value)">بحث / Search</button></div>
+<div class="sec">لوحة التحكم / Dashboard - دوس على أي صف يتظلل</div>
+<div class="stats">
+<div class="stat" id="st1" onclick="filterStage(1)"><b id="c1">0</b><span>مسح / Survey</span></div>
+<div class="stat" id="st2" onclick="filterStage(2)"><b id="c2">0</b><span>PDF</span></div>
+<div class="stat" id="st3" onclick="filterStage(3)"><b id="c3">0</b><span>تصميم / Design</span></div>
+<div class="stat" id="st4" onclick="filterStage(4)"><b id="c4">0</b><span>تسليم / Delivery</span></div>
+<div class="stat" id="st5" onclick="filterStage(5)"><b id="c5">0</b><span>تم / Done</span></div>
+</div>
+<div style="text-align:center;margin:6px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+<button onclick="filterStage(0)" style="background:#0A1628;color:#FFB800;border:1px solid #FF7A00;padding:8px 14px;border-radius:20px;cursor:pointer">عرض الكل / Show All</button>
+<button onclick="sortBy('late')" style="background:#D32F2F;color:#fff;border:none;padding:8px 14px;border-radius:20px;cursor:pointer">🔴 المتأخر فوق / Late First</button>
+<span id="filterLabel" style="color:#FFB800;font-size:13px"></span>
+</div>
+<div id="alertBox"></div>
+<div class="managerBar" id="managerBar" style="display:none">
+<div><b>🔐 تحكم الحذف - المدير بس</b><br><small style="color:#FFB800">الزرار ظاهر عند الكل، بس انت اللي تفتحه وتقفله</small></div>
+<button id="deleteToggleBtn" onclick="toggleDeletePermission()" style="padding:10px 16px;border-radius:10px;font-weight:900;cursor:pointer;border:none">🔒 الحذف مقفول - دوس لفتحه للعمال</button>
+<span id="deleteStatus" style="font-size:12px;color:#FF8A80">الحالة: مقفول</span>
+</div>
+<div id="workerDeleteNote" style="padding:8px 12px;text-align:center;color:#B8C6D9;font-size:12px"></div>
+<div class="sec">جدول أوامر العمل / Work Orders <small onclick="addRow()">+ صف / Add Row</small></div>
+<div class="toolbar">
+<button onclick="undoLast()" class="btn-undo" style="padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer">↩️ تراجع / Undo</button>
+<button onclick="exportExcel()" style="background:#0A1628;border:1px solid #FFB800;color:#FFB800;padding:9px 14px;border-radius:10px;cursor:pointer">📊 تصدير Excel</button>
+<button onclick="copyTable()" style="background:#0A1628;border:1px solid #FF7A00;color:#fff;padding:9px 14px;border-radius:10px;cursor:pointer">📋 نسخ الجدول / Copy Table</button>
+<button onclick="document.getElementById('pasteModal').style.display='block'" style="background:#00C853;border:none;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer">📋 لصق من إكسل / Paste from Excel</button>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px">
+<input id="newColName" placeholder="اسم العمود الجديد / New column name" style="flex:1;min-width:150px">
+<button onclick="addColumn()" style="background:#FF7A00;border:none;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer">+ إضافة عمود / Add Column</button>
+<label style="background:#162E4D;border:1px solid #FF7A00;color:#fff;padding:9px 14px;border-radius:10px;cursor:pointer">📥 استيراد إكسل / Import Excel / CSV<input type="file" accept=".csv,.txt" style="display:none" onchange="importExcelFile(event)"></label>
+</div>
+<p id="undoMsg" style="text-align:center;color:#FFB800;font-size:13px"></p>
+<div class="tableWrap"><table id="mainTable"><thead><tr id="headRow"></tr></thead><tbody id="bodyRows"></tbody></table></div>
+<div class="saveRow"><button class="btn-green" onclick="saveAll()">💾 حفظ / Save</button> <button class="btn-undo" onclick="undoLast()" style="padding:9px 16px;border-radius:10px;font-weight:700;cursor:pointer">↩️ تراجع</button></div>
+<p style="text-align:center;color:#7CFF9A;font-size:13px" id="saveMsg"></p>
+<div id="ordersList"></div>
+</div>
+
+<div id="asbuiltPage" style="display:none">
+<div class="sec">🏗️ As Built - العمال بيضيفوا هنا، ويظهر اتوماتيك في أوامر العمل</div>
+<div class="card" style="background:#0F2038;border:1px solid #00C853"><b>⚠️ قاعدة:</b><br>اللي يتضاف هنا في As Built → يظهر اتوماتيك في أوامر العمل ✅<br>اللي يتضاف في أوامر العمل → مش بيظهر هنا ❌</div>
+<div class="card">
+<label>1- رقم الأمر / Order No *</label><input id="abNo" placeholder="2026-106">
+<label>2- Code / كود *</label><input id="abCode" placeholder="ABH-106">
+<label>3- رقم التوصيلة / Connection</label><input id="abConn" placeholder="884513">
+<label>المكان / Location</label><input id="abPlace" placeholder="أبها - المنسك">
+<label>تاريخ التنفيذ / Done Date</label><input type="date" id="abDate">
+<label>ملاحظات التنفيذ / Notes</label><textarea id="abNote" rows="2"></textarea>
+<label>📎 ارفق صورة / PDF As Built</label>
+<div style="display:flex;gap:6px;align-items:center"><input type="file" id="abFile" accept="image/*,.pdf" style="flex:1"><button onclick="document.getElementById('abFile').value=''" style="background:#D32F2F;border:none;color:#fff;padding:10px 14px;border-radius:10px;font-weight:900;cursor:pointer">❌</button></div>
+<div class="saveRow"><button class="btn-green" onclick="addAsBuilt()">💾 حفظ في As Built + يظهر في أوامر العمل</button></div>
+</div>
+<div id="asbuiltList"></div>
+</div>
+
+<div id="addPage" style="display:none">
+<div class="sec">➕ أمر عمل جديد / New Work Order</div>
+<div class="card">
+<div class="nextSerialBox">م / Serial: <span id="nextSerial">-</span> - اتوماتيك / Auto</div>
+<label>1- رقم الأمر / Order No *</label><input id="oNo" placeholder="2026-105">
+<label>2- Code / كود *</label><input id="oCode" placeholder="ABH-105">
+<label>3- رقم التوصيلة / Connection No</label><input id="oConn" placeholder="884512">
+<label>المكان / Location</label><input id="oPlace" placeholder="أبها - المنسك">
+<label>تاريخ الأمر / Order Date</label><input type="date" id="oDate">
+<label>آخر موعد / Deadline</label><input type="date" id="oDeadline">
+<label>المسح بواسطة / Survey By</label><select id="oSurveyBy"></select>
+<label>PDF بواسطة / PDF By</label><select id="oPdfBy"></select>
+<label>التصميم بواسطة / Design By</label><select id="oDesignBy"></select>
+<label>التسليم بواسطة / Delivery By</label><select id="oDeliveryBy"></select>
+<label>ملاحظات / Notes</label><textarea id="oNote" rows="3"></textarea>
+<label>📎 ارفق PDF / صورة</label>
+<div style="display:flex;gap:6px;align-items:center"><input type="file" id="oFile" accept="image/*,.pdf" style="flex:1"><button onclick="document.getElementById('oFile').value=''" style="background:#D32F2F;border:none;color:#fff;padding:10px 14px;border-radius:10px;font-weight:900;cursor:pointer">❌</button></div>
+<div class="saveRow"><button class="btn-green" onclick="addOrder()">💾 حفظ / Save Order</button></div>
+</div>
+</div>
+
+<div id="teamPage" style="display:none">
+<div class="sec">👥 الفريق / Team - ضيف العمال هنا، انت المتحكم في PIN كل واحد</div>
+<div class="card">
+<label>الاسم / Name</label><input id="uName" placeholder="أحمد">
+<label>الإيميل / Email - ده اللي هيدخل بيه</label><input id="uEmail" placeholder="اكتب ايميل العامل" type="email">
+<label>رقم الموبايل / Phone</label><input id="uPhone" placeholder="055xxxxxxx">
+<label>الرقم السري / PIN - 4 ارقام</label><input id="uPin" placeholder="••••" maxlength="4" inputmode="numeric">
+<label>الوظيفة / Job</label><select id="uRole"><option>مساح / Surveyor</option><option>مساح PDF / PDF Surveyor</option><option>مصمم Arc Pro / Arc Pro Designer</option><option>مشرف تسليم / Delivery Supervisor</option><option>كهربائي / Electrician</option><option>مدير / Manager</option></select>
+<label>يقدر يحذف لو الحذف مفتوح؟</label><select id="uCanDelete"><option value="no">لا / No</option><option value="yes">أيوه / Yes</option></select>
+<label>الحالة / Status</label><select id="uActive"><option value="active">شغال / Active</option><option value="stopped">موقوف / Stopped</option></select>
+<div class="saveRow"><button class="btn-green" onclick="addUser()">💾 حفظ / Add Person</button></div>
+</div>
+<div id="teamList"></div>
+</div>
+
+<div id="reportPage" style="display:none">
+<div class="sec">📄 تقرير / Report + سجل الدخول / Log</div>
+<div class="card"><b>سجل الدخول والخروج - مين دخل وامتى؟</b><div id="logList" style="margin-top:10px"></div></div>
+<div class="card">
+<b>اختار الأعمدة</b><div class="checkRow" id="reportCols"></div>
+<label>من تاريخ / From</label><input type="date" id="fromDate">
+<label>إلى تاريخ / To</label><input type="date" id="toDate">
+<label>المرحلة / Stage</label><select id="repStage"><option value="0">الكل / All</option><option value="1">مسح / Survey</option><option value="2">PDF</option><option value="3">تصميم / Design</option><option value="4">تسليم / Delivery</option><option value="5">تم / Done</option></select>
+<div class="actions"><button class="btn" onclick="makeReport()">👁️ عرض / Preview</button></div>
+<div id="reportRes"></div>
+<div class="actions"><button class="btn2" onclick="window.print()">🖨️ طباعة PDF</button><button class="btn-green" onclick="exportReportExcel()">📊 تصدير Excel</button></div>
+</div>
+</div>
+
+<div class="modal" id="pasteModal"><div class="in" style="max-width:600px"><h3>📋 لصق من إكسل / Paste from Excel</h3><p style="color:#B8C6D9;font-size:13px;margin:8px 0">انسخ من إكسل، والصق هنا<br>الترتيب: رقم الأمر - Code - التوصيلة - المكان - التاريخ - Deadline - المسح - PDF - التصميم - ملاحظات</p><textarea id="pasteText" rows="10" placeholder="الصق هنا - Paste here..."></textarea><div class="actions"><button class="btn-green" onclick="pasteFromExcel()">💾 إضافة الكل / Add All</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div>
+<div class="modal" id="detailModal"><div class="in"><div id="detailContent"></div><button class="btn2" onclick="closeModal()">إغلاق / Close</button></div></div>
+<div class="modal" id="headModal"><div class="in"><h3 id="headTitle">تعديل العمود</h3><label>اسم جديد</label><input id="newHead"><div class="actions"><button class="btn-green" onclick="saveHead()">💾 حفظ</button><button class="btn-red" onclick="deleteThisCol()">🗑️ حذف العمود</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div>
+<div class="modal" id="editUserModal"><div class="in"><h3>تعديل بيانات العامل - غير PIN من هنا</h3><div id="editUserContent"></div></div></div>
+
+<div class="bottom"><div class="active" onclick="go('homePage',this)"><span>🏠</span>أوامر / Orders</div><div onclick="go('asbuiltPage',this)"><span>🏗️</span>As Built</div><div onclick="go('addPage',this)"><span>➕</span>جديد / Add</div><div onclick="go('teamPage',this)"><span>👥</span>الفريق / Team</div><div onclick="go('reportPage',this)"><span>📄</span>تقرير / Report</div></div>
+</div>
+
+<script>
+// EmailJS - مربوط بايميلك، رسالة نسيت الرقم هتوصلك بجد
+let EMAILJS_PUBLIC_KEY="AxxV5BZbzYlujt7Vs";
+let EMAILJS_SERVICE_ID="service_sgutwzw";
+let EMAILJS_TEMPLATE_ID="template_ncstpf";
+try{emailjs.init(EMAILJS_PUBLIC_KEY);}catch(e){}
+let MANAGER_EMAIL="mmeljamal@gmail.com";
+let MANAGER_PIN="2012";
+let resetCode="";
+let resetEmail="";
+let defaultCols=["م / Serial","رقم الأمر / Order No","Code / كود","رقم التوصيلة / Connection","المكان / Location","تاريخ الأمر / Date","آخر موعد / Deadline","المسح بواسطة / Survey By","PDF بواسطة / PDF By","التصميم بواسطة / Design By","المرحلة / Stage","📄 ملف / File","ملاحظات / Notes"];
+let defaultOrders=[
+{no:"2026-105",code:"ABH-105",conn:"884512",place:"أبها - المنسك",survey:"المدير",pdf:"المدير",design:"المدير",delivery:"المدير",stage:1,note:"فيلا - مستعجل",date:"2026-12-10",deadline:"2026-12-13",history:["تم الإنشاء"],file:"",fileType:"",fromAsBuilt:false},
+];
+let defaultTeam=[
+{name:"المدير - الجمال",email:"mmeljamal@gmail.com",phone:"",pin:"2012",role:"مدير / Manager",canDelete:"yes",active:"active"},
+];
+let cols=JSON.parse(localStorage.getItem('rased_cols_v4')||JSON.stringify(defaultCols));
+if(cols.length===12 && !cols.join(' ').includes('Code')){cols=JSON.parse(JSON.stringify(defaultCols));}
+let savedTeam=localStorage.getItem('rased_team_v4');
+let team;
+if(!savedTeam){team=JSON.parse(JSON.stringify(defaultTeam));}
+else{
+let parsed=JSON.parse(savedTeam);
+let mgr=parsed.find(t=>t.email && t.email.toLowerCase()===MANAGER_EMAIL.toLowerCase());
+if(mgr){mgr.pin=MANAGER_PIN;team=parsed;}
+else{team=JSON.parse(JSON.stringify(defaultTeam));}
+}
+let orders=JSON.parse(localStorage.getItem('rased_orders_v4')||JSON.stringify(defaultOrders));
+let asbuiltList=JSON.parse(localStorage.getItem('rased_asbuilt_v4')||"[]");
+let logs=JSON.parse(localStorage.getItem('rased_logs_v4')||"[]");
+let currentUser=null;
+let deleteAllowed=localStorage.getItem('rased_delete_allowed')==='yes';
+let currentFilter=0,currentSearch="",editCol=-1,sortMode="date",selectedRow=-1;
+let stageNames=["مسح / Survey","PDF","تصميم / Design","تسليم / Delivery","تم / Done"];
+let undoStack=[];
+let reportSelected={serial:true,no:true,code:true,conn:true,place:true,date:true,deadline:true,survey:true,pdf:true,design:true,stage:true,file:true,note:true};
+function pushUndo(){undoStack.push(JSON.stringify({orders:orders,team:team,cols:cols,asbuiltList:asbuiltList}));if(undoStack.length>20) undoStack.shift();}
+function undoLast(){if(undoStack.length===0) return alert('مفيش حاجة ترجعها');let last=JSON.parse(undoStack.pop());orders=last.orders;team=last.team;cols=last.cols;asbuiltList=last.asbuiltList||[];autoSave();render(currentSearch);}
+document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();undoLast();}});
+function autoSave(){localStorage.setItem('rased_orders_v4',JSON.stringify(orders));localStorage.setItem('rased_team_v4',JSON.stringify(team));localStorage.setItem('rased_cols_v4',JSON.stringify(cols));localStorage.setItem('rased_asbuilt_v4',JSON.stringify(asbuiltList));localStorage.setItem('rased_logs_v4',JSON.stringify(logs));localStorage.setItem('rased_delete_allowed',deleteAllowed?'yes':'no');}
+function clearAllData(){if(!isManagerUser()) return alert('المدير بس');if(!confirm('متأكد؟')) return;let c=prompt('اكتب كلمة: مسح');if(c!=='مسح') return alert('اتلغى');localStorage.clear();location.reload();}
+function isManagerUser(){return currentUser && currentUser.role.includes('مدير');}
+function openForgot(){document.getElementById('forgotModal').style.display='block';document.getElementById('forgotStep2').style.display='none';document.getElementById('forgotMsg').innerText='';}
+function sendResetCode(){
+let email=document.getElementById('forgotEmail').value.trim().toLowerCase();
+if(!email) return alert('اكتب ايميلك');
+let u=team.find(x=>x.email && x.email.toLowerCase()===email);
+if(!u && email!==MANAGER_EMAIL.toLowerCase()){document.getElementById('forgotMsg').innerText='الايميل ده مش مسجل - كلم المدير';return;}
+resetEmail=email;
+resetCode=String(Math.floor(100000+Math.random()*900000));
+document.getElementById('forgotStep2').style.display='block';
+document.getElementById('forgotMsg').innerText='جاري ارسال الكود على الإيميل...';
+try{
+emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,{to_email:email,reset_code:resetCode,from_name:'RASED GIS',name:'RASED GIS',message:'كود استعادة الرقم السري: '+resetCode}).then(()=>{document.getElementById('forgotMsg').innerText='✅ اتبعت الكود على ايميلك - افتح ايميلك واكتب الكود هنا';},(err)=>{document.getElementById('forgotMsg').innerText='في مشكلة في الارسال: '+JSON.stringify(err);});
+}catch(e){document.getElementById('forgotMsg').innerText='في مشكلة: '+e;}
+}
+function confirmResetCode(){
+let code=document.getElementById('resetCodeInput').value.trim();
+let newPin=document.getElementById('newPinInput').value.trim();
+if(code!==resetCode) return alert('الكود غلط');
+if(newPin.length!==4) return alert('الرقم الجديد لازم 4 ارقام');
+if(resetEmail===MANAGER_EMAIL.toLowerCase()){MANAGER_PIN=newPin;let m=team.find(t=>t.email.toLowerCase()===MANAGER_EMAIL.toLowerCase());if(m) m.pin=newPin;}
+else{let u=team.find(t=>t.email.toLowerCase()===resetEmail);if(u) u.pin=newPin;}
+autoSave();closeModal();alert('✅ اتغير الرقم - ادخل بالرقم الجديد');}
+function doLogin(){
+let email=document.getElementById('loginEmail').value.trim().toLowerCase();
+let pin=document.getElementById('loginPin').value.trim();
+if(email===MANAGER_EMAIL.toLowerCase() && pin===MANAGER_PIN){
+currentUser={name:'المدير - الجمال',email:MANAGER_EMAIL,role:'مدير / Manager',pin:MANAGER_PIN,canDelete:'yes',active:'active'};
+logs.unshift({name:currentUser.name,email:currentUser.email,action:'دخل / Login - مدير',time:new Date().toLocaleString('ar-EG')});
+autoSave();
+document.getElementById('loginScreen').style.display='none';
+document.getElementById('mainApp').style.display='block';
+document.getElementById('currentUserName').innerText=currentUser.name;
+document.getElementById('userBadge').innerText='مدير / Manager';
+document.getElementById('managerBar').style.display='flex';
+updateDeleteUI();render();buildReportUI();renderAsBuilt();return;
+}
+let u=team.find(x=>x.email && x.email.toLowerCase()===email && String(x.pin)===pin);
+if(!u){document.getElementById('loginMsg').innerText='ايميل أو PIN غلط';return;}
+if(u.active==='stopped'){document.getElementById('loginMsg').innerText='حسابك موقوف من المدير';return;}
+currentUser=u;
+logs.unshift({name:u.name,email:u.email,action:'دخل / Login',time:new Date().toLocaleString('ar-EG')});
+autoSave();
+document.getElementById('loginScreen').style.display='none';
+document.getElementById('mainApp').style.display='block';
+document.getElementById('currentUserName').innerText=u.name;
+document.getElementById('userBadge').innerText=u.role;
+if(isManagerUser()) document.getElementById('managerBar').style.display='flex';
+updateDeleteUI();render();buildReportUI();renderAsBuilt();
+}
+function doLogout(){
+if(currentUser) logs.unshift({name:currentUser.name,email:currentUser.email,action:'قفل / Logout',time:new Date().toLocaleString('ar-EG')});
+autoSave();currentUser=null;
+document.getElementById('loginScreen').style.display='flex';
+document.getElementById('mainApp').style.display='none';
+document.getElementById('loginEmail').value='';document.getElementById('loginPin').value='';
+}
+function toggleDeletePermission(){
+if(!isManagerUser()) return alert('ده للمدير بس');
+deleteAllowed=!deleteAllowed;autoSave();updateDeleteUI();render(currentSearch);
+}
+function updateDeleteUI(){
+let btn=document.getElementById('deleteToggleBtn');
+let st=document.getElementById('deleteStatus');
+let note=document.getElementById('workerDeleteNote');
+if(deleteAllowed){
+if(btn){btn.innerText='🔓 الحذف مفتوح للعمال - دوس لقفله';btn.style.background='#00C853';btn.style.color='#fff';}
+if(st) st.innerText='الحالة: مفتوح';
+if(note) note.innerText='🟢 الحذف مفتوح من المدير';
+}else{
+if(btn){btn.innerText='🔒 الحذف مقفول - دوس لفتحه للعمال';btn.style.background='#D32F2F';btn.style.color='#fff';}
+if(st) st.innerText='الحالة: مقفول';
+if(note) note.innerText='🔴 الحذف مقفول من المدير - الزرار ظاهر بس مش شغال';
+}
+}
+function canUserDelete(){
+if(!currentUser) return false;
+if(isManagerUser()) return true;
+if(!deleteAllowed) return false;
+return currentUser.canDelete==='yes';
+}
+function deleteRowSafe(no){
+if(isManagerUser()){deleteOrder(no);return;}
+if(!deleteAllowed){alert('الحذف مقفول من المدير');return;}
+if(currentUser.canDelete!=='yes'){alert('انت معندكش صلاحية حذف');return;}
+deleteOrder(no);
+}
+function go(id,el){['homePage','asbuiltPage','addPage','teamPage','reportPage'].forEach(p=>{let e=document.getElementById(p);if(e)e.style.display='none';});document.getElementById(id).style.display='block';document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('active'));if(el)el.classList.add('active');window.scrollTo(0,0);if(id==='addPage'){let ns=document.getElementById('nextSerial');if(ns)ns.innerText=orders.length+1;let d=document.getElementById('oDate');if(d&&!d.value)d.value=new Date().toISOString().slice(0,10);let dl=document.getElementById('oDeadline');if(dl&&!dl.value){let t=new Date();t.setDate(t.getDate()+3);dl.value=t.toISOString().slice(0,10);}}if(id==='reportPage') buildReportUI();if(id==='asbuiltPage') renderAsBuilt();}
+function closeModal(){document.querySelectorAll('.modal').forEach(m=>m.style.display='none');}
+function isLate(o){if(o.stage===5) return false;if(!o.deadline) return false;let today=new Date().toISOString().slice(0,10);return o.deadline < today;}
+function filterStage(s){currentFilter=s;document.querySelectorAll('.stat').forEach(el=>el.classList.remove('active'));if(s>0)document.getElementById('st'+s).classList.add('active');document.getElementById('filterLabel').innerText=s===0?'':('عرض: '+stageNames[s-1]);render(currentSearch);}
+function sortBy(m){sortMode=m;render(currentSearch);}
+function fillSelects(){let opts=team.map(t=>`<option>${t.name}</option>`).join('');['oSurveyBy','oPdfBy','oDesignBy','oDeliveryBy'].forEach(id=>{let el=document.getElementById(id);if(el)el.innerHTML=opts;});}
+function selectRow(el,idx){document.querySelectorAll('#bodyRows tr').forEach(tr=>tr.classList.remove('selected'));if(el) el.classList.add('selected');selectedRow=idx;}
+function highlightCol(idx,on){let table=document.getElementById('mainTable');if(!table) return;table.querySelectorAll('tr').forEach(tr=>{let cells=tr.children;if(cells[idx]) cells[idx].classList.toggle('colHover',on);});}
+function render(search=""){
+currentSearch=search;autoSave();
+let list=orders.filter(o=>{if(currentFilter>0 && o.stage!==currentFilter) return false;let txt=(o.no+' '+(o.code||'')+' '+o.conn+' '+o.place+' '+o.survey+' '+o.pdf+' '+o.design+' '+o.note+' '+o.file).toLowerCase();return txt.includes(search.toLowerCase());});
+if(sortMode==='late') list.sort((a,b)=>(isLate(b)?1:0)-(isLate(a)?1:0));
+else list.sort((a,b)=>new Date(b.date)-new Date(a.date));
+[1,2,3,4,5].forEach(s=>{document.getElementById('c'+s).innerText=orders.filter(o=>o.stage===s).length;});
+let lateCount=orders.filter(isLate).length;let ready=orders.filter(o=>o.stage===3).length;
+document.getElementById('alertBox').innerHTML=(lateCount>0?`<div class="card late">🔴 تنبيه: ${lateCount} أمر عدى الـ Deadline ولسه مخلصش</div>`:'')+(ready>0?`<div class="card" style="border:1px solid #00C853">🟢 ${ready} أمر جاهز للتسليم</div>`:'');
+document.getElementById('headRow').innerHTML=cols.map((c,i)=>`<th onmouseenter="highlightCol(${i},true)" onmouseleave="highlightCol(${i},false)" onclick="openHead(${i})">${c}</th>`).join('')+`<th style="color:#FF1744">حذف / Delete</th>`;
+let filterRow=`<tr class="filterRow"><td></td>${cols.slice(1).map((c,i)=>`<td><input placeholder="فلترة..." oninput="filterByCol(${i+1},this.value)"></td>`).join('')}<td></td></tr>`;
+document.getElementById('bodyRows').innerHTML=filterRow+list.map((o,rowIdx)=>{let idx=orders.indexOf(o);let serial=rowIdx+1;let canDel=canUserDelete();let delBtn=`<button onclick="deleteRowSafe('${o.no}')" class="${canDel?'deleteOpen':'deleteLocked'}" style="padding:8px 12px;border-radius:8px;font-weight:900;cursor:pointer;border:none">${canDel?'حذف / Delete':'🔒 حذف - مقفول'}</button>`;let fileBadge=o.file?`<span class="pdfIcon" onclick="openFile('${o.no}')">📄 ${o.file.length>14?o.file.slice(0,14)+'...':o.file} - افتح</span><label style="background:#0A1628;border:1px solid #FFB800;color:#FFB800;padding:4px 8px;border-radius:8px;font-size:11px;cursor:pointer;margin-right:4px">🔄 تغيير<input type="file" accept="image/*,.pdf" style="display:none" onchange="attachFileFromTable('${o.no}',this)"></label><button class="xBtn" onclick="removeFile('${o.no}')">❌</button>`:`<label style="background:#FF7A00;color:#fff;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer">📎 ارفق PDF<input type="file" accept="image/*,.pdf" style="display:none" onchange="attachFileFromTable('${o.no}',this)"></label>`;return `<tr onclick="selectRow(this,${idx})" style="${isLate(o)?'background:#3A0000':''}"><td class="serial">${serial}</td><td><input value="${o.no}" onchange="updateOrder(${idx},'no',this.value)"></td><td><input value="${o.code||''}" placeholder="Code / كود" onchange="updateOrder(${idx},'code',this.value)"></td><td><input value="${o.conn}" onchange="updateOrder(${idx},'conn',this.value)"></td><td><input value="${o.place}" onchange="updateOrder(${idx},'place',this.value)"></td><td><input type="date" value="${o.date}" onchange="updateOrder(${idx},'date',this.value)"></td><td><input type="date" value="${o.deadline}" onchange="updateOrder(${idx},'deadline',this.value)"></td><td><select onchange="updateOrder(${idx},'survey',this.value)">${team.map(t=>`<option ${o.survey===t.name?'selected':''}>${t.name}</option>`).join('')}</select></td><td><select onchange="updateOrder(${idx},'pdf',this.value)">${team.map(t=>`<option ${o.pdf===t.name?'selected':''}>${t.name}</option>`).join('')}</select></td><td><select onchange="updateOrder(${idx},'design',this.value)">${team.map(t=>`<option ${o.design===t.name?'selected':''}>${t.name}</option>`).join('')}</select></td><td><select onchange="updateOrder(${idx},'stage',this.value)"><option value="1" ${o.stage===1?'selected':''}>مسح</option><option value="2" ${o.stage===2?'selected':''}>PDF</option><option value="3" ${o.stage===3?'selected':''}>تصميم</option><option value="4" ${o.stage===4?'selected':''}>تسليم</option><option value="5" ${o.stage===5?'selected':''}>تم</option></select></td><td>${fileBadge}</td><td><input value="${o.note}" onchange="updateOrder(${idx},'note',this.value)"></td><td>${delBtn}</td></tr>`;}).join('');
+document.getElementById('ordersList').innerHTML=list.map((o,rowIdx)=>`<div class="card ${isLate(o)?'late':''}"><div style="display:flex;justify-content:space-between"><h3><span style="color:#FFB800">#${rowIdx+1} - </span>أمر #${o.no} - Code: ${o.code||''} - ${o.conn} ${o.fromAsBuilt?' <span style="background:#00C853;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px">من As Built</span>':''} ${o.file?`<span class="pdfIcon" onclick="openFile('${o.no}')">📄 ${o.file} - افتح</span><button class="xBtn" onclick="removeFile('${o.no}')">❌</button>`:''}</h3><span class="pill ${o.stage===5?'green':o.stage===1?'orange':'blue'}">${stageNames[o.stage-1]}</span></div><small>المكان: ${o.place}<br>📅 تاريخ: ${o.date} | ⏰ آخر موعد: ${o.deadline} ${isLate(o)?' | 🔴 متأخر':''}<br>المسح: ${o.survey} | PDF: ${o.pdf} | التصميم: ${o.design}<br>ملاحظات: ${o.note}</small><div class="actions"><button class="btn2" onclick="nextStage('${o.no}')">➡️ التالي</button><button class="btn2" onclick="duplicateOrder('${o.no}')">📋 نسخ</button><button class="btn2" onclick="showDetail('${o.no}')">👁️ تفاصيل + QR + PDF</button></div></div>`).join('');
+document.getElementById('teamList').innerHTML=team.map((t,i)=>`<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><b>${t.name}</b><br><small>📧 ${t.email} | 📱 ${t.phone} | 🔑 PIN: •••• | ${t.role} | ${t.active==='active'?'🟢 شغال':'🔴 موقوف'} | حذف: ${t.canDelete==='yes'?'مسموح لو مفتوح':'مقفول'}</small></div><div><button class="btn2" onclick="editUser(${i})">✏️ تعديل / غير PIN</button><button class="btn-red" onclick="deleteUser(${i})">🗑️ حذف</button></div></div></div>`).join('');
+fillSelects();
+}
+function filterByCol(col,val){document.querySelectorAll('#bodyRows tr:not(.filterRow)').forEach(tr=>{let cell=tr.children[col];if(!cell) return;let v=cell.querySelector('input,select')?.value||cell.innerText||'';tr.style.display=v.toLowerCase().includes(val.toLowerCase())?'':'none';});}
+function updateOrder(i,key,val){pushUndo();if(key==='stage'){let old=orders[i].stage;orders[i][key]=parseInt(val);orders[i].history.push(`${stageNames[old-1]} -> ${stageNames[orders[i].stage-1]} - ${new Date().toLocaleString('ar-EG')} - ${currentUser?currentUser.name:''}`);} else orders[i][key]=val;autoSave();render(currentSearch);}
+function nextStage(no){pushUndo();let o=orders.find(x=>x.no===no);if(o&&o.stage<5){o.stage++;o.history.push(`نقل إلى ${stageNames[o.stage-1]} - ${new Date().toLocaleString('ar-EG')} - ${currentUser?currentUser.name:''}`);autoSave();render(currentSearch);}}
+function deleteOrder(no){if(!confirm('متأكد تمسح '+no+' ؟')) return;pushUndo();orders=orders.filter(o=>o.no!==no);localStorage.removeItem('file_'+no);if(currentUser) logs.unshift({name:currentUser.name,email:currentUser.email,action:'حذف أمر '+no,time:new Date().toLocaleString('ar-EG')});autoSave();render(currentSearch);}
+function duplicateOrder(no){pushUndo();let o=orders.find(x=>x.no===no);let copy={...o,no:o.no+'-COPY',code:(o.code||'')+'-COPY',date:new Date().toISOString().slice(0,10),history:["نسخة من "+no]};orders.unshift(copy);autoSave();render(currentSearch);}
+function attachFileFromTable(no,input){let f=input.files[0];if(!f) return;let o=orders.find(x=>x.no===no);if(!o) return;pushUndo();o.file=f.name;o.fileType=f.name.toLowerCase().endsWith('.pdf')?'pdf':'image';let reader=new FileReader();reader.onload=function(e){localStorage.setItem('file_'+no,e.target.result);autoSave();render(currentSearch);alert('✅ اترفع: '+f.name);};reader.readAsDataURL(f);}
+function removeFile(no){if(!confirm('تمسح الملف ده؟')) return;pushUndo();let o=orders.find(x=>x.no===no);if(o){o.file='';o.fileType='';}localStorage.removeItem('file_'+no);autoSave();render(currentSearch);}
+function openFile(no){let data=localStorage.getItem('file_'+no);let o=orders.find(x=>x.no===no);if(!data) return alert('الملف مش متخزن هنا');let w=window.open('');w.document.write(`<h3 style="font-family:Arial">📄 ${o?o.file:''} - أمر ${no}</h3><iframe src="${data}" style="width:100%;height:90vh;border:none"></iframe>`);}
+function showDetail(no){let o=orders.find(x=>x.no===no);let serial=orders.indexOf(o)+1;let pageUrl='https://elgamal-radio.github.io/rased2.html?order='+o.no;let qrUrl=`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(pageUrl)}`;document.getElementById('detailContent').innerHTML=`<h3>م #${serial} - أمر #${o.no} - Code: ${o.code||''}</h3><img class="qrImg" src="${qrUrl}"><p style="text-align:center;color:#B8C6D9;font-size:12px">QR حقيقي<br>${pageUrl}</p><b>📄 الملف:</b> ${o.file?`<button onclick="openFile('${o.no}')" style="background:#FF1744;color:#fff;border:none;padding:8px 14px;border-radius:10px;cursor:pointer">📄 افتح ${o.file}</button> <button class="xBtn" onclick="removeFile('${o.no}');closeModal()">❌ مسح الملف</button>`:'مفيش ملف'}<br><br><b>📅 تاريخ:</b> ${o.date} | <b>⏰ Deadline:</b> ${o.deadline}<br><br><b>History:</b><br><small>${o.history.join('<br>')}</small><br><b>ملاحظات:</b> ${o.note}`;document.getElementById('detailModal').style.display='block';}
+function addRow(){pushUndo();let d=new Date();let dl=new Date();dl.setDate(dl.getDate()+3);orders.unshift({no:"",code:"",conn:"",place:"",survey:currentUser?currentUser.name:"",pdf:"",design:"",delivery:"",stage:1,note:"",date:d.toISOString().slice(0,10),deadline:dl.toISOString().slice(0,10),history:["تم الإنشاء"],file:"",fileType:"",fromAsBuilt:false});autoSave();render(currentSearch);}
+function pasteFromExcel(){
+let txt=document.getElementById('pasteText').value;
+if(!txt.trim()) return alert('الصق الأول');
+let lines=txt.split('\n');pushUndo();let count=0;
+lines.forEach(line=>{
+if(!line.trim()) return;
+let cells=line.split('\t');
+if(cells.length<2) cells=line.split(',');
+if(cells.length<2) cells=line.split(';');
+cells=cells.map(c=>c.trim().replace(/"/g,''));
+if(cells.length>=2){
+let d=cells[4]||new Date().toISOString().slice(0,10);
+let dl=cells[5]||d;
+orders.unshift({no:cells[0]||'',code:cells[1]||'',conn:cells[2]||'',place:cells[3]||'',survey:cells[6]||(currentUser?currentUser.name:''),pdf:cells[7]||'',design:cells[8]||'',delivery:'',stage:1,note:cells[9]||'',date:d,deadline:dl,history:["من لصق إكسل - "+new Date().toLocaleString('ar-EG')],file:'',fileType:'',fromAsBuilt:false});
+count++;
+}
+});
+autoSave();render(currentSearch);closeModal();
+document.getElementById('pasteText').value='';
+alert('✅ اتضاف '+count+' أمر عمل من إكسل');
+}
+function addAsBuilt(){
+let no=document.getElementById('abNo').value;if(!no) return alert('اكتب رقم الأمر');
+pushUndo();
+let code=document.getElementById('abCode').value;let conn=document.getElementById('abConn').value;let place=document.getElementById('abPlace').value;let date=document.getElementById('abDate').value||new Date().toISOString().slice(0,10);let note=document.getElementById('abNote').value;
+let f=document.getElementById('abFile').files[0];let fileName=f?f.name:"";
+if(f){let r=new FileReader();r.onload=function(e){localStorage.setItem('file_'+no,e.target.result);};r.readAsDataURL(f);}
+let ab={no:no,code:code,conn:conn,place:place,date:date,note:note,file:fileName,by:currentUser?currentUser.name:'',time:new Date().toLocaleString('ar-EG')};
+asbuiltList.unshift(ab);
+let exists=orders.find(o=>o.no===no);
+if(!exists){
+let dl=new Date();dl.setDate(dl.getDate()+3);
+orders.unshift({no:no,code:code,conn:conn,place:place,survey:currentUser?currentUser.name:'',pdf:'',design:'',delivery:'',stage:5,note:note+' - من As Built',date:date,deadline:dl.toISOString().slice(0,10),history:["من As Built"],file:fileName,fileType:'',fromAsBuilt:true});
+}else{exists.fromAsBuilt=true;exists.note+=' - تحديث من As Built';}
+if(currentUser) logs.unshift({name:currentUser.name,email:currentUser.email,action:'ضاف As Built '+no,time:new Date().toLocaleString('ar-EG')});
+autoSave();render();renderAsBuilt();alert('✅ اتضاف في As Built وظهر اتوماتيك في أوامر العمل');
+}
+function renderAsBuilt(){
+document.getElementById('asbuiltList').innerHTML=asbuiltList.map((a,i)=>`<div class="card"><h3>As Built #${a.no} - Code: ${a.code} ${a.file?`<span class="pdfIcon" onclick="openFile('${a.no}')">📄 ${a.file}</span>`:''}</h3><small>المكان: ${a.place} | التوصيلة: ${a.conn} | التاريخ: ${a.date}<br>بواسطة: ${a.by} | ${a.time}<br>ملاحظات: ${a.note}</small></div>`).join('')||'<p style="text-align:center;color:#B8C6D9">لسه مفيش As Built</p>';
+}
+function addOrder(){let no=document.getElementById('oNo').value;if(!no) return alert('اكتب رقم الأمر');pushUndo();let f=document.getElementById('oFile').files[0];let fileName=f?f.name:"";let fileType=fileName.toLowerCase().endsWith('.pdf')?'pdf':fileName?'image':'';let d=document.getElementById('oDate').value||new Date().toISOString().slice(0,10);let dl=document.getElementById('oDeadline').value||d;if(f){let reader=new FileReader();reader.onload=function(e){localStorage.setItem('file_'+no,e.target.result);};reader.readAsDataURL(f);}orders.unshift({no:no,code:document.getElementById('oCode').value,conn:document.getElementById('oConn').value,place:document.getElementById('oPlace').value,survey:document.getElementById('oSurveyBy').value,pdf:document.getElementById('oPdfBy').value,design:document.getElementById('oDesignBy').value,delivery:document.getElementById('oDeliveryBy').value,stage:1,note:document.getElementById('oNote').value,date:d,deadline:dl,history:["تم الإنشاء"],file:fileName,fileType:fileType,fromAsBuilt:false});autoSave();render();alert('تم الحفظ');go('homePage');}
+function addUser(){if(!isManagerUser()) return alert('المدير بس');let n=document.getElementById('uName').value;let em=document.getElementById('uEmail').value;let pin=document.getElementById('uPin').value;if(!n||!em||!pin) return alert('اكتب الاسم + الايميل + PIN');pushUndo();team.push({name:n,email:em.toLowerCase(),phone:document.getElementById('uPhone').value,pin:pin,role:document.getElementById('uRole').value,canDelete:document.getElementById('uCanDelete').value,active:document.getElementById('uActive').value});autoSave();render(currentSearch);alert('اتضاف');}
+function editUser(i){if(!isManagerUser()) return alert('المدير بس');let t=team[i];document.getElementById('editUserContent').innerHTML=`<label>الاسم</label><input id="euName" value="${t.name}"><label>الايميل</label><input id="euEmail" value="${t.email}"><label>الموبايل</label><input id="euPhone" value="${t.phone}"><label>PIN - غيره من هنا</label><input id="euPin" value="${t.pin}" maxlength="4" type="password"><label>الوظيفة</label><input id="euRole" value="${t.role}"><label>يقدر يحذف؟</label><select id="euCanDelete"><option value="no" ${t.canDelete==='no'?'selected':''}>لا</option><option value="yes" ${t.canDelete==='yes'?'selected':''}>أيوه</option></select><label>الحالة</label><select id="euActive"><option value="active" ${t.active==='active'?'selected':''}>شغال</option><option value="stopped" ${t.active==='stopped'?'selected':''}>موقوف</option></select><div class="actions"><button class="btn-green" onclick="saveEditUser(${i})">💾 حفظ التعديل</button><button class="btn2" onclick="closeModal()">إلغاء</button></div>`;document.getElementById('editUserModal').style.display='block';}
+function saveEditUser(i){pushUndo();team[i]={name:document.getElementById('euName').value,email:document.getElementById('euEmail').value.toLowerCase(),phone:document.getElementById('euPhone').value,pin:document.getElementById('euPin').value,role:document.getElementById('euRole').value,canDelete:document.getElementById('euCanDelete').value,active:document.getElementById('euActive').value};autoSave();closeModal();render(currentSearch);alert('اتعدل');}
+function deleteUser(i){if(!isManagerUser()) return alert('المدير بس');if(!confirm('تمسح '+team[i].name+' ؟')) return;pushUndo();team.splice(i,1);autoSave();render(currentSearch);}
+function saveAll(){autoSave();document.getElementById('saveMsg').innerText='✅ تم الحفظ - '+orders.length+' أمر';}
+function csvCell(v){v=String(v??'').replace(/"/g,'""');return '"'+v+'"';}
+function copyTable(){let txt=orders.map((o,i)=>[(i+1),o.no,o.code||'',o.conn,o.place,o.date,o.deadline,o.survey,o.pdf,o.design,stageNames[o.stage-1],o.file,o.note].join('\t')).join('\n');navigator.clipboard.writeText(txt);alert('اتنسخ');}
+function exportExcel(){let rows=getFilteredReport();let header=["م / Serial","رقم الأمر / Order No","Code / كود","رقم التوصيلة / Connection","المكان / Location","تاريخ الأمر / Date","آخر موعد / Deadline","المسح بواسطة / Survey By","PDF بواسطة / PDF By","التصميم بواسطة / Design By","المرحلة / Stage","ملف / File","ملاحظات / Notes"];let csv="\uFEFF"+header.map(csvCell).join(',')+'\n'+rows.map((o,i)=>[i+1,o.no,o.code||'',o.conn,o.place,o.date,o.deadline,o.survey,o.pdf,o.design,stageNames[o.stage-1],o.file,o.note].map(csvCell).join(',')).join('\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rased-gis-report.csv';a.click();}
+function addColumn(){let name=document.getElementById('newColName').value;if(!name) return alert('اكتب اسم العمود');pushUndo();cols.push(name);autoSave();render(currentSearch);document.getElementById('newColName').value='';}
+function importExcelFile(e){let f=e.target.files[0];if(!f) return;let r=new FileReader();r.onload=function(){let txt=r.result;let lines=txt.split('\n');pushUndo();let count=0;lines.slice(1).forEach(line=>{if(!line.trim()) return;let cells=line.split(',').map(c=>c.replace(/"/g,'').trim());if(cells.length>=2){let d=new Date();let dl=new Date();dl.setDate(dl.getDate()+3);orders.unshift({no:cells[0]||'',code:cells[1]||'',conn:cells[2]||'',place:cells[3]||'',survey:cells[4]||'',pdf:'',design:'',delivery:'',stage:1,note:'',date:d.toISOString().slice(0,10),deadline:dl.toISOString().slice(0,10),history:["من Excel Import"],file:'',fileType:'',fromAsBuilt:false});count++;}});autoSave();render(currentSearch);alert('✅ اتستورد '+count+' صف');};r.readAsText(f);}
+function openHead(i){if(i===0) return alert('التسلسلي اتوماتيك');editCol=i;document.getElementById('headTitle').innerText='تعديل: '+cols[i];document.getElementById('newHead').value=cols[i];document.getElementById('headModal').style.display='block';}
+function saveHead(){pushUndo();if(editCol>=0) cols[editCol]=document.getElementById('newHead').value;autoSave();closeModal();render(currentSearch);}
+function deleteThisCol(){if(editCol===0) return alert('مينفعش تحذف التسلسلي');if(!confirm('متأكد؟')) return;pushUndo();cols.splice(editCol,1);autoSave();closeModal();render(currentSearch);}
+function buildReportUI(){let items=[['serial','م / Serial'],['no','رقم الأمر / Order No'],['code','Code / كود'],['conn','رقم التوصيلة / Connection'],['place','المكان / Location'],['date','تاريخ الأمر / Date'],['deadline','آخر موعد / Deadline'],['survey','المسح بواسطة / Survey By'],['pdf','PDF بواسطة / PDF By'],['design','التصميم بواسطة / Design By'],['stage','المرحلة / Stage'],['file','ملف / File'],['note','ملاحظات / Notes']];document.getElementById('reportCols').innerHTML=items.map(([k,label])=>`<label><input type="checkbox" ${reportSelected[k]?'checked':''} onchange="reportSelected['${k}']=this.checked"> ${label}</label>`).join('');document.getElementById('logList').innerHTML=logs.slice(0,30).map(l=>`<div style="border-bottom:1px solid #2A4A73;padding:6px 0;font-size:13px"><b>${l.name}</b> - ${l.action} - <small>${l.time}</small></div>`).join('')||'مفيش سجل لسه';fillSelects();}
+function getFilteredReport(){let from=document.getElementById('fromDate')?.value||'';let to=document.getElementById('toDate')?.value||'';let st=parseInt(document.getElementById('repStage')?.value||'0');return orders.filter(o=>{if(from && o.date<from) return false;if(to && o.date>to) return false;if(st!==0 && o.stage!==st) return false;return true;});}
+function makeReport(){let rows=getFilteredReport();let colsMap={serial:'م / Serial',no:'رقم الأمر / Order No',code:'Code / كود',conn:'رقم التوصيلة / Connection',place:'المكان / Location',date:'تاريخ الأمر / Date',deadline:'آخر موعد / Deadline',survey:'المسح بواسطة / Survey By',pdf:'PDF بواسطة / PDF By',design:'التصميم بواسطة / Design By',stage:'المرحلة / Stage',file:'ملف / File',note:'ملاحظات / Notes'};let showKeys=Object.keys(reportSelected).filter(k=>reportSelected[k]);let html=`<b>RASED GIS - تقرير / Report</b><br>إجمالي: ${rows.length} أمر<br><br><div class="tableWrap" style="margin:0"><table style="min-width:600px"><thead><tr>${showKeys.map(k=>`<th>${colsMap[k]}</th>`).join('')}</tr></thead><tbody>${rows.map((o,i)=>`<tr>${showKeys.map(k=>{let v=k==='serial'?i+1:k==='stage'?stageNames[o.stage-1]:o[k];return `<td>${v}</td>`;}).join('')}</tr>`).join('')}</tbody></table></div>`;document.getElementById('reportRes').innerHTML=html;}
+function exportReportExcel(){let rows=getFilteredReport();let colsMap={serial:'م / Serial',no:'رقم الأمر / Order No',code:'Code / كود',conn:'رقم التوصيلة / Connection',place:'المكان / Location',date:'تاريخ الأمر / Date',deadline:'آخر موعد / Deadline',survey:'المسح بواسطة / Survey By',pdf:'PDF بواسطة / PDF By',design:'التصميم بواسطة / Design By',stage:'المرحلة / Stage',file:'ملف / File',note:'ملاحظات / Notes'};let showKeys=Object.keys(reportSelected).filter(k=>reportSelected[k]);let csv="\uFEFF"+showKeys.map(k=>csvCell(colsMap[k])).join(',')+'\n'+rows.map((o,i)=>showKeys.map(k=>{let v=k==='serial'?i+1:k==='stage'?stageNames[o.stage-1]:o[k];return csvCell(v);}).join(',')).join('\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rased-report.csv';a.click();}
+updateDeleteUI();
+</script>
+</body>
+</html>
