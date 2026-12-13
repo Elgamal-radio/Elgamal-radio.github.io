@@ -1,1 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RASED GIS - راصد v4</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--bg:#0A1628;--card:#162E4D;--card2:#12233F;--input:#0A1628;--border:#3A5A85;--text:#fff;--muted:#B8C6D9;--bgImg:none}
+[data-theme="light"]{--bg:#F8FAFC;--card:#fff;--card2:#E8EEF5;--input:#fff;--border:#CBD5E1;--text:#0A1628;--muted:#64748B;--bgImg:none}
+[data-theme="globe"]{--bg:#0A1628;--card:rgba(18,35,63,0.92);--card2:rgba(18,35,63,0.95);--input:rgba(10,22,40,0.9);--border:#FF7A00;--text:#fff;--muted:#E2E8F0;--bgImg:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=60')}
+[data-theme="globeLight"]{--bg:#EAF4FF;--card:rgba(255,255,255,0.92);--card2:rgba(255,255,255,0.95);--input:#fff;--border:#93C5FD;--text:#0F172A;--muted:#475569;--bgImg:url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1200&q=60')}
+[data-theme="blue"]{--bg:#0B1E3A;--card:#14365F;--card2:#0F2A4A;--input:#0B1E3A;--border:#2E6DB3;--text:#fff;--muted:#A8C6E8;--bgImg:none}
+[data-theme="green"]{--bg:#0A1F16;--card:#14382A;--card2:#0F2A1F;--input:#0A1F16;--border:#2E7D5B;--text:#fff;--muted:#A8D5B8;--bgImg:none}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:var(--bg);background-image:var(--bgImg);background-size:cover;background-attachment:fixed;background-position:center;color:var(--text);padding-bottom:95px}
+body[data-theme="globe"]::before,body[data-theme="globeLight"]::before{content:'';position:fixed;inset:0;background:rgba(0,0,0,0.25);z-index:-1}
+.top{background:var(--card2);padding:14px;border-bottom:3px solid #FF7A00;position:sticky;top:0;z-index:20;text-align:center}
+.logo{font-size:24px;font-weight:900}.logo span{color:#FF7A00}
+.userCenter{text-align:center;margin-top:6px;font-size:14px}
+.userCenter button{background:none;border:none;color:#FFB800;cursor:pointer;font-weight:900}
+.menuBtn{background:#FF7A00;border:none;color:#fff;font-size:22px;padding:6px 12px;border-radius:10px;cursor:pointer;position:absolute;top:14px;right:12px}
+.themeBtn{background:#0A1628;border:1px solid #FFB800;color:#FFB800;padding:6px 10px;border-radius:20px;cursor:pointer;font-size:12px;font-weight:900;position:absolute;top:14px;left:12px}
+.sideMenu{position:fixed;top:0;right:0;bottom:0;width:300px;background:var(--card2);border-left:3px solid #FF7A00;z-index:120;padding:16px;transform:translateX(100%);transition:.25s;overflow:auto}
+.sideMenu.open{transform:translateX(0)}
+.sideMenu a{display:block;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:12px;border-radius:12px;margin:8px 0;cursor:pointer;font-weight:700;text-decoration:none}
+.sideOverlay{position:fixed;inset:0;background:#00000099;z-index:110;display:none}
+.pageTitle{padding:16px 12px 4px;text-align:center}.pageTitle h1{font-size:32px;font-weight:900}.pageTitle h1 span{color:#FF7A00}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:8px;padding:0 12px}
+.stat{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:12px;text-align:center;cursor:pointer;display:flex;flex-direction:column}
+.stat b{font-size:20px}.stat .sep{color:#FF7A00;font-weight:900}.stat.active{border:2px solid #FF7A00}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:14px;margin:10px 12px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:2px solid var(--border);background:var(--input);color:var(--text);margin:5px 0;font-size:14px}
+label{font-size:12px;color:#FFB800;font-weight:700;display:block;margin-top:8px}
+.btn,.btn-green,.btn-red,.btn2{padding:9px 16px;font-size:13px;display:inline-block;margin:4px;cursor:pointer;border-radius:10px;font-weight:700;text-align:center;border:none}
+.btn{background:#FF7A00;color:#fff}.btn-green{background:#00C853;color:#fff}.btn-red{background:#D32F2F;color:#fff}.btn2{background:var(--input);border:1px solid #FF7A00;color:var(--text)}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{flex:1;min-width:100px}
+.toolbarRow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:var(--card2);border:2px solid var(--border);border-radius:12px;margin:8px 12px}
+.toolbarRow button{padding:9px 12px;border-radius:10px;font-weight:900;cursor:pointer;font-size:13px;border:none;white-space:nowrap}
+.smallColInput{width:130px !important;padding:8px !important;margin:0 !important;font-size:12px !important}
+.colWrap{display:flex;gap:4px;align-items:center;background:var(--input);border:1px solid #FF7A00;border-radius:10px;padding:3px 4px}.colWrap span{font-size:12px;font-weight:900;color:#FFB800;white-space:nowrap}
+/* جدول بحدود واضحة + أعمدة وصفوف قابلة للتوسيع */
+.tableWrap{overflow:auto;margin:10px 12px;background:var(--card);border:2px solid var(--border);border-radius:14px;resize:vertical;min-height:200px}
+table{width:100%;min-width:1150px;border-collapse:separate;border-spacing:0;font-size:13px}
+th,td{padding:10px;border:2px solid var(--border);text-align:right;white-space:nowrap;position:relative;vertical-align:top}
+th{background:var(--input);color:#FFB800;cursor:col-resize;resize:horizontal;overflow:auto;min-width:110px;max-width:500px}
+td{background:var(--card);resize:both;overflow:auto;min-width:100px;min-height:42px;max-width:500px}
+td input,td select,td textarea{background:var(--input);border:1px solid var(--border);padding:8px;font-size:13px;color:var(--text);width:100%;resize:both;min-height:36px}
+td textarea{white-space:pre-wrap}
+tbody tr.selected td{background:#3A2A00 !important;border:2px solid #FFB800}
+td.colSelected,th.colSelected{background:#3A2A00 !important;color:#FFB800}
+.serial{font-weight:900;color:#FFB800;text-align:center}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--input);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 0;z-index:50}
+.bottom div{text-align:center;color:#8A9BB5;font-size:11px;cursor:pointer}.bottom div.active{color:#FF7A00;font-weight:900}.bottom div span{font-size:22px;display:block}
+.modal{position:fixed;inset:0;background:#000000D9;z-index:100;display:none;padding:16px;overflow:auto}.modal .in{background:var(--card2);border:1px solid var(--border);border-radius:18px;padding:16px;max-width:520px;margin:auto}
+.loginScreen{position:fixed;inset:0;background:#0A1628;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}.loginBox{background:#12233F;border:2px solid #FF7A00;border-radius:20px;padding:24px;width:100%;max-width:400px;text-align:center;color:#fff}
+.flBtn{background:#FFB800;border:none;color:#000;padding:6px 8px;border-radius:8px;font-weight:900;cursor:pointer;font-size:12px}
+.rowCheck{width:18px;height:18px;accent-color:#FFB800;cursor:pointer}
+.emptyClick{padding:14px;text-align:center;color:var(--muted);font-size:12px;cursor:pointer}
+.editColBtn{background:#FFB800;border:none;color:#000;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer}
+.mapBox{height:460px;border-radius:14px;overflow:hidden;margin:10px 12px;border:2px solid #FF7A00}
+.mapPin{width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:12px}
+.legend{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px}.legend span{background:var(--card);border:1px solid var(--border);padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.setRow{display:flex;justify-content:space-between;align-items:center;background:var(--input);border:1px solid var(--border);border-radius:12px;padding:12px;margin:8px 0}
+.toggle{width:56px;height:28px;border-radius:20px;background:#555;position:relative;cursor:pointer;border:none}.toggle.on{background:#00C853}.toggle::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;background:#fff;border-radius:50%}.toggle.on::after{left:31px}
+.mapTools{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px}.mapTools button{padding:9px 12px;border-radius:10px;font-weight:900;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:13px}.mapTools button.active{background:#FF7A00;color:#fff}
+.themeRow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.themeRow button{padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:900;border:2px solid var(--border)}
+.hint{font-size:12px;color:var(--muted);padding:0 12px}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database-compat.js"></script>
+</head>
+<body data-theme="dark">
+<div id="sideOverlay" class="sideOverlay" onclick="toggleMenu(false)"></div>
+<div id="sideMenu" class="sideMenu"><div style="display:flex;justify-content:space-between"><b>☰ Menu / القايمة</b><button onclick="toggleMenu(false)" style="background:#D32F2F;border:none;color:#fff;padding:6px 10px;border-radius:8px;cursor:pointer">✕</button></div><a onclick="go('homePage');setList('توصيلات');toggleMenu(false)">🏠 التوصيلات / Connections</a><a onclick="go('homePage');setList('مشاريع');toggleMenu(false)">📁 المشاريع / Projects</a><a onclick="go('mapPage');toggleMenu(false)">📍 الخريطة / Map</a><a onclick="go('trackPage');toggleMenu(false)">🧭 تتبع / Tracking</a><a onclick="go('flPage');toggleMenu(false)">🔢 FL</a><a onclick="go('addPage');toggleMenu(false)">➕ جديد / New - مشاريع + توصيلات + As Built</a><a onclick="go('teamPage');toggleMenu(false)">👥 الفريق / Team</a><a onclick="go('reportPage');toggleMenu(false)">📄 تقرير / Report</a><a onclick="openSettings()">⚙️ الإعدادات / Settings</a><div style="margin-top:12px"><b>🎨 الثيم / Theme</b><div class="themeRow"><button onclick="setTheme('dark')" style="background:#0A1628;color:#fff">🌙 ليلي / Dark</button><button onclick="setTheme('light')" style="background:#fff;color:#000">☀️ نهاري فاتح / Light</button><button onclick="setTheme('globe')" style="background:#12233F;color:#fff">🌍 كرة أرضية / Globe</button><button onclick="setTheme('globeLight')" style="background:#EAF4FF;color:#0F172A">🌍☀️ كرة أرضية فاتحة / Globe Light</button><button onclick="setTheme('blue')" style="background:#14365F;color:#fff">🔵 أزرق / Blue</button><button onclick="setTheme('green')" style="background:#14382A;color:#fff">🟢 أخضر / Green</button></div><small>كل واحد ثيمه لوحده ومحفوظ عنده</small></div></div>
+<div id="loginScreen" class="loginScreen"><div class="loginBox"><div style="font-size:36px;font-weight:900">📡 RASED <span style="color:#FF7A00">GIS</span></div><p>Login</p><label style="text-align:right;color:#FFB800">الإيميل / Email</label><input id="loginEmail" type="email" onkeydown="if(event.key==='Enter') doLogin()"><label style="text-align:right;color:#FFB800">PIN</label><input id="loginPin" type="password" maxlength="4" inputmode="numeric" onkeydown="if(event.key==='Enter') doLogin()"><button class="btn-green" style="width:100%;margin-top:12px" onclick="doLogin()">🔓 دخول / Login</button><p id="loginMsg" style="color:#FF1744"></p></div></div>
+<div id="mainApp" style="display:none"><div class="top"><button class="menuBtn" onclick="toggleMenu(true)">☰</button><button class="themeBtn" onclick="cycleTheme()">🎨 ثيم / Theme</button><div class="logo">📡 RASED <span>GIS</span></div><div class="userCenter"><span id="currentUserName"></span> - <button onclick="doLogout()">خروج / Logout</button></div></div>
 
+<div id="homePage"><div class="pageTitle"><h1 id="bigListTitle">🏠 <span>التوصيلات / Connections</span></h1></div>
+<div class="stats"><div class="stat" onclick="filterStage(1)"><b id="c1" style="color:#FF7A00">0</b><span class="sep">|</span><span>مسح / Survey</span></div><div class="stat" onclick="filterStage(2)"><b id="c2" style="color:#2196F3">0</b><span class="sep">|</span><span>PDF</span></div><div class="stat" onclick="filterStage(3)"><b id="c3" style="color:#9C27B0">0</b><span class="sep">|</span><span>تصميم / Design</span></div><div class="stat" onclick="filterStage(4)"><b id="c4" style="color:#FFB800">0</b><span class="sep">|</span><span>تسليم / Delivery</span></div><div class="stat" onclick="filterStage(5)"><b id="c5" style="color:#00C853">0</b><span class="sep">|</span><span>تم / Done</span></div></div>
+<p class="hint">💡 شد من حافة العمود توسعه أو تصغره، وشد من زاوية الخانة تكبر الصف / Drag column edge to resize, drag cell corner to resize row</p>
+<div class="toolbarRow"><button onclick="exportExcel()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">📊 أكسيل / Excel</button><button onclick="pasteFromClipboard()" style="background:#00C853;color:#fff">📋 لصق / Paste - للمعلومة بس</button><button onclick="copySelectedCell()" style="background:var(--input);border:1px solid #FF7A00;color:var(--text)">📋 نسخ / Copy - المعلومة بس</button><button onclick="cutSelectedCell()" style="background:#D32F2F;color:#fff">✂️ قص / Cut - المعلومة بس</button><div class="colWrap"><span>عمود / Column</span><input id="newColName" class="smallColInput" placeholder="اسم العمود"><button onclick="addColumn()" style="background:#FF7A00;color:#fff;width:32px;height:32px;padding:0">+</button></div><button onclick="addRow()" style="background:#FF7A00;color:#fff">+ اضافه صف / Add Row</button><button onclick="undoLast()" style="background:#FFB800;color:#000">↩️ تراجع / Undo</button><button onclick="redoLast()" style="background:#2196F3;color:#fff">↪️ اعادة / Redo</button><button onclick="saveAll()" style="background:#00C853;color:#fff">💾 حفظ / Save</button></div>
+<div class="tableWrap"><table id="mainTable"><thead><tr id="headRow"></tr></thead><tbody id="bodyRows"></tbody></table></div><div class="emptyClick" onclick="clearAllSelection()">👆 دوس هنا تشيل التظليل</div><div id="ordersList"></div></div>
+
+<div id="settingsPage" style="display:none"><div class="pageTitle"><h1>⚙️ <span>الإعدادات / Settings</span></h1></div><div class="card"><b>🎨 الثيم / Theme</b><div class="themeRow"><button onclick="setTheme('dark')" style="background:#0A1628;color:#fff">🌙 ليلي</button><button onclick="setTheme('light')" style="background:#fff;color:#000">☀️ نهاري فاتح</button><button onclick="setTheme('globe')" style="background:#12233F;color:#fff">🌍 كرة أرضية</button><button onclick="setTheme('globeLight')" style="background:#EAF4FF;color:#0F172A">🌍☀️ كرة فاتحة</button><button onclick="setTheme('blue')" style="background:#14365F;color:#fff">🔵 أزرق</button><button onclick="setTheme('green')" style="background:#14382A;color:#fff">🟢 أخضر</button></div></div><div class="card"><b>🔐 الحذف / Delete</b><div class="setRow"><span>الحذف للعمال</span><button id="settingsDeleteBtn" class="toggle" onclick="toggleSetting('deleteAllowed')"></button></div></div></div>
+
+<div id="mapPage" style="display:none"><div class="pageTitle"><h1>📍 <span>خريطة / Map</span></h1></div><div class="card"><label>🔍 بحث / Search - رقم موقع / لوكيشن / احداثيات / اسم مكان</label><div style="display:flex;gap:6px"><input id="mapSearchInput" placeholder="مثال: 884512 أو 18.22,42.50 أو أبها"><button onclick="searchMap()" style="background:#FF7A00;border:none;color:#fff;padding:10px 16px;border-radius:10px;font-weight:900;cursor:pointer">بحث / Search</button></div><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button onclick="setMapLayer('streets')" style="background:#2196F3;border:none;color:#fff;padding:9px 14px;border-radius:20px;cursor:pointer">🗺️ شوارع / Streets</button><button onclick="setMapLayer('sat')" style="background:#0A1628;border:1px solid #FFB800;color:#FFB800;padding:9px 14px;border-radius:20px;cursor:pointer">🛰️ جوية / Satellite</button><button onclick="setMapLayer('hybrid')" style="background:#0A1628;border:1px solid #00C853;color:#00C853;padding:9px 14px;border-radius:20px;cursor:pointer">هجين / Hybrid</button></div><label>القايمة / List</label><select id="mapListSelect" onchange="mapList=this.value;renderMap()"><option value="توصيلات">التوصيلات / Connections</option><option value="مشاريع">المشاريع / Projects</option><option value="الكل">الكل / All</option></select><label>أمر العمل / Order</label><select id="mapOrderSelect"></select></div><div class="mapTools"><b>✏️ رسم / Draw:</b><button id="toolPin" onclick="setMapTool('pin')" class="active">📍 دبوس / Pin</button><button id="toolPole" onclick="setMapTool('pole')">🗼 عامود / Pole</button><button id="toolCable" onclick="setMapTool('cable')">〰️ كيبل / Cable</button><button id="toolRMU" onclick="setMapTool('rmu')">🔲 RMU</button><button id="toolMini" onclick="setMapTool('mini')">📦 ميني بيبر / Mini</button><button id="toolMeter" onclick="setMapTool('meter')">🔌 عداد / Meter</button><button onclick="clearMapDrawings()" style="background:#D32F2F;color:#fff">🗑️ مسح الكل / Clear All</button><span id="mapToolHint" style="font-size:12px;color:#FFB800">دوس تحط - دبل كليك تفتح بيانات - كليك يمين تلغي</span></div><div id="map" class="mapBox"></div><div id="mapList"></div></div>
+
+<div id="trackPage" style="display:none"><div class="pageTitle"><h1>🧭 <span>تتبع / Tracking</span></h1></div><div class="card"><label>أمر العمل / Order</label><select id="trackOrderSelect"></select><div class="actions"><button class="btn-green" onclick="startTracking()">▶️ بدأت / Start</button><button class="btn-red" onclick="stopTracking()">⏹️ خلصت / Stop</button></div></div><div id="trackList"></div><div id="trackMap" class="mapBox"></div></div>
+
+<div id="flPage" style="display:none"><div class="pageTitle"><h1>🔢 <span>FL</span></h1></div><div class="toolbarRow"><button onclick="exportFLExcel()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">📊 أكسيل / Excel</button><button onclick="pasteFL()" style="background:#00C853;color:#fff">📋 لصق / Paste</button><button onclick="copyFL()" style="background:var(--input);border:1px solid #FF7A00;color:var(--text)">📋 نسخ / Copy</button><button onclick="cutFL()" style="background:#D32F2F;color:#fff">✂️ قص / Cut</button><div class="colWrap"><span>عمود / Column</span><input id="newFLColName" class="smallColInput" placeholder="اسم العمود"><button onclick="addFLColumn()" style="background:#FF7A00;color:#fff;width:32px;height:32px;padding:0">+</button></div><button onclick="addFLRow()" style="background:#FF7A00;color:#fff">+ اضافه صف / Add Row</button><button onclick="undoLast()" style="background:#FFB800;color:#000">↩️ تراجع / Undo</button><button onclick="redoLast()" style="background:#2196F3;color:#fff">↪️ اعادة / Redo</button><button onclick="saveFL()" style="background:#00C853;color:#fff">💾 حفظ / Save</button></div><div class="searchCenter"><input id="flSearchInput" placeholder="🔍 بحث في FL" oninput="flSearch=this.value;renderFL()"></div><div class="tableWrap"><table id="flTable"><thead><tr id="flHeadRow"></tr></thead><tbody id="flBodyRows"></tbody></table></div></div>
+
+<!-- جديد + As Built في قايمة واحدة -->
+<div id="addPage" style="display:none"><div class="pageTitle"><h1>➕ <span>جديد / New - As Built</span></h1></div><div class="card"><label>هيتصرف فين؟ / Where? *</label><select id="newTarget"><option value="توصيلات">التوصيلات / Connections</option><option value="مشاريع">المشاريع / Projects</option><option value="asbuilt">As Built - منفذ / Done</option></select><div class="nextSerialBox">م: <span id="nextSerial">-</span></div><label>رقم الأمر * / Order No *</label><input id="oNo"><label>Code *</label><input id="oCode"><label>FL</label><input id="oFL"><label>رقم التوصيلة / Connection</label><input id="oConn"><label>المكان / Place</label><input id="oPlace"><label>📍 Lat / Lng</label><div style="display:flex;gap:6px"><input id="oLat" style="flex:1"><input id="oLng" style="flex:1"><button type="button" class="flBtn" onclick="go('mapPage')">📍 خريطة</button></div><label>تاريخ الأمر / Date</label><input type="date" id="oDate"><label>آخر موعد / Deadline</label><input type="date" id="oDeadline"><label>المسح بواسطة / Survey By</label><select id="oSurveyBy"></select><label>PDF بواسطة</label><select id="oPdfBy"></select><label>التصميم بواسطة</label><select id="oDesignBy"></select><label>ملاحظات / Notes</label><textarea id="oNote" rows="3"></textarea><div style="display:flex;gap:6px"><button class="btn-green" onclick="addOrder()">💾 حفظ / Save</button><button onclick="undoLast()" style="background:#FFB800;border:none;padding:9px 16px;border-radius:10px;font-weight:900;cursor:pointer">↩️ تراجع</button><button onclick="redoLast()" style="background:#2196F3;border:none;color:#fff;padding:9px 16px;border-radius:10px;font-weight:900;cursor:pointer">↪️ اعادة</button></div></div><div id="asbuiltList"></div></div>
+
+<div id="teamPage" style="display:none"><div class="pageTitle"><h1>👥 <span>الفريق / Team</span></h1></div><div class="card"><label>الاسم / Name</label><input id="uName"><label>الإيميل / Email</label><input id="uEmail"><label>PIN</label><input id="uPin" maxlength="4"><label>الوظيفة / Role</label><select id="uRole"><option>مساح / Surveyor</option><option>مدير / Manager</option></select><div><button class="btn-green" onclick="addUser()">💾 حفظ</button></div></div><div id="teamList"></div></div>
+<div id="reportPage" style="display:none"><div class="pageTitle"><h1>📄 <span>تقرير / Report</span></h1></div><div class="card"><div id="logList"></div><div id="reportRes"></div><button class="btn" onclick="makeReport()">👁️ عرض / Show</button></div></div>
+
+<div class="modal" id="pasteModal"><div class="in"><h3>📋 لصق / Paste</h3><textarea id="pasteText" rows="8"></textarea><div class="actions"><button class="btn-green" onclick="pasteFromExcel()">💾 إضافة</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div>
+<div class="modal" id="detailModal"><div class="in"><div id="detailContent"></div><button class="btn2" onclick="closeModal()">إغلاق</button></div></div>
+<div class="modal" id="headModal"><div class="in"><h3 id="headTitle">تعديل العمود</h3><input id="newHead"><div class="actions"><button class="btn-green" onclick="saveHead()">💾 حفظ</button><button class="btn-red" onclick="deleteThisCol()">🗑️ حذف</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div>
+<div class="modal" id="pinModal"><div class="in"><h3>📍 بيانات الدبوس / Pin Data - دبل كليك</h3><label>أمر العمل / Order No</label><input id="pinOrder"><label>المكان / Place</label><input id="pinPlace"><label>Code</label><input id="pinCode"><label>FL</label><input id="pinFL"><label>Lat</label><input id="pinLat" readonly><label>Lng</label><input id="pinLng" readonly><label>نوعه / Type</label><select id="pinType"><option>دبوس / Pin</option><option>عامود / Pole</option><option>RMU</option><option>ميني بيبر / Mini Pillar</option><option>عداد / Meter</option><option>كيبل / Cable</option></select><div class="actions"><button class="btn-green" onclick="savePinData()">💾 حفظ / Save</button><button class="btn-red" onclick="deleteCurrentPin()">🗑️ الغي الدبوس / Delete Pin</button><button class="btn2" onclick="closeModal()">إغلاق</button></div></div></div>
+<div class="modal" id="editUserModal"><div class="in"><div id="editUserContent"></div></div></div>
+<div class="modal" id="filterModal"><div class="in"><h3 id="filterTitle">فلتر</h3><div id="filterContent"></div><div class="actions"><button class="btn-green" onclick="applyExcelFilter()">✅ تطبيق</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div>
+<div class="bottom" id="bottomNav"></div></div>
+<script>
+const firebaseConfig={apiKey:"AIzaSyADgQxdmt_wNIu_7dCDGk9mzOgz17z8108",authDomain:"rased-gis.firebaseapp.com",databaseURL:"https://rased-gis-default-rtdb.firebaseio.com",projectId:"rased-gis",storageBucket:"rased-gis.firebasestorage.app",messagingSenderId:"66187018723",appId:"1:66187018723:web:03a78bc4f710a2a425e0d6"};
+let fbRef=null,fbReady=false,isSyncingFromFB=false,lastFBJson="";try{firebase.initializeApp(firebaseConfig);fbRef=firebase.database().ref('rased_v4');fbReady=true;}catch(e){}
+let currentUser=null;
+let themeList=['dark','light','globe','globeLight','blue','green'];
+function getThemeKey(){return 'rased_theme_'+(currentUser?currentUser.email:'guest');}
+function setTheme(t){document.body.setAttribute('data-theme',t);try{localStorage.setItem(getThemeKey(),t);localStorage.setItem('rased_theme_last',t);}catch(e){}}
+function cycleTheme(){let cur=document.body.getAttribute('data-theme')||'dark';let i=themeList.indexOf(cur);setTheme(themeList[(i+1)%themeList.length]);}
+function loadThemeForUser(){try{let t=localStorage.getItem(getThemeKey())||localStorage.getItem('rased_theme_last')||'dark';document.body.setAttribute('data-theme',t);}catch(e){}}
+loadThemeForUser();
+let MANAGER_EMAIL="mmeljamal@gmail.com",MANAGER_PIN="2012";
+let defaultCols=["م / Serial","رقم الأمر / Order No","Code","FL","رقم التوصيلة / Connection","المكان / Location","تاريخ الأمر / Date","آخر موعد / Deadline","المسح / Survey By","PDF By","التصميم / Design By","المرحلة / Stage","ملف / File","ملاحظات / Notes"];
+let defaultOrders=[{no:"2026-105",code:"ABH-105",fl:"FL-1020",conn:"884512",place:"أبها - المنسك",survey:"المدير",pdf:"المدير",design:"المدير",stage:1,note:"فيلا",date:"2026-12-10",deadline:"2026-12-13",history:[],file:"",lat:18.22,lng:42.50}];
+let defaultTeam=[{name:"المدير - الجمال",email:"mmeljamal@gmail.com",phone:"",pin:"2012",role:"مدير / Manager",canDelete:"yes",active:"active"}];
+let cols=JSON.parse(localStorage.getItem('rased_cols_v4')||JSON.stringify(defaultCols));
+let team=JSON.parse(localStorage.getItem('rased_team_v4')||JSON.stringify(defaultTeam));
+let connOrders=JSON.parse(localStorage.getItem('rased_orders_v4')||JSON.stringify(defaultOrders));
+let projOrders=JSON.parse(localStorage.getItem('rased_projects_v5')||"[]");
+let orders=connOrders,currentList='توصيلات';
+let asbuiltList=JSON.parse(localStorage.getItem('rased_asbuilt_v4')||"[]");
+let logs=JSON.parse(localStorage.getItem('rased_logs_v4')||"[]");
+let deleteAllowed=localStorage.getItem('rased_delete_allowed')==='yes';
+let yearFilter="",colFilter={col:-1,val:""},selectedRows=new Set(),selectedCol=-1;
+let flCols=JSON.parse(localStorage.getItem('rased_flCols_v5')||JSON.stringify(["FL","ملاحظات / Notes"]));
+let flRows=JSON.parse(localStorage.getItem('rased_flRows_v5')||"[]");
+let flSearch="",flSelectedRows=new Set();
+let mapList="توصيلات",mapObj=null,mapMarkers=[],trackMapObj=null,mapLayers={},currentMapTool='pin',mapDrawings=[],cablePoints=[],currentPinMarker=null,currentPinData=null;
+let trackingList=JSON.parse(localStorage.getItem('rased_tracking_v7')||"[]");
+let bottomOrder=JSON.parse(localStorage.getItem('rased_bottomOrder_v7')||JSON.stringify(["توصيلات","مشاريع","map","track","fl","add","team","report"]));
+let bottomMeta={"توصيلات":{icon:"🏠",label:"التوصيلات",go:"go('homePage',this);setList('توصيلات')"},"مشاريع":{icon:"📁",label:"المشاريع",go:"go('homePage',this);setList('مشاريع')"},"map":{icon:"📍",label:"الخريطة",go:"go('mapPage',this)"},"track":{icon:"🧭",label:"تتبع",go:"go('trackPage',this)"},"fl":{icon:"🔢",label:"FL",go:"go('flPage',this)"},"add":{icon:"➕",label:"جديد",go:"go('addPage',this)"},"team":{icon:"👥",label:"الفريق",go:"go('teamPage',this)"},"report":{icon:"📄",label:"تقرير",go:"go('reportPage',this)"}};
+let appSettings=JSON.parse(localStorage.getItem('rased_settings_v8')||JSON.stringify({stageColors:["#FF7A00","#2196F3","#9C27B0","#FFB800","#00C853"]}));
+if(!appSettings.stageColors) appSettings.stageColors=["#FF7A00","#2196F3","#9C27B0","#FFB800","#00C853"];
+let stageNames=["مسح / Survey","PDF","تصميم / Design","تسليم / Delivery","تم / Done"];
+function stageColors(){return appSettings.stageColors;}
+function isManagerUser(){return currentUser && currentUser.role.includes('مدير');}
+// --- Undo / Redo في كل الصفحات ---
+let undoStack=[],redoStack=[];
+function snapshot(){return JSON.stringify({orders:orders,connOrders:connOrders,projOrders:projOrders,team:team,cols:cols,flRows:flRows,flCols:flCols,asbuiltList:asbuiltList});}
+function pushUndo(){undoStack.push(snapshot());redoStack=[];if(undoStack.length>50) undoStack.shift();}
+function restoreSnapshot(s){let d=JSON.parse(s);orders=d.orders;connOrders=d.connOrders;projOrders=d.projOrders;team=d.team;cols=d.cols;flRows=d.flRows;flCols=d.flCols;asbuiltList=d.asbuiltList;orders=(currentList==='توصيلات'?connOrders:projOrders);autoSave();render(currentSearch);renderFL();}
+function undoLast(){if(undoStack.length===0) return;redoStack.push(snapshot());let s=undoStack.pop();restoreSnapshot(s);}
+function redoLast(){if(redoStack.length===0) return;undoStack.push(snapshot());let s=redoStack.pop();restoreSnapshot(s);}
+document.addEventListener('keydown',function(e){
+if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='z' && !e.shiftKey){e.preventDefault();undoLast();}
+if((e.ctrlKey||e.metaKey) && (e.key.toLowerCase()==='y' || (e.key.toLowerCase()==='z' && e.shiftKey))){e.preventDefault();redoLast();}
+});
+// --- نسخ / قص / لصق للمعلومة بس، مش العمود ولا الصف ---
+let clipboardCell="";
+let lastFocusedInput=null;
+document.addEventListener('focusin',function(e){if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT'){lastFocusedInput=e.target;}});
+function getSelectedText(el){if(!el) return "";if(el.setSelectionRange){return el.value.substring(el.selectionStart,el.selectionEnd) || el.value;}return el.value;}
+function copySelectedCell(){let el=lastFocusedInput||document.activeElement;if(!el||!el.value){alert('علم على معلومة جوه خانة الأول / Select text inside a cell');return;}clipboardCell=getSelectedText(el);try{navigator.clipboard.writeText(clipboardCell);}catch(e){} }
+function cutSelectedCell(){let el=lastFocusedInput||document.activeElement;if(!el||!el.value){alert('علم على معلومة الأول');return;}pushUndo();let sel=getSelectedText(el);clipboardCell=sel;try{navigator.clipboard.writeText(sel);}catch(e){}if(el.setSelectionRange && el.selectionStart!==el.selectionEnd){el.value=el.value.slice(0,el.selectionStart)+el.value.slice(el.selectionEnd);}else{el.value="";}el.dispatchEvent(new Event('change',{bubbles:true}));}
+function pasteFromClipboard(){let el=lastFocusedInput||document.activeElement;if(!el){alert('دوس في خانة الأول');return;}if(clipboardCell){if(el.setSelectionRange){let s=el.selectionStart||0,e2=el.selectionEnd||0;el.value=el.value.slice(0,s)+clipboardCell+el.value.slice(e2);}else el.value=clipboardCell;el.dispatchEvent(new Event('change',{bubbles:true}));return;}if(navigator.clipboard){navigator.clipboard.readText().then(t=>{if(t){el.value=t;el.dispatchEvent(new Event('change',{bubbles:true}));}});}
+}
+document.addEventListener('keydown',function(e){
+if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='c'){let el=document.activeElement;if(el&&el.value){clipboardCell=getSelectedText(el);}}
+if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='x'){let el=document.activeElement;if(el&&el.value){cutSelectedCell();e.preventDefault();}}
+if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='v'){let el=document.activeElement;if(el&&(el.tagName==='INPUT'||el.tagName==='TEXTAREA')){if(clipboardCell){e.preventDefault();let s=el.selectionStart||0,e2=el.selectionEnd||0;el.value=el.value.slice(0,s)+clipboardCell+el.value.slice(e2);el.dispatchEvent(new Event('change',{bubbles:true}));}}}
+});
+function toggleMenu(open){document.getElementById('sideMenu').classList.toggle('open',open);document.getElementById('sideOverlay').style.display=open?'block':'none';}
+function renderBottomNav(){let nav=document.getElementById('bottomNav');nav.innerHTML=bottomOrder.map(k=>{let m=bottomMeta[k];return '<div onclick="'+m.go+'"><span>'+m.icon+'</span>'+m.label+'</div>';}).join('');}
+function openSettings(){toggleMenu(false);go('settingsPage');renderSettings();}
+function toggleSetting(k){deleteAllowed=!deleteAllowed;autoSave();updateDeleteUI();render(currentSearch);renderSettings();}
+function renderSettings(){document.getElementById('settingsDeleteBtn').className='toggle '+(deleteAllowed?'on':'');}
+function universalMatch(o,q){if(!q) return true;q=q.toLowerCase();return Object.values(o).join(' ').toLowerCase().includes(q);}
+function updateBigTitle(){let t=document.getElementById('bigListTitle');if(t) t.innerHTML=(currentList==='توصيلات'?'🏠':'📁')+' <span>'+currentList+'</span>';}
+function setList(name){saveLocal();currentList=name;orders=(name==='توصيلات'?connOrders:projOrders);updateBigTitle();saveLocal();render(currentSearch);}
+function setYearFilter(v){yearFilter=v;render(currentSearch);}
+function clearYearFilter(){yearFilter="";render(currentSearch);}
+function clearAllSelection(){selectedRows.clear();selectedCol=-1;document.querySelectorAll('#mainTable td').forEach(c=>c.classList.remove('colSelected'));}
+function saveFL(){localStorage.setItem('rased_flCols_v5',JSON.stringify(flCols));localStorage.setItem('rased_flRows_v5',JSON.stringify(flRows));}
+function renderFL(){let h=document.getElementById('flHeadRow');if(!h) return;h.innerHTML='<th>م</th>'+flCols.map((c,i)=>'<th>'+c+'</th>').join('')+'<th>حذف</th>';let b=document.getElementById('flBodyRows');let filtered=flRows.map((r,idx)=>({r:r,idx:idx})).filter(o=>universalMatch(o.r,flSearch));b.innerHTML=filtered.map(o=>'<tr><td>'+(o.idx+1)+'</td>'+flCols.map((c,ci)=>'<td><input value="'+(o.r[ci]||'')+'" onchange="pushUndo();flRows['+o.idx+']['+ci+']=this.value;saveFL()"></td>').join('')+'<td><button class="btn-red" onclick="pushUndo();flRows.splice('+o.idx+',1);saveFL();renderFL()">حذف</button></td></tr>').join('')||'<tr><td>مفيش</td></tr>';}
+function addFLRow(){pushUndo();flRows.unshift(flCols.map(()=>''));saveFL();renderFL();}
+function addFLColumn(){let n=document.getElementById('newFLColName').value.trim();if(!n){n=prompt('اسم العمود');if(!n) return;}pushUndo();flCols.push(n);flRows.forEach(r=>r.push(''));document.getElementById('newFLColName').value='';saveFL();renderFL();}
+function openFL(fl){go('flPage');flSearch=fl||'';let inp=document.getElementById('flSearchInput');if(inp) inp.value=flSearch;renderFL();}
+function exportFLExcel(){let csv=flRows.map(r=>r.join(',')).join('\n');let blob=new Blob(['\uFEFF'+csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='FL.csv';a.click();}
+function copyFL(){if(lastFocusedInput) clipboardCell=getSelectedText(lastFocusedInput);}
+function cutFL(){cutSelectedCell();}
+function pasteFL(){pasteFromClipboard();}
+function setMapTool(t){currentMapTool=t;document.querySelectorAll('.mapTools button').forEach(b=>b.classList.remove('active'));let el=document.getElementById('tool'+t.charAt(0).toUpperCase()+t.slice(1));if(el) el.classList.add('active');if(t==='pin') document.getElementById('toolPin').classList.add('active');cablePoints=[];}
+function setMapLayer(type){if(!mapObj) return;Object.values(mapLayers).forEach(l=>{if(mapObj.hasLayer(l)) mapObj.removeLayer(l);});if(type==='hybrid'){if(mapLayers.sat) mapLayers.sat.addTo(mapObj);if(mapLayers.streets) mapLayers.streets.addTo(mapObj);return;}if(mapLayers[type]) mapLayers[type].addTo(mapObj);}
+function searchMap(){let q=document.getElementById('mapSearchInput').value.trim();if(!q) return;let m=q.match(/(-?\d+\.?\d*)\s*[, ]\s*(-?\d+\.?\d*)/);if(m){if(mapObj) mapObj.setView([parseFloat(m[1]),parseFloat(m[2])],17);return;}let list=getMapOrders();let f=list.find(o=>(o.no&&o.no.includes(q))||(o.conn&&o.conn.includes(q))||(o.place&&o.place.includes(q)));if(f&&f.lat) {if(mapObj) mapObj.setView([f.lat,f.lng],17);}}
+function getMapOrders(){if(mapList==='توصيلات') return connOrders.map(o=>Object.assign({},o,{_list:'توصيلات'}));if(mapList==='مشاريع') return projOrders.map(o=>Object.assign({},o,{_list:'مشاريع'}));return connOrders.map(o=>Object.assign({},o,{_list:'توصيلات'})).concat(projOrders.map(o=>Object.assign({},o,{_list:'مشاريع'})));}
+function renderMap(){try{if(!mapObj){mapObj=L.map('map').setView([18.22,42.50],12);mapLayers.streets=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(mapObj);mapLayers.sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19});mapObj.on('click',function(e){handleMapClick(e.latlng);});}setTimeout(()=>{if(mapObj) mapObj.invalidateSize();},300);let sel=document.getElementById('mapOrderSelect');let list=getMapOrders();if(sel) sel.innerHTML=list.map(o=>'<option value="'+o.no+'|'+o._list+'">'+o.no+' - '+o.place+'</option>').join('');mapMarkers.forEach(m=>mapObj.removeLayer(m));mapMarkers=[];list.forEach(o=>{if(!o.lat||!o.lng) return;let icon=L.divIcon({className:'',html:'<div class="mapPin" style="background:'+stageColors()[o.stage-1]+'">📍</div>',iconSize:[28,28]});let mk=L.marker([o.lat,o.lng],{icon:icon}).addTo(mapObj);mapMarkers.push(mk);});document.getElementById('mapList').innerHTML=list.filter(o=>o.lat).map(o=>'<div class="card">'+o.no+' - '+o.place+'</div>').join('')||'مفيش دبابيس';}catch(e){console.log(e);}}
+function handleMapClick(latlng){
+if(currentMapTool==='cable'){cablePoints.push([latlng.lat,latlng.lng]);if(cablePoints.length>=2){let line=L.polyline(cablePoints,{color:'#FF7A00',weight:4}).addTo(mapObj);mapDrawings.push(line);}return;}
+let icons={pin:'📍',pole:'🗼',rmu:'🔲',mini:'📦',meter:'🔌'};
+let icon=L.divIcon({className:'',html:'<div style="font-size:26px">'+icons[currentMapTool]+'</div>',iconSize:[30,30]});
+let mk=L.marker([latlng.lat,latlng.lng],{icon:icon,draggable:true}).addTo(mapObj);mapDrawings.push(mk);
+// دبل كليك يفتح بيانات - كليك يمين يلغي
+mk.on('dblclick',function(){openPinModal(mk,latlng,currentMapTool);});
+mk.on('contextmenu',function(e){e.originalEvent.preventDefault();if(confirm('تلغي الدبوس / العامود ده؟ / Delete this?')){mapObj.removeLayer(mk);mapDrawings=mapDrawings.filter(x=>x!==mk);}});
+mk.bindPopup('دبل كليك للبيانات / Double-click for data<br>كليك يمين للالغاء / Right-click to delete');
+let v=document.getElementById('mapOrderSelect').value;if(v && currentMapTool==='pin'){let p=v.split('|');let arr=p[1]==='توصيلات'?connOrders:projOrders;let o=arr.find(x=>x.no===p[0]);if(o){o.lat=latlng.lat;o.lng=latlng.lng;autoSave();}}
+}
+function openPinModal(mk,latlng,type){
+currentPinMarker=mk;currentPinData={lat:latlng.lat,lng:latlng.lng,type:type};
+document.getElementById('pinLat').value=latlng.lat.toFixed(5);
+document.getElementById('pinLng').value=latlng.lng.toFixed(5);
+document.getElementById('pinType').value=type==='pin'?'دبوس / Pin':type==='pole'?'عامود / Pole':type==='rmu'?'RMU':type==='mini'?'ميني بيبر / Mini Pillar':'عداد / Meter';
+let v=document.getElementById('mapOrderSelect').value;if(v){let p=v.split('|');document.getElementById('pinOrder').value=p[0];}
+document.getElementById('pinModal').style.display='block';
+}
+function savePinData(){
+if(!currentPinData) return;pushUndo();
+let no=document.getElementById('pinOrder').value;
+let place=document.getElementById('pinPlace').value;
+let code=document.getElementById('pinCode').value;
+let fl=document.getElementById('pinFL').value;
+let target=document.getElementById('newTarget')?document.getElementById('newTarget').value:'توصيلات';
+let arr=target==='مشاريع'?projOrders:connOrders;
+let o=arr.find(x=>x.no===no);
+if(o){o.place=place||o.place;o.code=code||o.code;o.fl=fl||o.fl;o.lat=currentPinData.lat;o.lng=currentPinData.lng;}
+else{arr.unshift({no:no,code:code,fl:fl,conn:"",place:place,survey:"",pdf:"",design:"",stage:1,note:"من الخريطة / From Map",date:new Date().toISOString().slice(0,10),deadline:new Date().toISOString().slice(0,10),history:[],file:"",lat:currentPinData.lat,lng:currentPinData.lng});}
+autoSave();closeModal();render(currentSearch);renderMap();alert('✅ اتحفظت بيانات الدبوس / Pin Saved');
+}
+function deleteCurrentPin(){if(currentPinMarker){try{mapObj.removeLayer(currentPinMarker);}catch(e){}}closeModal();}
+function clearMapDrawings(){if(!confirm('تمسح كل الرسم؟ / Clear all drawings?')) return;mapDrawings.forEach(l=>{try{mapObj.removeLayer(l);}catch(e){}});mapDrawings=[];cablePoints=[];}
+function startTracking(){if(!currentUser) return;let orderNo=document.getElementById('trackOrderSelect').value;if(navigator.geolocation) navigator.geolocation.getCurrentPosition(pos=>{trackingList.unshift({name:currentUser.name,order:orderNo,status:'شغال',lat:pos.coords.latitude,lng:pos.coords.longitude});autoSave();renderTracking();});}
+function stopTracking(){let idx=trackingList.findIndex(t=>t.email===currentUser.email);if(idx>=0) trackingList[idx].status='خلص';autoSave();renderTracking();}
+function renderTracking(){let sel=document.getElementById('trackOrderSelect');let all=connOrders.map(o=>o.no).concat(projOrders.map(o=>o.no));if(sel) sel.innerHTML=all.map(n=>'<option>'+n+'</option>').join('');document.getElementById('trackList').innerHTML=trackingList.map(t=>'<div class="card">'+t.name+' - '+t.order+'</div>').join('');if(!trackMapObj){try{trackMapObj=L.map('trackMap').setView([18.22,42.50],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(trackMapObj);}catch(e){}}}
+function navCell(e){let tbl=e.target.closest('table');if(!tbl) return;let inputs=[].slice.call(tbl.querySelectorAll('tbody input, tbody select'));let idx=inputs.indexOf(e.target);if(e.key==='Enter'){let n=inputs[idx+1];if(n) n.focus();}}
+function toggleRowCheck(idx,el){let tr=el.closest('tr');if(el.checked){selectedRows.add(idx);tr.classList.add('selected');}else{selectedRows.delete(idx);tr.classList.remove('selected');}}
+function selectCol(i){selectedCol=i;document.querySelectorAll('#mainTable td').forEach(c=>c.classList.remove('colSelected'));}
+function excelFilter(i){filterColIndex=i;document.getElementById('filterTitle').innerText='فلتر';document.getElementById('filterContent').innerHTML='<input id="excelFilterText">';document.getElementById('filterModal').style.display='block';}
+function applyExcelFilter(){colFilter={col:filterColIndex,val:document.getElementById('excelFilterText').value};closeModal();render(currentSearch);}
+let currentFilter=0,currentSearch="",editCol=-1,sortMode="date";
+function saveLocal(){if(currentList==='توصيلات') connOrders=orders; else projOrders=orders;try{localStorage.setItem('rased_orders_v4',JSON.stringify(connOrders));localStorage.setItem('rased_projects_v5',JSON.stringify(projOrders));localStorage.setItem('rased_team_v4',JSON.stringify(team));localStorage.setItem('rased_cols_v4',JSON.stringify(cols));localStorage.setItem('rased_asbuilt_v4',JSON.stringify(asbuiltList));localStorage.setItem('rased_logs_v4',JSON.stringify(logs));localStorage.setItem('rased_delete_allowed',deleteAllowed?'yes':'no');}catch(e){}}
+function autoSave(){saveLocal();if(fbReady && fbRef){let data={orders:connOrders,projects:projOrders,team:team,cols:cols,asbuiltList:asbuiltList,logs:logs,deleteAllowed:deleteAllowed,updatedAt:Date.now()};let j=JSON.stringify(data);if(j!==lastFBJson){lastFBJson=j;fbRef.set(data).catch(e=>{});}}}
+function applyFBData(d){if(!d) return;isSyncingFromFB=true;try{connOrders=d.orders||connOrders;projOrders=d.projects||projOrders;team=d.team||team;cols=d.cols||cols;orders=(currentList==='توصيلات'?connOrders:projOrders);saveLocal();if(currentUser){render(currentSearch);}}catch(e){}isSyncingFromFB=false;}
+if(fbReady && fbRef){fbRef.on('value',(snap)=>{let d=snap.val();if(!d){autoSave();return;}let j=JSON.stringify(d);if(j===lastFBJson) return;lastFBJson=j;applyFBData(d);});}
+function doLogin(){let email=document.getElementById('loginEmail').value.trim().toLowerCase();let pin=document.getElementById('loginPin').value.trim();if(email===MANAGER_EMAIL.toLowerCase() && pin===MANAGER_PIN){currentUser={name:'المدير - الجمال',email:MANAGER_EMAIL,role:'مدير / Manager'};document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='block';document.getElementById('currentUserName').innerText=currentUser.name;renderBottomNav();render();loadThemeForUser();return;}let u=team.find(x=>x.email.toLowerCase()===email && String(x.pin)===pin);if(!u){document.getElementById('loginMsg').innerText='غلط';return;}currentUser=u;document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='block';document.getElementById('currentUserName').innerText=u.name;renderBottomNav();render();loadThemeForUser();}
+function doLogout(){currentUser=null;document.getElementById('loginScreen').style.display='flex';document.getElementById('mainApp').style.display='none';}
+function toggleDeletePermission(){deleteAllowed=!deleteAllowed;autoSave();updateDeleteUI();render(currentSearch);}
+function updateDeleteUI(){let b=document.getElementById('settingsDeleteBtn');if(b) b.className='toggle '+(deleteAllowed?'on':'');}
+function canUserDelete(){if(!currentUser) return false;if(isManagerUser()) return true;return deleteAllowed;}
+function deleteRowSafe(no){deleteOrder(no);}
+function go(id,el){['homePage','addPage','teamPage','reportPage','flPage','mapPage','trackPage','settingsPage'].forEach(p=>{let e=document.getElementById(p);if(e)e.style.display='none';});document.getElementById(id).style.display='block';window.scrollTo(0,0);if(id==='addPage'){let ns=document.getElementById('nextSerial');if(ns) ns.innerText=orders.length+1;}if(id==='flPage') renderFL();if(id==='mapPage') renderMap();if(id==='trackPage') renderTracking();if(id==='settingsPage') renderSettings();if(id==='addPage') renderAsBuilt();}
+function closeModal(){document.querySelectorAll('.modal').forEach(m=>m.style.display='none');}
+function isLate(o){if(o.stage===5) return false;return o.deadline < new Date().toISOString().slice(0,10);}
+function filterStage(s){currentFilter=s;render(currentSearch);}
+function sortBy(m){sortMode=m;render(currentSearch);}
+function fillSelects(){let opts=team.map(t=>'<option>'+t.name+'</option>').join('');['oSurveyBy','oPdfBy','oDesignBy'].forEach(id=>{let el=document.getElementById(id);if(el)el.innerHTML=opts;});}
+function getColVal(o,i){let map=['','no','code','fl','conn','place','date','deadline','survey','pdf','design','stage','file','note'];let k=map[i];if(!k) return '';if(k==='stage') return stageNames[o.stage-1];return o[k]||'';}
+function render(search){search=search||"";currentSearch=search;let list=orders.filter(o=>{if(currentFilter>0 && o.stage!==currentFilter) return false;if(yearFilter && !(o.no||'').startsWith(yearFilter)) return false;return universalMatch(o,search);});[1,2,3,4,5].forEach(s=>{let el=document.getElementById('c'+s);if(el) el.innerText=orders.filter(o=>o.stage===s).length;});document.getElementById('headRow').innerHTML=cols.map((c,i)=>'<th>'+c+' '+(i>0?'<button class="editColBtn" onclick="openHead('+i+')">✏️</button>':'')+'</th>').join('')+'<th>حذف</th>';document.getElementById('bodyRows').innerHTML=list.map((o,rowIdx)=>{let idx=orders.indexOf(o);return '<tr><td class="serial">'+(rowIdx+1)+'</td><td><input value="'+o.no+'" onchange="pushUndo();updateOrder('+idx+',\'no\',this.value)"></td><td><input value="'+(o.code||'')+'" onchange="pushUndo();updateOrder('+idx+',\'code\',this.value)"></td><td><input value="'+(o.fl||'')+'" onchange="pushUndo();updateOrder('+idx+',\'fl\',this.value)"></td><td><input value="'+o.conn+'" onchange="pushUndo();updateOrder('+idx+',\'conn\',this.value)"></td><td><textarea rows="1" onchange="pushUndo();updateOrder('+idx+',\'place\',this.value)">'+o.place+'</textarea></td><td><input type="date" value="'+o.date+'" onchange="pushUndo();updateOrder('+idx+',\'date\',this.value)"></td><td><input type="date" value="'+o.deadline+'" onchange="pushUndo();updateOrder('+idx+',\'deadline\',this.value)"></td><td><select onchange="pushUndo();updateOrder('+idx+',\'survey\',this.value)">'+team.map(t=>'<option '+(o.survey===t.name?'selected':'')+'>'+t.name+'</option>').join('')+'</select></td><td><select onchange="pushUndo();updateOrder('+idx+',\'pdf\',this.value)">'+team.map(t=>'<option '+(o.pdf===t.name?'selected':'')+'>'+t.name+'</option>').join('')+'</select></td><td><select onchange="pushUndo();updateOrder('+idx+',\'design\',this.value)">'+team.map(t=>'<option '+(o.design===t.name?'selected':'')+'>'+t.name+'</option>').join('')+'</select></td><td><select onchange="pushUndo();updateOrder('+idx+',\'stage\',this.value)"><option value="1" '+(o.stage===1?'selected':'')+'>مسح</option><option value="2" '+(o.stage===2?'selected':'')+'>PDF</option><option value="3" '+(o.stage===3?'selected':'')+'>تصميم</option><option value="4" '+(o.stage===4?'selected':'')+'>تسليم</option><option value="5" '+(o.stage===5?'selected':'')+'>تم</option></select></td><td><input value="'+(o.file||'')+'" onchange="pushUndo();updateOrder('+idx+',\'file\',this.value)"></td><td><textarea rows="1" onchange="pushUndo();updateOrder('+idx+',\'note\',this.value)">'+o.note+'</textarea></td><td><button class="btn-red" onclick="deleteRowSafe(\''+o.no+'\')">حذف</button></td></tr>';}).join('');document.getElementById('ordersList').innerHTML=list.map((o,i)=>'<div class="card"><b>#'+(i+1)+' - '+o.no+' - '+o.place+'</b></div>').join('');fillSelects();}
+function filterByCol(col,val){document.querySelectorAll('#bodyRows tr').forEach(tr=>{let cell=tr.children[col];if(!cell) return;let v=cell.querySelector('input,select,textarea')?cell.querySelector('input,select,textarea').value:'';tr.style.display=v.toLowerCase().includes(val.toLowerCase())?'':'none';});}
+function updateOrder(i,k,v){if(k==='stage') orders[i][k]=parseInt(v);else orders[i][k]=v;autoSave();render(currentSearch);}
+function nextStage(no){pushUndo();let o=orders.find(x=>x.no===no);if(o&&o.stage<5){o.stage++;autoSave();render(currentSearch);}}
+function deleteOrder(no){pushUndo();orders=orders.filter(o=>o.no!==no);if(currentList==='توصيلات') connOrders=orders; else projOrders=orders;autoSave();render(currentSearch);}
+function duplicateOrder(no){pushUndo();let o=orders.find(x=>x.no===no);orders.unshift(Object.assign({},o,{no:o.no+'-COPY'}));autoSave();render(currentSearch);}
+function showDetail(no){let o=orders.find(x=>x.no===no);document.getElementById('detailContent').innerHTML='<h3>'+o.no+'</h3><p>'+o.place+'</p>';document.getElementById('detailModal').style.display='block';}
+// --- اضافه صف: بتضيف فعلا ومن غير اشعار ---
+function addRow(){
+pushUndo();
+let d=new Date();let dl=new Date();dl.setDate(dl.getDate()+3);
+let newOrder={no:"",code:"",fl:"",conn:"",place:"",survey:currentUser?currentUser.name:"",pdf:"",design:"",stage:1,note:"",date:d.toISOString().slice(0,10),deadline:dl.toISOString().slice(0,10),history:[],file:"",lat:null,lng:null};
+if(currentList==='توصيلات'){connOrders.unshift(newOrder);orders=connOrders;}else{projOrders.unshift(newOrder);orders=projOrders;}
+autoSave();render(currentSearch);
+// نركز على أول خانة في الصف الجديد من غير اشعار
+setTimeout(()=>{let first=document.querySelector('#bodyRows tr:first-child input');if(first) first.focus();},50);
+}
+function pasteFromExcel(){let txt=document.getElementById('pasteText').value;if(!txt.trim()) return;pushUndo();let lines=txt.split('\n');lines.forEach(line=>{if(!line.trim()) return;let cells=line.split('\t');orders.unshift({no:cells[0]||'',code:cells[1]||'',fl:cells[2]||'',conn:cells[3]||'',place:cells[4]||'',survey:'',pdf:'',design:'',stage:1,note:'',date:new Date().toISOString().slice(0,10),deadline:new Date().toISOString().slice(0,10),history:[],file:'',lat:null,lng:null});});autoSave();render(currentSearch);closeModal();}
+function addAsBuilt(){renderAsBuilt();}
+function renderAsBuilt(){document.getElementById('asbuiltList').innerHTML=asbuiltList.map(a=>'<div class="card">'+a.no+' - '+a.place+'</div>').join('')||'';}
+// --- جديد + As Built قايمة واحدة، تختار هيتصرف فين ---
+function addOrder(){
+let target=document.getElementById('newTarget').value;
+let no=document.getElementById('oNo').value;if(!no) return alert('اكتب رقم الأمر');
+pushUndo();
+let d=document.getElementById('oDate').value||new Date().toISOString().slice(0,10);
+let newO={no:no,code:document.getElementById('oCode').value,fl:document.getElementById('oFL').value,conn:document.getElementById('oConn').value,place:document.getElementById('oPlace').value,survey:document.getElementById('oSurveyBy').value,pdf:document.getElementById('oPdfBy').value,design:document.getElementById('oDesignBy').value,stage:target==='asbuilt'?5:1,note:document.getElementById('oNote').value,date:d,deadline:document.getElementById('oDeadline').value||d,history:[],file:'',lat:parseFloat(document.getElementById('oLat').value)||null,lng:parseFloat(document.getElementById('oLng').value)||null};
+if(target==='asbuilt'){asbuiltList.unshift({no:no,code:newO.code,place:newO.place,date:d});}
+else if(target==='مشاريع'){projOrders.unshift(newO);currentList='مشاريع';orders=projOrders;}
+else{connOrders.unshift(newO);currentList='توصيلات';orders=connOrders;}
+autoSave();render(currentSearch);go('homePage');
+}
+function addUser(){let n=document.getElementById('uName').value;if(!n) return;pushUndo();team.push({name:n,email:document.getElementById('uEmail').value,pin:document.getElementById('uPin').value,role:document.getElementById('uRole').value});autoSave();render(currentSearch);}
+function editUser(i){document.getElementById('editUserContent').innerHTML='<button class="btn2" onclick="closeModal()">إغلاق</button>';document.getElementById('editUserModal').style.display='block';}
+function deleteUser(i){pushUndo();team.splice(i,1);autoSave();render(currentSearch);}
+function addColumn(){let n=document.getElementById('newColName').value.trim();if(!n){n=prompt('اسم العمود');if(!n) return;}pushUndo();cols.push(n);document.getElementById('newColName').value='';autoSave();render(currentSearch);}
+function openHead(i){editCol=i;document.getElementById('newHead').value=cols[i];document.getElementById('headModal').style.display='block';}
+function saveHead(){let n=document.getElementById('newHead').value.trim();if(n) cols[editCol]=n;autoSave();closeModal();render(currentSearch);}
+function deleteThisCol(){pushUndo();cols.splice(editCol,1);autoSave();closeModal();render(currentSearch);}
+function saveAll(){autoSave();}
+function exportExcel(){let csv=orders.map(o=>[o.no,o.code,o.place].join(',')).join('\n');let blob=new Blob(['\uFEFF'+csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rased.csv';a.click();}
+function copyTable(){copySelectedCell();}
+function buildReportUI(){}
+function makeReport(){document.getElementById('reportRes').innerHTML='عدد: '+(connOrders.length+projOrders.length);}
+</script>
+</body>
+</html>
