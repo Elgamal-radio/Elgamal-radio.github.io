@@ -1,1 +1,88 @@
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اجندتي</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui} body{margin:0;background:#0f172a;color:#fff}
+header{padding:14px;text-align:center;background:#1e293b;position:sticky;top:0;z-index:10}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
+.card{background:#1e293b;border-radius:16px;padding:16px;cursor:pointer}
+.page{display:none;padding:14px}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:0;margin:6px 0;background:#334155;color:#fff}
+button{width:100%;padding:13px;border:0;border-radius:12px;background:#22c55e;color:#000;font-weight:bold;margin-top:8px}
+.back{background:#334155;color:#fff} .item{background:#1e293b;padding:12px;border-radius:12px;margin:8px 0}
+.del{background:#ef4444;color:#fff;width:auto;padding:6px 12px;margin-top:8px}
+.bal{font-size:22px;text-align:center;background:#22c55e;color:#000;padding:12px;border-radius:12px;font-weight:bold}
+#lock{position:fixed;inset:0;background:#0f172a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;z-index:99}
+#lock input{text-align:center;font-size:22px;letter-spacing:6px}
+</style>
+</head>
+<body>
+<div id="lock"><h1>🔒 اجندتي</h1><input id="pin" type="password" inputmode="numeric" placeholder="****" maxlength="4"><button onclick="unlock()">فتح</button><p style="color:#94a3b8;font-size:12px">PIN أول مرة: 1234</p></div>
+<header><h1>اجندتي 📓</h1><div style="color:#94a3b8;font-size:12px">MOAZ ELGAMAL</div></header>
+<div id="home" class="grid"></div>
+<div id="page" class="page"></div>
+<script>
+let PIN=localStorage.getItem('ag_pin')||'1234';
+let data=JSON.parse(localStorage.getItem('ag_data2')||'{}');
+function unlock(){if(document.getElementById('pin').value===PIN)document.getElementById('lock').style.display='none';else alert('PIN غلط')}
+function save(){localStorage.setItem('ag_data2',JSON.stringify(data))}
+const secs=[
+['💰','فلوسي','دخل ومصروف ورصيد'],
+['💳','بطاقاتي','بنك ورصيد وانتهاء'],
+['🧾','ديوني','مين عليه ومين ليه'],
+['👥','جمعيتي','جمعية وقبض ودور'],
+['🛒','طلبات الشهر','طلبات البيت'],
+['⛽','بنزين','لتر وسعر وعداد'],
+['✈️','سفر','رحلة وحجز وتكلفة'],
+['🛍️','أون لاين','طلب وتتبع'],
+['🔥','طلعات وشوى','طلعة ومكان وتكلفة'],
+['📝','ملاحظات','ملاحظة سريعة'],
+['📔','يوميات','يومك'],
+['💡','أفكار','فكرة'],
+['🧮','حاسبة','آلة حاسبة'],
+['💱','عملات','تحويل'],
+['🥇','دهب','جرام ومصنعية']
+];
+function renderHome(){
+ document.getElementById('page').style.display='none';
+ let h=document.getElementById('home');h.style.display='grid';h.innerHTML='';
+ secs.forEach(s=>{let d=document.createElement('div');d.className='card';d.innerHTML=`<div style="font-size:28px">${s[0]}</div><b>${s[1]}</b><p style="color:#94a3b8;font-size:12px">${s[2]}</p>`;d.onclick=()=>openSec(s[1]);h.appendChild(d)});
+}
+function listHTML(name){return (data[name]||[]).map((x,i)=>`<div class="item">${x.html}<button class="del" onclick="delI('${name}',${i})">حذف</button></div>`).join('')||'<p style="color:#94a3b8">لسه فاضي</p>'}
+function openSec(name){
+ document.getElementById('home').style.display='none';let p=document.getElementById('page');p.style.display='block';
+ let form='',extra='';
+ if(name==='فلوسي'){
+   let inc=(data[name]||[]).filter(x=>x.type==='دخل').reduce((a,x)=>a+x.amt,0);
+   let out=(data[name]||[]).filter(x=>x.type==='مصروف').reduce((a,x)=>a+x.amt,0);
+   extra=`<div class="bal">الرصيد: ${inc-out} | دخل: ${inc} | مصروف: ${out}</div>`;
+   form=`<select id="f_type"><option>دخل</option><option>مصروف</option></select><input id="f_title" placeholder="الوصف: مرتب / اكل / بنزين"><input id="f_amt" type="number" placeholder="المبلغ"><input id="f_date" type="date"><button onclick="addMoney()">+ اضافة</button>`;
+ }
+ if(name==='ديوني') form=`<input id="d_name" placeholder="اسم الشخص"><input id="d_amt" type="number" placeholder="المبلغ"><select id="d_dir"><option>عليه - هيديني</option><option>ليه - هديله</option></select><input id="d_date" type="date"><button onclick="addDebt()">+ اضافة دين</button>`;
+ if(name==='جمعيتي') form=`<input id="g_name" placeholder="اسم الجمعية"><input id="g_amt" type="number" placeholder="القسط الشهري"><input id="g_members" type="number" placeholder="عدد الاعضاء"><input id="g_turn" placeholder="دورك امتى؟"><button onclick="addG()">+ اضافة</button>`;
+ if(name==='بطاقاتي') form=`<input id="c_bank" placeholder="البنك"><input id="c_num" placeholder="آخر 4 ارقام"><input id="c_bal" type="number" placeholder="الرصيد"><input id="c_exp" placeholder="الانتهاء: 12/28"><button onclick="addCard()">+ اضافة بطاقة</button>`;
+ if(name==='طلبات الشهر') form=`<input id="s_item" placeholder="الحاجة"><input id="s_qty" type="number" placeholder="الكمية"><input id="s_price" type="number" placeholder="السعر"><button onclick="addShop()">+ اضافة</button>`;
+ if(name==='بنزين') form=`<input id="b_date" type="date"><input id="b_lit" type="number" placeholder="كام لتر"><input id="b_price" type="number" placeholder="كام ريال"><input id="b_odo" type="number" placeholder="عداد العربية"><button onclick="addBenz()">+ اضافة</button>`;
+ if(name==='سفر') form=`<input id="t_from" placeholder="من فين"><input id="t_to" placeholder="لفين"><input id="t_date" type="date"><input id="t_cost" type="number" placeholder="التكلفة"><button onclick="addTravel()">+ اضافة رحلة</button>`;
+ if(name==='دهب') form=`<input id="go_price" type="number" placeholder="سعر الجرام"><input id="go_w" type="number" placeholder="الوزن"><input id="go_make" type="number" placeholder="المصنعية"><button onclick="addGold()">+ احسب واضيف</button>`;
+ if(name==='حاسبة') form=`<input id="calc" placeholder="500+200*2"><button onclick="document.getElementById('calcR').innerText='= '+eval(document.getElementById('calc').value)">احسب</button><h2 id="calcR"></h2>`;
+ if(name==='عملات') form=`<input id="cur" type="number" placeholder="المبلغ"><select id="curSel"><option value="0.021">جنيه -> ريال</option><option value="47">ريال -> جنيه</option><option value="3.75">دولار -> ريال</option></select><button onclick="document.getElementById('curR').innerText='= '+ (document.getElementById('cur').value*document.getElementById('curSel').value)">حول</button><h2 id="curR"></h2>`;
+ if(!form) form=`<textarea id="gen" placeholder="اكتب هنا..."></textarea><button onclick="addGen('${name}')">+ اضافة</button>`;
+ p.innerHTML=`<button class="back" onclick="renderHome()">⬅ رجوع</button><h2>${name}</h2>${extra}${form}<hr>${listHTML(name)}`;
+}
+function push(name,html,extra={}){if(!data[name])data[name]=[];data[name].push({html,...extra});save();openSec(name)}
+function addMoney(){let t=document.getElementById('f_type').value,ti=document.getElementById('f_title').value,a=+document.getElementById('f_amt').value,d=document.getElementById('f_date').value;if(!ti||!a)return;push('فلوسي',`<b>${ti}</b><br>${t} - ${a} - ${d}`,{type:t,amt:a})}
+function addDebt(){let n=document.getElementById('d_name').value,a=document.getElementById('d_amt').value,dir=document.getElementById('d_dir').value,d=document.getElementById('d_date').value;push('ديوني',`<b>${n}</b><br>${dir} - ${a} - ${d}`)}
+function addG(){push('جمعيتي',`<b>${document.getElementById('g_name').value}</b><br>قسط ${document.getElementById('g_amt').value} - اعضاء ${document.getElementById('g_members').value} - دورك: ${document.getElementById('g_turn').value}`)}
+function addCard(){push('بطاقاتي',`<b>${document.getElementById('c_bank').value}</b><br>**** ${document.getElementById('c_num').value} - رصيد ${document.getElementById('c_bal').value} - انتهاء ${document.getElementById('c_exp').value}`)}
+function addShop(){push('طلبات الشهر',`<b>${document.getElementById('s_item').value}</b> - كمية ${document.getElementById('s_qty').value} - سعر ${document.getElementById('s_price').value}`)}
+function addBenz(){push('بنزين',`📅 ${document.getElementById('b_date').value} - ${document.getElementById('b_lit').value} لتر - ${document.getElementById('b_price').value} ريال - عداد ${document.getElementById('b_odo').value}`)}
+function addTravel(){push('سفر',`<b>${document.getElementById('t_from').value} ➜ ${document.getElementById('t_to').value}</b><br>${document.getElementById('t_date').value} - تكلفة ${document.getElementById('t_cost').value}`)}
+function addGold(){let p=+document.getElementById('go_price').value,w=+document.getElementById('go_w').value,m=+document.getElementById('go_make').value||0;push('دهب',`جرام ${p} × ${w} + مصنعية ${m} = <b>${p*w+m}</b>`)}
+function addGen(name){let v=document.getElementById('gen').value;if(!v)return;push(name,v)}
+function delI(n,i){data[n].splice(i,1);save();openSec(n)}
+renderHome();
+</script>
+</body></html>
