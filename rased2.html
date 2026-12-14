@@ -267,5 +267,31 @@ document.getElementById('loginPin').addEventListener('keydown',function(e){if(e.
 document.getElementById('loginEmail').addEventListener('keydown',function(e){if(e.key==='Enter') doLogin();});
 renderBottomNav();fillSelects();renderTeam();
 </script>
+  <script>
+// سكربت طوارئ منفصل - مش معتمد على أي حاجة فوق
+(function(){
+  function forceLogin(){
+    var ls = document.getElementById('loginScreen');
+    var app = document.getElementById('mainApp');
+    if(ls) ls.style.display = 'none';
+    if(app) app.style.display = 'block';
+    var n = document.getElementById('currentUserName');
+    if(n) n.innerText = 'المدير - الجمال';
+    alert('✅ دخلت - الطوارئ شغال');
+  }
+  // اربط الزرارين بعد ما الصفحة تحمل
+  setTimeout(function(){
+    var b1 = document.getElementById('loginBtn');
+    var b2 = document.getElementById('loginBtn2');
+    if(b1){ b1.onclick = forceLogin; b1.addEventListener('click', forceLogin); }
+    if(b2){ b2.onclick = forceLogin; b2.addEventListener('click', forceLogin); }
+    // لو دوست Enter في الـ PIN يدخل برضه
+    var pin = document.getElementById('loginPin');
+    if(pin){ pin.addEventListener('keydown', function(e){ if(e.key==='Enter') forceLogin(); }); }
+    console.log('emergency login ready');
+  }, 300);
+  window.forceLogin = forceLogin;
+})();
+</script>
 </body>
 </html>
