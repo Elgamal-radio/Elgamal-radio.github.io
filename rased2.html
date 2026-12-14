@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
+/* dark = default; the 15 other themes override below */
 :root,[data-theme="dark"]{--bg:#0A1628;--card:#162E4D;--card2:#12233F;--input:#0A1628;--border:#2A4A73;--text:#fff;--muted:#B8C6D9}
 [data-theme="blueDark"]{--bg:#0B1E3A;--card:#14365F;--card2:#0F2A4A;--input:#0B1E3A;--border:#2E6DB3;--text:#fff;--muted:#A8C6E8}
 [data-theme="greenDark"]{--bg:#0A1F16;--card:#14382A;--card2:#0F2A1F;--input:#0A1F16;--border:#2E7D5B;--text:#fff;--muted:#A8D5B8}
@@ -105,6 +106,7 @@ td.colSelected,th.colSelected{background:#3A2A00 !important;color:#FFB800;border
 @media(max-width:560px){.repCards{grid-template-columns:repeat(2,1fr)}}
 @media print{body *{visibility:hidden}#repPrint,#repPrint *{visibility:visible}#repPrint{position:absolute;left:0;top:0;width:100%;padding:12px}#repPrint,#repPrint *{color:#000!important;background:#fff!important;border-color:#888!important}.repCards{grid-template-columns:repeat(5,1fr)}}
 .bigNavBtn b{font-size:18px;display:block}.bigNavBtn small{color:#B8C6D9}
+
 .stickyBar{top:var(--topH,68px)}
 .langBtn{background:#0A1628;border:1px solid #FFB800;color:#FFB800;padding:5px 12px;border-radius:20px;cursor:pointer;font-size:12px;font-weight:900;position:absolute;top:52px;left:12px}
 .topIdent{text-align:center;font-size:12px;color:#FFB800;margin-top:4px;direction:ltr;font-weight:700;word-break:break-all}
@@ -152,6 +154,7 @@ td.colSelected,th.colSelected{background:#3A2A00 !important;color:#FFB800;border
 <div id="addPage" style="display:none"><div class="pageTitle"><h1>➕ <span>جديد</span></h1></div><div class="card"><div class="nextSerialBox">م: <span id="nextSerial">-</span> - في <span class="addListLabel">توصيلات</span></div><label>رقم الأمر *</label><input id="oNo"><label>Code *</label><input id="oCode"><label>FL</label><div style="display:flex;gap:6px"><input id="oFL" style="flex:1"><button type="button" class="flBtn" onclick="openFL(document.getElementById('oFL').value)">🔢 FL</button></div><label>رقم التوصيلة</label><input id="oConn"><label>المكان</label><input id="oPlace"><label>📍 Lat / Lng</label><div style="display:flex;gap:6px"><input id="oLat" style="flex:1"><input id="oLng" style="flex:1"><button type="button" class="flBtn" onclick="go('mapPage')">📍 خريطة</button></div><label>تاريخ الأمر</label><input type="date" id="oDate"><label>آخر موعد</label><input type="date" id="oDeadline"><label>المسح بواسطة</label><select id="oSurveyBy"></select><label>PDF بواسطة</label><select id="oPdfBy"></select><label>التصميم بواسطة</label><select id="oDesignBy"></select><label>التسليم بواسطة</label><select id="oDeliveryBy"></select><label>ملاحظات</label><textarea id="oNote" rows="3"></textarea><div class="saveRow"><button class="btn-green" onclick="addOrder()">💾 حفظ</button></div></div></div>
 <div id="teamPage" style="display:none"><div class="pageTitle"><h1>👥 <span>الفريق</span></h1></div><div class="card"><label>الاسم</label><input id="uName"><label>الإيميل</label><input id="uEmail" type="email"><label>الموبايل</label><input id="uPhone"><label>PIN</label><input id="uPin" maxlength="4" inputmode="numeric"><label>الوظيفة</label><select id="uRole"><option value="مساح">مساح</option><option value="مساح PDF">مساح PDF</option><option value="مصمم Arc Pro">مصمم Arc Pro</option><option value="مشرف تسليم">مشرف تسليم</option><option value="كهربائي">كهربائي</option><option value="مدير">مدير</option></select><label>يقدر يحذف؟</label><select id="uCanDelete"><option value="no">لا</option><option value="yes">أيوه</option></select><label>الحالة</label><select id="uActive"><option value="active">شغال</option><option value="stopped">موقوف</option></select><div class="saveRow"><button class="btn-green" onclick="addUser()">💾 حفظ</button></div></div><div id="teamList"></div></div>
 <div id="reportPage" style="display:none"><div class="pageTitle"><h1>📄 <span>تقرير - اكسيل</span></h1></div><div class="card"><b>سجل الدخول</b><div id="logList"></div></div><div class="card"><div class="repRange"><div><label>From / من تاريخ</label><input type="date" id="fromDate" onchange="makeReport()"></div><div><label>To / إلى تاريخ</label><input type="date" id="toDate" onchange="makeReport()"></div></div><div class="actions"><button class="btn-green" onclick="exportReport()">📊 Export Excel</button><button class="btn" onclick="window.print()">🖨️ Print</button><button class="btn2" onclick="document.getElementById('fromDate').value='';document.getElementById('toDate').value='';makeReport()">مسح الفلتر</button></div><div id="repPrint" dir="ltr"></div></div></div>
+
 <div class="modal" id="pasteModal"><div class="in"><h3>📋 لصق من إكسل</h3><textarea id="pasteText" rows="10" placeholder="الصق هنا..."></textarea><div class="actions"><button class="btn-green" onclick="pasteFromExcel()">💾 إضافة</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="detailModal"><div class="in"><div id="detailContent"></div><button class="btn2" onclick="closeModal()">إغلاق</button></div></div><div class="modal" id="headModal"><div class="in"><h3 id="headTitle">تعديل العمود</h3><label>اسم جديد</label><input id="newHead"><div class="actions"><button class="btn-green" onclick="saveHead()">💾 حفظ</button><button class="btn-red" onclick="deleteThisCol()">🗑️ حذف</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="editUserModal"><div class="in"><h3>تعديل العامل</h3><div id="editUserContent"></div></div></div><div class="modal" id="filterModal"><div class="in"><h3 id="filterTitle">فلتر العمود</h3><div id="filterContent"></div><div class="actions"><button class="btn-green" onclick="applyExcelFilter()">✅ تطبيق</button><button class="btn2" onclick="clearExcelFilter()">مسح</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div>
 <div class="bottom" id="bottomNav"></div></div>
 <script>
@@ -189,6 +192,7 @@ function normalizeCols(){
  return cols;
 }
 normalizeCols();
+
 try{localStorage.removeItem('rased_split_v4');localStorage.removeItem('rased_steel_v4');}catch(e){}
 var connOrders=safeJSON('rased_orders_v4',defaultOrders);
 var projOrders=safeJSON('rased_projects_v5',[]);
@@ -378,6 +382,248 @@ function sortBy(m){sortMode=m;render(currentSearch);}
 function teamOpts(sel){return team.map(function(t){return '<option'+(sel===t.name?' selected':'')+'>'+esc(t.name)+'</option>';}).join('');}
 function fillSelects(){var opts=teamOpts('');['oSurveyBy','oPdfBy','oDesignBy','oDeliveryBy'].forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML=opts;});}
 function selectRow(el,idx){document.querySelectorAll('#bodyRows tr').forEach(function(tr){tr.classList.remove('selected');});if(el) el.classList.add('selected');selectedRow=idx;}
+/*LANG-BEGIN*/
+var LANG='ar';try{LANG=localStorage.getItem('rased_lang')==='en'?'en':'ar';}catch(e){}
+var SN={'مسح':'Survey','PDF':'PDF','تصميم':'Design','تسليم':'Delivery','تم':'Done'};
+var EN_DICT={
+'اضافه صف':'Add row','اضافه صف تحت':'Add row below','اضافه صف فوق':'Add row above','اضافه صف جديد':'Add new row','اضافه عمود جديد':'Add new column','اضافه عمود شمال':'Add column left','اضافه عمود يمين':'Add column right',
+'أمر':'Order','4 ارقام':'4 digits','PDF بواسطة':'PDF by','آخر موعد':'Deadline',
+'أحمر غامق':'Dark red','أخضر غامق':'Dark green','أخضر فاتح':'Light green','أزرق غامق':'Dark blue','أزرق فاتح':'Light blue','برتقالي غامق':'Dark orange','برتقالي فاتح':'Light orange','بني غامق':'Dark brown','تركوازي غامق':'Dark teal','تركوازي فاتح':'Light teal','رمادي فاتح':'Light gray','موف غامق':'Dark purple','موف فاتح':'Light purple','وردي فاتح':'Light pink','غامق':'Dark','فاتح':'Light',
+'أيوه':'Yes','لا':'No','إغلاق':'Close','إلغاء':'Cancel',
+'اختار أمر':'Pick an order','اختار أمر العمل':'Pick a work order','اختار القايمة':'Pick a list','اختار قيمة':'Pick a value',
+'اسم العمود':'Column name','اسم العمود الجديد':'New column name','اسم جديد':'New name',
+'اكتب الاسم + الايميل + PIN':'Enter name + email + PIN','اكتب الكود':'Enter the code','اكتب ايميلك':'Enter your email','اكتب بحث':'Enter a search','اكتب جزء من القيمة':'Type part of the value','اكتب رقم الأمر':'Enter the order number',
+'الإعدادات':'Settings','الإيميل':'Email','الاسم':'Name','الايميل':'Email','التسليم بواسطة':'Delivery by','التصميم بواسطة':'Design by','التوصيلات':'Connections','الحالة':'Status','الحذف للعمال':'Delete for workers','الحذف مفتوح':'Delete is open','الحذف مقفول':'Delete is locked','الخريطة':'Map','الرئيسية':'Home','الرقم الجديد':'New PIN','الصق هنا':'Paste here','الفريق':'Team','الكل':'All','الكود':'Code','الكود غلط':'Wrong code','المدير':'Manager','المدير - الجمال':'Manager - Elgamal','المدير بس':'Managers only','المسح بواسطة':'Survey by','المشاريع':'Projects','المكان':'Location','الموبايل':'Mobile','الوظيفة':'Role',
+'امسح الكاش؟ الداتا على Firebase هترجع':'Clear the cache? Data will come back from Firebase',
+'ايميل أو PIN غلط':'Wrong email or PIN','بحث':'Search','تاريخ الأمر':'Order date','تاريخ التنفيذ':'Execution date','تتبع':'Tracking','تتبع المساح':'Surveyor tracking','تعديل العامل':'Edit worker','تعديل العمود':'Edit column','تقرير':'Report','تقرير - اكسيل':'Report - Excel','تم الإنشاء':'Created','توصيلات':'Connections','مشاريع':'Projects','جديد':'New','حذف':'Delete','حسابك موقوف':'Your account is suspended','خروج':'Logout','خريطة':'Map',
+'دخل':'Logged in','قفل':'Logged out','دوس تحط RMU':'Tap to place an RMU','دوس تحط عامود':'Tap to place a pole','دوس تحط عداد':'Tap to place a meter','دوس تحط ميني':'Tap to place a mini','دوس على الخريطة تحط دبوس':'Tap the map to drop a pin','دوس نقط الكيبل':'Tap the cable points',
+'رقم الأمر':'Order No.','رقم التوصيلة':'Connection No.','سجل الدخول':'Login log','عرض الكل':'Show all','عمود':'Column','عند المدير':'At the manager','غير اسم العمود':'Rename column','فلتر العمود':'Column filter','فلتر العمود ده':'Filter this column','فلترة':'Filter','قفل / فتح سريع':'Quick lock / unlock','كهربائي':'Electrician',
+'لامة كل شغلك - توصيلات + مشاريع - مش تقرير، التقرير للاكسيل بس':'All your work in one place - connections + projects - not a report, the report is for Excel only',
+'لسه مفيش أوامر':'No orders yet','لسه مفيش تتبع':'No tracking yet','لسه مفيش دبابيس':'No pins yet','لو مبيفتحش دوس هنا':'If it does not open, tap here',
+'م':'No.','متصل':'Online','مثال: 884512':'Example: 884512','مدير':'Manager','مساح':'Surveyor','مساح PDF':'PDF surveyor','مصمم Arc Pro':'Arc Pro designer','مشرف تسليم':'Delivery supervisor','مسح الفلتر':'Clear filter','مش لاقيه':'Not found','معندكش صلاحية':'You do not have permission','مفتوح':'Open','مفيش سجل':'No log','مفيش موقع':'No location available','مفيش نتائج':'No results','مقفول':'Locked','ملاحظات':'Notes','من إكسل':'From Excel','موقوف':'Stopped','نسيت الرقم؟':'Forgot the PIN?','يقدر يحذف؟':'Can delete?',
+'اعادة':'Redo','تراجع':'Undo','خلصت':'Finished','بدأت شغل':'Started work','القايمة':'Menu','مفاتيح':'Switches','RASED - كليك يمين':'RASED - right click','دخول سريع':'Quick access','قص المعلومة':'Cut value','اتحفظ':'Saved','اتغير':'Changed','تطبيق':'Apply','أدوات الرسم':'Drawing tools',
+'تعديل':'Edit','التالي':'Next','كيبل':'Cable','الألوان':'Colors','الثيمات - 16 لون':'Themes - 16 colors','تفاصيل':'Details','دوس هنا تشيل التظليل':'Tap here to clear highlighting','إضافة':'Add','غير الرقم':'Change PIN','كل السنين':'All years','أكسيل':'Excel',
+'الدايرة البيانية - النسب % - كل شغلك':'Pie chart - percentages - all your work','لصق المعلومة':'Paste value','لصق من إكسل':'Paste from Excel','لصق من اكسيل':'Paste from Excel','لصق من اكسيل - عدد كبير':'Paste from Excel - bulk','نسخ':'Copy','نسخ الصف ده':'Duplicate this row','نسخ المعلومة':'Copy value','حدث مكاني':'Update my location','دبوس':'Pin','إجمالي شغلي كله':'Total of all my work','ميني':'Mini','ابعت الكود':'Send the code','عداد':'Meter','البحث':'Search','بحث في FL':'Search in FL','الحذف - هنا بس':'Delete - here only','الإعدادات مقفولة - المدير بس':'Settings locked - managers only','دخول':'Login','المتأخر - عدى الـ Deadline':'Late - past the Deadline','المتأخر فوق':'Late on top','آخر 5 أوامر - آخر شغل دخلته':'Last 5 orders - latest work you entered','احذف العمود':'Delete column','حذف الصف ده':'Delete this row','مسح الرسم':'Clear drawing','عامود':'Pole','مسح':'Survey','تصميم':'Design','تسليم':'Delivery','تم':'Done','شغال':'Active',
+'الرئيسية / Dashboard - لامة كل شغلك':'Home / Dashboard - all your work in one place','RASED GIS - الرئيسية':'RASED GIS - Home','في':'in',
+'ارفاق PDF':'Attach PDF','فتح':'Open','تغيير':'Change','تم الحذف':'Deleted','اتمسح الملف':'File removed','جاري الرفع...':'Uploading...','اتحفظ الـ PDF':'PDF saved','اتحفظ الـ PDF على الجهاز ده بس':'PDF saved on this device only','الملف ده متخزن على جهاز تاني':'This file is stored on another device','الملف مش PDF':'This is not a PDF file','الملف كبير (أكتر من 25 ميجا)':'File is too large (over 25 MB)','فشل حفظ الملف':'Could not save the file','الأمر مش موجود':'Order not found','اكتب الـ FL':'Enter the FL','عدّل الـ FL':'Edit the FL','عمود أساسي - مينفعش يتحذف عشان الترتيب ميتلخبطش':'Core column - it cannot be deleted so the order never gets mixed up','تعديل FL':'Edit FL','حفظ':'Save','أمر جديد':'New order'
+};
+var EN_PAT=[
+[/^(\d+)% من شغلك كله$/,'$1% of all your work'],
+[/^(\d+)% متأخر$/,'$1% late'],
+[/^(\d+)% خلصان ✅$/,'$1% done ✅'],
+[/^(\d+)% تم$/,'$1% done'],
+[/^(\d+) أمر - المتأخر (\d+)$/,'$1 orders - late $2'],
+[/^(\d+) أمر - (\d+)%$/,'$1 orders - $2%'],
+[/^🔴 (\d+) أمر عدى الـ Deadline$/,'🔴 $1 orders past the Deadline'],
+[/^(مسح|PDF|تصميم|تسليم|تم) -\s*(✅)?$/,function(m,a,b){return SN[a]+' -'+(b?' '+b:'');}],
+[/^(مسح|PDF|تصميم|تسليم|تم) \| ([\s\S]*)$/,function(m,a,b){return SN[a]+' | '+b;}],
+[/^#(\d+) - أمر ([\s\S]*)$/,'#$1 - Order $2'],
+[/^أمر ([^\s]*\d[^\s]*)$/,'Order $1'],
+[/^تعديل العمود: ([\s\S]*)$/,'Edit column: $1'],
+[/^فلتر: ([\s\S]*)$/,'Filter: $1'],
+[/^- (دخل|قفل)$/,function(m,a){return '- '+(a==='دخل'?'Logged in':'Logged out');}],
+[/^- ([\s\S]*) - (شغال|خلص)$/,function(m,a,b){return '- '+a+' - '+(b==='شغال'?'Working':'Finished');}],
+[/^✅ لقيته: ([\s\S]*)$/,'✅ Found: $1'],
+[/^✅ الكود: ([\s\S]*)$/,'✅ Code: $1'],
+[/^خطأ: ([\s\S]*)$/,'Error: $1'],
+[/^مشكلة: ([\s\S]*)$/,'Problem: $1']
+];
+var _trOrig=new Map(),_trObs=null,OBS_OPTS={childList:true,subtree:true,characterData:true};
+function hasAr(s){return /[\u0600-\u06FF]/.test(s);}
+function trCore(core,ctx){
+ if(ctx==='BUTTON'&&core==='مسح') return 'Clear';
+ if(EN_DICT.hasOwnProperty(core)) return EN_DICT[core];
+ for(var i=0;i<EN_PAT.length;i++){var p=EN_PAT[i];if(p[0].test(core)) return core.replace(p[0],p[1]);}
+ var m=core.match(/^([^\u0600-\u06FFA-Za-z0-9]*)([\s\S]*?)([^\u0600-\u06FFA-Za-z0-9]*)$/);
+ if(!m) return null;
+ var pre=m[1],body=m[2],post=m[3];
+ if(!body) return null;
+ if(ctx==='BUTTON'&&body==='مسح') return pre+'Clear'+post;
+ if(EN_DICT.hasOwnProperty(body+post)) return pre+EN_DICT[body+post];
+ if(EN_DICT.hasOwnProperty(body)) return pre+EN_DICT[body]+post;
+ var parts=body.split(' / ');
+ if(parts.length===2){var a=hasAr(parts[0]),b=hasAr(parts[1]);if(a&&!b) return pre+parts[1]+post;if(!a&&b) return pre+parts[0]+post;}
+ return null;
+}
+function trText(s,ctx){
+ if(LANG!=='en'||typeof s!=='string'||!hasAr(s)) return s;
+ var m0=s.match(/^(\s*)([\s\S]*?)(\s*)$/);var core=m0[2];
+ if(!core) return s;
+ var r=trCore(core,ctx);
+ return r===null?s:m0[1]+r+m0[3];
+}
+function trSkip(n){var p=n.parentNode;if(!p) return true;var tg=p.nodeName;if(tg==='SCRIPT'||tg==='STYLE'||tg==='TEXTAREA'||tg==='NOSCRIPT') return true;if(tg==='OPTION'&&!p.hasAttribute('value')) return true;if(p.closest&&p.closest('[data-nt]')) return true;return false;}
+function trNode(n){
+ var v=n.nodeValue;if(!v||!hasAr(v)||trSkip(n)) return;
+ var o=trText(v,n.parentNode.nodeName);
+ if(o!==v){_trOrig.set(n,[v,o]);n.nodeValue=o;}
+}
+function trAttr(el){
+ ['placeholder','title'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&hasAr(v)){var o=trText(v);if(o!==v){el.setAttribute('data-o-'+a,v);el.setAttribute(a,o);}}});
+}
+function translateTree(root){
+ if(!root) return;
+ if(root.nodeType===3){trNode(root);return;}
+ if(root.nodeType!==1&&root.nodeType!==9&&root.nodeType!==11) return;
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false),n,list=[];
+ while((n=w.nextNode())) list.push(n);
+ list.forEach(trNode);
+ if(root.nodeType===1) trAttr(root);
+ if(root.querySelectorAll) root.querySelectorAll('[placeholder],[title]').forEach(trAttr);
+}
+function restoreAll(){
+ _trOrig.forEach(function(v,n){if(n.isConnected&&n.nodeValue===v[1]) n.nodeValue=v[0];});
+ _trOrig.clear();
+ ['placeholder','title'].forEach(function(a){document.querySelectorAll('[data-o-'+a+']').forEach(function(e){e.setAttribute(a,e.getAttribute('data-o-'+a));e.removeAttribute('data-o-'+a);});});
+}
+function startObs(){
+ if(_trObs||!window.MutationObserver) return;
+ _trObs=new MutationObserver(function(ms){
+  if(LANG!=='en') return;
+  _trObs.disconnect();
+  try{ms.forEach(function(m){
+   if(m.type==='characterData'){if(m.target.isConnected) trNode(m.target);}
+   else{m.addedNodes.forEach(function(n){if(n.isConnected){if(n.nodeType===3) trNode(n);else translateTree(n);}});}
+  });}catch(e){}
+  if(_trOrig.size>4000){_trOrig.forEach(function(v,n){if(!n.isConnected) _trOrig.delete(n);});}
+  _trObs.observe(document.body,OBS_OPTS);
+ });
+ _trObs.observe(document.body,OBS_OPTS);
+}
+function runTr(fn){if(_trObs) _trObs.disconnect();try{fn();}catch(e){}if(_trObs) _trObs.observe(document.body,OBS_OPTS);}
+function colLabel(c){
+ c=String(c==null?'':c);var p=c.split(' / ');
+ if(p.length>=2){var ar=p.filter(hasAr),en=p.filter(function(x){return !hasAr(x);});if(LANG==='en') return en.length?en[en.length-1]:p[p.length-1];return ar.length?ar[0]:p[0];}
+ return LANG==='en'?trText(c):c;
+}
+function applyLang(initial){
+ document.documentElement.lang=LANG;document.documentElement.dir=LANG==='en'?'ltr':'rtl';
+ document.title=LANG==='en'?'RASED GIS - Home':'RASED GIS - الرئيسية';
+ var b=document.getElementById('langBtn');if(b) b.textContent=LANG==='en'?'عربي':'EN';
+ runTr(function(){if(LANG==='ar') restoreAll();else translateTree(document.body);});
+ if(!initial&&currentUser){
+  try{render(currentSearch);renderFL();renderDashboard();renderSettings();renderBottomNav();buildReportUI();renderAsBuilt();}catch(e){}
+ }
+ setTimeout(updateTopH,30);
+}
+function toggleLang(){LANG=LANG==='en'?'ar':'en';try{localStorage.setItem('rased_lang',LANG);}catch(e){}applyLang(false);}
+var _al=window.alert,_pr=window.prompt,_cf=window.confirm;
+window.alert=function(m){return _al.call(window,trText(String(m)));};
+window.prompt=function(m,d){return _pr.call(window,trText(String(m)),d);};
+window.confirm=function(m){return _cf.call(window,trText(String(m)));};
+/*LANG-END*/
+
+/*MAIN-BEGIN*/
+function getColVal(o,i){var map=['','no','code','fl','conn','place','date','deadline','survey','pdf','design','stage','file','note'];if(i>=CORE_N){return (o.ex&&o.ex[i-CORE_N])||'';}var k=map[i];if(!k) return '';if(k==='stage') return stageNames[o.stage-1];if(k==='file') return (o.pdfFile&&o.pdfFile.name)||o.file||'';return o[k]||'';}
+function setEx(idx,j,v){var o=orders[idx];if(!o) return;if(!o.ex) o.ex=[];for(var k=0;k<=j;k++){if(o.ex[k]==null) o.ex[k]='';}o.ex[j]=v;autoSave();}
+function normDate(v){v=String(v||'').trim();if(/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;var m=v.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);if(m) return m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2);m=v.match(/^(\d{4})[\/.](\d{1,2})[\/.](\d{1,2})$/);if(m) return m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[3]).slice(-2);return '';}
+/* ---- toast + undo ---- */
+var toastTimer=null;
+function toast(msg,undo){var t=document.getElementById('undoToast');if(!t) return;t.innerHTML='';var s=document.createElement('span');s.textContent=trText(msg);t.appendChild(s);if(undo){var b=document.createElement('button');b.type='button';b.textContent=trText('↩️ تراجع');b.onclick=function(){undoLast();t.style.display='none';};t.appendChild(b);}t.style.display='flex';clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.style.display='none';},undo?8000:3500);}
+/* ---- FL cell ---- */
+function flCell(o,idx){return '<td data-v="'+esc(o.fl||'')+'"><div style="display:flex;gap:4px;align-items:center"><button type="button" class="flLink" onclick="event.stopPropagation();openFLForOrder('+idx+')">'+(o.fl?esc(o.fl):'—')+'</button><button type="button" class="editColBtn" onclick="event.stopPropagation();editFLValue('+idx+')">✏️</button></div></td>';}
+function openFLForOrder(idx){var o=orders[idx];if(!o) return;if(!o.fl){editFLValue(idx);return;}openFL(o.fl);}
+function editFLValue(idx){var o=orders[idx];if(!o) return;var n=prompt('عدّل الـ FL',o.fl||'');if(n===null) return;pushUndo();updateOrder(idx,'fl',n.trim());}
+/* ---- PDF cell ---- */
+var pdfTarget=null;
+function pdfDBopen(cb){try{var rq=indexedDB.open('rased_pdfs',1);rq.onupgradeneeded=function(){rq.result.createObjectStore('f');};rq.onsuccess=function(){cb(rq.result);};rq.onerror=function(){cb(null);};}catch(e){cb(null);}}
+function pdfDBput(id,blob,cb){pdfDBopen(function(db){if(!db) return cb(false);try{var tx=db.transaction('f','readwrite');tx.objectStore('f').put(blob,id);tx.oncomplete=function(){cb(true);};tx.onerror=function(){cb(false);};tx.onabort=function(){cb(false);};}catch(e){cb(false);}});}
+function pdfDBget(id,cb){pdfDBopen(function(db){if(!db) return cb(null);try{var rq=db.transaction('f','readonly').objectStore('f').get(id);rq.onsuccess=function(){cb(rq.result||null);};rq.onerror=function(){cb(null);};}catch(e){cb(null);}});}
+function pdfCell(o,idx){
+ var nm=(o.pdfFile&&o.pdfFile.name)||'';
+ var h='<td data-v="'+esc(nm||o.file||'')+'"><div style="display:flex;gap:4px;align-items:center">';
+ if(o.pdfFile){var sh=nm.length>16?nm.slice(0,14)+'…':nm;h+='<span class="pdfName" title="'+esc(nm)+'">📄 '+esc(sh)+'</span><button type="button" class="pdfBtn" onclick="event.stopPropagation();pdfOpen('+idx+')">فتح</button><button type="button" class="pdfBtn pdfChg" onclick="event.stopPropagation();pdfAttach('+idx+')">تغيير</button><button type="button" class="pdfBtn pdfDel" onclick="event.stopPropagation();pdfRemove('+idx+')">حذف</button>';}
+ else{h+='<button type="button" class="pdfBtn pdfAdd" onclick="event.stopPropagation();pdfAttach('+idx+')">📎 ارفاق PDF</button>';}
+ if(o.file){h+='<input class="smallColInput" value="'+esc(o.file)+'" onkeydown="navCell(event)" onchange="pushUndo();updateOrder('+idx+',\'file\',this.value)">';}
+ return h+'</div></td>';
+}
+function pdfAttach(idx){var o=orders[idx];if(!o) return;pdfTarget={no:o.no,list:currentList};var p=document.getElementById('pdfPicker');p.value='';p.click();}
+function pdfPicked(inp){
+ var f=inp.files&&inp.files[0];if(!f||!pdfTarget) return;
+ if(!(/\.pdf$/i.test(f.name)||f.type==='application/pdf')){toast('الملف مش PDF');return;}
+ if(f.size>25*1024*1024){toast('الملف كبير (أكتر من 25 ميجا)');return;}
+ var t=pdfTarget,id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ toast('جاري الرفع...');
+ var done=function(meta){var arr=getListByName(t.list);var o=arr.find(function(x){return x.no===t.no;});if(!o){toast('الأمر مش موجود');return;}pushUndo();o.pdfFile=meta;autoSave();render(currentSearch);toast(meta.url?'اتحفظ الـ PDF':'اتحفظ الـ PDF على الجهاز ده بس');};
+ var local=function(){pdfDBput(id,f,function(ok){if(ok) done({name:f.name,size:f.size,id:id,t:Date.now()});else toast('فشل حفظ الملف');});};
+ try{
+  if(window.firebase&&firebase.storage){
+   var ref=firebase.storage().ref('rased_pdfs/'+id+'.pdf'),settled=false;
+   var timer=setTimeout(function(){if(!settled){settled=true;local();}},15000);
+   ref.put(f,{contentType:'application/pdf'}).then(function(){return ref.getDownloadURL();}).then(function(url){if(settled) return;settled=true;clearTimeout(timer);done({name:f.name,size:f.size,url:url,id:id,t:Date.now()});}).catch(function(){if(settled) return;settled=true;clearTimeout(timer);local();});
+   return;
+  }
+ }catch(e){}
+ local();
+}
+function pdfOpen(idx){
+ var o=orders[idx];if(!o||!o.pdfFile) return;var p=o.pdfFile;
+ if(p.url){window.open(p.url,'_blank');return;}
+ var w=window.open('','_blank');
+ pdfDBget(p.id,function(blob){if(!blob){if(w) w.close();toast('الملف ده متخزن على جهاز تاني');return;}var u=URL.createObjectURL(blob.type?blob:new Blob([blob],{type:'application/pdf'}));if(w) w.location.href=u;else window.open(u,'_blank');});
+}
+function pdfRemove(idx){var o=orders[idx];if(!o||!o.pdfFile) return;pushUndo();o.pdfFile=null;autoSave();render(currentSearch);toast('اتمسح الملف',true);}
+function flDel(idx){pushUndo();flRows.splice(idx,1);saveFL();renderFL();toast('تم الحذف',true);}
+/* ---- one row of the main table: ALWAYS built in the same order as cols ---- */
+function rowCells(o,idx,rowIdx){
+ function tx(k,v){return '<td><input value="'+esc(v)+'" onkeydown="navCell(event)" onchange="pushUndo();updateOrder('+idx+',\''+k+'\',this.value)"></td>';}
+ function dt(k,v){return '<td><input type="date" value="'+esc(v)+'" onchange="pushUndo();updateOrder('+idx+',\''+k+'\',this.value)"></td>';}
+ function sl(k,v){return '<td><select onchange="pushUndo();updateOrder('+idx+',\''+k+'\',this.value)">'+teamOpts(v)+'</select></td>';}
+ var h='<td class="serial"><input type="checkbox" class="rowCheck" onclick="event.stopPropagation()" onchange="toggleRowCheck('+idx+',this)"> '+(rowIdx+1)+'</td>';
+ h+=tx('no',o.no)+tx('code',o.code)+flCell(o,idx)+tx('conn',o.conn)+tx('place',o.place)+dt('date',o.date)+dt('deadline',o.deadline)+sl('survey',o.survey)+sl('pdf',o.pdf)+sl('design',o.design);
+ h+='<td><select onchange="pushUndo();updateOrder('+idx+',\'stage\',this.value)">'+[1,2,3,4,5].map(function(s){return '<option value="'+s+'"'+(o.stage===s?' selected':'')+'>'+stageNames[s-1]+'</option>';}).join('')+'</select></td>';
+ h+=pdfCell(o,idx)+tx('note',o.note);
+ for(var j=CORE_N;j<cols.length;j++){h+='<td><input value="'+esc(o.ex&&o.ex[j-CORE_N])+'" onkeydown="navCell(event)" onchange="pushUndo();setEx('+idx+','+(j-CORE_N)+',this.value)"></td>';}
+ var canDel=canUserDelete();
+ h+='<td><button onclick="deleteRowSafe('+idx+')" style="padding:8px 12px;border-radius:8px;font-weight:900;cursor:pointer;border:none;background:'+(canDel?'#D32F2F':'#555')+';color:#fff">'+(canDel?'حذف':'🔒')+'</button></td>';
+ return h;
+}
+function updateTopH(){var t=document.querySelector('.top');if(t) document.documentElement.style.setProperty('--topH',t.offsetHeight+'px');}
+window.addEventListener('resize',updateTopH);
+function updateIdentity(){var el=document.getElementById('topIdent');if(!el||!currentUser) return;if(currentUser.email&&String(currentUser.email).toLowerCase()===MANAGER_EMAIL.toLowerCase()){el.textContent='Mmeljamal@gmail.com / MOAZ ELGAMAL';}else{el.textContent=(currentUser.email||'')+' / '+String(currentUser.name||'').toUpperCase();}}
+/*MAIN-END*/
+
+function render(search){search=search||"";currentSearch=search;if(!isSyncingFromFB) saveLocal();var list=orders.filter(function(o){if(currentFilter>0 && o.stage!==currentFilter) return false;if(yearFilter && !(o.no||'').startsWith(yearFilter)) return false;if(colFilter.col>0 && colFilter.val){var v=String(getColVal(o,colFilter.col)).toLowerCase();if(!v.includes(colFilter.val.toLowerCase())) return false;}return universalMatch(o,search);});if(sortMode==='late') list.sort(function(a,b){return (isLate(b)?1:0)-(isLate(a)?1:0);});else list.sort(function(a,b){return new Date(b.date)-new Date(a.date);});[1,2,3,4,5].forEach(function(s){document.getElementById('c'+s).innerText=orders.filter(function(o){return o.stage===s;}).length;});var lateCount=orders.filter(isLate).length;document.getElementById('alertBox').innerHTML=lateCount>0?'<div class="card late">🔴 '+lateCount+' أمر عدى الـ Deadline</div>':'';document.getElementById('headRow').innerHTML=cols.map(function(c,i){return '<th onclick="selectCol('+i+')">'+esc(colLabel(c))+' '+(i>0?'<span onclick="event.stopPropagation();excelFilter('+i+')" style="color:#FFB800">🔽</span> <button class="editColBtn" onclick="event.stopPropagation();openHead('+i+')">✏️</button>':'')+'</th>';}).join('')+'<th>حذف</th>';
+var filterRow='<tr class="filterRow"><td></td>'+cols.slice(1).map(function(c,i){return '<td><input placeholder="فلترة..." onkeydown="navCell(event)" oninput="filterByCol('+(i+1)+',this.value)"></td>';}).join('')+'<td></td></tr>';
+document.getElementById('bodyRows').innerHTML=filterRow+list.map(function(o,rowIdx){var idx=orders.indexOf(o);return '<tr data-idx="'+idx+'" onclick="selectRow(this,'+idx+')">'+rowCells(o,idx,rowIdx)+'</tr>';}).join('');
+document.getElementById('ordersList').innerHTML=list.map(function(o,rowIdx){return '<div class="card"><b>#'+(rowIdx+1)+' - أمر '+o.no+' - '+o.place+'</b><br><small>'+stageNames[o.stage-1]+' | '+o.date+'</small><div class="actions"><button class="btn2" onclick="nextStage(\''+o.no+'\')">➡️ التالي</button><button class="btn2" onclick="duplicateOrder(\''+o.no+'\')">📋 نسخ</button><button class="btn2" onclick="showDetail(\''+o.no+'\')">👁️ تفاصيل</button></div></div>';}).join('');var teamFiltered=team.filter(function(t){return universalMatch(t,teamSearch);});document.getElementById('teamList').innerHTML=teamFiltered.map(function(t,i){var realIdx=team.indexOf(t);return '<div class="card"><b>'+t.name+'</b><br><small>'+t.email+' | '+t.role+'</small><div><button class="btn2" onclick="editUser('+realIdx+')">✏️ تعديل</button><button class="btn-red" onclick="deleteUser('+realIdx+')">🗑️ حذف</button></div></div>';}).join('');fillSelects();applyStageColors();renderDashboard();}
+function filterByCol(col,val){document.querySelectorAll('#bodyRows tr:not(.filterRow)').forEach(function(tr){var cell=tr.children[col];if(!cell) return;var v;if(cell.getAttribute('data-v')!==null){v=cell.getAttribute('data-v');}else{var f=cell.querySelector('input,select');v=f?f.value:cell.innerText;}tr.style.display=String(v).toLowerCase().includes(val.toLowerCase())?'':'none';});}
+function updateOrder(i,key,val){var o=orders[i];if(key==='stage'){var from=o.stage;o.stage=parseInt(val);recordStage(o,from,o.stage);}else o[key]=val;autoSave();render(currentSearch);}
+function nextStage(no){pushUndo();var o=orders.find(function(x){return x.no===no;});if(o&&o.stage<5){recordStage(o,o.stage,o.stage+1);o.stage++;autoSave();render(currentSearch);}}
+function deleteOrderAt(idx){var o=orders[idx];if(!o) return;pushUndo();orders.splice(idx,1);syncList();autoSave();render(currentSearch);toast('تم الحذف',true);}
+function deleteOrder(no){var i=orders.findIndex(function(o){return o.no===no;});if(i>=0) deleteOrderAt(i);}
+function duplicateOrder(no){pushUndo();var o=orders.find(function(x){return x.no===no;});var copy=Object.assign({},o,{no:o.no+'-COPY',code:(o.code||'')+'-COPY',ex:(o.ex||[]).slice(),history:(o.history||[]).slice(),pdfFile:o.pdfFile?Object.assign({},o.pdfFile):null});orders.unshift(copy);syncList();autoSave();render(currentSearch);}
+function showDetail(no){var o=orders.find(function(x){return x.no===no;});document.getElementById('detailContent').innerHTML='<h3>أمر '+o.no+'</h3><p>'+o.place+'<br>'+o.note+'</p>';document.getElementById('detailModal').style.display='block';}
+function addRow(){pushUndo();currentFilter=0;colFilter={col:-1,val:""};yearFilter="";var s=document.getElementById('searchInput');if(s) s.value='';var y=document.getElementById('yearFilter');if(y) y.value='';document.querySelectorAll('.stat').forEach(function(el){el.classList.remove('active');});var newOrder=blankOrder(["تم الإنشاء"]);orders.unshift(newOrder);syncList();autoSave();render('');setTimeout(function(){var first=document.querySelector('#bodyRows tr:not(.filterRow) input');if(first) first.focus();},80);}
+function pasteFromExcel(){var txt=document.getElementById('pasteText').value;if(!txt.trim()) return;pushUndo();var lines=txt.split('\n');if(pasteTarget==='fl'){lines.forEach(function(line){if(!line.trim()) return;var cells=line.split('\t');if(cells.length<2) cells=line.split(',');flRows.unshift(flCols.map(function(c,i){return (cells[i]||'').trim();}));});saveFL();renderFL();closeModal();document.getElementById('pasteText').value='';return;}lines.forEach(function(line){if(!line.trim()) return;var cells=line.split('\t');if(cells.length<2) cells=line.split(',');cells=cells.map(function(c){return c.trim();});if(cells.length>=2){orders.unshift({no:cells[0]||'',code:cells[1]||'',fl:cells[2]||'',conn:cells[3]||'',place:cells[4]||'',survey:cells[7]||'',pdf:cells[8]||'',design:cells[9]||'',delivery:'',stage:1,note:cells[10]||'',date:normDate(cells[5])||todayStr(),deadline:normDate(cells[6])||todayStr(),history:["من إكسل"],file:'',lat:null,lng:null});}});currentFilter=0;colFilter={col:-1,val:""};yearFilter='';var s=document.getElementById('searchInput');if(s) s.value='';syncList();autoSave();render('');closeModal();document.getElementById('pasteText').value='';}
+function addAsBuilt(){var no=document.getElementById('abNo').value;if(!no) return alert('اكتب رقم الأمر');pushUndo();asbuiltList.unshift({no:no,code:document.getElementById('abCode').value,fl:document.getElementById('abFL').value,conn:document.getElementById('abConn').value,place:document.getElementById('abPlace').value,date:document.getElementById('abDate').value,note:document.getElementById('abNote').value,by:currentUser?currentUser.name:'',time:new Date().toLocaleString('ar-EG')});autoSave();render();renderAsBuilt();}
+function renderAsBuilt(){var list=asbuiltList.filter(function(a){return universalMatch(a,asbuiltSearch);});document.getElementById('asbuiltList').innerHTML=list.map(function(a){return '<div class="card"><h3>As Built #'+a.no+'</h3><small>'+a.place+'</small></div>';}).join('')||'مفيش نتائج';}
+function addOrder(){var no=document.getElementById('oNo').value;if(!no) return alert('اكتب رقم الأمر');pushUndo();var d=document.getElementById('oDate').value||todayStr();orders.unshift({no:no,code:document.getElementById('oCode').value,fl:document.getElementById('oFL').value,conn:document.getElementById('oConn').value,place:document.getElementById('oPlace').value,survey:document.getElementById('oSurveyBy').value,pdf:document.getElementById('oPdfBy').value,design:document.getElementById('oDesignBy').value,delivery:document.getElementById('oDeliveryBy').value,stage:1,note:document.getElementById('oNote').value,date:d,deadline:document.getElementById('oDeadline').value||d,history:["تم الإنشاء"],file:'',lat:parseFloat(document.getElementById('oLat').value)||null,lng:parseFloat(document.getElementById('oLng').value)||null});syncList();autoSave();render();go('homePage');}
+function addUser(){if(!isManagerUser()) return alert('المدير بس');var n=document.getElementById('uName').value;var em=document.getElementById('uEmail').value;var pin=document.getElementById('uPin').value;if(!n||!em||!pin) return alert('اكتب الاسم + الايميل + PIN');pushUndo();team.push({name:n,email:em.toLowerCase(),phone:document.getElementById('uPhone').value,pin:pin,role:document.getElementById('uRole').value,canDelete:document.getElementById('uCanDelete').value,active:document.getElementById('uActive').value});autoSave();render(currentSearch);}
+function editUser(i){if(!isManagerUser()) return alert('المدير بس');var t=team[i];document.getElementById('editUserContent').innerHTML='<label>الاسم</label><input id="euName" value="'+t.name+'"><label>الايميل</label><input id="euEmail" value="'+t.email+'"><label>PIN</label><input id="euPin" value="'+t.pin+'"><div class="actions"><button class="btn-green" onclick="saveEditUser('+i+')">💾 حفظ</button><button class="btn2" onclick="closeModal()">إلغاء</button></div>';document.getElementById('editUserModal').style.display='block';}
+function saveEditUser(i){pushUndo();team[i].name=document.getElementById('euName').value;team[i].email=document.getElementById('euEmail').value;team[i].pin=document.getElementById('euPin').value;autoSave();render(currentSearch);closeModal();}
+function deleteUser(i){if(!isManagerUser()) return alert('المدير بس');pushUndo();team.splice(i,1);autoSave();render(currentSearch);toast('تم الحذف',true);}
+function addColumn(){var n=document.getElementById('newColName').value.trim();if(!n){n=prompt('اسم العمود الجديد');if(!n) return;}pushUndo();cols.push(n);document.getElementById('newColName').value='';autoSave();render(currentSearch);}
+function openHead(i){editCol=i;document.getElementById('headTitle').innerText='تعديل العمود: '+cols[i];document.getElementById('newHead').value=cols[i];document.getElementById('headModal').style.display='block';}
+function saveHead(){var n=document.getElementById('newHead').value.trim();if(n) cols[editCol]=n;autoSave();closeModal();render(currentSearch);}
+function deleteThisCol(){if(editCol<0) return;if(editCol<CORE_N){closeModal();toast('عمود أساسي - مينفعش يتحذف عشان الترتيب ميتلخبطش');return;}pushUndo();var j=editCol-CORE_N;cols.splice(editCol,1);connOrders.concat(projOrders).forEach(function(o){if(o.ex&&o.ex.length>j) o.ex.splice(j,1);});autoSave();closeModal();render(currentSearch);toast('تم الحذف',true);}
+function saveAll(){autoSave();var m=document.getElementById('saveMsg');if(m){m.innerText='✅ اتحفظ';setTimeout(function(){m.innerText='';},2000);}}
+function exportExcel(){var rows=[cols.map(colLabel)];orders.forEach(function(o,i){var r=[i+1,o.no,o.code,o.fl,o.conn,o.place,o.date,o.deadline,o.survey,o.pdf,o.design,stageNames[o.stage-1],(o.pdfFile&&o.pdfFile.name)||o.file||'',o.note];for(var j=CORE_N;j<cols.length;j++){r.push((o.ex&&o.ex[j-CORE_N])||'');}rows.push(r);});downloadCSV('rased.csv',rows);}
+var STEPS=[{s:2,key:'survey',label:'Survey finished'},{s:3,key:'pdf',label:'PDF uploaded'},{s:4,key:'design',label:'Designed'},{s:5,key:'delivery',label:'Delivered'}];
+function parseStageLog(h){if(typeof h!=='string'||h.indexOf('STAGE|')!==0) return null;var p=h.split('|');return {s:parseInt(p[1]),d:p[2],by:p.slice(3).join('|')};}
+function stepKey(st){return STEPS.filter(function(x){return x.s===st;})[0];}
+function recordStage(o,from,to){o.history=o.history||[];if(to<from){o.history=o.history.filter(function(h){var p=parseStageLog(h);return !p||p.s<=to;});return;}for(var st=from+1;st<=to;st++){(function(st){o.history=o.history.filter(function(h){var p=parseStageLog(h);return !(p&&p.s===st);});var k=stepKey(st);o.history.push('STAGE|'+st+'|'+todayStr()+'|'+(k?(o[k.key]||''):''));})(st);}}
+function stageEvents(o){var logged={};(o.history||[]).forEach(function(h){var p=parseStageLog(h);if(p) logged[p.s]=p;});var ev=[];STEPS.forEach(function(st){if(o.stage>=st.s){var l=logged[st.s];ev.push({s:st.s,label:st.label,d:(l&&l.d)||o.date||'',by:(l&&l.by)||o[st.key]||''});}});return ev;}
+function inRange(d,f,t){return (!f||d>=f)&&(!t||d<=t);}
+function reportData(){var f=document.getElementById('fromDate').value,t=document.getElementById('toDate').value;var entered=connOrders.filter(function(o){return inRange(o.date||'',f,t);});var ev=[];connOrders.forEach(function(o){stageEvents(o).forEach(function(e){if(inRange(e.d,f,t)) ev.push({o:o,s:e.s,label:e.label,d:e.d,by:e.by});});});ev.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0;});var who={},c={2:0,3:0,4:0,5:0};ev.forEach(function(e){var n=e.by||'—';who[n]=who[n]||{2:0,3:0,4:0,5:0};who[n][e.s]++;c[e.s]++;});return {f:f,t:t,entered:entered,ev:ev,who:who,c:c};}
+function repCards(d){return [['Orders entered',d.entered.length],['Survey finished',d.c[2]],['PDF uploaded',d.c[3]],['Designed',d.c[4]],['Delivered',d.c[5]]];}
+function repTable(head,rows){return '<div class="repTbl"><table><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr></thead><tbody>'+(rows.length?rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join(''):'<tr><td colspan="'+head.length+'">لا يوجد / None</td></tr>')+'</tbody></table></div>';}
+function repRows(d){return {who:Object.keys(d.who).map(function(n){return [n,d.who[n][2],d.who[n][3],d.who[n][4],d.who[n][5]];}),ent:d.entered.map(function(o){return [o.no,o.conn,o.survey||'—',o.date,stageNames[o.stage-1]];}),act:d.ev.map(function(e){return [e.d,e.o.no,e.label,e.by||'—'];})};}
+function makeReport(){var d=reportData(),rw=repRows(d);document.getElementById('repPrint').innerHTML='<h2 style="text-align:center;margin:12px 0 4px">RASED GIS - Work Orders Report</h2><p style="text-align:center;color:var(--muted);font-size:13px">From: '+esc(d.f||'—')+' &nbsp;&nbsp; To: '+esc(d.t||'—')+'</p><div class="repCards">'+repCards(d).map(function(c){return '<div><b>'+c[1]+'</b>'+c[0]+'</div>';}).join('')+'</div><b>Who finished what</b>'+repTable(['Name','Survey','PDF','Design','Delivery'],rw.who)+'<b>Orders entered</b>'+repTable(['Order No','Connection No','Surveyor','Received','Stage'],rw.ent)+'<b>Activity details</b>'+repTable(['Date','Order No','Step','By'],rw.act);}
+function exportReport(){var d=reportData(),rw=repRows(d);var rows=[['RASED GIS - Work Orders Report'],['From',d.f||'','To',d.t||''],[]];rows.push(repCards(d).map(function(c){return c[0];}));rows.push(repCards(d).map(function(c){return c[1];}));rows.push([],['Who finished what'],['Name','Survey','PDF','Design','Delivery']);rows=rows.concat(rw.who);rows.push([],['Orders entered'],['Order No','Connection No','Surveyor','Received','Stage']);rows=rows.concat(rw.ent);rows.push([],['Activity details'],['Date','Order No','Step','By']);rows=rows.concat(rw.act);downloadCSV('rased_report.csv',rows);}
+function buildReportUI(){document.getElementById('logList').innerHTML=logs.slice(0,20).map(function(l){return '<div style="border-bottom:1px solid var(--border);padding:6px 0"><b>'+l.name+'</b> - '+l.action+'<br><small>'+l.time+'</small></div>';}).join('')||'مفيش سجل';makeReport();}
+startObs();applyLang(true);updateTopH();
+}catch(err){var b=document.getElementById('errBox');if(b){b.style.display='block';b.innerText='مشكلة: '+err.message;}}
 </script>
 </body>
 </html>
