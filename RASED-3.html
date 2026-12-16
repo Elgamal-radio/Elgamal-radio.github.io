@@ -56,6 +56,12 @@ td.colSelected,th.colSelected{background:#3A2A00 !important;color:#FFB800;border
 .loginScreen{position:fixed;top:0;left:0;right:0;bottom:0;background:#0A1628;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}.loginBox{background:#12233F;border:2px solid #FF7A00;border-radius:20px;padding:24px;width:100%;max-width:400px;text-align:center;color:#fff}
 .flBtn{background:#FFB800;border:none;color:#000;padding:6px 8px;border-radius:8px;font-weight:900;cursor:pointer;font-size:12px}
 .rowCheck{width:18px !important;height:18px;accent-color:#FFB800;cursor:pointer}
+.selectAllCheck{width:18px !important;height:18px;min-height:0;accent-color:#FFB800;cursor:pointer;margin-top:4px}
+.pasteColLabel{font-weight:900;color:#FFB800;margin:10px 0 6px;font-size:14px}
+.pasteColList{display:flex;flex-wrap:wrap;gap:6px;padding:2px}
+.pasteColBtn{background:var(--input);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:13px}
+.pasteColBtn.on{background:#FF7A00;border-color:#FF7A00;color:#fff}
+.pasteColHint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6}
 .emptyClick{padding:14px;text-align:center;color:var(--muted);font-size:12px;cursor:pointer}
 .editColBtn{background:#FFB800;border:none;color:#000;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer}
 .mapBox{height:460px;border-radius:14px;overflow:hidden;margin:10px 12px;border:2px solid #FF7A00}
@@ -254,6 +260,8 @@ body.pm-noEdit .pEdit{display:none!important}
  td input[type=date]:focus{font-size:16px}
  .filterRow input{min-height:44px;font-size:13px}
  .rowCheck{width:22px!important;height:22px;min-height:22px}
+ .selectAllCheck{width:24px!important;height:24px;min-height:24px}
+ .pasteColBtn{min-height:44px;padding:10px 14px;font-size:14px}
  .serial{font-size:13px;text-align:center;white-space:nowrap}
  .flCheck{width:44px;max-width:44px;height:44px;min-height:44px;font-size:15px}
  .attBtn,.locBtn{min-height:44px;min-width:44px;padding:5px 8px;font-size:13px;white-space:nowrap}
@@ -332,21 +340,21 @@ body.pm-noEdit .pEdit{display:none!important}
 <div class="stats"><div class="stat" id="st1" onclick="filterStage(1)"><b id="c1" style="color:#FF7A00">0</b><span class="sep">|</span><span>مسح</span></div><div class="stat" id="st2" onclick="filterStage(2)"><b id="c2" style="color:#2196F3">0</b><span class="sep">|</span><span>PDF</span></div><div class="stat" id="st3" onclick="filterStage(3)"><b id="c3" style="color:#9C27B0">0</b><span class="sep">|</span><span>تصميم</span></div><div class="stat" id="st4" onclick="filterStage(4)"><b id="c4" style="color:#FFB800">0</b><span class="sep">|</span><span>تسليم</span></div><div class="stat" id="st5" onclick="filterStage(5)"><b id="c5" style="color:#00C853">0</b><span class="sep">|</span><span>تم</span></div></div>
 <div style="text-align:center;margin:6px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button onclick="dashLate=false;filterStage(0)" style="background:var(--input);color:#FFB800;border:1px solid #FF7A00;padding:8px 14px;border-radius:20px;cursor:pointer">عرض الكل</button><button onclick="sortBy('late')" style="background:#D32F2F;color:#fff;border:none;padding:8px 14px;border-radius:20px;cursor:pointer">🔴 المتأخر فوق</button></div><div id="alertBox"></div>
 <div class="stickyBar"><div class="compactBar"><input id="searchInput" placeholder="🔍 بحث برقم الأمر / Code / FL / المكان / رقم التوصيلة" oninput="onSearchInput(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();runOrderSearch();}"><button id="searchBtn" onclick="runOrderSearch()" title="بحث">🔍 بحث</button><button id="showAllBtn" onclick="clearAllFilters()" style="background:#00C853">اظهر الكل</button><select id="yearFilter" onchange="setYearFilter(this.value)"><option value="">📅 كل السنين</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option></select><button onclick="clearAllFilters()">مسح</button></div>
-<div id="searchLockMsg" style="display:none;color:#FFB800;font-size:12px;padding:4px 8px">🔒 البحث مقفول من الإعدادات</div><div class="toolbarRow"><button class="pExport" onclick="exportExcel()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">📊 أكسيل</button><button class="pAdd" onclick="openPaste('orders')" style="background:#00C853;color:#fff">📋 لصق من اكسيل</button><button onclick="copySelectedInfo()" style="background:var(--input);border:1px solid #FF7A00;color:var(--text)">📋 نسخ المعلومة</button><button onclick="cutSelectedInfo()" style="background:#D32F2F;color:#fff">✂️ قص المعلومة</button><button onclick="pasteSelectedInfo()" style="background:#2196F3;color:#fff">📋 لصق المعلومة</button><div class="colWrap pAdd"><span>عمود</span><input id="newColName" class="smallColInput" placeholder="اسم العمود"><button onclick="addColumn()" style="background:#FF7A00;color:#fff;width:32px;height:32px;padding:0;font-size:18px">+</button></div><button class="pAdd" onclick="addRow()" style="background:#FF7A00;color:#fff">+ اضافه صف</button><button class="pDel" onclick="deleteSelectedRows()" style="background:#D32F2F;color:#fff">🗑️ حذف المحدد</button><button onclick="toggleTableFull('mainTable')" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">⛶ تكبير الشاشة</button><div class="colCtl"><span>عمود</span><select id="colSelect" onchange="selectColFromList('mainTable',this.value)"></select><button onclick="resizeSelectedCol('mainTable',-20)" title="صغّر عرض العمود">−</button><button onclick="resizeSelectedCol('mainTable',20)" title="كبّر عرض العمود">+</button><span>الصف</span><button onclick="changeRowH(-6)" title="صغّر ارتفاع الصف">−</button><button onclick="changeRowH(6)" title="كبّر ارتفاع الصف">+</button></div><button onclick="undoLast()" style="background:#FFB800;color:#000">↩️ تراجع</button><button onclick="redoLast()" style="background:#2196F3;color:#fff">↪️ اعادة</button><button onclick="saveAll()" style="background:#00C853;color:#fff">💾 حفظ</button></div></div>
+<div id="searchLockMsg" style="display:none;color:#FFB800;font-size:12px;padding:4px 8px">🔒 البحث مقفول من الإعدادات</div><div class="toolbarRow"><button class="pExport" onclick="exportExcel()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">📊 أكسيل</button><button class="pAdd" onclick="openPaste('orders')" style="background:#00C853;color:#fff">📋 لصق من اكسيل</button><button class="pAdd" onclick="pickExcelFile('orders')" style="background:#1565C0;color:#fff">📥 إضافة ملف إكسيل</button><button onclick="copySelectedInfo()" style="background:var(--input);border:1px solid #FF7A00;color:var(--text)">📋 نسخ المعلومة</button><button onclick="cutSelectedInfo()" style="background:#D32F2F;color:#fff">✂️ قص المعلومة</button><button onclick="pasteSelectedInfo()" style="background:#2196F3;color:#fff">📋 لصق المعلومة</button><div class="colWrap pAdd"><span>عمود</span><input id="newColName" class="smallColInput" placeholder="اسم العمود"><button onclick="addColumn()" style="background:#FF7A00;color:#fff;width:32px;height:32px;padding:0;font-size:18px">+</button></div><button class="pAdd" onclick="addRow()" style="background:#FF7A00;color:#fff">+ اضافه صف</button><button class="pDel" onclick="deleteSelectedRows()" style="background:#D32F2F;color:#fff">🗑️ حذف المحدد</button><button onclick="toggleTableFull('mainTable')" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">⛶ تكبير الشاشة</button><div class="colCtl"><span>عمود</span><select id="colSelect" onchange="selectColFromList('mainTable',this.value)"></select><button onclick="resizeSelectedCol('mainTable',-20)" title="صغّر عرض العمود">−</button><button onclick="resizeSelectedCol('mainTable',20)" title="كبّر عرض العمود">+</button><span>الصف</span><button onclick="changeRowH(-6)" title="صغّر ارتفاع الصف">−</button><button onclick="changeRowH(6)" title="كبّر ارتفاع الصف">+</button></div><button onclick="undoLast()" style="background:#FFB800;color:#000">↩️ تراجع</button><button onclick="redoLast()" style="background:#2196F3;color:#fff">↪️ اعادة</button><button onclick="saveAll()" style="background:#00C853;color:#fff">💾 حفظ</button></div></div>
 <div class="tableWrap"><table id="mainTable"><thead><tr id="headRow"></tr></thead><tbody id="bodyRows"></tbody></table></div><div class="emptyClick" onclick="clearAllSelection()">👆 دوس هنا تشيل التظليل</div><p style="text-align:center;color:#7CFF9A" id="saveMsg"></p><div id="ordersList"></div></div>
 <div id="settingsPage" style="display:none"><div class="pageTitle"><h1>⚙️ <span>الإعدادات</span></h1></div><div id="settingsLocked" style="display:none" class="card"><b>🔒 الإعدادات مقفولة - المدير بس</b></div><div id="settingsBody"><div class="card"><b>🎨 الألوان</b><div id="colorSettings"></div></div><div class="card"><b>⚙️ مفاتيح</b><div id="toggleSettings"></div></div><div class="card keepOn"><b>🌐 اللغة / Language</b><select id="langSelect" onchange="setLang(this.value)"><option value="ar">عربي</option><option value="en">English</option></select></div><div class="card"><b>🔑 صلاحيات الفريق / Permissions</b><div id="permSettings"></div><div class="actions"><button class="btn2" onclick="permResetAll()">♻️ إعادة تعيين الصلاحيات الافتراضية</button></div></div><div class="card"><b>🔒 الأوامر المقفولة حاليا</b><div id="locksAdmin"></div></div><div class="card"><b>📑 القوايم: الأسماء والترتيب</b><div id="menuSettings"></div></div><div class="card"><b>✏️ أسماء الأعمدة</b><div id="colRenameSettings"></div></div><div class="card"><b>🔐 الحذف - هنا بس</b><div class="setRow"><span>الحذف للعمال</span><button id="settingsDeleteBtn" class="toggle" onclick="toggleSetting('deleteAllowed')"></button></div><p id="settingsDeleteLabel" style="color:#FFB800;font-size:12px"></p><div class="setRow"><span>قفل / فتح سريع</span><button id="deleteToggleBtn" onclick="toggleDeletePermission()" style="padding:10px 16px;border-radius:10px;font-weight:900;cursor:pointer;border:none">🔒</button></div><span id="deleteStatus" style="font-size:12px;color:#FF8A80"></span></div></div></div>
 <div id="mapPage" style="display:none"><div class="pageTitle"><h1>📍 <span>خريطة</span></h1></div><div class="card"><label>🔍 بحث</label><div style="display:flex;gap:6px"><input id="mapSearchInput" placeholder="🔍 بحث برقم الأمر / المكان / الإحداثيات" onkeydown="if(event.key==='Enter'){event.preventDefault();searchMap();}"><button onclick="searchMap()" style="background:#FF7A00;border:none;color:#fff;padding:10px 16px;border-radius:10px;font-weight:900;cursor:pointer">بحث</button></div><label>اختار القايمة</label><select id="mapListSelect" onchange="mapList=this.value;renderMap()"><option value="توصيلات">التوصيلات / Small Works</option><option value="مشاريع">المشاريع</option><option value="الكل" selected>الكل</option></select><label>اختار أمر العمل</label><select id="mapOrderSelect" onchange="centerSelectedMapOrder()"></select></div><div class="mapTools"><b>✏️ أدوات الرسم:</b><button id="toolPin" onclick="setMapTool('pin')" class="active">📍 دبوس</button><button id="toolPole" onclick="setMapTool('pole')">🗼 عامود</button><button id="toolCable" onclick="setMapTool('cable')">〰️ كيبل</button><button id="toolRMU" onclick="setMapTool('rmu')">🔲 RMU</button><button id="toolMini" onclick="setMapTool('mini')">📦 ميني</button><button id="toolMeter" onclick="setMapTool('meter')">🔌 عداد</button><button onclick="mapUndo()">↩️ تراجع</button><button onclick="mapRedo()">↪️ إعادة</button><button onclick="locateMe()" title="حدد موقعي بالـ GPS">📍 موقعي</button><button onclick="clearMapDrawings()" style="background:#D32F2F;color:#fff">🗑️ مسح الرسم</button><span id="mapToolHint" style="font-size:12px;color:#FFB800">دوس على الخريطة تحط دبوس</span></div><div class="legend"><span>🟠 مسح</span><span>🔵 PDF</span><span>🟣 تصميم</span><span>🟡 تسليم</span><span>🟢 تم</span><span>👷 عامل</span></div><div id="map" class="mapBox"></div><div id="mapList"></div></div>
 <div id="trackPage" style="display:none"><div class="pageTitle"><h1>🧭 <span>تتبع المساح</span></h1></div><div class="card" style="border:1px solid #00C853"><label>اختار أمر العمل</label><select id="trackOrderSelect"></select><div class="actions"><button class="btn-green" onclick="startTracking()">▶️ بدأت شغل</button><button class="btn-red" onclick="stopTracking()">⏹️ خلصت</button><button class="btn2" onclick="updateMyLocation()">📍 حدد مكاني</button></div></div><div class="card"><b>عند المدير</b><div class="actions"><button class="btn2" onclick="clearTracking('done')">🧹 مسح المنتهي</button><button class="btn-red" onclick="clearTracking('all')">🗑️ مسح الكل</button></div><div id="trackList"></div></div><div id="trackMap" class="mapBox"></div></div>
-<div id="flPage" style="display:none"><div class="pageTitle"><h1>🔢 <span>FL</span></h1></div><div class="stickyBar"><div class="toolbarRow"><button class="pExport" onclick="exportFLExcel()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">📊 أكسيل</button><button class="pAdd" onclick="openPaste('fl')" style="background:#00C853;color:#fff">📋 لصق من اكسيل</button><button onclick="copySelectedInfo()" style="background:var(--input);border:1px solid #FF7A00;color:var(--text)">📋 نسخ المعلومة</button><button onclick="cutSelectedInfo()" style="background:#D32F2F;color:#fff">✂️ قص المعلومة</button><button onclick="pasteSelectedInfo()" style="background:#2196F3;color:#fff">📋 لصق المعلومة</button><div class="colWrap pAdd"><span>عمود</span><input id="newFLColName" class="smallColInput" placeholder="اسم العمود"><button onclick="addFLColumn()" style="background:#FF7A00;color:#fff;width:32px;height:32px;padding:0;font-size:18px">+</button></div><button class="pAdd" onclick="addFLRow()" style="background:#FF7A00;color:#fff">+ اضافه صف</button><button onclick="toggleTableFull('flTable')" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">⛶ تكبير الشاشة</button><div class="colCtl"><span>عمود</span><select id="flColSelect" onchange="selectColFromList('flTable',this.value)"></select><button onclick="resizeSelectedCol('flTable',-20)" title="صغّر عرض العمود">−</button><button onclick="resizeSelectedCol('flTable',20)" title="كبّر عرض العمود">+</button><span>الصف</span><button onclick="changeRowH(-6)" title="صغّر ارتفاع الصف">−</button><button onclick="changeRowH(6)" title="كبّر ارتفاع الصف">+</button></div><button onclick="undoLast()" style="background:#FFB800;color:#000">↩️ تراجع</button><button onclick="redoLast()" style="background:#2196F3;color:#fff">↪️ اعادة</button><button onclick="saveFL(true)" style="background:#00C853;color:#fff">💾 حفظ</button><span id="flSaveMsg" style="color:#7CFF9A;font-size:12px"></span></div></div><div class="searchCenter"><input id="flSearchInput" placeholder="🔍 بحث في FL" oninput="flSearch=this.value;renderFL()" onkeydown="if(event.key==='Enter'){event.preventDefault();flSearch=this.value;renderFL();}"><button onclick="flSearch=document.getElementById('flSearchInput').value;renderFL()" style="background:#FF7A00;border:none;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer">🔍 بحث</button><button onclick="flSearch='';document.getElementById('flSearchInput').value='';renderFL()" style="background:#00C853;border:none;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer">اظهر الكل</button><button onclick="flSearch='';document.getElementById('flSearchInput').value='';renderFL()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800;padding:9px 14px;border-radius:10px;cursor:pointer">مسح</button></div><div class="tableWrap"><table id="flTable"><thead><tr id="flHeadRow"></tr></thead><tbody id="flBodyRows"></tbody></table></div></div>
-<div id="asbuiltPage" style="display:none"><div class="pageTitle"><h1>🏗️ <span>As Built</span></h1></div><details class="card"><summary style="cursor:pointer;font-weight:900">➕ إضافة بالنموذج</summary><label>رقم الأمر *</label><input id="abNo"><label>Code *</label><input id="abCode"><label>رقم التوصيلة</label><input id="abConn"><label>FL</label><input id="abFL"><label>المكان</label><input id="abPlace"><label>تاريخ التنفيذ</label><input type="date" id="abDate"><label>ملاحظات</label><textarea id="abNote" rows="2"></textarea><div class="saveRow"><button class="btn-green" onclick="addAsBuilt()">💾 حفظ</button></div></details><div class="card"><div class="actions"><button class="btn-green pAdd" onclick="abAddRow()">➕ صف</button><input id="abNewCol" placeholder="اسم عمود جديد" style="flex:1;min-width:120px"><button class="btn2 pAdd" onclick="abAddCol()">➕ عمود</button><button class="btn2 pAdd" onclick="openPaste('asbuilt')">📋 لصق من اكسيل</button><button class="btn2 pExport" onclick="exportAsBuiltExcel()">📥 اكسيل</button><button class="btn2" onclick="undoLast()">↩️</button><button class="btn2" onclick="redoLast()">↪️</button><button class="btn2" onclick="toggleTableFull('abTable')">⛶ تكبير الشاشة</button><div class="colCtl"><span>عمود</span><select id="abColSelect" onchange="selectColFromList('abTable',this.value)"></select><button onclick="resizeSelectedCol('abTable',-20)" title="صغّر عرض العمود">−</button><button onclick="resizeSelectedCol('abTable',20)" title="كبّر عرض العمود">+</button><span>الصف</span><button onclick="changeRowH(-6)" title="صغّر ارتفاع الصف">−</button><button onclick="changeRowH(6)" title="كبّر ارتفاع الصف">+</button></div></div><input id="abSearchInput" placeholder="🔍 بحث في As Built" oninput="asbuiltSearch=this.value;renderAsBuilt()" style="margin-top:8px"></div><div id="asbuiltList"></div></div>
+<div id="flPage" style="display:none"><div class="pageTitle"><h1>🔢 <span>FL</span></h1></div><div class="stickyBar"><div class="toolbarRow"><button class="pExport" onclick="exportFLExcel()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">📊 أكسيل</button><button class="pAdd" onclick="openPaste('fl')" style="background:#00C853;color:#fff">📋 لصق من اكسيل</button><button class="pAdd" onclick="pickExcelFile('fl')" style="background:#1565C0;color:#fff">📥 إضافة ملف إكسيل</button><button onclick="copySelectedInfo()" style="background:var(--input);border:1px solid #FF7A00;color:var(--text)">📋 نسخ المعلومة</button><button onclick="cutSelectedInfo()" style="background:#D32F2F;color:#fff">✂️ قص المعلومة</button><button onclick="pasteSelectedInfo()" style="background:#2196F3;color:#fff">📋 لصق المعلومة</button><div class="colWrap pAdd"><span>عمود</span><input id="newFLColName" class="smallColInput" placeholder="اسم العمود"><button onclick="addFLColumn()" style="background:#FF7A00;color:#fff;width:32px;height:32px;padding:0;font-size:18px">+</button></div><button class="pAdd" onclick="addFLRow()" style="background:#FF7A00;color:#fff">+ اضافه صف</button><button onclick="toggleTableFull('flTable')" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">⛶ تكبير الشاشة</button><div class="colCtl"><span>عمود</span><select id="flColSelect" onchange="selectColFromList('flTable',this.value)"></select><button onclick="resizeSelectedCol('flTable',-20)" title="صغّر عرض العمود">−</button><button onclick="resizeSelectedCol('flTable',20)" title="كبّر عرض العمود">+</button><span>الصف</span><button onclick="changeRowH(-6)" title="صغّر ارتفاع الصف">−</button><button onclick="changeRowH(6)" title="كبّر ارتفاع الصف">+</button></div><button onclick="undoLast()" style="background:#FFB800;color:#000">↩️ تراجع</button><button onclick="redoLast()" style="background:#2196F3;color:#fff">↪️ اعادة</button><button onclick="saveFL(true)" style="background:#00C853;color:#fff">💾 حفظ</button><span id="flSaveMsg" style="color:#7CFF9A;font-size:12px"></span></div></div><div class="searchCenter"><input id="flSearchInput" placeholder="🔍 بحث في FL" oninput="flSearch=this.value;renderFL()" onkeydown="if(event.key==='Enter'){event.preventDefault();flSearch=this.value;renderFL();}"><button onclick="flSearch=document.getElementById('flSearchInput').value;renderFL()" style="background:#FF7A00;border:none;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer">🔍 بحث</button><button onclick="flSearch='';document.getElementById('flSearchInput').value='';renderFL()" style="background:#00C853;border:none;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer">اظهر الكل</button><button onclick="flSearch='';document.getElementById('flSearchInput').value='';renderFL()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800;padding:9px 14px;border-radius:10px;cursor:pointer">مسح</button></div><div class="tableWrap"><table id="flTable"><thead><tr id="flHeadRow"></tr></thead><tbody id="flBodyRows"></tbody></table></div></div>
+<div id="asbuiltPage" style="display:none"><div class="pageTitle"><h1>🏗️ <span>As Built</span></h1></div><details class="card"><summary style="cursor:pointer;font-weight:900">➕ إضافة بالنموذج</summary><label>رقم الأمر *</label><input id="abNo"><label>Code *</label><input id="abCode"><label>رقم التوصيلة</label><input id="abConn"><label>FL</label><input id="abFL"><label>المكان</label><input id="abPlace"><label>تاريخ التنفيذ</label><input type="date" id="abDate"><label>ملاحظات</label><textarea id="abNote" rows="2"></textarea><div class="saveRow"><button class="btn-green" onclick="addAsBuilt()">💾 حفظ</button></div></details><div class="card"><div class="actions"><button class="btn-green pAdd" onclick="abAddRow()">➕ صف</button><input id="abNewCol" placeholder="اسم عمود جديد" style="flex:1;min-width:120px"><button class="btn2 pAdd" onclick="abAddCol()">➕ عمود</button><button class="btn2 pAdd" onclick="openPaste('asbuilt')">📋 لصق من اكسيل</button><button class="btn2 pAdd" onclick="pickExcelFile('asbuilt')">📥 إضافة ملف إكسيل</button><button class="btn2 pExport" onclick="exportAsBuiltExcel()">📥 اكسيل</button><button class="btn2" onclick="undoLast()">↩️</button><button class="btn2" onclick="redoLast()">↪️</button><button class="btn2" onclick="toggleTableFull('abTable')">⛶ تكبير الشاشة</button><div class="colCtl"><span>عمود</span><select id="abColSelect" onchange="selectColFromList('abTable',this.value)"></select><button onclick="resizeSelectedCol('abTable',-20)" title="صغّر عرض العمود">−</button><button onclick="resizeSelectedCol('abTable',20)" title="كبّر عرض العمود">+</button><span>الصف</span><button onclick="changeRowH(-6)" title="صغّر ارتفاع الصف">−</button><button onclick="changeRowH(6)" title="كبّر ارتفاع الصف">+</button></div></div><input id="abSearchInput" placeholder="🔍 بحث في As Built" oninput="asbuiltSearch=this.value;renderAsBuilt()" style="margin-top:8px"></div><div id="asbuiltList"></div></div>
 <div id="addPage" style="display:none"><div class="pageTitle"><h1>➕ <span>جديد</span></h1></div><div class="card"><label>ده توصيلات ولا مشاريع؟</label><select id="oList" onchange="syncAddList()"><option value="توصيلات">🏠 التوصيلات</option><option value="مشاريع">📁 المشاريع</option></select><div class="nextSerialBox">م: <span id="nextSerial">-</span> - في <span class="addListLabel">توصيلات</span></div><label>رقم الأمر *</label><input id="oNo" onblur="dupCheckAdd(this,'no')"><label>Code *</label><input id="oCode" onblur="dupCheckAdd(this,'code')"><label>FL</label><div style="display:flex;gap:6px"><input id="oFL" style="flex:1"><button type="button" class="flBtn" onclick="openFL(document.getElementById('oFL').value)">🔢 FL</button></div><label>المكان</label><div style="display:flex;gap:6px;align-items:center"><select id="oPlace" aria-label="المكان / Location" style="flex:1;min-width:0;margin:0"></select><button type="button" class="flBtn pAdd" style="white-space:nowrap" title="إضافة مكان جديد" onclick="openAddPlace()">+ إضافة مكان جديد</button></div><label>📍 Lat / Lng</label><div style="display:flex;gap:6px"><input id="oLat" style="flex:1"><input id="oLng" style="flex:1"><button type="button" class="flBtn" onclick="go('mapPage')">📍 خريطة</button></div><label>تاريخ الأمر</label><input type="date" id="oDate"><label>آخر موعد</label><input type="date" id="oDeadline"><label>المسح بواسطة</label><select id="oSurveyBy"></select><label>PDF بواسطة</label><select id="oPdfBy"></select><label>التصميم بواسطة</label><select id="oDesignBy"></select><label>التسليم بواسطة</label><select id="oDeliveryBy"></select><label>ملاحظات</label><textarea id="oNote" rows="3"></textarea><div class="saveRow"><button class="btn-green" onclick="addOrder()">💾 حفظ</button></div></div></div>
 <div id="teamPage" style="display:none"><div class="pageTitle"><h1>👥 <span>الفريق</span></h1></div><div class="card"><label>الاسم</label><input id="uName"><label>الإيميل</label><input id="uEmail" type="email"><label>الموبايل</label><input id="uPhone"><label>PIN</label><input id="uPin" maxlength="4" inputmode="numeric"><label>الوظيفة</label><select id="uRole"><option value="مساح">مساح</option><option value="مساح PDF">مساح PDF</option><option value="مصمم Arc Pro">مصمم Arc Pro</option><option value="مشرف تسليم">مشرف تسليم</option><option value="كهربائي">كهربائي</option><option value="مدير">مدير</option></select><label>يقدر يحذف؟</label><select id="uCanDelete"><option value="no">لا</option><option value="yes">أيوه</option></select><label>الحالة</label><select id="uActive"><option value="active">شغال</option><option value="stopped">موقوف</option></select><div class="saveRow"><button class="btn-green" onclick="addUser()">💾 حفظ</button></div></div><input id="teamSearchInput" placeholder="🔍 بحث في الفريق" oninput="teamSearch=this.value;render(currentSearch)" style="margin:8px 0"><div id="teamList"></div></div>
 <div id="reportPage" style="display:none"><div class="pageTitle"><h1>📄 <span>تقرير - اكسيل</span></h1></div><div class="card"><b>سجل الدخول</b><div id="logList"></div></div><div class="card"><div class="repRange"><div><label>From / من تاريخ</label><input type="date" id="fromDate" onchange="makeReport()"></div><div><label>To / إلى تاريخ</label><input type="date" id="toDate" onchange="makeReport()"></div></div><div class="actions"><button class="btn-green pExport" onclick="exportReport()">📊 Export Excel</button><button class="btn pPrintBtn" onclick="window.print()">🖨️ Print</button><button class="btn2" onclick="document.getElementById('fromDate').value='';document.getElementById('toDate').value='';makeReport()">مسح الفلتر</button></div><div id="repPrint" dir="ltr"></div></div></div>
 
-<div class="modal" id="pasteModal"><div class="in"><h3>📋 لصق من إكسل</h3><textarea id="pasteText" rows="10" placeholder="الصق هنا من إكسيل... كل سطر هيبقى صف لوحده بنفس العدد"></textarea><div class="actions"><button class="btn-green" onclick="pasteFromExcel()">💾 إضافة</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="detailModal"><div class="in"><button class="btn2" style="font-size:15px;padding:10px 16px" onclick="closeModal()">⬅ رجوع / Back</button><div id="detailContent"></div><button class="btn2" onclick="closeModal()">إغلاق</button></div></div><div class="modal" id="headModal"><div class="in"><h3 id="headTitle">تعديل العمود</h3><label>اسم جديد</label><input id="newHead"><div class="actions"><button class="btn-green" onclick="saveHead()">💾 حفظ</button><button class="btn-red" onclick="deleteThisCol()">🗑️ حذف</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="editUserModal"><div class="in"><h3>تعديل العامل</h3><div id="editUserContent"></div></div></div><div class="modal" id="filterModal"><div class="in"><h3 id="filterTitle">فلتر العمود</h3><div id="filterContent"></div><div class="actions"><button class="btn-green" onclick="applyExcelFilter()">✅ تطبيق</button><button class="btn2" onclick="clearExcelFilter()">مسح</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div>
+<div class="modal" id="pasteModal"><div class="in"><h3>📋 لصق من إكسل</h3><textarea id="pasteText" rows="10" placeholder="الصق هنا من إكسيل... كل سطر هيبقى صف لوحده بنفس العدد"></textarea><div class="pasteColLabel">اختار عمود اللصق:</div><div id="pasteColList" class="pasteColList"></div><div class="pasteColHint">لصق عادي = البيانات تنزل بترتيب أعمدة الجدول زي ما هي. اختيار عمود = كل سطر يبقى صف جديد والقيمة تنزل في العمود ده بس.</div><div class="actions"><button class="btn-green" onclick="pasteFromExcel()">💾 إضافة</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="delSelModal"><div class="in"><h3>🗑️ حذف الصفوف المحددة</h3><p style="font-size:16px;font-weight:700;line-height:1.8">هيتم حذف كل الصفوف المحددة، متأكد؟</p><p id="delSelCount" style="color:var(--muted);font-size:13px"></p><div class="actions"><button class="btn-red" onclick="confirmDeleteSelected()">نعم</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="detailModal"><div class="in"><button class="btn2" style="font-size:15px;padding:10px 16px" onclick="closeModal()">⬅ رجوع / Back</button><div id="detailContent"></div><button class="btn2" onclick="closeModal()">إغلاق</button></div></div><div class="modal" id="headModal"><div class="in"><h3 id="headTitle">تعديل العمود</h3><label>اسم جديد</label><input id="newHead"><div class="actions"><button class="btn-green" onclick="saveHead()">💾 حفظ</button><button class="btn-red" onclick="deleteThisCol()">🗑️ حذف</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="editUserModal"><div class="in"><h3>تعديل العامل</h3><div id="editUserContent"></div></div></div><div class="modal" id="filterModal"><div class="in"><h3 id="filterTitle">فلتر العمود</h3><div id="filterContent"></div><div class="actions"><button class="btn-green" onclick="applyExcelFilter()">✅ تطبيق</button><button class="btn2" onclick="clearExcelFilter()">مسح</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div>
 <div class="modal" id="placeModal"><div class="in"><h3>➕ إضافة مكان جديد</h3><label>اسم المكان بالعربي</label><input id="placeAr" aria-label="اسم المكان بالعربي / Place name in Arabic" onkeydown="if(event.key==='Enter'){event.preventDefault();saveNewPlace();}"><label>اسم المكان بالإنجليزي</label><input id="placeEn" aria-label="اسم المكان بالإنجليزي / Place name in English" onkeydown="if(event.key==='Enter'){event.preventDefault();saveNewPlace();}"><div class="actions"><button class="btn-green" onclick="saveNewPlace()">💾 حفظ</button><button class="btn2" onclick="closePlaceModal()">إلغاء</button></div></div></div><div class="modal" id="trackModal"><div class="in"><h3>تعديل سجل التتبع</h3><label>أمر العمل</label><select id="tmOrder"></select><label>الحالة</label><select id="tmStatus"><option value="شغال">شغال</option><option value="خلص">خلص</option></select><label>البداية</label><input type="datetime-local" id="tmStart"><label>النهاية</label><input type="datetime-local" id="tmEnd"><div class="actions"><button class="btn-green" onclick="saveTrack()">💾 حفظ</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div>
 <div class="modal" id="permModal"><div class="in" style="max-height:92vh;overflow:auto;max-width:900px"><h3 id="permTitle"></h3><div id="permBody"></div></div></div>
-<div class="modal" id="attModal"><div class="in" style="max-width:760px"><h3 id="attTitle"></h3><div id="attContent"></div><div class="actions"><button class="btn2" onclick="closeModal()">إغلاق</button></div></div></div><input type="file" id="attFileInput" accept="image/*,.pdf,application/pdf" style="display:none" onchange="attFileChosen(this)"><div class="bottom" id="bottomNav"></div></div>
+<div class="modal" id="attModal"><div class="in" style="max-width:760px"><h3 id="attTitle"></h3><div id="attContent"></div><div class="actions"><button class="btn2" onclick="closeModal()">إغلاق</button></div></div></div><input type="file" id="attFileInput" accept="image/*,.pdf,application/pdf" style="display:none" onchange="attFileChosen(this)"><input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" style="display:none" onchange="excelFileChosen(this)"><div class="bottom" id="bottomNav"></div></div>
 <script>
 window.onerror=function(m){var b=document.getElementById('errBox');if(b){b.style.display='block';b.innerText='خطأ: '+m;}};
 function todayStr(){return new Date().toISOString().slice(0,10);}
@@ -1268,13 +1276,13 @@ var sorted=all.slice().sort(function(a,b){return new Date(b.date)-new Date(a.dat
 document.getElementById('dashRecent').innerHTML=sorted.map(function(o,i){return '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #2A4A73;padding:8px 0"><span><b>'+esc(o.no)+'</b> - '+esc(o.place||'')+'</span><span style="color:#FFB800;font-weight:900">'+stageNames[o.stage-1]+' - '+(o.stage===5?'✅':'')+'</span></div>';}).join('')||'لسه مفيش أوامر';
 }catch(e){console.log(e);}
 }
-var clipboardInfo="",lastFocusedInput=null,pasteTarget='orders',ctxTarget=null,ctxColIndex=-1,ctxRowIndex=-1;
+var clipboardInfo="",lastFocusedInput=null,pasteTarget='orders',pasteColChoice=-1,ctxTarget=null,ctxColIndex=-1,ctxRowIndex=-1;
 document.addEventListener('focusin',function(e){if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'){lastFocusedInput=e.target;}});
 function getSelectedInfo(el){if(!el) return "";if(el.setSelectionRange && el.selectionStart!==el.selectionEnd){return el.value.substring(el.selectionStart,el.selectionEnd);}return el.value;}
 function copySelectedInfo(){var el=ctxTarget||lastFocusedInput||document.activeElement;if(!el||!el.value) return;clipboardInfo=getSelectedInfo(el);try{navigator.clipboard.writeText(clipboardInfo);}catch(e){}hideCtx();}
 function cutSelectedInfo(){var el=ctxTarget||lastFocusedInput||document.activeElement;if(!el||!el.value) return;clipboardInfo=getSelectedInfo(el);try{navigator.clipboard.writeText(clipboardInfo);}catch(e){}if(el.setSelectionRange && el.selectionStart!==el.selectionEnd){var s=el.selectionStart,en=el.selectionEnd;el.value=el.value.slice(0,s)+el.value.slice(en);}else{el.value="";}el.dispatchEvent(new Event('change',{bubbles:true}));hideCtx();}
 function pasteSelectedInfo(){var el=ctxTarget||lastFocusedInput||document.activeElement;if(!el) return;if(clipboardInfo){var s=el.selectionStart||0,en=el.selectionEnd||0;el.value=el.value.slice(0,s)+clipboardInfo+el.value.slice(en);el.dispatchEvent(new Event('change',{bubbles:true}));hideCtx();return;}if(navigator.clipboard){navigator.clipboard.readText().then(function(t){if(t){el.value=t;el.dispatchEvent(new Event('change',{bubbles:true}));}});}hideCtx();}
-function openPaste(target){pasteTarget=target;document.getElementById('pasteText').value='';document.getElementById('pasteModal').style.display='block';hideCtx();}
+function openPaste(target){pasteTarget=target;pasteColChoice=-1;document.getElementById('pasteText').value='';renderPasteCols();document.getElementById('pasteModal').style.display='block';hideCtx();}
 function hideCtx(){var m=document.getElementById('ctxMenu');if(m) m.style.display='none';}
 document.addEventListener('keydown',function(e){
 var active=document.activeElement;var isInput=active && (active.tagName==='INPUT'||active.tagName==='TEXTAREA');
@@ -1349,7 +1357,7 @@ function getListByName(n){if(n==='توصيلات') return connOrders;return proj
 function setList(name){if(name==='اسبليت'||name==='حديد'||name==='Split'){alert('اسبليت وحديد اتحذفوا - بقت الرئيسية');name='توصيلات';}if(currentUser&&!can(name,'open')){alert('ماعندكش صلاحية');return;}saveLocal();currentList=name;orders=getListByName(name);document.querySelectorAll('.addListLabel').forEach(function(e){e.innerText=name;});document.querySelectorAll('.listTabs button').forEach(function(b){b.classList.remove('active');});var tb=document.getElementById('tab'+name);if(tb) tb.classList.add('active');clearAllSelection();updateBigTitle();render(currentSearch);try{applyFeatures();}catch(e){}}
 function setYearFilter(v){yearFilter=v;render(currentSearch);}
 function clearYearFilter(){yearFilter="";var s=document.getElementById('yearFilter');if(s) s.value="";render(currentSearch);}
-function clearAllSelection(){selectedRows.clear();selectedCol=-1;document.querySelectorAll('#mainTable th, #mainTable td').forEach(function(c){c.classList.remove('colSelected');});document.querySelectorAll('#bodyRows tr').forEach(function(tr){tr.classList.remove('selected');});document.querySelectorAll('#bodyRows .rowCheck').forEach(function(c){c.checked=false;});}
+function clearAllSelection(){selectedRows.clear();selectedCol=-1;document.querySelectorAll('#mainTable th, #mainTable td').forEach(function(c){c.classList.remove('colSelected');});document.querySelectorAll('#bodyRows tr').forEach(function(tr){tr.classList.remove('selected');});document.querySelectorAll('#bodyRows .rowCheck').forEach(function(c){c.checked=false;});if(typeof syncSelectAllBox==='function') syncSelectAllBox();}
 function saveFL(explicit){try{localStorage.setItem('rased_flCols_v5',JSON.stringify(flCols));localStorage.setItem('rased_flRows_v5',JSON.stringify(flRows));}catch(e){}autoSave(!!explicit);}
 function renderFL(){_flSetKey=null;var h=document.getElementById('flHeadRow');if(!h) return;
 h.innerHTML='<th>م</th>'+flCols.map(function(c,i){return '<th>'+esc(c)+' <button class="editColBtn" onclick="event.stopPropagation();editFLCol('+i+')">✏️</button></th>';}).join('')+'<th>حذف</th>';
@@ -1410,7 +1418,17 @@ var mapListEl=document.getElementById('mapList');
 if(mapListEl) mapListEl.innerHTML=head+(list.map(function(o,i){return '<div class="card" style="cursor:pointer" onclick="centerMapMarker('+i+')"><b>📍 '+esc(o.no)+'</b> - '+esc(placeLabel(o))+' - '+esc(stageLabel(o))+'</div>';}).join('')||(en?'No orders yet':'لسه مفيش أوامر'));
 }catch(e){console.log(e);}}
 function navCell(e){var tbl=e.target.closest('table');if(!tbl) return;var inputs=[].slice.call(tbl.querySelectorAll('tbody input:not(.rowCheck), tbody select'));var idx=inputs.indexOf(e.target);if(idx<0) return;var _tr=e.target.closest('tr');var colsPerRow=_tr?_tr.querySelectorAll('input:not(.rowCheck),select').length:(tbl.id==='flTable'?flCols.length:cols.length);if(e.key==='Enter'){e.preventDefault();var n=inputs[idx+1];if(n) n.focus();}else if(e.key==='ArrowDown'){e.preventDefault();var n2=inputs[idx+colsPerRow];if(n2) n2.focus();}else if(e.key==='ArrowUp'){e.preventDefault();var n3=inputs[idx-colsPerRow];if(n3) n3.focus();}else if(e.key==='ArrowLeft'){e.preventDefault();var n4=inputs[idx-1];if(n4) n4.focus();}else if(e.key==='ArrowRight'){e.preventDefault();var n5=inputs[idx+1];if(n5) n5.focus();}}
-function toggleRowCheck(idx,el){var tr=el.closest('tr');if(el.checked){selectedRows.add(idx);tr.classList.add('selected');}else{selectedRows.delete(idx);tr.classList.remove('selected');}}
+function toggleRowCheck(idx,el){var tr=el.closest('tr');if(el.checked){selectedRows.add(idx);tr.classList.add('selected');}else{selectedRows.delete(idx);tr.classList.remove('selected');}syncSelectAllBox();}
+/* select all: header checkbox under Serial selects every visible row only;
+   pressing it again clears the whole selection */
+function visibleRowIdxs(){var a=[];document.querySelectorAll('#bodyRows tr[data-idx]').forEach(function(tr){if(tr.style.display!=='none') a.push(parseInt(tr.getAttribute('data-idx')));});return a;}
+function syncSelectAllBox(){var b=document.getElementById('selectAllCheck');if(!b) return;var vis=visibleRowIdxs();var n=vis.filter(function(i){return selectedRows.has(i);}).length;b.checked=vis.length>0&&n===vis.length;b.indeterminate=n>0&&n<vis.length;}
+function toggleSelectAll(el){
+ if(el.checked){visibleRowIdxs().forEach(function(i){selectedRows.add(i);});}
+ else{selectedRows.clear();}
+ document.querySelectorAll('#bodyRows tr[data-idx]').forEach(function(tr){var i=parseInt(tr.getAttribute('data-idx'));var on=selectedRows.has(i);tr.classList.toggle('selected',on);var c=tr.querySelector('.rowCheck');if(c) c.checked=on;});
+ syncSelectAllBox();
+}
 function selectCol(i){if(selectedCol===i){clearAllSelection();return;}selectedCol=i;document.querySelectorAll('#mainTable th, #mainTable td').forEach(function(c){c.classList.remove('colSelected');});var table=document.getElementById('mainTable');table.querySelectorAll('tr').forEach(function(tr){var cells=tr.children;var cc=tr.querySelector(':scope > [data-ci="'+i+'"]')||cells[i];if(cc) cc.classList.add('colSelected');});}
 function excelFilter(i){filterColIndex=i;document.getElementById('filterTitle').innerText='فلتر: '+cols[i];document.getElementById('filterContent').innerHTML='<label>اختار قيمة</label><input id="excelFilterText" placeholder="اكتب جزء من القيمة">';document.getElementById('filterModal').style.display='block';}
 function applyExcelFilter(){var t=document.getElementById('excelFilterText').value;colFilter={col:filterColIndex,val:t};closeModal();render(currentSearch);}
@@ -1463,7 +1481,13 @@ if(sortMode==='late') list.sort(function(a,b){return (isLate(b)?1:0)-(isLate(a)?
 [1,2,3,4,5].forEach(function(s){document.getElementById('c'+s).innerText=orders.filter(function(o){return o.stage===s;}).length;});
 var lateCount=orders.filter(isLate).length;
 document.getElementById('alertBox').innerHTML=(lateCount>0?'<div class="card late">🔴 '+lateCount+' أمر عدى الـ Deadline</div>':'')+(dashLate?'<div class="card" style="border:2px solid #FF1744">🔴 فلتر: المتأخر فقط <button class="btn2" onclick="dashLate=false;render(currentSearch)">✕ شيل الفلتر</button></div>':'');
-document.getElementById('headRow').innerHTML=cols.map(function(c,i){return '<th onclick="selectCol('+i+')">'+esc(c)+' '+(i>0?'<span onclick="event.stopPropagation();excelFilter('+i+')" style="color:#FFB800">🔽</span> <button class="editColBtn" onclick="event.stopPropagation();openHead('+i+')">✏️</button>':'')+'</th>';}).join('')+'<th>حذف</th>';
+var _visIdx=list.map(function(o){return orders.indexOf(o);});
+var _selVis=_visIdx.filter(function(i){return selectedRows.has(i);}).length;
+document.getElementById('headRow').innerHTML=cols.map(function(c,i){
+ if(i===0) return '<th onclick="selectCol(0)">'+esc(c)+'<br><input type="checkbox" id="selectAllCheck" class="selectAllCheck" title="تحديد الكل"'+(_visIdx.length&&_selVis===_visIdx.length?' checked':'')+' onclick="event.stopPropagation()" onchange="toggleSelectAll(this)"></th>';
+ return '<th onclick="selectCol('+i+')">'+esc(c)+' <span onclick="event.stopPropagation();excelFilter('+i+')" style="color:#FFB800">🔽</span> <button class="editColBtn" onclick="event.stopPropagation();openHead('+i+')">✏️</button></th>';
+}).join('')+'<th>حذف</th>';
+var _saBox=document.getElementById('selectAllCheck');if(_saBox) _saBox.indeterminate=_selVis>0&&_selVis<_visIdx.length;
 var filterRow='<tr class="filterRow"><td></td>'+cols.slice(1).map(function(c,i){return '<td><input placeholder="فلترة..." onkeydown="navCell(event)" oninput="filterByCol('+(i+1)+',this.value)"></td>';}).join('')+'<td></td></tr>';
 var flSet=flCellSet();
 if(!list.length){
@@ -1503,7 +1527,7 @@ function duplicateOrder(no){if(!can(currentList,'add')){alert('ماعندكش ص
 function showDetail(no){var idx=orders.findIndex(function(x){return x.no===no;});if(idx>=0) showDetailIdx(idx);}
 function showDetailIdx(idx){var o=orders[idx];if(!o) return;var hasFL=orderHasFL(o);document.getElementById('detailContent').innerHTML='<h3>أمر '+esc(o.no)+'</h3>'+'<p><b>Code:</b> '+esc(o.code||'—')+'<br><b>FL:</b> '+(hasFL?'✅ '+esc(o.fl||''):'—')+'<br><b>رقم التوصيلة:</b> '+esc(o.conn||'—')+'<br><b>المكان:</b> '+esc(o.place||'—')+'<br><b>التاريخ:</b> '+esc(o.date||'—')+'<br><b>آخر موعد:</b> '+esc(o.deadline||'—')+'<br><b>المرحلة:</b> '+stageNames[o.stage-1]+'<br><b>المسح:</b> '+esc(o.survey||'—')+'<br><b>PDF:</b> '+esc(o.pdf||'—')+'<br><b>التصميم:</b> '+esc(o.design||'—')+'<br><b>الملف:</b> '+esc(attLabel(o))+'<br><b>ملاحظات:</b> '+esc(o.note||'—')+'</p>'+'<div class="detailActions"><button class="btn2" onclick="openOrderLocation('+idx+')">📍 اللوكيشن</button>'+(hasFL?'<button class="btn2" onclick="openFLForOrder('+idx+')">✅ FL</button>':'')+'<button class="btn-red pDel" onclick="if(deleteRowSafeIdx2('+idx+')) closeModal();">🗑️ حذف</button>'+'<button class="btn2" onclick="closeModal()">إلغاء / إغلاق</button></div>';document.getElementById('detailModal').style.display='block';applyDyn();}
 function addRow(){if(!can(currentList,'add')){alert('ماعندكش صلاحية');return;}pushUndo();currentFilter=0;colFilter={col:-1,val:""};yearFilter="";var s=document.getElementById('searchInput');if(s) s.value='';var y=document.getElementById('yearFilter');if(y) y.value='';document.querySelectorAll('.stat').forEach(function(el){el.classList.remove('active');});var newOrder=blankOrder(["تم الإنشاء"]);orders.unshift(newOrder);syncList();autoSave();render('');setTimeout(function(){var first=document.querySelector('#bodyRows tr:not(.filterRow) input');if(first) first.focus();},80);}
-function pasteFromExcel(){var txt=document.getElementById('pasteText').value;if(!txt.trim()) return;if(doPaste(txt,pasteTarget)){closeModal();document.getElementById('pasteText').value='';}}
+function pasteFromExcel(){var txt=document.getElementById('pasteText').value;if(!txt.trim()) return;if(doPaste(txt,pasteTarget,pasteColChoice)){closeModal();document.getElementById('pasteText').value='';}}
 function addAsBuilt(){var no=document.getElementById('abNo').value;if(!no) return alert('اكتب رقم الأمر');pushUndo();asbuiltList.unshift({no:no,code:document.getElementById('abCode').value,fl:document.getElementById('abFL').value,conn:document.getElementById('abConn').value,place:document.getElementById('abPlace').value,date:document.getElementById('abDate').value,note:document.getElementById('abNote').value,by:currentUser?currentUser.name:'',time:new Date().toLocaleString('ar-EG')});autoSave();render();renderAsBuilt();}
 function addOrder(){var list=(document.getElementById('oList')||{}).value||currentList;if(!can('add','add')||!can(list,'add')){alert('ماعندكش صلاحية');return;}var no=document.getElementById('oNo').value.trim();if(!no) return alert('اكتب رقم الأمر');var code=document.getElementById('oCode').value.trim();var dupMsg=(document.getElementById('oNo').dataset.dupOk===normNS(no)+'|'+normNS(code))?null:dupOrderMsg(no,code,null);if(dupMsg&&!confirm(dupMsg)) return;pushUndo();var d=document.getElementById('oDate').value||todayStr();var o={no:no,code:code,fl:document.getElementById('oFL').value,conn:'',place:document.getElementById('oPlace').value,survey:document.getElementById('oSurveyBy').value,pdf:document.getElementById('oPdfBy').value,design:document.getElementById('oDesignBy').value,delivery:document.getElementById('oDeliveryBy').value,stage:1,note:document.getElementById('oNote').value,date:d,deadline:document.getElementById('oDeadline').value||d,history:["تم الإنشاء"],file:'',lat:parseFloat(document.getElementById('oLat').value)||null,lng:parseFloat(document.getElementById('oLng').value)||null};getListByName(list).unshift(o);currentList=list;orders=getListByName(list);syncList();autoSave(true);['oNo','oCode','oFL','oPlace','oLat','oLng','oNote'].forEach(function(id){var e=document.getElementById(id);if(e){e.value='';delete e.dataset.dupOk;}});go('homePage');setList(list);}
 function addUser(){if(!isManagerUser()) return alert('المدير بس');var n=document.getElementById('uName').value;var em=document.getElementById('uEmail').value;var pin=document.getElementById('uPin').value;if(!n||!em||!pin) return alert('اكتب الاسم + الايميل + PIN');pushUndo();team.push({name:n,email:em.toLowerCase(),phone:document.getElementById('uPhone').value,pin:pin,role:document.getElementById('uRole').value,canDelete:document.getElementById('uCanDelete').value,active:document.getElementById('uActive').value,perms:permDefaultFor(document.getElementById('uRole').value,em)});autoSave();render(currentSearch);permOpen(team.length-1);}
@@ -1539,17 +1563,25 @@ function runOrderSearch(){if(!searchOn()){alert('🔒 البحث مقفول');re
 /* duplicate warning is on the work order NUMBER only: a repeated code with a
    new order number is normal and never warns. Same number + same code and
    same number + different code get their own message; approve continues,
-   reject stops (add/edit) or skips that row only (paste). */
-function dupOrderMsg(no,code,self,extra){
+   reject stops (add/edit). In a bulk paste every duplicate is collected and
+   shown in ONE message: approve adds them all, reject skips only the
+   duplicates and adds the rest. */
+function dupOrderKind(no,code,self,extra){
  var nn=normNS(no||'');if(!nn) return null;
  var cc=normNS(code||''),found=false;
  var all=connOrders.concat(projOrders).concat(extra||[]);
  for(var i=0;i<all.length;i++){var o=all[i];if(!o||(self&&o===self)) continue;
   if(normNS(o.no||'')!==nn) continue;
   found=true;
-  if(normNS(o.code||'')===cc) return 'رقم أمر العمل ده موجود قبل كده بنفس الكود';
+  if(normNS(o.code||'')===cc) return 'same';
  }
- return found?'رقم الأمر ده موجود بس بكود مختلف، متأكد؟':null;
+ return found?'diff':null;
+}
+function dupOrderMsg(no,code,self,extra){
+ var k=dupOrderKind(no,code,self,extra);
+ if(k==='same') return 'رقم أمر العمل ده موجود قبل كده بنفس الكود';
+ if(k==='diff') return 'رقم الأمر ده موجود بس بكود مختلف، متأكد؟';
+ return null;
 }
 function dupCheckAdd(el,field){
  var noEl=document.getElementById('oNo'),codeEl=document.getElementById('oCode');
@@ -1687,7 +1719,15 @@ function deleteSelectedRows(){
  var idxs=Array.from(selectedRows).filter(function(i){return orders[i];});
  if(!idxs.length){alert('اختار صفوف بعلامة صح ✅ الأول وبعدين دوس حذف');return;}
  for(var j=0;j<idxs.length;j++){var l=lockedByOther(orders[idxs[j]].no);if(l&&!isSuper()){lockMsg(l);return;}}
- if(!confirm('هل أنت متأكد من حذف '+idxs.length+' صف؟')) return;
+ var c=document.getElementById('delSelCount');if(c) c.textContent='عدد الصفوف المحددة: '+idxs.length;
+ document.getElementById('delSelModal').style.display='block';
+}
+function confirmDeleteSelected(){
+ if(!canUserDelete()){closeModal();alert('ماعندكش صلاحية الحذف');return;}
+ var idxs=Array.from(selectedRows).filter(function(i){return orders[i];});
+ closeModal();
+ if(!idxs.length) return;
+ for(var j=0;j<idxs.length;j++){var l=lockedByOther(orders[idxs[j]].no);if(l&&!isSuper()){lockMsg(l);return;}}
  pushUndo();var set=new Set(idxs);orders=orders.filter(function(o,i){return !set.has(i);});
  selectedRows.clear();syncList();autoSave(true);render(currentSearch);
 }
@@ -1753,8 +1793,46 @@ function deleteAttachment(idx,kind){var o=orders[idx];if(!o) return;if(!can(curr
  if(!kind||kind==='pdf'){delete o.pdfFile;delete o.pdfName;}
  if(!o.imgFile&&!o.pdfFile) o.file='';else if(o.pdfName) o.file=o.pdfName;else if(o.imgName) o.file=o.imgName;
  syncList();autoSave(true);closeModal();render(currentSearch);}
+/* paste column mapping: the chooser lists the table's own column names
+   exactly as they are, plus normal paste (table order, as before).
+   Choosing a column puts each pasted line into that column only, one new
+   row per line, the rest of the row empty/default. */
+function pasteColNames(){if(pasteTarget==='fl') return flCols;if(pasteTarget==='asbuilt') return asbuiltCols.map(function(c){return c.l;});return cols;}
+function renderPasteCols(){
+ var box=document.getElementById('pasteColList');if(!box) return;
+ var h='<button type="button" class="pasteColBtn'+(pasteColChoice<0?' on':'')+'" onclick="setPasteCol(-1)">لصق عادي بدون اختيار عمود</button>';
+ h+=pasteColNames().map(function(c,i){return '<button type="button" class="pasteColBtn'+(pasteColChoice===i?' on':'')+'" onclick="setPasteCol('+i+')">'+esc(c)+'</button>';}).join('');
+ box.innerHTML=h;
+}
+function setPasteCol(i){pasteColChoice=i;renderPasteCols();}
+function pasteDateVal(v){
+ var m=String(v||'').trim().match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+ if(!m) return v;
+ var a=parseInt(m[1]),b=parseInt(m[2]),mo=a,d=b;
+ if(a>12&&b<=12){mo=b;d=a;}
+ if(mo<1||mo>12||d<1||d>31) return v;
+ return m[3]+'-'+(mo<10?'0':'')+mo+'-'+(d<10?'0':'')+d;
+}
+function setOrderColValue(o,ci,v){
+ if(ci===1) o.no=v;
+ else if(ci===2) o.code=v;
+ else if(ci===3) o.fl=v;
+ else if(ci===4) o.conn=v;
+ else if(ci===5) o.place=v;
+ else if(ci===6) o.date=pasteDateVal(v);
+ else if(ci===7) o.deadline=pasteDateVal(v);
+ else if(ci===8) o.survey=v;
+ else if(ci===9) o.pdf=v;
+ else if(ci===10) o.design=v;
+ else if(ci===11){var si=stageNames.indexOf(v);o.stage=si>=0?si+1:(/^[1-5]$/.test(v)?parseInt(v):1);}
+ else if(ci===12) o.file=v;
+ else if(ci===13) o.note=v;
+ else if(ci>13){o.ex=o.ex||[];o.ex[ci-14]=v;}
+ /* ci===0 is the automatic serial: the row is still created, the pasted
+    value has no field of its own to land in */
+}
 /* paste from Excel: unlimited rows, one work order per pasted row */
-function doPaste(txt,target){
+function doPaste(txt,target,colChoice){
  txt=String(txt||'');
  if(!txt.trim()) return false;
  /* Excel puts tabs between cells and a new line per row; a cell that itself
@@ -1777,33 +1855,330 @@ function doPaste(txt,target){
  /* drop completely empty rows only; a partly-filled row never stops the rest */
  rows=rows.filter(function(r){return r.some(function(c){return c;});});
  if(!rows.length) return false;
- if(target==='fl'){if(!can('fl','add')){alert('ماعندكش صلاحية');return false;}pushUndo();var newFl=rows.map(function(cells){return flCols.map(function(c,i){return cells[i]||'';});});flRows=newFl.concat(flRows);saveFL(true);renderFL();return true;}
- if(target==='asbuilt'){if(!can('asbuilt','add')){alert('ماعندكش صلاحية');return false;}pushUndo();var newAb=rows.map(function(cells){var a={by:currentUser?currentUser.name:'',time:new Date().toLocaleString('ar-EG')};asbuiltCols.forEach(function(c,i){a[c.k]=cells[i]||'';});return a;});asbuiltList=newAb.concat(asbuiltList);autoSave(true);renderAsBuilt();return true;}
+ if(target==='fl'){if(!can('fl','add')){alert('ماعندكش صلاحية');return false;}
+  var newFl;
+  if(colChoice!==undefined&&colChoice!==null&&colChoice>=0){newFl=rows.map(function(cells){var r=flCols.map(function(){return '';});r[colChoice]=(cells[0]||'').trim();return r;}).filter(function(r){return r[colChoice];});}
+  else{newFl=rows.map(function(cells){return flCols.map(function(c,i){return cells[i]||'';});});}
+  if(!newFl.length) return false;
+  pushUndo();flRows=newFl.concat(flRows);saveFL(true);renderFL();return true;}
+ if(target==='asbuilt'){if(!can('asbuilt','add')){alert('ماعندكش صلاحية');return false;}
+  var newAb;
+  if(colChoice!==undefined&&colChoice!==null&&colChoice>=0&&asbuiltCols[colChoice]){newAb=rows.map(function(cells){var a={by:currentUser?currentUser.name:'',time:new Date().toLocaleString('ar-EG')};a[asbuiltCols[colChoice].k]=(cells[0]||'').trim();return a;}).filter(function(a){return a[asbuiltCols[colChoice].k];});}
+  else{newAb=rows.map(function(cells){var a={by:currentUser?currentUser.name:'',time:new Date().toLocaleString('ar-EG')};asbuiltCols.forEach(function(c,i){a[c.k]=cells[i]||'';});return a;});}
+  if(!newAb.length) return false;
+  pushUndo();asbuiltList=newAb.concat(asbuiltList);autoSave(true);renderAsBuilt();return true;}
  if(!can(currentList,'add')){alert('ماعندكش صلاحية');return false;}
- var accepted=[];
- rows.forEach(function(cells){
-  var stage=1,note=cells[10]||'',file='';
-  var sv=cells[10]||'';var si=stageNames.indexOf(sv);
-  if(si>=0||/^[1-5]$/.test(sv)){stage=si>=0?si+1:parseInt(sv);file=cells[11]||'';note=cells[12]||'';}
-  var o={no:cells[0]||'',code:cells[1]||'',fl:cells[2]||'',conn:cells[3]||'',place:cells[4]||'',survey:cells[7]||'',pdf:cells[8]||'',design:cells[9]||'',delivery:'',stage:stage,note:note,date:cells[5]||todayStr(),deadline:cells[6]||todayStr(),history:["من إكسل"],file:file,lat:null,lng:null};
-  /* incomplete row with no order number and no code: skip it, keep pasting */
-  if(!o.no&&!o.code) return;
-  /* duplicate = same order number only (a repeated code alone is normal),
-     against existing orders or an earlier accepted row of this same paste:
-     ask for this row only - approve adds it, reject skips it, rest continue */
-  var dupMsg=dupOrderMsg(o.no,o.code,null,accepted);
-  if(dupMsg&&!confirm(dupMsg)) return;
-  accepted.push(o);
+ var cands=[];
+ if(colChoice!==undefined&&colChoice!==null&&colChoice>=0){
+  /* one chosen column only: every pasted line is a new row, the value
+     lands in that column and the rest stays empty/default */
+  rows.forEach(function(cells){
+   var v=(cells[0]||'').trim();if(!v) return;
+   var o=blankOrder(["من إكسل"]);setOrderColValue(o,colChoice,v);cands.push(o);
+  });
+ }else{
+  rows.forEach(function(cells){
+   var stage=1,note=cells[10]||'',file='';
+   var sv=cells[10]||'';var si=stageNames.indexOf(sv);
+   if(si>=0||/^[1-5]$/.test(sv)){stage=si>=0?si+1:parseInt(sv);file=cells[11]||'';note=cells[12]||'';}
+   var o={no:cells[0]||'',code:cells[1]||'',fl:cells[2]||'',conn:cells[3]||'',place:cells[4]||'',survey:cells[7]||'',pdf:cells[8]||'',design:cells[9]||'',delivery:'',stage:stage,note:note,date:cells[5]||todayStr(),deadline:cells[6]||todayStr(),history:["من إكسل"],file:file,lat:null,lng:null,ex:cells.slice(13,13+Math.max(0,cols.length-14))};
+   /* incomplete row with no order number and no code: skip it, keep pasting */
+   if(!o.no&&!o.code) return;
+   cands.push(o);
+  });
+ }
+ if(!cands.length) return false;
+ /* duplicate = same order number only (a repeated code alone is normal),
+    against existing orders or an earlier row of this same paste. However
+    many duplicates there are, they arrive in ONE message listing them all:
+    approve adds everything, reject skips only the duplicates. */
+ var dupSet={},dupLines=[],seen=[];
+ cands.forEach(function(o,i){
+  var kind=dupOrderKind(o.no,o.code,null,seen);
+  if(kind){dupSet[i]=1;dupLines.push('• رقم أمر العمل '+o.no+(kind==='same'?' موجود قبل كده بنفس الكود':(normNS(o.code||'')?' موجود بس بكود مختلف':' موجود قبل كده')));}
+  seen.push(o);
  });
+ var accepted=cands;
+ if(dupLines.length){
+  var dupAll='في تكرار في أوامر العمل دي:\n'+dupLines.join('\n')+'\n\nموافق تضيفهم كلهم؟\nإلغاء = تخطي المكرر وإضافة الباقي بس';
+  if(!confirm(dupAll)) accepted=cands.filter(function(o,i){return !dupSet[i];});
+ }
  if(!accepted.length) return false;
  pushUndo();orders=accepted.concat(orders);syncList();
  currentFilter=0;colFilter={col:-1,val:""};yearFilter='';dashLate=false;currentSearch='';
  var s=document.getElementById('searchInput');if(s) s.value='';var y=document.getElementById('yearFilter');if(y) y.value='';
  autoSave(true);render('');return true;
 }
+/* ===== Excel file import: same table order, no paste, no column chooser.
+   The file mirrors the table exactly (serial first, then the columns in
+   order); a header row with the column names is skipped and the serial
+   column is dropped so the table numbering stays automatic. Rows are fed
+   through doPaste() so the duplicate warning (one message for all), the
+   add permission and the normal save behave exactly like pasting. ===== */
+var _excelTarget='orders',_excelList='';
+function excelPermKey(target){return target==='fl'?'fl':target==='asbuilt'?'asbuilt':currentList;}
+function pickExcelFile(target){
+ if(!can(excelPermKey(target),'add')){alert('ماعندكش صلاحية');return;}
+ _excelTarget=target;_excelList=currentList;
+ var inp=document.getElementById('excelFileInput');
+ if(inp){inp.value='';inp.click();}
+}
+function xlImportPad(n){return (n<10?'0':'')+n;}
+function xlImportISO(y,m,d){if(m<1||m>12||d<1||d>31)return '';return y+'-'+xlImportPad(m)+'-'+xlImportPad(d);}
+function xlImportDate(v){
+ var s=String(v==null?'':v).trim();if(!s)return '';
+ var m=s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);if(m)return xlImportISO(+m[1],+m[2],+m[3])||s;
+ m=s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{2,4})$/);
+ if(m){var a=+m[1],b=+m[2],y=+m[3];if(y<100)y+=2000;var mo=a,d=b;if(a>12&&b<=12){mo=b;d=a;}return xlImportISO(y,mo,d)||s;}
+ var months={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+ m=s.toLowerCase().match(/^(\d{1,2})[-\s]([a-z]{3,})[-\s,]+(\d{2,4})$/);
+ if(m&&months[m[2].slice(0,3)]){var y2=+m[3];if(y2<100)y2+=2000;return xlImportISO(y2,months[m[2].slice(0,3)],+m[1])||s;}
+ m=s.toLowerCase().match(/^([a-z]{3,})\.?\s+(\d{1,2}),?\s+(\d{2,4})$/);
+ if(m&&months[m[1].slice(0,3)]){var y3=+m[3];if(y3<100)y3+=2000;return xlImportISO(y3,months[m[1].slice(0,3)],+m[2])||s;}
+ if(/^\d+(\.\d+)?$/.test(s)){var n=parseFloat(s);if(n>=30000&&n<=70000){var dt=new Date(Date.UTC(1899,11,30)+Math.floor(n)*86400000);return xlImportISO(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate());}}
+ return pasteDateVal(s);
+}
+function xlImportDateObj(d,useUTC){
+ if(useUTC)return xlImportISO(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());
+ var t=new Date(d.getTime());
+ /* SheetJS can land a date-only cell a few seconds before local midnight
+    (historical timezone offsets); round that back to the intended day. */
+ if(t.getHours()===23&&t.getMinutes()>=30)t.setDate(t.getDate()+1);
+ return xlImportISO(t.getFullYear(),t.getMonth()+1,t.getDate());
+}
+function xlImportCellText(v,fmt,useUTC){
+ if(v==null)return '';
+ if(v instanceof Date||Object.prototype.toString.call(v)==='[object Date]'){
+  if(fmt){var iso=xlImportDate(fmt);if(/^\d{4}-\d{2}-\d{2}$/.test(iso))return iso;}
+  return xlImportDateObj(v,useUTC);
+ }
+ if(typeof v==='number'){
+  if(fmt&&/^0\d+$/.test(String(fmt).trim()))return String(fmt).trim();
+  if(!isFinite(v))return '';
+  return String(v);
+ }
+ if(typeof v==='boolean')return v?'TRUE':'FALSE';
+ if(typeof v==='object'){
+  if(v.result!==undefined)return xlImportCellText(v.result,fmt,useUTC);
+  if(v.text!==undefined)return xlImportCellText(v.text,fmt,useUTC);
+  if(Array.isArray(v.richText))return v.richText.map(function(p){return p&&p.text?p.text:'';}).join('');
+  if(v.hyperlink)return String(v.hyperlink);
+  return '';
+ }
+ return String(v);
+}
+function xlImportNorm(s){return normNS(String(s==null?'':s)).replace(/[^a-z0-9\u0600-\u06FF]+/g,'');}
+var XL_SERIAL_HDR=['م','سيريال','serial','no','number','تسلسل','الرقم التسلسلي'];
+var XL_ORDER_HDR=[null,
+ ['رقم الأمر','أمر العمل','رقم أمر العمل','order no','order number','work order','order'],
+ ['code','كود','الكود'],
+ ['fl'],
+ ['رقم التوصيلة','التوصيلة','connection','connection no'],
+ ['المكان','location','place'],
+ ['تاريخ الأمر','التاريخ','date','order date'],
+ ['آخر موعد','deadline','due date'],
+ ['المسح بواسطة','المساح','survey','survey by'],
+ ['pdf بواسطة','pdf','pdf by'],
+ ['التصميم بواسطة','التصميم','design','design by'],
+ ['المرحلة','الحالة','stage','status'],
+ ['ملف','مرفق','file','attachment'],
+ ['ملاحظات','notes','note']];
+function xlImportHdrMatch(cell,label,aliases){
+ var c=xlImportNorm(cell);if(!c)return false;
+ if(label&&c===xlImportNorm(label))return true;
+ /* bilingual label "رقم الأمر / Order No": either side counts */
+ if(label){var parts=String(label).split('/');for(var i=0;i<parts.length;i++){if(c===xlImportNorm(parts[i]))return true;}}
+ if(aliases){for(var j=0;j<aliases.length;j++){if(c===xlImportNorm(aliases[j]))return true;}}
+ return false;
+}
+function xlImportLabels(target){
+ if(target==='fl')return flCols.slice();
+ if(target==='asbuilt')return asbuiltCols.map(function(c){return c.l;});
+ return cols.slice(1);
+}
+function xlImportAliases(target,i){
+ if(target==='orders')return XL_ORDER_HDR[i+1]||null;
+ if(target==='asbuilt'){var k=asbuiltCols[i]&&asbuiltCols[i].k;var map={no:1,code:2,fl:3,conn:4,place:5,date:6,note:13};return map[k]?XL_ORDER_HDR[map[k]]:null;}
+ return null;
+}
+function xlImportLooksSerial(rows,labels){
+ var wide=0,seq=0,checked=0,prev=null;
+ for(var i=0;i<rows.length;i++){
+  var r=rows[i];
+  if(r.length>labels.length)wide++;
+  var v=r[0];
+  if(/^\d{1,6}$/.test(v)&&r.length>1&&r[1]){checked++;var n=parseInt(v,10);if(prev===null||n===prev+1)seq++;prev=n;}
+  else prev=null;
+ }
+ if(wide>0&&checked>0&&seq===checked)return true;
+ if(rows[0]&&rows[0].length>labels.length)return true;
+ /* same width or narrower: a running 1,2,3.. first column is the serial;
+    otherwise data starts at column 1 (the paste order), nothing shifts */
+ return checked>1&&seq===checked;
+}
+function xlImportPrepare(rows,target){
+ rows=(rows||[]).map(function(r){return (r||[]).map(function(c){return String(c==null?'':c).trim();});})
+  .filter(function(r){return r.some(function(c){return c;});});
+ if(!rows.length)return [];
+ var labels=xlImportLabels(target);
+ var first=rows[0],scoreSerial=0,scoreNo=0,i;
+ if(xlImportHdrMatch(first[0],'م / Serial',XL_SERIAL_HDR))scoreSerial+=2;
+ for(i=0;i<labels.length;i++){
+  if(xlImportHdrMatch(first[i+1],labels[i],xlImportAliases(target,i)))scoreSerial++;
+  if(xlImportHdrMatch(first[i],labels[i],xlImportAliases(target,i)))scoreNo++;
+ }
+ var isHeader=Math.max(scoreSerial,scoreNo)>=2||(labels.length<=2&&Math.max(scoreSerial,scoreNo)>=1);
+ var offset;
+ if(isHeader){offset=scoreSerial>=scoreNo?1:0;rows=rows.slice(1);}
+ else offset=xlImportLooksSerial(rows,labels)?1:0;
+ return rows.map(function(r){return r.slice(offset,offset+labels.length);})
+  .filter(function(r){return r.some(function(c){return c;});});
+}
+function xlImportStage(v){
+ var s=String(v||'').trim();if(!s)return stageNames[0];
+ if(stageNames.indexOf(s)>=0)return s;
+ var en=['survey','pdf','design','delivery','done'];var ei=en.indexOf(s.toLowerCase());
+ if(ei>=0)return stageNames[ei];
+ if(/^[1-5]$/.test(s))return stageNames[parseInt(s,10)-1];
+ return stageNames[0];
+}
+function xlImportTransform(rows,target){
+ if(target==='orders'){
+  return rows.map(function(r){
+   var o=r.slice();
+   while(o.length<13)o.push('');
+   var pe=placeEntryFor(o[4]);if(pe)o[4]=placeValue(pe);
+   o[5]=xlImportDate(o[5]);o[6]=xlImportDate(o[6]);
+   o[10]=xlImportStage(o[10]);
+   if(o[11]==='مفيش'||o[11]==='لا يوجد')o[11]='';
+   return o;
+  });
+ }
+ if(target==='asbuilt'){
+  return rows.map(function(r){
+   var o=r.slice();
+   asbuiltCols.forEach(function(c,i){if(c.k==='date')o[i]=xlImportDate(o[i]);});
+   return o;
+  });
+ }
+ return rows;
+}
+function xlImportToTSV(rows){
+ return rows.map(function(r){return r.map(function(c){
+  var s=String(c==null?'':c);
+  return /[\t\n\r"]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+ }).join('\t');}).join('\n');
+}
+function xlEnsureSheetJS(cb){
+ if(window.XLSX)return cb(true);
+ var done=false;
+ function fin(ok){if(done)return;done=true;cb(ok);}
+ var s=document.createElement('script');
+ s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+ s.onload=function(){fin(!!window.XLSX);};
+ s.onerror=function(){fin(false);};
+ document.head.appendChild(s);
+ /* a stalled CDN must not hang the import: fall back after 10s */
+ setTimeout(function(){fin(!!window.XLSX);},10000);
+}
+function xlImportRowsFromSheetJS(buf){
+ var wb=XLSX.read(new Uint8Array(buf),{type:'array',cellDates:true});
+ if(!wb.SheetNames.length)return [];
+ var ws=wb.Sheets[wb.SheetNames[0]];
+ var raw=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:'',blankrows:false});
+ var fmt=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:'',blankrows:false});
+ return raw.map(function(r,i){return (r||[]).map(function(v,j){return xlImportCellText(v,fmt[i]?fmt[i][j]:'',false);});});
+}
+function xlImportRowsFromExcelJS(buf,cb){
+ xlEnsureLib(function(ok){
+  if(!ok)return cb(null);
+  try{
+   var wb=new ExcelJS.Workbook();
+   wb.xlsx.load(buf).then(function(){
+    var ws=wb.worksheets[0];if(!ws)return cb([]);
+    var rows=[];
+    ws.eachRow({includeEmpty:false},function(row){
+     var vals=row.values||[]; /* 1-based: vals[1] is column A */
+     var r=[];for(var i=1;i<vals.length;i++)r.push(xlImportCellText(vals[i],'',true));
+     rows.push(r);
+    });
+    cb(rows);
+   }).catch(function(){cb(null);});
+  }catch(e){cb(null);}
+ });
+}
+function xlImportDecodeText(buf){
+ var bytes=new Uint8Array(buf);
+ if(bytes.length>=2&&bytes[0]===0xFF&&bytes[1]===0xFE){
+  try{return new TextDecoder('utf-16le').decode(bytes);}catch(e){}
+ }
+ try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch(e2){}
+ try{return new TextDecoder('windows-1256').decode(bytes);}catch(e3){}
+ return new TextDecoder('utf-8').decode(bytes);
+}
+function xlImportParseDelimited(txt){
+ txt=String(txt||'').replace(/^\uFEFF/,'');
+ var firstLine=txt.split(/\r\n|\r|\n/)[0]||'';
+ var delim=',',best=-1;
+ ['\t',',',';'].forEach(function(d){
+  var n=firstLine.split(d).length;
+  if(n>best){best=n;delim=d;}
+ });
+ var rows=[],row=[],cell='',inQ=false;
+ for(var i=0;i<txt.length;i++){var ch=txt[i];
+  if(inQ){
+   if(ch==='"'){if(txt[i+1]==='"'){cell+='"';i++;}else inQ=false;}
+   else cell+=ch;
+  }else if(ch==='"'&&cell===''){inQ=true;}
+  else if(ch===delim){row.push(cell.trim());cell='';}
+  else if(ch==='\n'||ch==='\r'){
+   if(ch==='\r'&&txt[i+1]==='\n')i++;
+   row.push(cell.trim());cell='';rows.push(row);row=[];
+  }else cell+=ch;
+ }
+ row.push(cell.trim());rows.push(row);
+ return rows.filter(function(r){return r.some(function(c){return c;});});
+}
+function excelFileChosen(inp){
+ var f=inp.files&&inp.files[0];inp.value='';
+ if(!f)return;
+ var target=_excelTarget;
+ if(!can(excelPermKey(target),'add')){alert('ماعندكش صلاحية');return;}
+ var name=String(f.name||'').toLowerCase();
+ var isCsv=/\.csv$/.test(name)||f.type==='text/csv';
+ var isXls=/\.xls$/.test(name);
+ var isXlsx=/\.xlsx$/.test(name);
+ if(!isCsv&&!isXls&&!isXlsx){alert('اختار ملف إكسيل (.xlsx أو .xls أو .csv)');return;}
+ var done=function(buf){
+  if(!buf){alert('مقدرتش أقرا الملف - جرّب تاني');return;}
+  var finish=function(rows){
+   if(!rows){alert('مقدرتش أقرا الملف ده - اتأكد إنه ملف إكسيل سليم وجرّب تاني');return;}
+   var prepared=xlImportPrepare(rows,target);
+   if(!prepared.length){alert('الملف فاضي أو مفيهوش صفوف بيانات');return;}
+   prepared=xlImportTransform(prepared,target);
+   if(target==='orders'&&_excelList&&_excelList!==currentList)setList(_excelList);
+   var ok=doPaste(xlImportToTSV(prepared),target,-1);
+   if(!ok)alert('متضافش أي صف من الملف - اتأكد إن الملف بنفس ترتيب أعمدة الجدول وإن الصفوف فيها رقم أمر أو كود');
+  };
+  try{
+   if(isCsv){finish(xlImportParseDelimited(xlImportDecodeText(buf)));return;}
+   xlEnsureSheetJS(function(okLib){
+    if(okLib){
+     try{finish(xlImportRowsFromSheetJS(buf));}
+     catch(e){if(isXlsx)xlImportRowsFromExcelJS(buf,finish);else finish(null);}
+     return;
+    }
+    if(isXlsx){xlImportRowsFromExcelJS(buf,finish);return;}
+    finish(null);
+   });
+  }catch(e){finish(null);}
+ };
+ if(f.arrayBuffer){f.arrayBuffer().then(done).catch(function(){done(null);});}
+ else{var rd=new FileReader();rd.onload=function(){done(rd.result);};rd.onerror=function(){done(null);};rd.readAsArrayBuffer(f);}
+}
 document.addEventListener('paste',function(e){var t=e.target;if(!t||!t.closest) return;var txt='';try{txt=(e.clipboardData||window.clipboardData).getData('text');}catch(err){}if(!txt||txt.indexOf('\n')<0) return;
  var target=null;if(t.closest('#bodyRows')) target='orders';else if(t.closest('#flBodyRows')) target='fl';else if(t.closest('#abTable')) target='asbuilt';
- if(!target) return;e.preventDefault();doPaste(txt,target);});
+ if(!target) return;e.preventDefault();pasteTarget=target;pasteColChoice=-1;document.getElementById('pasteText').value=txt;renderPasteCols();document.getElementById('pasteModal').style.display='block';});
 /* column select / resize / row height / fullscreen (all tables) */
 var selectedColByTable={};
 function fillColSelects(){function set(id,labels){var sel=document.getElementById(id);if(!sel) return;var cur=sel.value;sel.innerHTML=labels.map(function(c,i){return '<option value="'+i+'">'+esc(c)+'</option>';}).join('');if(cur!==''&&labels[parseInt(cur)]!==undefined) sel.value=cur;}
@@ -1841,6 +2216,9 @@ function renameColSetting(i){if(!isManagerUser()&&!isSuper()){alert('المدي�
 function renameFLColSetting(i){if(!isManagerUser()&&!isSuper()){alert('المدير بس');return;}var v=document.getElementById('flColName_'+i).value.trim();if(!v) return;pushUndo();flCols[i]=v;saveFL(true);renderFL();renderColRenameSettings();}
 Object.assign(EN_DICT,{'+ إضافة مكان جديد':'+ Add new place','إضافة مكان جديد':'Add new place','➕ إضافة مكان جديد':'➕ Add new place','اسم المكان بالعربي':'Place name in Arabic','اسم المكان بالإنجليزي':'Place name in English','اظهر الكل':'Show all','🔍 بحث':'🔍 Search','بحث':'Search','🗑️ حذف المحدد':'🗑️ Delete selected','⛶ تكبير الشاشة':'⛶ Full screen','عمود':'Column','الصف':'Row','لا توجد نتائج':'No results','رقم أمر العمل ده متكرر قبل كده، هل توافق عليه؟':'This work order number already exists. Do you approve it?','✅ تم الحفظ':'✅ Saved','أسماء الأعمدة':'Column names','التقارير':'Reports','ده توصيلات ولا مشاريع؟':'Connections or projects?','إلغاء / إغلاق':'Cancel / Close','مفيش FL للأمر ده':'No FL for this order','اختار صفوف بعلامة صح ✅ الأول وبعدين دوس حذف':'Select rows with ✅ first, then press Delete','ماعندكش صلاحية الحذف':'You do not have delete permission','✕ إغلاق التكبير':'✕ Close full screen'});
 EN_PAT.push([/^هل أنت متأكد من حذف (\d+) صف؟$/,'Are you sure you want to delete $1 rows?'],[/^في (\d+) صف رقم أمر العمل بتاعه متكرر قبل كده، هل توافق عليه؟$/,'$1 rows have a duplicate work order number. Do you approve?']);
+Object.assign(EN_DICT,{'لصق عادي بدون اختيار عمود':'Normal paste (no column chosen)','اختار عمود اللصق:':'Choose the paste column:','لصق عادي = البيانات تنزل بترتيب أعمدة الجدول زي ما هي. اختيار عمود = كل سطر يبقى صف جديد والقيمة تنزل في العمود ده بس.':'Normal paste = data lands in table column order as-is. Choosing a column = each line becomes a new row and the value lands in that column only.','هيتم حذف كل الصفوف المحددة، متأكد؟':'All selected rows will be deleted. Are you sure?','حذف الصفوف المحددة':'Delete selected rows','نعم':'Yes'});
+EN_PAT.push([/^عدد الصفوف المحددة: (\d+)$/,'Selected rows: $1'],[/^في تكرار في أوامر العمل دي:\n([\s\S]*)\n\nموافق تضيفهم كلهم؟\nإلغاء = تخطي المكرر وإضافة الباقي بس$/,'These work orders are duplicates:\n$1\n\nAdd them all?\nCancel = skip the duplicates and add the rest only']);
+Object.assign(EN_DICT,{'📥 إضافة ملف إكسيل':'📥 Add Excel file','إضافة ملف إكسيل':'Add Excel file','اختار ملف إكسيل (.xlsx أو .xls أو .csv)':'Choose an Excel file (.xlsx, .xls or .csv)','مقدرتش أقرا الملف - جرّب تاني':'Could not read the file - try again','مقدرتش أقرا الملف ده - اتأكد إنه ملف إكسيل سليم وجرّب تاني':'Could not read this file - make sure it is a valid Excel file and try again','الملف فاضي أو مفيهوش صفوف بيانات':'The file is empty or has no data rows','متضافش أي صف من الملف - اتأكد إن الملف بنفس ترتيب أعمدة الجدول وإن الصفوف فيها رقم أمر أو كود':'No rows were added from the file - make sure the file follows the table column order and rows have an order number or code'});
 applyRowH();fillColSelects();
 
 startObs();applyLang(true);updateTopH();applyDyn();
