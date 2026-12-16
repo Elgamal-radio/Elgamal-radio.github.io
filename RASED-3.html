@@ -7,7 +7,6 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet-rotate@0.2.8/dist/leaflet-rotate.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <style>
 /* dark = default; the 15 other themes override below */
 :root,[data-theme="dark"]{--bg:#0A1628;--card:#162E4D;--card2:#12233F;--input:#0A1628;--border:#2A4A73;--text:#fff;--muted:#B8C6D9}
@@ -200,6 +199,9 @@ body.mapFullPage{padding-bottom:0}
 #trackList{max-height:190px;overflow-y:auto}
 .cableFilterBtn{position:absolute;z-index:920;top:64px;left:10px;min-height:40px;padding:8px 13px;border-radius:10px;border:1px solid #FF7A00;background:rgba(18,35,63,.94);color:#fff;font-weight:900;font-size:13px;cursor:pointer;box-shadow:0 2px 8px #00000066;white-space:nowrap}
 .cableFilterBtn.active{background:#FF7A00}
+.orderPinsBtn{position:absolute;z-index:920;top:64px;left:158px;min-height:40px;padding:8px 13px;border-radius:10px;border:1px solid #FF7A00;background:rgba(18,35,63,.94);color:#fff;font-weight:900;font-size:13px;cursor:pointer;box-shadow:0 2px 8px #00000066;white-space:nowrap}
+.orderPinsBtn.active{background:#FF7A00}
+@media(max-width:640px){.orderPinsBtn{top:62px;left:150px;padding:8px 10px;font-size:12.5px}}
 .cableFilterPanel{position:absolute;z-index:935;top:112px;left:10px;width:min(304px,calc(100% - 86px));max-height:calc(100% - 190px);overflow-y:auto;background:rgba(18,35,63,.97);border:2px solid #FF7A00;border-radius:14px;padding:10px;display:none;box-shadow:0 10px 30px #00000099}
 .cableFilterPanel .cableFilterBar{padding:0}
 .cableFilterPanel .cableFilterBar button{min-height:40px;padding:8px 10px;font-size:12.5px}
@@ -585,7 +587,7 @@ body.pm-noEdit .pEdit{display:none!important}
 <button type="button" id="mapSaveBtn" onclick="saveMapDrawings()" title="حفظ الرسم / Save drawings">💾<small>حفظ</small></button>
 <button type="button" id="mapUndoBtn" onclick="mapUndo()" title="تراجع / Undo">↩️<small>Undo</small></button>
 <button type="button" id="mapRedoBtn" onclick="mapRedo()" title="رجوع / Redo">↪️<small>Redo</small></button>
-<button type="button" id="showAllOrdersBtn" aria-pressed="false" onclick="toggleShowAllOrders()" title="إظهار كل الرسم الخاص بكل أوامر العمل / Show all drawings">👁️<small>إظهار الكل</small></button>
+<button type="button" id="showAllOrdersBtn" aria-pressed="false" onclick="toggleShowAllOrders()" title="إظهار كل الرسم الخاص بكل أوامر العمل / Show all drawings">👁️<small>كل الرسم</small></button>
 </div>
 <div class="mapCtl mapCtlTop"><button type="button" id="mapSearchBtn" onclick="toggleMapSearch()" title="بحث / Search">🔍<small>بحث</small></button><button type="button" id="locateBtn" onclick="locateMe()" title="موقعي / My location">◎<small>موقعي</small></button></div>
 <div class="mapSearchBox" id="mapSearchBox"><div class="row"><input id="mapSearchInput" placeholder="🔍 إحداثيات أو اسم مكان / مستشفى / حي" onkeydown="if(event.key==='Enter'){event.preventDefault();searchMap();}"><button type="button" class="go" onclick="searchMap()">بحث</button><button type="button" class="searchClose" onclick="toggleMapSearch(false)" title="إغلاق البحث / Close search" aria-label="إغلاق البحث">✕</button></div><div id="mapSearchMsg"></div><div id="mapSearchResults"></div></div>
@@ -625,6 +627,7 @@ body.pm-noEdit .pEdit{display:none!important}
 </div>
 <span id="mapToolHint" class="mapHintBar">اسحب الخريطة للتحريك، ودبل كليك على مكان فاضي لمعلومات الموقع، أو اختار أداة رسم من الأيقونات</span>
 <button type="button" id="cableFilterBtn" class="cableFilterBtn" onclick="toggleCableFilterPanel()" title="فلتر الكوابل / Cable filter" aria-expanded="false">🔎 فلتر الكوابل</button>
+<button type="button" id="orderPinsBtn" class="orderPinsBtn active" onclick="toggleOrderPins()" title="إظهار / إخفاء دبابيس موقع أوامر العمل كلها - مستقل عن زرار كل الرسم / Show or hide all work-order location pins" aria-pressed="true">📍 دبابيس الأوامر ✓</button>
 <div class="cableFilterPanel" id="cableFilterPanel"><div class="cableFilterBar"><b>🔎 فلتر الكيبلات:</b><button data-cf="all" class="active" onclick="setCableFilter('all')">الكل</button><button data-cf="MV" onclick="setCableFilter('MV')">MV بس</button><button data-cf="LV" onclick="setCableFilter('LV')">LV بس</button><button data-cf="UG" onclick="setCableFilter('UG')">UG بس</button><button data-cf="OH" onclick="setCableFilter('OH')">OH بس</button><button data-cf="MV UG" onclick="setCableFilter('MV UG')"><i style="border-top:5px solid #D32F2F"></i>MV UG</button><button data-cf="MV OH" onclick="setCableFilter('MV OH')"><i style="border-top:5px dashed #FF7A00"></i>MV OH</button><button data-cf="LV UG" onclick="setCableFilter('LV UG')"><i style="border-top:4px solid #1565C0"></i>LV UG</button><button data-cf="LV OH" onclick="setCableFilter('LV OH')"><i style="border-top:4px dashed #00A651"></i>LV OH</button></div><div class="legend"><span>🟠 مسح</span><span>🔵 PDF</span><span>🟣 تصميم</span><span>🟡 تسليم</span><span>🟢 تم</span><span>👷 عامل</span></div></div>
 <div id="drawCtxMenu" class="drawCtxMenu"></div>
 </div></div>
@@ -734,6 +737,12 @@ var flCols=safeJSON('rased_flCols_v5',["الرقم الوظيفي / FL","طري�
 var flRows=safeJSON('rased_flRows_v5',[]);
 var flSearch="",flSelectedRows=new Set(),flSelectedCol=-1,asbuiltSearch="",abPlaceFilter="",teamSearch="";
 var mapList="الكل",mapObj=null,mapMarkers=[],trackMapObj=null,mapLayers={},currentMapTool='none',mapDrawings=[],cablePoints=[];
+/* Performance: a page is only re-rendered while it is on screen. Updates
+   that arrive for a hidden page just mark it dirty; go() renders it when
+   it is opened, so nothing is lost and no feature is removed. */
+var _dirtyPages={};
+function pageShown(id){var e=document.getElementById(id);return !!(e&&e.style.display!=='none');}
+function markDirty(id){_dirtyPages[id]=true;}
 var mapDrawData=safeJSON('rased_mapDraw_v1',[]);
 var trackingList=safeJSON('rased_tracking_v7',[]);
 var bottomOrder=["main","توصيلات","مشاريع","map","track","fl","asbuilt","add","team","report"];
@@ -995,12 +1004,15 @@ function fillAbPlaceFilter(){
  el.innerHTML=h;el.value=abPlaceFilter;
 }
 function renderAsBuilt(){
+ if(!pageShown('asbuiltPage')){markDirty('asbuiltPage');return;}
+ _dirtyPages.asbuiltPage=false;
  var box=document.getElementById('asbuiltList');if(!box) return;
  ensureAbPlaceCol(asbuiltCols);
+ var _abPlaceCache={};var _abPlaceOpts=function(v){var k=String(v||'');if(!(k in _abPlaceCache)) _abPlaceCache[k]=placeOptionsHTML(k);return _abPlaceCache[k];};
  var list=asbuiltList.map(function(a,i){return {a:a,i:i};}).filter(function(x){return abPlaceMatch(x.a)&&universalMatch(x.a,asbuiltSearch);});
  var h='<div class="tableWrap"><table id="abTable" style="min-width:820px"><thead><tr><th>م</th>'+asbuiltCols.map(function(c,j){return '<th>'+esc(c.l)+' <button class="editColBtn" onclick="abEditCol('+j+')">✏️</button> <button class="editColBtn" onclick="abDelCol('+j+')">🗑️</button></th>';}).join('')+'<th>حذف</th></tr></thead><tbody>';
  if(!list.length) h+='<tr><td colspan="'+(asbuiltCols.length+2)+'" style="text-align:center">مفيش نتائج</td></tr>';
- h+=list.map(function(x,n){return '<tr><td class="serial">'+(n+1)+'</td>'+asbuiltCols.map(function(c){if(c.k==='fl'){var _abHas=!!String(abVal(x.a,'fl')).trim();return '<td style="text-align:center"><button type="button" class="flCheck'+(_abHas?' on':'')+'" title="افتح أمر العمل في قايمة FL" onclick="event.stopPropagation();openFLForAsBuilt('+x.i+')">'+(_abHas?'✅':'')+'</button></td>';}if(c.k==='place'){return '<td><div style="display:flex;gap:4px;align-items:center"><select aria-label="المكان / المدينة" style="flex:1;min-width:0;margin:0;padding:8px 4px" onchange="abSet('+x.i+',\'place\',this.value)">'+placeOptionsHTML(abVal(x.a,'place'))+'</select><button type="button" class="locBtn pEdit" style="padding:6px 5px" title="إضافة مدينة جديدة" onclick="event.stopPropagation();openAddPlace({abIdx:'+x.i+'})">+</button></div></td>';}return '<td><input '+(c.k==='date'?'type="date" ':'')+'value="'+esc(abVal(x.a,c.k))+'" onchange="abSet('+x.i+',\''+c.k+'\',this.value)"></td>';}).join('')+'<td><button class="btn-red pDel" onclick="abDelRow('+x.i+')">حذف</button></td></tr>';}).join('');
+ h+=list.map(function(x,n){return '<tr><td class="serial">'+(n+1)+'</td>'+asbuiltCols.map(function(c){if(c.k==='fl'){var _abHas=!!String(abVal(x.a,'fl')).trim();return '<td style="text-align:center"><button type="button" class="flCheck'+(_abHas?' on':'')+'" title="افتح أمر العمل في قايمة FL" onclick="event.stopPropagation();openFLForAsBuilt('+x.i+')">'+(_abHas?'✅':'')+'</button></td>';}if(c.k==='place'){return '<td><div style="display:flex;gap:4px;align-items:center"><select aria-label="المكان / المدينة" style="flex:1;min-width:0;margin:0;padding:8px 4px" onchange="abSet('+x.i+',\'place\',this.value)">'+_abPlaceOpts(abVal(x.a,'place'))+'</select><button type="button" class="locBtn pEdit" style="padding:6px 5px" title="إضافة مدينة جديدة" onclick="event.stopPropagation();openAddPlace({abIdx:'+x.i+'})">+</button></div></td>';}return '<td><input '+(c.k==='date'?'type="date" ':'')+'value="'+esc(abVal(x.a,c.k))+'" onchange="abSet('+x.i+',\''+c.k+'\',this.value)"></td>';}).join('')+'<td><button class="btn-red pDel" onclick="abDelRow('+x.i+')">حذف</button></td></tr>';}).join('');
  box.innerHTML=h+'</tbody></table></div>';
  var t=document.getElementById('abTable');if(t){[].forEach.call(t.querySelectorAll('tr'),function(tr){[].forEach.call(tr.children,function(c,i){c.setAttribute('data-ci',i===tr.children.length-1?'del':i);});});addResizeHandles(t);applyColW(t);}fillColSelects();applyRowH();fillFLSelects();fillPlaceSelect();fillAbPlaceFilter();
 }
@@ -1014,6 +1026,7 @@ var CABLE_TYPES=['MV UG','MV OH','LV UG','LV OH'];
 var CABLE_STYLE={'MV UG':{color:'#D32F2F',weight:5,dash:null},'MV OH':{color:'#FF7A00',weight:5,dash:'12 8'},'LV UG':{color:'#1565C0',weight:4,dash:null},'LV OH':{color:'#00A651',weight:4,dash:'6 6'}};
 var cableFilter='all',_drawLayer=null,_cablePreview=null,_cablePreviewPts=[],_trEditId=null,_cableModalMode='new',_cableEditId=null;
 var selectedDrawId=null,selectedPointIdx=-1,showAllOrders=false,mapBaseType='streets',cablePresetType='';
+var orderPinsOn=true,_orderPinLayer=null,_orderPinCache={},_mapWorkerMarkers=[],_mapWorkerSig='',_orderColorCache=null,_mapOrderSelSig='',_trackOrderSelSig='';
 var _mapActiveOrderKey='',highlightedOrderKey='',_ctxDrawId=null,_ctxVertex=-1,_ctxLatLng=null,_propsDrawId=null,_drawLayersById={},_justDraggedCableAt=0;
 function drawId(){return 'd'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
 function _drawArr(v){
@@ -1057,11 +1070,15 @@ var ORDER_COLORS=['#E91E63','#2196F3','#00A651','#FF7A00','#9C27B0','#00BCD4','#
 function drawKindLabel(kind){var en=mapEn();if(kind==='tr') return en?'Transformer TR':'محول TR';if(kind==='cable') return en?'Cable':'كيبل';if(kind==='pin') return en?'Pin':'دبوس';if(kind==='point') return en?'Point':'نقطة';if(kind==='pole') return en?'Pole':'عامود';if(kind==='rmu') return 'RMU';if(kind==='mini') return en?'Mini Pillar':'ميني بيلر';if(kind==='meter') return en?'Meter':'عداد';return kind||'';}
 function orderKeyOf(list,no){return String(list||'')+'|'+String(no==null?'':no);}
 function itemOrderKey(item){return item&&item.orderNo?orderKeyOf(item.orderList||'',item.orderNo):'';}
+function buildOrderColorCache(){
+ _orderColorCache={};var idx=0;
+ connOrders.forEach(function(o){var k=orderKeyOf('توصيلات',o.no);if(!(k in _orderColorCache)) _orderColorCache[k]=ORDER_COLORS[idx%ORDER_COLORS.length];idx++;});
+ projOrders.forEach(function(o){var k=orderKeyOf('مشاريع',o.no);if(!(k in _orderColorCache)) _orderColorCache[k]=ORDER_COLORS[idx%ORDER_COLORS.length];idx++;});
+}
 function orderColorForKey(key){
  if(!key) return '#9E9E9E';
- var keys=connOrders.map(function(o){return orderKeyOf('توصيلات',o.no);}).concat(projOrders.map(function(o){return orderKeyOf('مشاريع',o.no);}));
- var idx=keys.indexOf(key);
- if(idx>=0) return ORDER_COLORS[idx%ORDER_COLORS.length];
+ if(!_orderColorCache) buildOrderColorCache();
+ if(key in _orderColorCache) return _orderColorCache[key];
  var h=5381;for(var i=0;i<key.length;i++){h=((h<<5)+h+key.charCodeAt(i))>>>0;}return ORDER_COLORS[h%ORDER_COLORS.length];
 }
 function findOrderByKey(key){
@@ -1120,7 +1137,9 @@ function updateDrawToolUI(){
  var ub=document.getElementById('mapUndoBtn');if(ub) ub.disabled=!(typeof mapActs!=='undefined'&&mapActs.length);
  var rb=document.getElementById('mapRedoBtn');if(rb) rb.disabled=!(typeof mapRedoActs!=='undefined'&&mapRedoActs.length);
  var sa=document.getElementById('showAllOrdersBtn');
- if(sa){sa.classList.toggle('active',showAllOrders);sa.setAttribute('aria-pressed',showAllOrders?'true':'false');}
+ if(sa){sa.classList.toggle('active',showAllOrders);sa.setAttribute('aria-pressed',showAllOrders?'true':'false');var _saSm=sa.querySelector('small');if(_saSm) _saSm.textContent=showAllOrders?'كل الرسم ✓':'كل الرسم';}
+ var op=document.getElementById('orderPinsBtn');
+ if(op){op.classList.toggle('active',orderPinsOn);op.setAttribute('aria-pressed',orderPinsOn?'true':'false');op.textContent=orderPinsOn?'📍 دبابيس الأوامر ✓':'📍 دبابيس الأوامر ✕';}
  document.querySelectorAll('[data-base]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-base')===mapBaseType);});
 }
 function setDrawHint(t){var h=document.getElementById('mapToolHint');if(h) h.innerText=t;}
@@ -1531,6 +1550,25 @@ function setMapBase(type){
  if(typeof trackMapObj!=='undefined'&&trackMapObj&&typeof ensureTrackBaseLayer==='function') ensureTrackBaseLayer(true);
  setDrawHint(mapEn()?('Map view: '+(type==='sat'?'Satellite':type==='hybrid'?'Hybrid':type==='plan'?'Plan':'Streets')+' - drawings unchanged'):('عرض الخريطة: '+(type==='sat'?'قمر صناعي':type==='hybrid'?'قمر + أسماء (Hybrid)':type==='plan'?'مخططات':'شوارع')+' - الرسم زي ما هو في مكانه'));
 }
+/* Work-order location pins: their own layer and their own button,
+   completely independent of the "all drawings" button. Toggling only
+   adds/removes that one layer - drawings, workers and data are untouched
+   and nothing is re-created, so it is instant. */
+function applyOrderPinsLayer(){
+ if(!mapObj||!window.L) return;
+ if(!_orderPinLayer) _orderPinLayer=L.layerGroup();
+ if(orderPinsOn){if(!mapObj.hasLayer(_orderPinLayer)) _orderPinLayer.addTo(mapObj);}
+ else if(mapObj.hasLayer(_orderPinLayer)) mapObj.removeLayer(_orderPinLayer);
+}
+function setOrderPins(on){
+ orderPinsOn=!!on;
+ applyOrderPinsLayer();
+ updateDrawToolUI();
+}
+function toggleOrderPins(){
+ setOrderPins(!orderPinsOn);
+ setDrawHint(orderPinsOn?(mapEn()?'Work-order location pins are ON':'دبابيس موقع أوامر العمل مفتوحة'):(mapEn()?'Work-order location pins are OFF - drawings are unchanged':'دبابيس موقع أوامر العمل مقفولة - الرسم زي ما هو'));
+}
 /* show all work orders */
 function toggleShowAllOrders(){
  showAllOrders=!showAllOrders;
@@ -1617,23 +1655,40 @@ function drawPointIcon(item,selOverride){
  return L.divIcon({className:'',html:'<div class="drawPinWrap'+sel+ring+'" style="--oc:'+oc+'">'+glyph+'</div>',iconSize:[36,36],iconAnchor:[18,18]});
 }
 function cablePopupHTML(item){return drawPopupHTML(item);}
+/* Drawing layers are reused: only a drawing whose data/selection actually
+   changed is re-created, the rest keep their existing Leaflet layers.
+   (Before, every render deleted and rebuilt every cable/pin/equipment.) */
+var _drawCache={},_drawObjUid=(typeof WeakMap!=='undefined'?new WeakMap():null),_drawUidSeq=0,_curDrawLayers=null;
+function _drawUid(item){if(!_drawObjUid) return 0;var u=_drawObjUid.get(item);if(!u){u=++_drawUidSeq;_drawObjUid.set(item,u);}return u;}
+function addDrawLayer(l){l.addTo(_drawLayer);if(_curDrawLayers) _curDrawLayers.push(l);return l;}
+function drawItemSig(item,isSel,isHi){
+ return JSON.stringify([_drawUid(item),item.kind,item.kind==='cable'?item.points:[item.lat,item.lng],item.cableType||'',item.no||'',item.capacity||'',item.place||'',item.orderNo||'',item.orderList||'',item.projectName||'',item.fl||'',isSel?1:0,isSel?selectedPointIdx:-1,isHi?1:0,showAllOrders?1:0,((item.kind!=='cable'||isSel)&&isDrawPlacementTool())?1:0,(typeof LANG!=='undefined'?LANG:'')]);
+}
 function renderMapDrawings(){
  if(!mapObj||!window.L) return;
+ if(!pageShown('mapPage')){markDirty('mapPage');return;}
+ buildOrderColorCache();
  if(selectedDrawId&&!findDrawItem(selectedDrawId)){selectedDrawId=null;selectedPointIdx=-1;}
  if(!_drawLayer){_drawLayer=L.layerGroup().addTo(mapObj);}
- _drawLayer.clearLayers();
+ var _seenDraw={};
  _drawLayersById={};
  mapDrawData.forEach(function(item){
   var isSel=selectedDrawId===item.id;
   var oKey=itemOrderKey(item);
   var isHi=!!oKey&&highlightedOrderKey===oKey;
+  if(item.kind==='cable'&&!cableVisible(item)) return;
+  var _sig=drawItemSig(item,isSel,isHi);
+  var _cached=_drawCache[item.id];
+  if(_cached&&_cached.sig===_sig){_seenDraw[item.id]=1;_drawLayersById[item.id]=_cached.rec;return;}
+  if(_cached){_cached.layers.forEach(function(l){try{_drawLayer.removeLayer(l);}catch(e){}});delete _drawCache[item.id];}
+  _seenDraw[item.id]=1;_curDrawLayers=[];
   if(item.kind==='cable'){
    if(!cableVisible(item)) return;
    var st=CABLE_STYLE[item.cableType]||{color:'#FF7A00',weight:4,dash:null};
    var rec={};
    if(isSel||isHi||showAllOrders){
     rec.halo=L.polyline(item.points,{color:isSel?'#FF00A8':orderColorForKey(oKey),weight:st.weight+9,opacity:isSel?0.75:0.5,interactive:false});
-    rec.halo.addTo(_drawLayer);
+    addDrawLayer(rec.halo);
    }
    var opts={color:st.color,weight:st.weight+(isSel?2:0),opacity:0.95,bubblingMouseEvents:false};
    if(st.dash) opts.dashArray=st.dash;
@@ -1673,13 +1728,13 @@ function renderMapDrawings(){
     }
     mapObj.on('mousemove',onMove);mapObj.on('mouseup',onUp);
    });
-   line.addTo(_drawLayer);
+   addDrawLayer(line);
    if(item.cableType||showAllOrders){
     var labText=item.cableType||'';
     if(showAllOrders&&item.orderNo) labText=(labText?labText+' · ':'')+item.orderNo;
     if(labText){
      var lab=L.marker(cableMidPoint(item.points),{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:'<div class="cableLabel" style="border-color:'+(isSel?'#FF00A8':st.color)+';color:'+st.color+'">'+esc(labText)+'</div>',iconSize:[96,22],iconAnchor:[48,11]})});
-     lab.addTo(_drawLayer);rec.label=lab;
+     addDrawLayer(lab);rec.label=lab;
     }
    }
    if(isSel){
@@ -1691,7 +1746,7 @@ function renderMapDrawings(){
       var mm=L.marker(mid,{icon:L.divIcon({className:'',html:'<div class="midHandle">+</div>',iconSize:[20,20],iconAnchor:[10,10]}),title:mapEn()?'Add point':'إضافة نقطة',zIndexOffset:950});
       mm.on('click',function(){if(currentMapTool!=='addpoint'&&drawPressOnLayer({lat:mid[0],lng:mid[1]})) return;addPointToCable(item.id,{lat:mid[0],lng:mid[1]});});
       mm.on('dblclick',function(){drawDblPressOnLayer();});
-      mm.addTo(_drawLayer);
+      addDrawLayer(mm);
      })(mi);
     }
     /* vertex handles: drag to move the point (and any pin on it), right-click to delete */
@@ -1724,7 +1779,7 @@ function renderMapDrawings(){
       selectedPointIdx=idx;
       showDrawCtx(item.id,e.originalEvent?e.originalEvent.clientX:0,e.originalEvent?e.originalEvent.clientY:0,idx,{lat:item.points[idx][0],lng:item.points[idx][1]});
      });
-     vm.addTo(_drawLayer);
+     addDrawLayer(vm);
     });
    }
   }else{
@@ -1761,8 +1816,15 @@ function renderMapDrawings(){
     if(e.originalEvent){e.originalEvent.preventDefault();e.originalEvent.stopPropagation();}
     showDrawCtx(item.id,e.originalEvent?e.originalEvent.clientX:0,e.originalEvent?e.originalEvent.clientY:0,-1,{lat:item.lat,lng:item.lng});
    });
-   mk.addTo(_drawLayer);
+   addDrawLayer(mk);
   }
+  _drawCache[item.id]={sig:_sig,layers:_curDrawLayers||[],rec:_drawLayersById[item.id]||{}};
+  _curDrawLayers=null;
+ });
+ Object.keys(_drawCache).forEach(function(id){
+  if(_seenDraw[id]) return;
+  _drawCache[id].layers.forEach(function(l){try{_drawLayer.removeLayer(l);}catch(e){}});
+  delete _drawCache[id];
  });
  updateDrawToolUI();
 }
@@ -2215,7 +2277,7 @@ function ensureMyTrack(pos){
  return t;
 }
 function publishMyTrack(){
- saveLocal();
+ saveLocalSoon();
  var t=myActiveTrack();
  if(!t&&currentUser){var _mine=trackingList.filter(function(x){return String(x.email||'').toLowerCase()===String(currentUser.email||'').toLowerCase();});_mine.sort(function(a,b){return String(b.updated||'')<String(a.updated||'')?-1:1;});t=_mine[0]||null;}
  if(!t||!currentUser) return;
@@ -2295,7 +2357,7 @@ function mapSig(){
  return JSON.stringify([
   connOrders.map(function(o){return [o.no,o.place,o.stage,o.lat,o.lng];}),
   projOrders.map(function(o){return [o.no,o.place,o.stage,o.lat,o.lng];}),
-  (trackingList||[]).map(function(t){return [t.email,t.order,t.status,t.lat,t.lng,t.updated];}),
+  (trackingList||[]).map(function(t){return [t.email,t.order,t.status,t.lat,t.lng];}),
   (mapDrawData||[]).map(function(x){return [x.id,x.kind,x.cableType||'',x.lat,x.lng,x.no||'',x.capacity||'',x.place||'',x.orderNo||'',x.orderList||'',x.projectName||'',x.fl||'',JSON.stringify(x.points||'')];})
  ]);
 }
@@ -2308,12 +2370,14 @@ function refreshMapIfVisible(){
 }
 function centerMapMarker(i){
  var mk=mapMarkers[i];if(!mk||!mapObj) return false;
+ if(typeof setOrderPins==='function') setOrderPins(true);
  _mapFittedFor=mapList;
  var list=getMapOrders();
  if(list[i]){_mapActiveOrderKey=orderKeyOf(list[i]._list,list[i].no);highlightedOrderKey=_mapActiveOrderKey;var sel=document.getElementById('mapOrderSelect');if(sel) sel.value=list[i].no+'|'+list[i]._list;renderMapDrawings();}
  mapObj.invalidateSize();mapObj.setView(mk.getLatLng(),15);mk.openPopup();return true;
 }
 function centerMapOrder(list,no){
+ if(typeof setOrderPins==='function') setOrderPins(true);
  var mk=mapMarkerByKey[list+'|'+no];
  if(!mk&&mapList!=='الكل'){mapList='الكل';var ms=document.getElementById('mapListSelect');if(ms) ms.value='الكل';renderMap();mk=mapMarkerByKey[list+'|'+no];}
  if(!mk||!mapObj) return false;
@@ -2494,10 +2558,12 @@ function refreshTrackMap(){
  }catch(e){console.log(e);}
 }
 function renderTracking(){
+ if(!pageShown('trackPage')){markDirty('trackPage');return;}
+ _dirtyPages.trackPage=false;
  trackingList=normTrackList(trackingList);
  var sel=document.getElementById('trackOrderSelect');
  var all=connOrders.map(function(o){return o.no;}).concat(projOrders.map(function(o){return o.no;}));
- if(sel){var cur=sel.value;sel.innerHTML=all.map(function(n){return '<option>'+esc(n)+'</option>';}).join('');if(cur&&all.indexOf(cur)>=0) sel.value=cur;}
+ if(sel){var cur=sel.value;var _tSig=all.join('\n');if(_tSig!==_trackOrderSelSig){_trackOrderSelSig=_tSig;sel.innerHTML=all.map(function(n){return '<option>'+esc(n)+'</option>';}).join('');}if(cur&&all.indexOf(cur)>=0) sel.value=cur;}
  var shown=trackingList.slice(0,30);
  var listEl=document.getElementById('trackList');
  if(listEl) listEl.innerHTML=(shown.map(function(t,i){
@@ -2703,7 +2769,12 @@ function universalMatch(o,q){
 }
 function resetFilterState(){currentFilter=0;yearFilter='';colFilter={col:-1,val:''};dashLate=false;var y=document.getElementById('yearFilter');if(y) y.value='';document.querySelectorAll('.stat').forEach(function(el){el.classList.remove('active');});}
 function clearAllFilters(){resetFilterState();var s=document.getElementById('searchInput');if(s) s.value='';currentSearch='';render('');}
-function onSearchInput(v){if(v&&!currentSearch&&(currentFilter||yearFilter||dashLate||colFilter.col>0)) resetFilterState();render(v);}
+var _searchTimer=null;
+function onSearchInput(v){
+ if(v&&!currentSearch&&(currentFilter||yearFilter||dashLate||colFilter.col>0)) resetFilterState();
+ if(_searchTimer) clearTimeout(_searchTimer);
+ _searchTimer=setTimeout(function(){_searchTimer=null;render(v);},160);
+}
 function searchOn(){if(appSettings.enableSearch===false) return false;if(!currentUser||isSuper()) return true;var p=myPerms();if(!p) return true;var k=p[curKey()||currentList];if(k&&k.search===false) return false;return true;}
 /* ===== permissions ===== */
 function isSuper(){return !!(currentUser&&String(currentUser.email||'').toLowerCase()===MANAGER_EMAIL.toLowerCase());}
@@ -2872,6 +2943,8 @@ EN_PAT.push([/^في حد بيحدث على الأمر ده دلوقتي - ([\s\S
 
 
 function renderDashboard(){
+if(!pageShown('mainPage')){markDirty('mainPage');return;}
+_dirtyPages.mainPage=false;
 try{
 var all=connOrders.concat(projOrders);
 var total=all.length||1;
@@ -2982,7 +3055,7 @@ function setYearFilter(v){yearFilter=v;render(currentSearch);}
 function clearYearFilter(){yearFilter="";var s=document.getElementById('yearFilter');if(s) s.value="";render(currentSearch);}
 function clearAllSelection(){selectedRows.clear();selectedCol=-1;document.querySelectorAll('#mainTable th, #mainTable td').forEach(function(c){c.classList.remove('colSelected');});document.querySelectorAll('#bodyRows tr').forEach(function(tr){tr.classList.remove('selected');});document.querySelectorAll('#bodyRows .rowCheck').forEach(function(c){c.checked=false;});if(typeof syncSelectAllBox==='function') syncSelectAllBox();}
 function saveFL(explicit){try{localStorage.setItem('rased_flCols_v5',JSON.stringify(flCols));localStorage.setItem('rased_flRows_v5',JSON.stringify(flRows));}catch(e){}autoSave(!!explicit);}
-function renderFL(){_flSetKey=null;var h=document.getElementById('flHeadRow');if(!h) return;
+function renderFL(){if(!pageShown('flPage')){markDirty('flPage');return;}_dirtyPages.flPage=false;_flSetKey=null;var h=document.getElementById('flHeadRow');if(!h) return;
 h.innerHTML='<th>م</th>'+flCols.map(function(c,i){return '<th>'+esc(c)+' <button class="editColBtn" onclick="event.stopPropagation();editFLCol('+i+')">✏️</button></th>';}).join('')+'<th>حذف</th>';
 var b=document.getElementById('flBodyRows');var filtered=flRows.map(function(r,idx){return {r:r,idx:idx};}).filter(function(o){return flRowMatch(o.r);});
 if(filtered.length===0){b.innerHTML='<tr><td colspan="'+(flCols.length+2)+'" class="noResults">لا توجد نتائج<br><br><button class="btn-green" onclick="flSearch=\'\';document.getElementById(\'flSearchInput\').value=\'\';renderFL()">اظهر الكل</button></td></tr>';}
@@ -3117,34 +3190,67 @@ function searchMap(){
 }
 function getMapOrders(){if(showAllOrders) return connOrders.map(function(o){return Object.assign({},o,{_list:'توصيلات'});}).concat(projOrders.map(function(o){return Object.assign({},o,{_list:'مشاريع'});}));if(mapList==='توصيلات') return connOrders.map(function(o){return Object.assign({},o,{_list:'توصيلات'});});if(mapList==='مشاريع') return projOrders.map(function(o){return Object.assign({},o,{_list:'مشاريع'});});return connOrders.map(function(o){return Object.assign({},o,{_list:'توصيلات'});}).concat(projOrders.map(function(o){return Object.assign({},o,{_list:'مشاريع'});}));}
 function renderMap(){try{if(!appSettings.enableMap) return;
+if(!pageShown('mapPage')){markDirty('mapPage');return;}
+_dirtyPages.mapPage=false;
+buildOrderColorCache();
 var list=getMapOrders();
 var ms=document.getElementById('mapListSelect');if(ms) ms.value=mapList;
 var sel=document.getElementById('mapOrderSelect');
-if(sel){var cur=sel.value;sel.innerHTML=list.map(function(o){return '<option value="'+esc(o.no)+'|'+o._list+'">'+esc(o.no)+' - '+esc(placeLabel(o))+'</option>';}).join('');var activeInfo=_mapActiveOrderKey?findOrderByKey(_mapActiveOrderKey):null;var want=activeInfo?(activeInfo.no+'|'+activeInfo.list):cur;if(want&&[].some.call(sel.options,function(op){return op.value===want;})) sel.value=want;}
+if(sel){var cur=sel.value;var _selSig=(typeof LANG!=='undefined'?LANG:'')+'|'+list.map(function(o){return o._list+'|'+o.no+'|'+(o.place||'');}).join('\n');if(_selSig!==_mapOrderSelSig){_mapOrderSelSig=_selSig;sel.innerHTML=list.map(function(o){return '<option value="'+esc(o.no)+'|'+o._list+'">'+esc(o.no)+' - '+esc(placeLabel(o))+'</option>';}).join('');}var activeInfo=_mapActiveOrderKey?findOrderByKey(_mapActiveOrderKey):null;var want=activeInfo?(activeInfo.no+'|'+activeInfo.list):cur;if(want&&[].some.call(sel.options,function(op){return op.value===want;})) sel.value=want;}
 if(!window.L){var hint=document.getElementById('mapToolHint');if(hint) hint.innerText=mapEn()?'⏳ Loading the map...':'⏳ الخريطة بتحمّل...';ensureLeaflet(function(){renderMap();});return;}
 if(!mapObj){mapObj=L.map('map',{rotate:true,touchRotate:true,rotateControl:false,bearing:0}).setView([18.30,42.55],9);mapLayers.streets=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});mapLayers.sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'});mapLayers.hybrid=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'}),L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap © CARTO'})]);mapLayers.plan=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap © CARTO'});(mapLayers[mapBaseType]||mapLayers.streets).addTo(mapObj);mapObj.on('click',function(e){handleMapClick(e.latlng);});mapObj.on('dblclick',function(e){if(currentMapTool==='cable'){drawDblPressOnLayer();return;}if(currentMapTool==='none'||currentMapTool==='select'||currentMapTool==='move'){_placeInfoDblAt=Date.now();showPlaceInfo(e.latlng);}});mapObj.on('contextmenu',function(e){if(e.originalEvent){e.originalEvent.preventDefault();}if(Date.now()-_ctxShownAt<350) return;showMapCtx(e.latlng,e.originalEvent?e.originalEvent.clientX:0,e.originalEvent?e.originalEvent.clientY:0,null,-1);});mapObj.on('movestart zoomstart',function(){hideDrawCtx();if(Date.now()-_placeInfoDblAt>900&&Date.now()-_drawPopupAt>900){hidePlaceInfo();try{mapObj.closePopup();}catch(e){}}var _cf3=document.getElementById('cableTypeFlyout');if(_cf3) _cf3.style.display='none';var _mp3=document.getElementById('mapMorePanel');if(_mp3) _mp3.style.display='none';var _fp3=document.getElementById('cableFilterPanel');if(_fp3) _fp3.style.display='none';var _fb3=document.getElementById('cableFilterBtn');if(_fb3){_fb3.classList.remove('active');_fb3.setAttribute('aria-expanded','false');}});mapObj.on('rotate',function(){updateNorthNeedle();});updateNorthNeedle();applyMapCursor();if(currentMapTool==='cable'&&mapObj.doubleClickZoom) mapObj.doubleClickZoom.disable();}
 fitMapBoxHeight(document.getElementById('map'),'mapPage');
-mapMarkers.forEach(function(m){mapObj.removeLayer(m);});mapMarkers=[];mapMarkerByKey={};
-var pts=[];
+/* Order location pins live in their own layer (the pins button adds/removes
+   just that layer) and each pin is reused while its data is unchanged. */
+if(!_orderPinLayer) _orderPinLayer=L.layerGroup();
+applyOrderPinsLayer();
+mapMarkers=[];mapMarkerByKey={};
+var pts=[],_seenPins={},_pinOcc={};
 list.forEach(function(o){
  var pt=orderMapPoint(o);
  pts.push([pt.lat,pt.lng]);
  var color=showAllOrders?orderColorForKey(orderKeyOf(o._list,o.no)):((stageColors()||[])[(o.stage||1)-1]||'#FF7A00');
- var icon=L.divIcon({className:'',html:'<div class="mapPin" style="background:'+color+'">📍</div>',iconSize:[28,28]});
- var mk=L.marker([pt.lat,pt.lng],{icon:icon,title:String(o.no||'')}).addTo(mapObj);
- mk.bindPopup(orderPopupHTML(o,pt));
-  mk.on('click',function(){if(drawPressOnLayer(pt)) return;_mapActiveOrderKey=orderKeyOf(o._list,o.no);highlightedOrderKey=_mapActiveOrderKey;var sel2=document.getElementById('mapOrderSelect');if(sel2) sel2.value=o.no+'|'+o._list;renderMapDrawings();});
- mk.on('dblclick',function(){drawDblPressOnLayer();});
+ var key=o._list+'|'+o.no;
+ _pinOcc[key]=(_pinOcc[key]||0)+1;
+ var cacheKey=key+'#'+_pinOcc[key];
+ var pop=orderPopupHTML(o,pt);
+ var sig=JSON.stringify([pt.lat,pt.lng,color,pop]);
+ var cached=_orderPinCache[cacheKey];
+ var mk;
+ if(cached&&cached.sig===sig){mk=cached.mk;}
+ else{
+  if(cached){try{_orderPinLayer.removeLayer(cached.mk);}catch(e){}}
+  var icon=L.divIcon({className:'',html:'<div class="mapPin" style="background:'+color+'">📍</div>',iconSize:[28,28]});
+  mk=L.marker([pt.lat,pt.lng],{icon:icon,title:String(o.no||'')});
+  mk.bindPopup(pop);
+  (function(oo,pp){mk.on('click',function(){if(drawPressOnLayer(pp)) return;_mapActiveOrderKey=orderKeyOf(oo._list,oo.no);highlightedOrderKey=_mapActiveOrderKey;var sel2=document.getElementById('mapOrderSelect');if(sel2) sel2.value=oo.no+'|'+oo._list;renderMapDrawings();});})(o,pt);
+  mk.on('dblclick',function(){drawDblPressOnLayer();});
+  mk.addTo(_orderPinLayer);
+  _orderPinCache[cacheKey]={sig:sig,mk:mk};
+ }
+ _seenPins[cacheKey]=1;
  mapMarkers.push(mk);
- var key=o._list+'|'+o.no;if(!mapMarkerByKey[key]) mapMarkerByKey[key]=mk;
+ if(!mapMarkerByKey[key]) mapMarkerByKey[key]=mk;
+});
+Object.keys(_orderPinCache).forEach(function(k){
+ if(_seenPins[k]) return;
+ try{_orderPinLayer.removeLayer(_orderPinCache[k].mk);}catch(e){}
+ delete _orderPinCache[k];
 });
 renderMapDrawings();
-var workers=addWorkerMarkers(mapObj);
-workers.forEach(function(mk){mapMarkers.push(mk);var ll=mk.getLatLng();pts.push([ll.lat,ll.lng]);});
+/* Worker pins are separate from order pins and are only rebuilt when a
+   worker actually moved/appeared/left. */
+var _wSig=JSON.stringify((trackingList||[]).filter(function(t){return t.status==='شغال';}).map(function(t){return [t.email||t.name,t.order,t.lat,t.lng];}));
+if(_wSig!==_mapWorkerSig){
+ _mapWorkerSig=_wSig;
+ _mapWorkerMarkers.forEach(function(m){try{mapObj.removeLayer(m);}catch(e){}});
+ _mapWorkerMarkers=addWorkerMarkers(mapObj);
+}
+_mapWorkerMarkers.forEach(function(mk){var ll=mk.getLatLng();pts.push([ll.lat,ll.lng]);});
 _lastMapSig=mapSig();
 var needFit=(_mapFittedFor!==mapList);
-setTimeout(function(){if(!mapObj) return;fitMapBoxHeight(document.getElementById('map'),'mapPage');mapObj.invalidateSize();if(needFit&&_mapFittedFor!==mapList){_mapFittedFor=mapList;if(pts.length>1) mapObj.fitBounds(pts,{padding:[30,30],maxZoom:14});else if(pts.length===1) mapObj.setView(pts[0],14);else mapObj.setView([18.30,42.55],9);}},150);
-setTimeout(function(){if(mapObj) mapObj.invalidateSize();},500);
+setTimeout(function(){if(!mapObj||!pageShown('mapPage')) return;fitMapBoxHeight(document.getElementById('map'),'mapPage');mapObj.invalidateSize();if(needFit&&_mapFittedFor!==mapList){_mapFittedFor=mapList;if(pts.length>1) mapObj.fitBounds(pts,{padding:[30,30],maxZoom:14});else if(pts.length===1) mapObj.setView(pts[0],14);else mapObj.setView([18.30,42.55],9);}},150);
+setTimeout(function(){if(mapObj&&pageShown('mapPage')) mapObj.invalidateSize();},500);
 }catch(e){console.log(e);}}
 function navCell(e){var tbl=e.target.closest('table');if(!tbl) return;var inputs=[].slice.call(tbl.querySelectorAll('tbody input:not(.rowCheck), tbody select'));var idx=inputs.indexOf(e.target);if(idx<0) return;var _tr=e.target.closest('tr');var colsPerRow=_tr?_tr.querySelectorAll('input:not(.rowCheck),select').length:(tbl.id==='flTable'?flCols.length:cols.length);if(e.key==='Enter'){e.preventDefault();var n=inputs[idx+1];if(n) n.focus();}else if(e.key==='ArrowDown'){e.preventDefault();var n2=inputs[idx+colsPerRow];if(n2) n2.focus();}else if(e.key==='ArrowUp'){e.preventDefault();var n3=inputs[idx-colsPerRow];if(n3) n3.focus();}else if(e.key==='ArrowLeft'){e.preventDefault();var n4=inputs[idx-1];if(n4) n4.focus();}else if(e.key==='ArrowRight'){e.preventDefault();var n5=inputs[idx+1];if(n5) n5.focus();}}
 function toggleRowCheck(idx,el){var tr=el.closest('tr');if(el.checked){selectedRows.add(idx);tr.classList.add('selected');}else{selectedRows.delete(idx);tr.classList.remove('selected');}syncSelectAllBox();}
@@ -3169,24 +3275,93 @@ function restoreSnapshot(s){var att={};connOrders.concat(projOrders).forEach(fun
 function pushUndo(){undoStack.push(snapshotNow());redoStack=[];if(undoStack.length>20) undoStack.shift();}
 function undoLast(){if(undoStack.length===0) return;redoStack.push(snapshotNow());var s=undoStack.pop();restoreSnapshot(s);}
 function redoLast(){if(redoStack.length===0) return;undoStack.push(snapshotNow());var s=redoStack.pop();restoreSnapshot(s);}
-function saveLocal(){syncList();try{localStorage.setItem('rased_orders_v4',JSON.stringify(connOrders));localStorage.setItem('rased_projects_v5',JSON.stringify(projOrders));localStorage.setItem('rased_team_v4',JSON.stringify(team));localStorage.setItem('rased_cols_v4',JSON.stringify(cols));localStorage.setItem('rased_asbuilt_v4',JSON.stringify(asbuiltList));localStorage.setItem('rased_logs_v4',JSON.stringify(logs));localStorage.setItem('rased_delete_allowed',deleteAllowed?'yes':'no');localStorage.setItem('rased_tracking_v7',JSON.stringify(trackingList));localStorage.setItem('rased_settings_v8',JSON.stringify(appSettings));localStorage.setItem('rased_asbuiltCols_v1',JSON.stringify(asbuiltCols));localStorage.setItem('rased_colw_v1',JSON.stringify(colW));localStorage.setItem('rased_colorder_v1',JSON.stringify(colOrder));localStorage.setItem('rased_flCols_v5',JSON.stringify(flCols));localStorage.setItem('rased_flRows_v5',JSON.stringify(flRows));localStorage.setItem('rased_mapDraw_v1',JSON.stringify(mapDrawData));}catch(e){}}
+var _saveLocalTimer=null;
+function saveLocalSoon(){
+ if(_saveLocalTimer) return;
+ _saveLocalTimer=setTimeout(function(){_saveLocalTimer=null;saveLocal();},700);
+}
+function saveLocal(){if(_saveLocalTimer){clearTimeout(_saveLocalTimer);_saveLocalTimer=null;}syncList();try{localStorage.setItem('rased_orders_v4',JSON.stringify(connOrders));localStorage.setItem('rased_projects_v5',JSON.stringify(projOrders));localStorage.setItem('rased_team_v4',JSON.stringify(team));localStorage.setItem('rased_cols_v4',JSON.stringify(cols));localStorage.setItem('rased_asbuilt_v4',JSON.stringify(asbuiltList));localStorage.setItem('rased_logs_v4',JSON.stringify(logs));localStorage.setItem('rased_delete_allowed',deleteAllowed?'yes':'no');localStorage.setItem('rased_tracking_v7',JSON.stringify(trackingList));localStorage.setItem('rased_settings_v8',JSON.stringify(appSettings));localStorage.setItem('rased_asbuiltCols_v1',JSON.stringify(asbuiltCols));localStorage.setItem('rased_colw_v1',JSON.stringify(colW));localStorage.setItem('rased_colorder_v1',JSON.stringify(colOrder));localStorage.setItem('rased_flCols_v5',JSON.stringify(flCols));localStorage.setItem('rased_flRows_v5',JSON.stringify(flRows));localStorage.setItem('rased_mapDraw_v1',JSON.stringify(mapDrawData));}catch(e){}}
 /* trackingList is deliberately NOT in the whole-app payload: it is written
    only by the tracking publish functions, so no device's save can erase
    live workers with a stale copy. fbRef.update() leaves it untouched. */
 function fbPayload(){return {orders:connOrders,projects:projOrders,team:team,cols:cols,asbuiltList:asbuiltList,logs:logs,deleteAllowed:deleteAllowed,updatedAt:Date.now(),settings:appSettings,asbuiltCols:asbuiltCols,colW:colW,colOrder:colOrder,flCols:flCols,flRows:flRows,mapDrawingsData:mapDrawData};}
+/* Core signature of the app data, ignoring updatedAt / trackingList / locks
+   and Firebase's dropping of null/empty values. A worker heartbeat, a
+   tracking publish, or the echo of our own save therefore no longer counts
+   as "everything changed" and no longer re-renders the whole app. */
+var _lastCoreJson='',_autoSaveTimer=null,_autoSaveWaiters=[],_autoSaveInFlight=0,_deferredFB=null;
+function _stableCore(v){
+ if(v===null||v===undefined) return undefined;
+ if(Array.isArray(v)) return v.map(_stableCore);
+ if(typeof v==='object'){
+  var o={};
+  Object.keys(v).sort().forEach(function(k){
+   var x=_stableCore(v[k]);
+   if(x===undefined) return;
+   if(Array.isArray(x)&&!x.length) return;
+   if(x&&typeof x==='object'&&!Array.isArray(x)&&!Object.keys(x).length) return;
+   o[k]=x;
+  });
+  return o;
+ }
+ return v;
+}
+function fbCoreSig(d){
+ var c={};
+ Object.keys(d||{}).forEach(function(k){if(k!=='updatedAt'&&k!=='trackingList'&&k!=='locks') c[k]=d[k];});
+ try{return JSON.stringify(_stableCore(c));}catch(e){return '';}
+}
+function _flushAutoSaveWaiters(v){var w=_autoSaveWaiters;_autoSaveWaiters=[];w.forEach(function(f){f(v);});}
+/* Rapid successive saves are coalesced into one Firebase write (explicit
+   verified saves still go immediately). Local data is kept on the device
+   right away and flushed on pagehide, so nothing is lost by coalescing. */
 function autoSave(explicit){
+ if(explicit){
+  if(_autoSaveTimer){clearTimeout(_autoSaveTimer);_autoSaveTimer=null;}
+  return _autoSaveNow(true).then(function(v){_flushAutoSaveWaiters(v);return v;});
+ }
+ saveLocalSoon();
+ return new Promise(function(resolve){
+  _autoSaveWaiters.push(resolve);
+  if(_autoSaveTimer) return;
+  _autoSaveTimer=setTimeout(function(){
+   _autoSaveTimer=null;
+   _autoSaveNow(false).then(_flushAutoSaveWaiters);
+  },250);
+ });
+}
+window.addEventListener('pagehide',function(){
+ if(_autoSaveTimer){clearTimeout(_autoSaveTimer);_autoSaveTimer=null;_autoSaveNow(false);}
+ else if(_saveLocalTimer) saveLocal();
+});
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden&&_autoSaveTimer){clearTimeout(_autoSaveTimer);_autoSaveTimer=null;_autoSaveNow(false).then(_flushAutoSaveWaiters);}
+});
+function _autoSaveNow(explicit){
  saveLocal();
  var data=fbPayload();
  if(fbReady&&fbRef&&!fbLoaded){r2OfflineStore(true);if(explicit) showSaveMsg('⏳ اتحفظ على الجهاز - مستني الاتصال بـ Firebase وهيتزامن أول ما يوصل');return Promise.resolve(false);}
  if(!navigator.onLine||!fbReady||!fbRef){r2OfflineStore(true);showSaveMsg('📴 أوفلاين - اتحفظ على الجهاز وهيتزامن لما النت يرجع');return Promise.resolve(false);}
- var j=JSON.stringify(data);
  if(explicit) showSaveMsg('⏳ جاري الحفظ في Firebase...');
- lastFBJson=j;
- return fbRef.update(data).then(function(){fbUpdatedAt=data.updatedAt;r2OfflineStore(false);if(explicit) showSaveMsg('✅ تم الحفظ');return true;})
-  .catch(function(e){console.log(e);lastFBJson='';r2OfflineStore(true);showSaveMsg('📴 مفيش اتصال بـ Firebase - اتحفظ على الجهاز وهيتزامن لما النت يرجع');return false;});
+ lastFBJson='';
+ _lastCoreJson=fbCoreSig(data);
+ _autoSaveInFlight++;
+ return fbRef.update(data).then(function(){_autoSaveInFlight--;_deferredFB=null;fbUpdatedAt=data.updatedAt;r2OfflineStore(false);if(explicit) showSaveMsg('✅ تم الحفظ');return true;})
+  .catch(function(e){_autoSaveInFlight--;console.log(e);lastFBJson='';_lastCoreJson='';r2OfflineStore(true);showSaveMsg('📴 مفيش اتصال بـ Firebase - اتحفظ على الجهاز وهيتزامن لما النت يرجع');if(_deferredFB){var dd=_deferredFB;_deferredFB=null;applyFBData(dd);}return false;});
 }
-function applyFBData(d){if(!d) return;isSyncingFromFB=true;try{connOrders=d.orders||connOrders;projOrders=d.projects||projOrders;team=d.team||team;if(currentUser){var _cu=team.find(function(t){return String(t.email).toLowerCase()===String(currentUser.email).toLowerCase();});if(_cu) currentUser=_cu;}cols=d.cols||cols;asbuiltList=d.asbuiltList||[];logs=d.logs||[];if(typeof d.deleteAllowed==='boolean') deleteAllowed=d.deleteAllowed;if(d.trackingList!==undefined){var _inTrack=normTrackList(d.trackingList);if(_autoTrackOn&&_myTrackPublished&&currentUser&&!_autoTrackSuppressed&&!_inTrack.some(function(t){return String(t.email||'').toLowerCase()===String(currentUser.email||'').toLowerCase()&&t.status==='شغال';})){_autoTrackSuppressed=true;trackAutoStatus(mapEn()?'⏸️ Your tracking point was removed - tap "Started work" to appear again':'⏸️ اتشالت نقطة تتبعك - دوس «بدأت شغل» عشان تظهر تاني');}trackingList=_inTrack;if(_autoTrackOn&&!_autoTrackSuppressed&&!_myTrackPublished&&_lastTrackPos) setTimeout(function(){if(_autoTrackOn&&!_autoTrackSuppressed) publishMyTrack();},0);}if(d.settings){var _prevPlaces=customPlaces().slice();appSettings=d.settings;appSettings.places=cleanPlaces(_prevPlaces.concat(cleanPlaces(appSettings.places)));}ensureSettings();appSettings.lang=LANG;if(d.asbuiltCols&&d.asbuiltCols.length&&d.asbuiltCols[0].k) asbuiltCols=ensureAbPlaceCol(d.asbuiltCols);if(d.colW&&typeof d.colW==='object') colW=d.colW;if(Array.isArray(d.colOrder)) colOrder=d.colOrder;if(Array.isArray(d.flCols)&&d.flCols.length) flCols=d.flCols;if(Array.isArray(d.flRows)) flRows=d.flRows;if(d.mapDrawingsData!==undefined) mapDrawData=cleanMapDrawData(d.mapDrawingsData);if(d.updatedAt) fbUpdatedAt=d.updatedAt;orders=getListByName(currentList);saveLocal();try{renderMapDrawings();}catch(e){}applyRowH();if(currentUser){render(currentSearch);renderFL();buildReportUI();renderAsBuilt();updateDeleteUI();renderBottomNav();renderTracking();refreshMapIfVisible();renderDashboard();applyStageColors();}}catch(e){}isSyncingFromFB=false;}
-if(fbReady && fbRef){fbRef.on('value',function(snap){var d=snap.val();var first=!fbLoaded;fbLoaded=true;if(!d){if(connOrders.length||projOrders.length||team.length>1){lastFBJson='';autoSave();}return;}var dd=Object.assign({},d);delete dd.locks;if(!Object.keys(dd).length){if(connOrders.length||projOrders.length){lastFBJson='';autoSave();}return;}fbHadData=((dd.orders||[]).length+(dd.projects||[]).length)>0;if(first){var off=safeJSON('r2OfflineStore',null);if(off&&off.pending&&off.base&&dd.updatedAt&&off.base===dd.updatedAt){fbUpdatedAt=dd.updatedAt;lastFBJson='';autoSave(true);return;}}var j=JSON.stringify(dd);if(j===lastFBJson) return;lastFBJson=j;applyFBData(dd);},function(err){console.log(err);});}
+function applyTrackingFromFB(d,quiet){
+ if(!d||d.trackingList===undefined) return;
+ var _inTrack=normTrackList(d.trackingList);
+ if(_autoTrackOn&&_myTrackPublished&&currentUser&&!_autoTrackSuppressed&&!_inTrack.some(function(t){return String(t.email||'').toLowerCase()===String(currentUser.email||'').toLowerCase()&&t.status==='شغال';})){_autoTrackSuppressed=true;trackAutoStatus(mapEn()?'⏸️ Your tracking point was removed - tap "Started work" to appear again':'⏸️ اتشالت نقطة تتبعك - دوس «بدأت شغل» عشان تظهر تاني');}
+ trackingList=_inTrack;
+ if(_autoTrackOn&&!_autoTrackSuppressed&&!_myTrackPublished&&_lastTrackPos) setTimeout(function(){if(_autoTrackOn&&!_autoTrackSuppressed) publishMyTrack();},0);
+ if(!quiet){saveLocalSoon();renderTracking();refreshMapIfVisible();}
+}
+function applyFBData(d){if(!d) return;isSyncingFromFB=true;try{connOrders=d.orders||connOrders;projOrders=d.projects||projOrders;team=d.team||team;if(currentUser){var _cu=team.find(function(t){return String(t.email).toLowerCase()===String(currentUser.email).toLowerCase();});if(_cu) currentUser=_cu;}cols=d.cols||cols;asbuiltList=d.asbuiltList||[];logs=d.logs||[];if(typeof d.deleteAllowed==='boolean') deleteAllowed=d.deleteAllowed;applyTrackingFromFB(d,true);if(d.settings){var _prevPlaces=customPlaces().slice();appSettings=d.settings;appSettings.places=cleanPlaces(_prevPlaces.concat(cleanPlaces(appSettings.places)));}ensureSettings();appSettings.lang=LANG;if(d.asbuiltCols&&d.asbuiltCols.length&&d.asbuiltCols[0].k) asbuiltCols=ensureAbPlaceCol(d.asbuiltCols);if(d.colW&&typeof d.colW==='object') colW=d.colW;if(Array.isArray(d.colOrder)) colOrder=d.colOrder;if(Array.isArray(d.flCols)&&d.flCols.length) flCols=d.flCols;if(Array.isArray(d.flRows)) flRows=d.flRows;if(d.mapDrawingsData!==undefined) mapDrawData=cleanMapDrawData(d.mapDrawingsData);if(d.updatedAt) fbUpdatedAt=d.updatedAt;orders=getListByName(currentList);_orderColorCache=null;saveLocalSoon();applyRowH();if(currentUser){updateDeleteUI();renderBottomNav();applyStageColors();if(pageShown('homePage')||pageShown('teamPage')) render(currentSearch);else{markDirty('homePage');markDirty('teamPage');}renderFL();buildReportUI();renderAsBuilt();renderTracking();if(pageShown('mapPage')) refreshMapIfVisible();else markDirty('mapPage');renderDashboard();if(pageShown('settingsPage')) renderSettings();else markDirty('settingsPage');}}catch(e){}isSyncingFromFB=false;}
+if(fbReady && fbRef){fbRef.on('value',function(snap){var d=snap.val();var first=!fbLoaded;fbLoaded=true;if(!d){if(connOrders.length||projOrders.length||team.length>1){lastFBJson='';autoSave();}return;}var dd=Object.assign({},d);delete dd.locks;if(!Object.keys(dd).length){if(connOrders.length||projOrders.length){lastFBJson='';autoSave();}return;}fbHadData=((dd.orders||[]).length+(dd.projects||[]).length)>0;if(first){var off=safeJSON('r2OfflineStore',null);if(off&&off.pending&&off.base&&dd.updatedAt&&off.base===dd.updatedAt){fbUpdatedAt=dd.updatedAt;lastFBJson='';autoSave(true);return;}}if(!first&&(_autoSaveTimer||_autoSaveInFlight>0)){_deferredFB=dd;applyTrackingFromFB(dd);return;}
+var core=fbCoreSig(dd);
+if(!first&&core&&core===_lastCoreJson){if(dd.updatedAt) fbUpdatedAt=dd.updatedAt;applyTrackingFromFB(dd);return;}
+_lastCoreJson=core;lastFBJson='';applyFBData(dd);},function(err){console.log(err);});}
 function openForgot(){document.getElementById('forgotModal').style.display='block';document.getElementById('forgotStep2').style.display='none';}
 function sendResetCode(){var email=document.getElementById('forgotEmail').value.trim().toLowerCase();if(!email){alert('اكتب ايميلك');return;}resetEmail=email;resetCode='';document.getElementById('forgotStep2').style.display='none';document.getElementById('forgotMsg').innerText=(typeof LANG!=='undefined'&&LANG==='en')?'For your account safety, PIN changes are done by the manager from the Team page after verifying you own the account.':'لأمان حسابك، تغيير الرقم بيتم عن طريق المدير من صفحة الفريق بعد ما يتأكد إنك صاحب الحساب.';}
 function confirmResetCode(){alert((typeof LANG!=='undefined'&&LANG==='en')?'PIN changes are done by the manager from the Team page':'تغيير الرقم بيتم عن طريق المدير من صفحة الفريق');}
@@ -3198,7 +3373,7 @@ function toggleDeletePermission(){if(!isManagerUser()) return alert('المدي�
 function updateDeleteUI(){var btn=document.getElementById('deleteToggleBtn');var st=document.getElementById('deleteStatus');if(!btn) return;if(deleteAllowed){btn.innerText='🔓 مفتوح';btn.style.background='#00C853';if(st) st.innerText='مفتوح';}else{btn.innerText='🔒 مقفول';btn.style.background='#D32F2F';if(st) st.innerText='مقفول';}}
 function deleteRowSafe(no){var idx=orders.findIndex(function(x){return x.no===no;});if(idx>=0) deleteRowSafeIdx(idx);}
 function deleteRowSafeIdx(idx){if(isManagerUser()||isSuper()){deleteOrderAt(idx);return;}if(!can(currentList,'delete')){alert('ماعندكش صلاحية');return;}if(!deleteAllowed){alert('الحذف مقفول');return;}if(currentUser.canDelete!=='yes'&&!myPerms()){alert('معندكش صلاحية');return;}deleteOrderAt(idx);}
-function go(id,el){var _f={flPage:'enableFL',mapPage:'enableMap',trackPage:'enableTracking',asbuiltPage:'enableAsbuilt',reportPage:'enableReport'}[id];if(_f&&appSettings[_f]===false&&!(id==='reportPage'&&isSuper())){id='mainPage';el=null;}var _pk=pageKey(id);if(currentUser&&_pk&&!can(_pk,'open')){alert('ماعندكش صلاحية');return;}if(!_isBack&&_curPage&&_curPage!==id){navStack.push({p:_curPage,l:currentList});if(navStack.length>60) navStack.shift();}if(_curPage!==id) lockReleaseAll();_curPage=id;setTimeout(afterGo,0);['mainPage','homePage','asbuiltPage','addPage','teamPage','reportPage','flPage','mapPage','trackPage','settingsPage'].forEach(function(p){var e=document.getElementById(p);if(e)e.style.display='none';});document.getElementById(id).style.display='block';document.body.classList.toggle('mapFullPage',id==='mapPage'||id==='trackPage');document.querySelectorAll('.bottom div').forEach(function(d){d.classList.remove('active');});if(el)el.classList.add('active');window.scrollTo(0,0);if(id==='mainPage') renderDashboard();if(id==='addPage'){var ol=document.getElementById('oList');if(ol) ol.value=currentList;syncAddList();var d=document.getElementById('oDate');if(d&&!d.value)d.value=todayStr();}if(id==='reportPage') buildReportUI();if(id==='asbuiltPage') renderAsBuilt();if(id==='flPage') renderFL();if(id==='mapPage'){_mapFittedFor=null;renderMap();}if(id==='trackPage'){_trkFitted=false;_trkReload=true;renderTracking();}if(id==='settingsPage') renderSettings();}
+function go(id,el){var _f={flPage:'enableFL',mapPage:'enableMap',trackPage:'enableTracking',asbuiltPage:'enableAsbuilt',reportPage:'enableReport'}[id];if(_f&&appSettings[_f]===false&&!(id==='reportPage'&&isSuper())){id='mainPage';el=null;}var _pk=pageKey(id);if(currentUser&&_pk&&!can(_pk,'open')){alert('ماعندكش صلاحية');return;}if(!_isBack&&_curPage&&_curPage!==id){navStack.push({p:_curPage,l:currentList});if(navStack.length>60) navStack.shift();}if(_curPage!==id) lockReleaseAll();_curPage=id;setTimeout(afterGo,0);['mainPage','homePage','asbuiltPage','addPage','teamPage','reportPage','flPage','mapPage','trackPage','settingsPage'].forEach(function(p){var e=document.getElementById(p);if(e)e.style.display='none';});document.getElementById(id).style.display='block';document.body.classList.toggle('mapFullPage',id==='mapPage'||id==='trackPage');document.querySelectorAll('.bottom div').forEach(function(d){d.classList.remove('active');});if(el)el.classList.add('active');window.scrollTo(0,0);if(id==='mainPage') renderDashboard();if((id==='homePage'||id==='teamPage')&&(_dirtyPages.homePage||_dirtyPages.teamPage)) render(currentSearch);if(id==='addPage'){var ol=document.getElementById('oList');if(ol) ol.value=currentList;syncAddList();fillSelects();var d=document.getElementById('oDate');if(d&&!d.value)d.value=todayStr();}if(id==='reportPage') buildReportUI();if(id==='asbuiltPage') renderAsBuilt();if(id==='flPage') renderFL();if(id==='mapPage'){_mapFittedFor=null;renderMap();}if(id==='trackPage'){_trkFitted=false;_trkReload=true;renderTracking();}if(id==='settingsPage') renderSettings();}
 function closeModal(){lockReleaseAll();document.querySelectorAll('.modal').forEach(function(m){m.style.display='none';});}
 function isLate(o){if(o.stage===5) return false;if(!o.deadline) return false;var today=todayStr();return o.deadline < today;}
 function filterStage(s){currentFilter=s;document.querySelectorAll('.stat').forEach(function(el){el.classList.remove('active');});if(s>0)document.getElementById('st'+s).classList.add('active');render(currentSearch);}
@@ -3207,13 +3382,23 @@ function teamOpts(sel){return team.map(function(t){return '<option'+(sel===t.nam
 function fillSelects(){var opts=teamOpts('');['oSurveyBy','oPdfBy','oDesignBy','oDeliveryBy'].forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML=opts;});fillPlaceSelect();fillFLSelects();}
 function selectRow(el,idx){document.querySelectorAll('#bodyRows tr').forEach(function(tr){tr.classList.remove('selected');});if(el) el.classList.add('selected');selectedRow=idx;}
 function getColVal(o,i){if(i>=14) return (o.ex&&o.ex[i-14])||'';var map=['','no','code','fl','conn','place','date','deadline','survey','pdf','design','stage','file','note'];var k=map[i];if(!k) return '';if(k==='stage') return stageNames[o.stage-1];if(k==='file') return attLabel(o);if(k==='fl') return orderHasFL(o)?(o.fl||'✅'):'';if(k==='place'){var _pe=placeEntryFor(o.place);return _pe?placeValue(_pe):(o.place||'');}return o[k]||'';}
-function render(search){search=search||"";if(!searchOn()) search="";currentSearch=search;if(!isSyncingFromFB) saveLocal();
-var list=orders.filter(function(o){if(currentFilter>0 && o.stage!==currentFilter) return false;if(dashLate&&!isLate(o)) return false;if(yearFilter && !(o.no||'').startsWith(yearFilter)) return false;if(colFilter.col>0 && colFilter.val){var v=String(getColVal(o,colFilter.col)).toLowerCase();if(!v.includes(colFilter.val.toLowerCase())) return false;}return universalMatch(o,search);});
+function render(search){search=search||"";if(!searchOn()) search="";currentSearch=search;if(!isSyncingFromFB) saveLocalSoon();
+var _homeShown=pageShown('homePage'),_teamShown=pageShown('teamPage');
+if(!_homeShown) markDirty('homePage');else _dirtyPages.homePage=false;
+if(!_teamShown) markDirty('teamPage');else _dirtyPages.teamPage=false;
+if(!_homeShown&&!_teamShown){applyStageColors();return;}
+var list=_homeShown?orders.filter(function(o){if(currentFilter>0 && o.stage!==currentFilter) return false;if(dashLate&&!isLate(o)) return false;if(yearFilter && !(o.no||'').startsWith(yearFilter)) return false;if(colFilter.col>0 && colFilter.val){var v=String(getColVal(o,colFilter.col)).toLowerCase();if(!v.includes(colFilter.val.toLowerCase())) return false;}return universalMatch(o,search);}):[];
 if(sortMode==='late') list.sort(function(a,b){return (isLate(b)?1:0)-(isLate(a)?1:0);});else list.sort(function(a,b){return new Date(b.date)-new Date(a.date);});
-[1,2,3,4,5].forEach(function(s){document.getElementById('c'+s).innerText=orders.filter(function(o){return o.stage===s;}).length;});
-var lateCount=orders.filter(isLate).length;
+var _idxOf=new Map();orders.forEach(function(o,i){_idxOf.set(o,i);});
+var _teamOptCache={},_placeOptCache={};
+var _tOpts=function(sel){var k=String(sel||'');if(!(k in _teamOptCache)) _teamOptCache[k]=teamOpts(sel);return _teamOptCache[k];};
+var _pOpts=function(v){var k=String(v||'');if(!(k in _placeOptCache)) _placeOptCache[k]=placeOptionsHTML(k);return _placeOptCache[k];};
+if(_homeShown){
+var _stageCounts=[0,0,0,0,0,0],lateCount=0;
+orders.forEach(function(o){if(o.stage>=1&&o.stage<=5) _stageCounts[o.stage]++;if(isLate(o)) lateCount++;});
+[1,2,3,4,5].forEach(function(s){document.getElementById('c'+s).innerText=_stageCounts[s];});
 document.getElementById('alertBox').innerHTML=(lateCount>0?'<div class="card late">🔴 '+lateCount+' أمر عدى الـ Deadline</div>':'')+(dashLate?'<div class="card" style="border:2px solid #FF1744">🔴 فلتر: المتأخر فقط <button class="btn2" onclick="dashLate=false;render(currentSearch)">✕ شيل الفلتر</button></div>':'');
-var _visIdx=list.map(function(o){return orders.indexOf(o);});
+var _visIdx=list.map(function(o){return _idxOf.get(o);});
 var _selVis=_visIdx.filter(function(i){return selectedRows.has(i);}).length;
 document.getElementById('headRow').innerHTML=cols.map(function(c,i){
  if(i===0) return '<th onclick="selectCol(0)">'+esc(c)+'<br><input type="checkbox" id="selectAllCheck" class="selectAllCheck" title="تحديد الكل"'+(_visIdx.length&&_selVis===_visIdx.length?' checked':'')+' onclick="event.stopPropagation()" onchange="toggleSelectAll(this)"></th>';
@@ -3225,7 +3410,7 @@ var flSet=flCellSet();
 if(!list.length){
  document.getElementById('bodyRows').innerHTML=filterRow+'<tr><td colspan="'+(cols.length+1)+'" class="noResults">لا توجد نتائج<br><br><button class="btn-green" onclick="clearAllFilters()">اظهر الكل</button></td></tr>';
 }else{
- document.getElementById('bodyRows').innerHTML=filterRow+list.map(function(o,rowIdx){var idx=orders.indexOf(o);var canDel=canUserDelete();
+ document.getElementById('bodyRows').innerHTML=filterRow+list.map(function(o,rowIdx){var idx=_idxOf.get(o);var canDel=canUserDelete();
  var delBtn='<button class="pDel" onclick="event.stopPropagation();deleteRowSafeIdx('+idx+')" style="padding:8px 12px;border-radius:8px;font-weight:900;cursor:pointer;border:none;background:'+(canDel?'#D32F2F':'#555')+';color:#fff">'+(canDel?'حذف':'🔒')+'</button>';
  var hasFL=orderHasFL(o,flSet);
  var flCell='<button type="button" class="flCheck'+(hasFL?' on':'')+'" title="افتح أمر العمل في قايمة FL" onclick="event.stopPropagation();openFLForOrder('+idx+')">'+(hasFL?'✅':'')+'</button>';
@@ -3235,21 +3420,26 @@ if(!list.length){
  +'<td><input value="'+esc(o.code||'')+'" onkeydown="navCell(event)" onchange="updateOrder('+idx+',\'code\',this.value)"></td>'
  +'<td style="text-align:center">'+flCell+'</td>'
  +'<td><input value="'+esc(o.conn||'')+'" onkeydown="navCell(event)" onchange="pushUndo();updateOrder('+idx+',\'conn\',this.value)"></td>'
- +'<td><div style="display:flex;gap:4px;align-items:center"><select aria-label="المكان / Location" style="flex:1;min-width:0;margin:0;padding:8px 4px" onchange="pushUndo();updateOrder('+idx+',\'place\',this.value)">'+placeOptionsHTML(o.place||'')+'</select><button type="button" class="locBtn pEdit" style="padding:6px 5px" title="إضافة مكان جديد" onclick="event.stopPropagation();openAddPlace('+idx+')">+</button><button type="button" class="locBtn" style="padding:6px 5px" title="موقع الأمر على الخريطة" onclick="event.stopPropagation();openOrderLocation('+idx+')">📍</button></div></td>'
+ +'<td><div style="display:flex;gap:4px;align-items:center"><select aria-label="المكان / Location" style="flex:1;min-width:0;margin:0;padding:8px 4px" onchange="pushUndo();updateOrder('+idx+',\'place\',this.value)">'+_pOpts(o.place||'')+'</select><button type="button" class="locBtn pEdit" style="padding:6px 5px" title="إضافة مكان جديد" onclick="event.stopPropagation();openAddPlace('+idx+')">+</button><button type="button" class="locBtn" style="padding:6px 5px" title="موقع الأمر على الخريطة" onclick="event.stopPropagation();openOrderLocation('+idx+')">📍</button></div></td>'
  +'<td><input type="date" value="'+esc(o.date||'')+'" onchange="pushUndo();updateOrder('+idx+',\'date\',this.value)"></td>'
  +'<td><input type="date" value="'+esc(o.deadline||'')+'" onchange="pushUndo();updateOrder('+idx+',\'deadline\',this.value)"></td>'
- +'<td><select onchange="pushUndo();updateOrder('+idx+',\'survey\',this.value)">'+teamOpts(o.survey)+'</select></td>'
- +'<td><select onchange="pushUndo();updateOrder('+idx+',\'pdf\',this.value)">'+teamOpts(o.pdf)+'</select></td>'
- +'<td><select onchange="pushUndo();updateOrder('+idx+',\'design\',this.value)">'+teamOpts(o.design)+'</select></td>'
+ +'<td><select onchange="pushUndo();updateOrder('+idx+',\'survey\',this.value)">'+_tOpts(o.survey)+'</select></td>'
+ +'<td><select onchange="pushUndo();updateOrder('+idx+',\'pdf\',this.value)">'+_tOpts(o.pdf)+'</select></td>'
+ +'<td><select onchange="pushUndo();updateOrder('+idx+',\'design\',this.value)">'+_tOpts(o.design)+'</select></td>'
  +'<td><select onchange="pushUndo();updateOrder('+idx+',\'stage\',this.value)"><option value="1" '+(o.stage===1?'selected':'')+'>مسح</option><option value="2" '+(o.stage===2?'selected':'')+'>PDF</option><option value="3" '+(o.stage===3?'selected':'')+'>تصميم</option><option value="4" '+(o.stage===4?'selected':'')+'>تسليم</option><option value="5" '+(o.stage===5?'selected':'')+'>تم</option></select></td>'
  +'<td>'+attCellHTML(o,idx)+'</td>'
  +'<td><input value="'+esc(o.note||'')+'" onkeydown="navCell(event)" onchange="pushUndo();updateOrder('+idx+',\'note\',this.value)"></td>'
  +extra+'<td>'+delBtn+'</td></tr>';}).join('');
 }
-document.getElementById('ordersList').innerHTML=list.map(function(o,rowIdx){var idx=orders.indexOf(o);return '<div class="card"><b>#'+(rowIdx+1)+' - أمر '+esc(o.no)+' - '+esc(o.place||'')+'</b><br><small>'+stageNames[o.stage-1]+' | '+esc(o.date||'')+'</small><div class="actions"><button class="btn2" onclick="nextStageIdx('+idx+')">➡️ التالي</button><button class="btn2" onclick="duplicateIdx('+idx+')">📋 نسخ</button><button class="btn2" onclick="showDetailIdx('+idx+')">👁️ تفاصيل</button><button class="btn-red pDel" onclick="deleteRowSafeIdx('+idx+')">🗑️ حذف</button></div></div>';}).join('');
-var teamFiltered=team.filter(function(t){return universalMatch(t,teamSearch);});
-document.getElementById('teamList').innerHTML=teamFiltered.map(function(t,i){var realIdx=team.indexOf(t);return '<div class="card"><b>'+esc(t.name)+'</b><br><small>'+esc(t.email)+' | '+esc(t.role)+'</small><div><button class="btn2" onclick="editUser('+realIdx+')">✏️ تعديل</button><button class="btn-red" onclick="deleteUser('+realIdx+')">🗑️ حذف</button></div></div>';}).join('');
-fillSelects();applyStageColors();renderDashboard();applyColView('mainTable');fillColSelects();applyRowH();}
+document.getElementById('ordersList').innerHTML=list.map(function(o,rowIdx){var idx=_idxOf.get(o);return '<div class="card"><b>#'+(rowIdx+1)+' - أمر '+esc(o.no)+' - '+esc(o.place||'')+'</b><br><small>'+stageNames[o.stage-1]+' | '+esc(o.date||'')+'</small><div class="actions"><button class="btn2" onclick="nextStageIdx('+idx+')">➡️ التالي</button><button class="btn2" onclick="duplicateIdx('+idx+')">📋 نسخ</button><button class="btn2" onclick="showDetailIdx('+idx+')">👁️ تفاصيل</button><button class="btn-red pDel" onclick="deleteRowSafeIdx('+idx+')">🗑️ حذف</button></div></div>';}).join('');
+applyColView('mainTable');
+}
+if(_teamShown){
+var teamFiltered=team.map(function(t,i){return {t:t,i:i};}).filter(function(x){return universalMatch(x.t,teamSearch);});
+document.getElementById('teamList').innerHTML=teamFiltered.map(function(x){var t=x.t,realIdx=x.i;return '<div class="card"><b>'+esc(t.name)+'</b><br><small>'+esc(t.email)+' | '+esc(t.role)+'</small><div><button class="btn2" onclick="editUser('+realIdx+')">✏️ تعديل</button><button class="btn-red" onclick="deleteUser('+realIdx+')">🗑️ حذف</button></div></div>';}).join('');
+}
+if(pageShown('addPage')) fillSelects();else markDirty('addPage');
+applyStageColors();renderDashboard();fillColSelects();applyRowH();}
 function filterByCol(col,val){document.querySelectorAll('#bodyRows tr:not(.filterRow)').forEach(function(tr){var cell=tr.querySelector(':scope > [data-ci="'+col+'"]')||tr.children[col];if(!cell) return;var v=cell.querySelector('input,select')?cell.querySelector('input,select').value:cell.innerText;tr.style.display=v.toLowerCase().includes(val.toLowerCase())?'':'none';});}
 function updateOrder(i,key,val){var o=orders[i];if(!o) return;if(!orderEditOK(o)){render(currentSearch);return;}if(key==='no'||key==='code'){val=String(val==null?'':val).trim();if(normNS(val)!==normNS(o[key]||'')){var dupMsg=dupOrderMsg(key==='no'?val:o.no,key==='code'?val:o.code,o);if(dupMsg&&!confirm(dupMsg)){render(currentSearch);return;}}pushUndo();}if(key==='stage'){var from=o.stage;o.stage=parseInt(val);recordStage(o,from,o.stage);}else o[key]=val;autoSave();render(currentSearch);}
 function nextStage(no){pushUndo();var o=orders.find(function(x){return x.no===no;});if(o&&!orderEditOK(o)) return;if(o&&o.stage<5){recordStage(o,o.stage,o.stage+1);o.stage++;autoSave();render(currentSearch);}}
@@ -3284,14 +3474,14 @@ function repTable(head,rows){return '<div class="repTbl"><table><thead><tr>'+hea
 function repRows(d){return {who:Object.keys(d.who).map(function(n){return [n,d.who[n][2],d.who[n][3],d.who[n][4],d.who[n][5]];}),ent:d.entered.map(function(o){return [o.no,o.conn,o.survey||'—',o.date,stageNames[o.stage-1]];}),act:d.ev.map(function(e){return [e.d,e.o.no,e.label,e.by||'—'];})};}
 function makeReport(){var d=reportData(),rw=repRows(d);document.getElementById('repPrint').innerHTML='<h2 style="text-align:center;margin:12px 0 4px">RASED GIS - Work Orders Report</h2><p style="text-align:center;color:var(--muted);font-size:13px">From: '+esc(d.f||'—')+' &nbsp;&nbsp; To: '+esc(d.t||'—')+'</p><div class="repCards">'+repCards(d).map(function(c){return '<div><b>'+c[1]+'</b>'+c[0]+'</div>';}).join('')+'</div><b>Who finished what</b>'+repTable(['Name','Survey','PDF','Design','Delivery'],rw.who)+'<b>Orders entered</b>'+repTable(['Order No','Connection No','Surveyor','Received','Stage'],rw.ent)+'<b>Activity details</b>'+repTable(['Date','Order No','Step','By'],rw.act);}
 function exportReport(){var d=reportData(),rw=repRows(d);var rows=[['RASED GIS - Work Orders Report'],['From',d.f||'','To',d.t||''],[]];rows.push(repCards(d).map(function(c){return c[0];}));rows.push(repCards(d).map(function(c){return c[1];}));rows.push([]);var secWho=rows.length;rows.push(['Who finished what']);var headWho=rows.length;rows.push(['Name','Survey','PDF','Design','Delivery']);rows=rows.concat(rw.who);rows.push([]);var secEnt=rows.length;rows.push(['Orders entered']);var headEnt=rows.length;rows.push(['Order No','Connection No','Surveyor','Received','Stage']);var entStart=rows.length;rows=rows.concat(rw.ent);var entEnd=rows.length-1;rows.push([]);var secAct=rows.length;rows.push(['Activity details']);var headAct=rows.length;rows.push(['Date','Order No','Step','By']);var actStart=rows.length;rows=rows.concat(rw.act);var actEnd=rows.length-1;downloadXLSX('rased_report.xlsx','Report',rows,{titleRows:[0],sectionRows:[secWho,secEnt,secAct],headerRows:[3,headWho,headEnt,headAct],boldRows:[1,4],freeze:1,isTextCell:function(r,c){return (r>=entStart&&r<=entEnd&&c<=1)||(r>=actStart&&r<=actEnd&&c===1);}});}
-function buildReportUI(){document.getElementById('logList').innerHTML=logs.slice(0,20).map(function(l){return '<div style="border-bottom:1px solid var(--border);padding:6px 0"><b>'+esc(l.name)+'</b> - '+esc(l.action)+'<br><small>'+esc(l.time)+'</small></div>';}).join('')||'مفيش سجل';makeReport();}
+function buildReportUI(){if(!pageShown('reportPage')){markDirty('reportPage');return;}_dirtyPages.reportPage=false;document.getElementById('logList').innerHTML=logs.slice(0,20).map(function(l){return '<div style="border-bottom:1px solid var(--border);padding:6px 0"><b>'+esc(l.name)+'</b> - '+esc(l.action)+'<br><small>'+esc(l.time)+'</small></div>';}).join('')||'مفيش سجل';makeReport();}
 
 /* ===== RASED-3 additions on the RASED-2 base ===== */
 function showSaveMsg(txt){['saveMsg','flSaveMsg'].forEach(function(id){var m=document.getElementById(id);if(m) m.innerText=txt;});if(txt.indexOf('تم الحفظ')>=0){setTimeout(function(){['saveMsg','flSaveMsg'].forEach(function(id){var m=document.getElementById(id);if(m&&m.innerText===txt) m.innerText='';});},3000);}}
 function r2OfflineStore(pending){try{localStorage.setItem('r2OfflineStore',JSON.stringify({pending:!!pending,at:Date.now(),base:fbUpdatedAt||0,data:pending?fbPayload():null}));}catch(e){try{localStorage.setItem('r2OfflineStore',JSON.stringify({pending:!!pending,at:Date.now(),base:fbUpdatedAt||0}));}catch(e2){}}}
 window.addEventListener('online',function(){var off=safeJSON('r2OfflineStore',null);if(off&&off.pending){lastFBJson='';autoSave(true);}});
 window.addEventListener('offline',function(){r2OfflineStore(true);showSaveMsg('📴 أوفلاين - اتحفظ على الجهاز وهيتزامن لما النت يرجع');});
-function runOrderSearch(){if(!searchOn()){alert('🔒 البحث مقفول');return;}var s=document.getElementById('searchInput');render(s?s.value:'');}
+function runOrderSearch(){if(_searchTimer){clearTimeout(_searchTimer);_searchTimer=null;}if(!searchOn()){alert('🔒 البحث مقفول');return;}var s=document.getElementById('searchInput');render(s?s.value:'');}
 /* duplicate warning is on the work order NUMBER only: a repeated code with a
    new order number is normal and never warns. Same number + same code and
    same number + different code get their own message; approve continues,
