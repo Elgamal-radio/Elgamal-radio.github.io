@@ -150,28 +150,153 @@ body.pm-noEdit .pEdit{display:none!important}
 .colCtl select{width:auto;margin:0;padding:7px;font-size:12px;max-width:170px}
 .colCtl button{padding:7px 10px!important}
 .detailActions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-/* mobile only: the fixed/sticky header+toolbar must never take the whole
-   phone screen or cover the writing input; laptop layout is untouched */
+/* ===== mobile only: professional phone-app behaviour =====
+   Vertical scrolling only (no sideways drift, no zoom needed), a smaller
+   collapsible fixed bar, finger-sized buttons, and tables fitted to the
+   phone width. Every rule below lives inside the phone media query, so
+   the laptop layout, columns, colours and data are completely untouched. */
 .mobHandle,#mobTopHandle{display:none}
 @media(max-width:768px),(max-height:500px) and (pointer:coarse){
- .top{padding:10px 12px}
- .logo{font-size:21px}
- .menuBtn{top:10px}.themeBtn{top:10px}
- body.mobCollapsed .top{padding:8px 12px}
+ /* --- 1. screen movement: up/down only, smooth, nothing sideways --- */
+ html,body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y}
+ html{scroll-behavior:smooth}
+ body{padding-bottom:96px;-webkit-text-size-adjust:100%}
+ #mainApp,.card,.toolbarRow,.compactBar,.searchCenter,.tableWrap,.modal .in{max-width:100%}
+ img,canvas,video{max-width:100%}
+ .tableWrap,.stickyBar,.modal,.sideMenu,.ctxMenu,.repTbl,.loginScreen{overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+ /* the map itself stays free to pan/zoom in every direction */
+ .mapBox,.leaflet-container,.leaflet-container *{touch-action:none}
+ .mapBox{height:54dvh;margin:8px}
+ /* --- fixed header stays put; the table scrolls underneath it --- */
+ .top{position:sticky;top:0;z-index:40;padding:8px 10px}
+ .logo{font-size:17px;line-height:1.25;padding:0 68px}
+ .top>div[data-nt="1"]{font-size:9.5px!important;margin-top:3px!important;line-height:1.45!important;padding:0 56px!important}
+ .userCenter{margin-top:3px;font-size:12px}
+ .userCenter button{min-height:44px;padding:6px 8px;font-size:13px}
+ .menuBtn{top:8px;right:8px;min-width:44px;min-height:44px;padding:8px 10px}
+ .themeBtn{top:8px;left:8px;min-height:44px;padding:8px 9px}
+ .topRow{margin-top:4px;padding:0 2px}
+ #topBack,#langBtn{min-height:44px;padding:9px 14px;font-size:14px}
+ body.mobCollapsed .top{padding:6px 10px}
  body.mobCollapsed .top>div[data-nt="1"],body.mobCollapsed .userCenter,body.mobCollapsed .topRow{display:none}
- body.mobCollapsed .menuBtn,body.mobCollapsed .themeBtn{top:8px}
- .stickyBar{max-height:42vh;max-height:min(42dvh,calc(var(--mobVVH,100dvh)*0.46));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-top:0}
- .mobHandle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:36px;padding:7px 10px;background:var(--card2);border:none;border-bottom:2px solid #FF7A00;color:#FFB800;font-size:13px;font-weight:900;cursor:pointer;position:sticky;top:0;z-index:6;touch-action:none;user-select:none;-webkit-user-select:none}
- body.mobCollapsed.mobNoBar #mobTopHandle{display:flex;position:static;align-items:center;justify-content:center;width:100%;min-height:36px;margin-top:6px;padding:7px 10px;background:var(--card2);border:none;border-top:2px solid #FF7A00;color:#FFB800;font-size:13px;font-weight:900;cursor:pointer}
+ body.mobCollapsed .menuBtn,body.mobCollapsed .themeBtn{top:6px}
+ .pageTitle{padding:12px 10px 2px}.pageTitle h1{font-size:24px;line-height:1.3}
+ /* --- 2. the fixed bar: smaller, clear - / + shrink-grow sign --- */
+ .stickyBar{position:sticky;top:var(--topH,68px);z-index:25;max-height:34vh;max-height:min(34dvh,calc(var(--mobVVH,100dvh)*0.38));overflow-y:auto;padding:0 0 6px}
+ .mobHandle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;padding:9px 10px;background:var(--card2);border:none;border-bottom:2px solid #FF7A00;color:#FFB800;font-size:15px;font-weight:900;cursor:pointer;position:sticky;top:0;z-index:6;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+ body.mobCollapsed.mobNoBar #mobTopHandle{display:flex;position:static;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:6px;padding:9px 10px;background:var(--card2);border:none;border-top:2px solid #FF7A00;color:#FFB800;font-size:15px;font-weight:900;cursor:pointer}
  body.mobCollapsed .stickyBar{max-height:none;overflow:visible;padding:0}
  body.mobCollapsed .stickyBar>*:not(.mobHandle){display:none!important}
- .tableWrap{max-height:calc(100vh - 260px);max-height:calc(100dvh - 260px)}
- body.mobCollapsed .tableWrap{max-height:calc(100vh - 185px);max-height:calc(100dvh - 185px)}
- .tableWrap.tblFull{padding-bottom:var(--mobKb,0px)}
+ /* --- 3. finger-sized buttons and writing fields (16px = no iOS zoom) --- */
+ button{min-height:44px;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+ input,select,textarea{min-width:0;min-height:44px;font-size:16px;touch-action:pan-y;scroll-margin-top:calc(var(--topH,110px) + 58px);scroll-margin-bottom:96px}
+ .btn,.btn-green,.btn-red,.btn2{min-width:0;min-height:44px;padding:11px 14px!important;font-size:14px!important}
+ .actions button{flex:1 1 30%;min-width:96px;max-width:none}
+ .card{margin:8px;padding:12px;border-radius:14px}
+ .compactBar{margin:6px 8px 2px;padding:6px;flex-wrap:wrap;gap:6px}
+ .compactBar input{flex:2 1 150px;min-height:44px;font-size:16px;padding:10px}
+ .compactBar select{flex:1 1 86px;min-height:44px;font-size:15px;padding:10px 6px}
+ .compactBar button{flex:1 1 68px;min-height:44px;padding:10px 8px;font-size:13px}
+ .toolbarRow{margin:6px 8px;padding:8px;gap:6px}
+ .toolbarRow button{flex:1 1 auto;min-height:44px;padding:10px 12px;font-size:13px}
+ .colWrap,.colCtl{flex:1 1 100%;flex-wrap:wrap;padding:5px}
+ .colWrap button,.colCtl button{flex:0 0 auto;min-width:44px;min-height:44px}
+ .colCtl select{flex:1 1 110px;max-width:none;min-height:44px;font-size:14px}
+ .smallColInput{flex:1 1 110px;width:auto!important;min-width:0!important;min-height:44px;font-size:15px!important}
+ .searchCenter{margin:8px;padding:8px;flex-wrap:wrap;gap:6px}
+ .searchCenter input{flex:2 1 150px;min-height:44px;font-size:16px;margin:0}
+ .searchCenter button{flex:1 1 68px;min-height:44px}
+ .listTabs{padding:6px 8px;gap:6px}
+ .listTabs button{flex:1 1 auto;min-height:44px;padding:10px 8px;font-size:13px}
+ .stats{gap:5px;padding:0 8px}
+ .stat{padding:9px 2px;border-radius:11px}.stat b{font-size:17px}.stat span{font-size:11px}
+ .dashTop{gap:6px;padding:0 8px}.dashCard{padding:11px 4px;border-radius:14px}.dashCard b{font-size:22px}
+ .bigNav{gap:8px;padding:0 8px}.bigNavBtn{padding:13px 8px;border-radius:14px}
+ .pie{width:min(190px,72vw);height:min(190px,72vw)}
+ .legend{padding:0 8px}.mapTools{padding:6px 8px}.mapTools button{min-height:44px;padding:10px 12px}
+ .sideMenu{width:min(300px,86vw);overflow-y:auto}
+ .sideMenu a{min-height:48px;display:flex;align-items:center;padding:12px}
+ .themeRow button{min-height:44px}
+ .toggle{height:44px}.toggle::after{width:36px;height:36px;top:4px;left:4px}.toggle.on::after{left:16px}
+ .colorRow input[type=color]{height:44px}
+ .ctxMenu{min-width:min(280px,calc(100vw - 16px));max-width:calc(100vw - 16px);max-height:82dvh;overflow-y:auto}
+ .ctxMenu button{min-height:48px}
+ .modal{padding:10px;padding-bottom:calc(12px + var(--mobKb,0px));overflow-y:auto}
+ .modal .in{max-width:calc(100vw - 20px)!important;padding:14px}
+ .loginScreen{overflow-y:auto;padding:12px;padding-bottom:calc(12px + var(--mobKb,0px))}
+ .loginBox{padding:18px 14px}
+ .bottom{padding:4px 0 max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px),8px)}
+ .bottom div{flex:1 1 0;min-width:0;min-height:48px;padding:4px 0;font-size:8.5px;line-height:1.2;letter-spacing:-.4px;overflow-wrap:normal;word-break:normal;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+ .bottom div>span:first-child{font-size:18px;line-height:1.15}
+ .bottom span[data-l]{font-size:8px;white-space:nowrap}
  body.mobKb .bottom{display:none}
- .bottom{padding-bottom:max(env(safe-area-inset-bottom,0px),10px)}
- .modal{padding-bottom:calc(16px + var(--mobKb,0px))}
- .loginScreen{overflow:auto;padding-bottom:calc(16px + var(--mobKb,0px))}
+ /* --- table fitted to the phone width: no zoom, no sideways drag --- */
+ .tableWrap{margin:8px;overflow-y:auto;max-height:calc(100vh - 300px);max-height:calc(100dvh - 300px);min-height:200px}
+ body.mobCollapsed .tableWrap{max-height:calc(100vh - 210px);max-height:calc(100dvh - 210px)}
+ body.mobKb .tableWrap{max-height:calc(var(--mobVVH,100dvh)*0.6)}
+ .tableWrap.tblFull{max-height:none!important;margin:0;padding-bottom:var(--mobKb,0px)}
+ .tblFullClose{min-height:44px}
+ table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;font-size:10.5px}
+ th,td{padding:5px 2px;white-space:normal;overflow-wrap:anywhere;word-break:break-word;vertical-align:middle;line-height:1.35}
+ th{font-size:8.5px;line-height:1.3;padding:4px 1px}
+ #mainTable th .editColBtn,#mainTable th>span{display:none!important}
+ .tableWrap thead th{position:sticky;top:0;z-index:6}
+ td input,td select{width:100%;min-width:0;min-height:44px;margin:0;padding:6px 2px;font-size:10.5px;text-align:center}
+ td input:focus,td select:focus{font-size:16px}
+ td input[type=date]{font-size:9px;padding:6px 0;letter-spacing:-.4px}
+ td input[type=date]:focus{font-size:16px}
+ .filterRow input{min-height:44px;font-size:10px}
+ .rowCheck{width:20px!important;height:20px;min-height:20px}
+ .serial{font-size:10px;text-align:center}
+ .flCheck{width:100%;max-width:32px;height:44px;min-height:44px;font-size:13px}
+ .attBtn,.locBtn{min-height:44px;min-width:0;padding:5px 0;font-size:11px}
+ .editColBtn{min-width:32px;min-height:44px;padding:4px 2px}
+ .colDrag,.colRes{display:none!important}
+ .lockInfo{min-width:0}
+ td input[type=checkbox],.setRow input[type=checkbox]{width:26px;height:26px;min-height:26px;flex:0 0 auto}
+ .setRow{flex-wrap:wrap;gap:8px;padding:10px}
+ .setRow>span{min-width:0;overflow-wrap:anywhere}
+ .repTbl{overflow-x:hidden;overflow-y:auto}
+ .repTbl table{min-width:0!important;font-size:11px}
+ .repTbl th,.repTbl td{padding:6px 3px}
+ /* column shares of the phone width (data-ci keeps each column's share
+    even when columns are reordered; saved laptop widths are ignored here) */
+ #mainTable th,#mainTable td{width:6.5%!important;min-width:0!important;max-width:none!important}
+ #mainTable [data-ci="0"]{width:6%!important}
+ #mainTable [data-ci="1"]{width:8.5%!important}
+ #mainTable [data-ci="2"]{width:7.5%!important}
+ #mainTable [data-ci="3"]{width:4.5%!important}
+ #mainTable [data-ci="4"]{width:7%!important}
+ #mainTable [data-ci="5"]{width:9%!important}
+ #mainTable [data-ci="6"],#mainTable [data-ci="7"]{width:8.75%!important}
+ #mainTable [data-ci="8"],#mainTable [data-ci="10"],#mainTable [data-ci="11"]{width:6%!important}
+ #mainTable [data-ci="9"],#mainTable [data-ci="12"],#mainTable [data-ci="del"]{width:5.5%!important}
+ #mainTable [data-ci="13"]{width:6%!important}
+ #mainTable td[data-ci="5"]>div{flex-wrap:wrap!important}
+ #mainTable td[data-ci="5"] select{flex:1 1 100%!important;padding:6px 1px!important}
+ #mainTable td[data-ci="5"] .locBtn{flex:1 1 40%}
+ #mainTable td[data-ci="12"] .attBtn{flex:1 1 40%}
+ #mainTable td[data-ci="del"] button{width:100%;min-height:44px;padding:5px 1px!important;font-size:10px}
+ #flTable th,#flTable td{width:18%!important;min-width:0!important;max-width:none!important}
+ #flTable [data-ci="0"]{width:7%!important}
+ #flTable [data-ci="1"]{width:26%!important}
+ #flTable [data-ci="2"]{width:24%!important}
+ #flTable [data-ci="3"]{width:20%!important}
+ #flTable [data-ci="4"]{width:16%!important}
+ #flTable [data-ci="del"]{width:7%!important}
+ #flTable td[data-ci="del"] button{width:100%;min-height:44px;padding:5px 1px!important;font-size:10px}
+ #abTable th,#abTable td{width:12%!important;min-width:0!important;max-width:none!important}
+ #abTable [data-ci="0"]{width:6%!important}
+ #abTable [data-ci="1"]{width:14%!important}
+ #abTable [data-ci="2"],#abTable [data-ci="3"]{width:12%!important}
+ #abTable [data-ci="4"]{width:8%!important}
+ #abTable [data-ci="5"],#abTable [data-ci="6"]{width:13%!important}
+ #abTable [data-ci="7"]{width:14%!important}
+ #abTable [data-ci="del"]{width:8%!important}
+ #abTable td[data-ci="del"] button{width:100%;min-height:44px;padding:5px 1px!important;font-size:10px}
+}
+@media(max-width:768px) and (prefers-reduced-motion:reduce){
+ html,.tableWrap,.stickyBar,.modal{scroll-behavior:auto}
 }
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
@@ -1429,11 +1554,11 @@ function dupCheckAdd(el,field){
  else{noEl.value='';delete noEl.dataset.dupOk;noEl.focus();}
 }
 /* ===== mobile only: lower/raise the fixed header+toolbar, never cover input ===== */
-Object.assign(EN_DICT,{'▼ تنزيل الشريط':'▼ Hide bar','▲ تطليع الشريط':'▲ Show bar','تنزيل الشريط':'Hide bar','تطليع الشريط':'Show bar','رقم أمر العمل ده موجود قبل كده بنفس الكود':'This work order number already exists with the same code','رقم الأمر ده موجود بس بكود مختلف، متأكد؟':'This order number already exists but with a different code. Are you sure?'});
+Object.assign(EN_DICT,{'− ▼ تنزيل الشريط':'− ▼ Hide bar','+ ▲ تطليع الشريط':'+ ▲ Show bar','▼ تنزيل الشريط':'▼ Hide bar','▲ تطليع الشريط':'▲ Show bar','تنزيل الشريط':'Hide bar','تطليع الشريط':'Show bar','رقم أمر العمل ده موجود قبل كده بنفس الكود':'This work order number already exists with the same code','رقم الأمر ده موجود بس بكود مختلف، متأكد؟':'This order number already exists but with a different code. Are you sure?'});
 var MOB_MQ='(max-width:768px), (max-height:500px) and (pointer:coarse)';
 var _mobCollapsed=false,_mobSwipeAt=0,_mobVVT=null;
 function mobOn(){return !!(window.matchMedia&&window.matchMedia(MOB_MQ).matches);}
-function mobHandleText(){return _mobCollapsed?'▲ تطليع الشريط':'▼ تنزيل الشريط';}
+function mobHandleText(){return _mobCollapsed?'+ ▲ تطليع الشريط':'− ▼ تنزيل الشريط';}
 function setMobCollapsed(v){
  _mobCollapsed=!!v;
  document.body.classList.toggle('mobCollapsed',_mobCollapsed);
