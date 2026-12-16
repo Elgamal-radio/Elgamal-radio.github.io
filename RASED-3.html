@@ -150,6 +150,29 @@ body.pm-noEdit .pEdit{display:none!important}
 .colCtl select{width:auto;margin:0;padding:7px;font-size:12px;max-width:170px}
 .colCtl button{padding:7px 10px!important}
 .detailActions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+/* mobile only: the fixed/sticky header+toolbar must never take the whole
+   phone screen or cover the writing input; laptop layout is untouched */
+.mobHandle,#mobTopHandle{display:none}
+@media(max-width:768px),(max-height:500px) and (pointer:coarse){
+ .top{padding:10px 12px}
+ .logo{font-size:21px}
+ .menuBtn{top:10px}.themeBtn{top:10px}
+ body.mobCollapsed .top{padding:8px 12px}
+ body.mobCollapsed .top>div[data-nt="1"],body.mobCollapsed .userCenter,body.mobCollapsed .topRow{display:none}
+ body.mobCollapsed .menuBtn,body.mobCollapsed .themeBtn{top:8px}
+ .stickyBar{max-height:42vh;max-height:min(42dvh,calc(var(--mobVVH,100dvh)*0.46));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-top:0}
+ .mobHandle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:36px;padding:7px 10px;background:var(--card2);border:none;border-bottom:2px solid #FF7A00;color:#FFB800;font-size:13px;font-weight:900;cursor:pointer;position:sticky;top:0;z-index:6;touch-action:none;user-select:none;-webkit-user-select:none}
+ body.mobCollapsed.mobNoBar #mobTopHandle{display:flex;position:static;align-items:center;justify-content:center;width:100%;min-height:36px;margin-top:6px;padding:7px 10px;background:var(--card2);border:none;border-top:2px solid #FF7A00;color:#FFB800;font-size:13px;font-weight:900;cursor:pointer}
+ body.mobCollapsed .stickyBar{max-height:none;overflow:visible;padding:0}
+ body.mobCollapsed .stickyBar>*:not(.mobHandle){display:none!important}
+ .tableWrap{max-height:calc(100vh - 260px);max-height:calc(100dvh - 260px)}
+ body.mobCollapsed .tableWrap{max-height:calc(100vh - 185px);max-height:calc(100dvh - 185px)}
+ .tableWrap.tblFull{padding-bottom:var(--mobKb,0px)}
+ body.mobKb .bottom{display:none}
+ .bottom{padding-bottom:max(env(safe-area-inset-bottom,0px),10px)}
+ .modal{padding-bottom:calc(16px + var(--mobKb,0px))}
+ .loginScreen{overflow:auto;padding-bottom:calc(16px + var(--mobKb,0px))}
+}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database-compat.js"></script>
@@ -1336,7 +1359,7 @@ var teamFiltered=team.filter(function(t){return universalMatch(t,teamSearch);});
 document.getElementById('teamList').innerHTML=teamFiltered.map(function(t,i){var realIdx=team.indexOf(t);return '<div class="card"><b>'+esc(t.name)+'</b><br><small>'+esc(t.email)+' | '+esc(t.role)+'</small><div><button class="btn2" onclick="editUser('+realIdx+')">✏️ تعديل</button><button class="btn-red" onclick="deleteUser('+realIdx+')">🗑️ حذف</button></div></div>';}).join('');
 fillSelects();applyStageColors();renderDashboard();applyColView('mainTable');fillColSelects();applyRowH();}
 function filterByCol(col,val){document.querySelectorAll('#bodyRows tr:not(.filterRow)').forEach(function(tr){var cell=tr.querySelector(':scope > [data-ci="'+col+'"]')||tr.children[col];if(!cell) return;var v=cell.querySelector('input,select')?cell.querySelector('input,select').value:cell.innerText;tr.style.display=v.toLowerCase().includes(val.toLowerCase())?'':'none';});}
-function updateOrder(i,key,val){var o=orders[i];if(!o) return;if(!orderEditOK(o)){render(currentSearch);return;}if(key==='no'||key==='code'){val=String(val==null?'':val).trim();if(normNS(val)!==normNS(o[key]||'')&&val){var dup=findDup(key==='no'?val:'',key==='code'?val:'',o);if(dup&&!confirm('رقم أمر العمل ده متكرر قبل كده، هل توافق عليه؟')){render(currentSearch);return;}}pushUndo();}if(key==='stage'){var from=o.stage;o.stage=parseInt(val);recordStage(o,from,o.stage);}else o[key]=val;autoSave();render(currentSearch);}
+function updateOrder(i,key,val){var o=orders[i];if(!o) return;if(!orderEditOK(o)){render(currentSearch);return;}if(key==='no'||key==='code'){val=String(val==null?'':val).trim();if(normNS(val)!==normNS(o[key]||'')){var dupMsg=dupOrderMsg(key==='no'?val:o.no,key==='code'?val:o.code,o);if(dupMsg&&!confirm(dupMsg)){render(currentSearch);return;}}pushUndo();}if(key==='stage'){var from=o.stage;o.stage=parseInt(val);recordStage(o,from,o.stage);}else o[key]=val;autoSave();render(currentSearch);}
 function nextStage(no){pushUndo();var o=orders.find(function(x){return x.no===no;});if(o&&!orderEditOK(o)) return;if(o&&o.stage<5){recordStage(o,o.stage,o.stage+1);o.stage++;autoSave();render(currentSearch);}}
 function deleteOrder(no){var idx=orders.findIndex(function(x){return x.no===no;});if(idx<0) return false;return deleteOrderAt(idx);}
 function deleteOrderAt(idx){if(!canUserDelete()){alert('ماعندكش صلاحية');return false;}var _o=orders[idx];if(!_o) return false;if(!guardOrderEdit(_o)) return false;if(!confirm('متأكد تمسح '+_o.no+' ؟')) return false;pushUndo();orders.splice(idx,1);selectedRows.clear();syncList();autoSave(true);render(currentSearch);return true;}
@@ -1346,7 +1369,7 @@ function showDetailIdx(idx){var o=orders[idx];if(!o) return;var hasFL=orderHasFL
 function addRow(){if(!can(currentList,'add')){alert('ماعندكش صلاحية');return;}pushUndo();currentFilter=0;colFilter={col:-1,val:""};yearFilter="";var s=document.getElementById('searchInput');if(s) s.value='';var y=document.getElementById('yearFilter');if(y) y.value='';document.querySelectorAll('.stat').forEach(function(el){el.classList.remove('active');});var newOrder=blankOrder(["تم الإنشاء"]);orders.unshift(newOrder);syncList();autoSave();render('');setTimeout(function(){var first=document.querySelector('#bodyRows tr:not(.filterRow) input');if(first) first.focus();},80);}
 function pasteFromExcel(){var txt=document.getElementById('pasteText').value;if(!txt.trim()) return;if(doPaste(txt,pasteTarget)){closeModal();document.getElementById('pasteText').value='';}}
 function addAsBuilt(){var no=document.getElementById('abNo').value;if(!no) return alert('اكتب رقم الأمر');pushUndo();asbuiltList.unshift({no:no,code:document.getElementById('abCode').value,fl:document.getElementById('abFL').value,conn:document.getElementById('abConn').value,place:document.getElementById('abPlace').value,date:document.getElementById('abDate').value,note:document.getElementById('abNote').value,by:currentUser?currentUser.name:'',time:new Date().toLocaleString('ar-EG')});autoSave();render();renderAsBuilt();}
-function addOrder(){var list=(document.getElementById('oList')||{}).value||currentList;if(!can('add','add')||!can(list,'add')){alert('ماعندكش صلاحية');return;}var no=document.getElementById('oNo').value.trim();if(!no) return alert('اكتب رقم الأمر');var code=document.getElementById('oCode').value.trim();var noOk=document.getElementById('oNo').dataset.dupOk===no,codeOk=document.getElementById('oCode').dataset.dupOk===code;if((!noOk&&findDup(no,'',null))||(!codeOk&&findDup('',code,null))){if(!confirm('رقم أمر العمل ده متكرر قبل كده، هل توافق عليه؟')) return;}pushUndo();var d=document.getElementById('oDate').value||todayStr();var o={no:no,code:code,fl:document.getElementById('oFL').value,conn:'',place:document.getElementById('oPlace').value,survey:document.getElementById('oSurveyBy').value,pdf:document.getElementById('oPdfBy').value,design:document.getElementById('oDesignBy').value,delivery:document.getElementById('oDeliveryBy').value,stage:1,note:document.getElementById('oNote').value,date:d,deadline:document.getElementById('oDeadline').value||d,history:["تم الإنشاء"],file:'',lat:parseFloat(document.getElementById('oLat').value)||null,lng:parseFloat(document.getElementById('oLng').value)||null};getListByName(list).unshift(o);currentList=list;orders=getListByName(list);syncList();autoSave(true);['oNo','oCode','oFL','oPlace','oLat','oLng','oNote'].forEach(function(id){var e=document.getElementById(id);if(e){e.value='';delete e.dataset.dupOk;}});go('homePage');setList(list);}
+function addOrder(){var list=(document.getElementById('oList')||{}).value||currentList;if(!can('add','add')||!can(list,'add')){alert('ماعندكش صلاحية');return;}var no=document.getElementById('oNo').value.trim();if(!no) return alert('اكتب رقم الأمر');var code=document.getElementById('oCode').value.trim();var dupMsg=(document.getElementById('oNo').dataset.dupOk===normNS(no)+'|'+normNS(code))?null:dupOrderMsg(no,code,null);if(dupMsg&&!confirm(dupMsg)) return;pushUndo();var d=document.getElementById('oDate').value||todayStr();var o={no:no,code:code,fl:document.getElementById('oFL').value,conn:'',place:document.getElementById('oPlace').value,survey:document.getElementById('oSurveyBy').value,pdf:document.getElementById('oPdfBy').value,design:document.getElementById('oDesignBy').value,delivery:document.getElementById('oDeliveryBy').value,stage:1,note:document.getElementById('oNote').value,date:d,deadline:document.getElementById('oDeadline').value||d,history:["تم الإنشاء"],file:'',lat:parseFloat(document.getElementById('oLat').value)||null,lng:parseFloat(document.getElementById('oLng').value)||null};getListByName(list).unshift(o);currentList=list;orders=getListByName(list);syncList();autoSave(true);['oNo','oCode','oFL','oPlace','oLat','oLng','oNote'].forEach(function(id){var e=document.getElementById(id);if(e){e.value='';delete e.dataset.dupOk;}});go('homePage');setList(list);}
 function addUser(){if(!isManagerUser()) return alert('المدير بس');var n=document.getElementById('uName').value;var em=document.getElementById('uEmail').value;var pin=document.getElementById('uPin').value;if(!n||!em||!pin) return alert('اكتب الاسم + الايميل + PIN');pushUndo();team.push({name:n,email:em.toLowerCase(),phone:document.getElementById('uPhone').value,pin:pin,role:document.getElementById('uRole').value,canDelete:document.getElementById('uCanDelete').value,active:document.getElementById('uActive').value,perms:permDefaultFor(document.getElementById('uRole').value,em)});autoSave();render(currentSearch);permOpen(team.length-1);}
 function editUser(i){if(!isManagerUser()) return alert('المدير بس');var t=team[i];document.getElementById('editUserContent').innerHTML='<label>الاسم</label><input id="euName" value="'+esc(t.name)+'"><label>الايميل</label><input id="euEmail" value="'+esc(t.email)+'"><label>PIN</label><input id="euPin" value="'+esc(t.pin)+'"><div class="actions"><button class="btn-green" onclick="saveEditUser('+i+')">💾 حفظ</button><button class="btn2" onclick="closeModal();permOpen('+i+')">🔑 الصلاحيات</button><button class="btn2" onclick="closeModal()">إلغاء</button></div>';document.getElementById('editUserModal').style.display='block';}
 function saveEditUser(i){pushUndo();team[i].name=document.getElementById('euName').value;team[i].email=document.getElementById('euEmail').value;team[i].pin=document.getElementById('euPin').value;autoSave();render(currentSearch);closeModal();}
@@ -1377,8 +1400,151 @@ function r2OfflineStore(pending){try{localStorage.setItem('r2OfflineStore',JSON.
 window.addEventListener('online',function(){var off=safeJSON('r2OfflineStore',null);if(off&&off.pending){lastFBJson='';autoSave(true);}});
 window.addEventListener('offline',function(){r2OfflineStore(true);showSaveMsg('📴 أوفلاين - اتحفظ على الجهاز وهيتزامن لما النت يرجع');});
 function runOrderSearch(){if(!searchOn()){alert('🔒 البحث مقفول');return;}var s=document.getElementById('searchInput');render(s?s.value:'');}
-function findDup(no,code,self){var nn=normNS(no||''),cc=normNS(code||'');if(!nn&&!cc) return null;var all=connOrders.concat(projOrders);for(var i=0;i<all.length;i++){var o=all[i];if(self&&o===self) continue;if(nn&&(normNS(o.no||'')===nn||normNS(o.code||'')===nn)) return o;if(cc&&(normNS(o.code||'')===cc||normNS(o.no||'')===cc)) return o;}return null;}
-function dupCheckAdd(el,field){if(!el.value.trim()||el.dataset.dupOk===el.value.trim()) return;var v=el.value.trim();if(findDup(field==='no'?v:'',field==='code'?v:'',null)){if(confirm('رقم أمر العمل ده متكرر قبل كده، هل توافق عليه؟')){el.dataset.dupOk=v;}else{el.value='';delete el.dataset.dupOk;el.focus();}}}
+/* duplicate warning is on the work order NUMBER only: a repeated code with a
+   new order number is normal and never warns. Same number + same code and
+   same number + different code get their own message; approve continues,
+   reject stops (add/edit) or skips that row only (paste). */
+function dupOrderMsg(no,code,self,extra){
+ var nn=normNS(no||'');if(!nn) return null;
+ var cc=normNS(code||''),found=false;
+ var all=connOrders.concat(projOrders).concat(extra||[]);
+ for(var i=0;i<all.length;i++){var o=all[i];if(!o||(self&&o===self)) continue;
+  if(normNS(o.no||'')!==nn) continue;
+  found=true;
+  if(normNS(o.code||'')===cc) return 'رقم أمر العمل ده موجود قبل كده بنفس الكود';
+ }
+ return found?'رقم الأمر ده موجود بس بكود مختلف، متأكد؟':null;
+}
+function dupCheckAdd(el,field){
+ var noEl=document.getElementById('oNo'),codeEl=document.getElementById('oCode');
+ if(!noEl||!codeEl) return;
+ var no=noEl.value.trim(),code=codeEl.value.trim();
+ if(!no) return;
+ if(field==='no'&&!code) return; /* wait for the code so the message is right */
+ var sig=normNS(no)+'|'+normNS(code);
+ if(noEl.dataset.dupOk===sig) return;
+ var msg=dupOrderMsg(no,code,null);
+ if(!msg){delete noEl.dataset.dupOk;return;}
+ if(confirm(msg)){noEl.dataset.dupOk=sig;}
+ else{noEl.value='';delete noEl.dataset.dupOk;noEl.focus();}
+}
+/* ===== mobile only: lower/raise the fixed header+toolbar, never cover input ===== */
+Object.assign(EN_DICT,{'▼ تنزيل الشريط':'▼ Hide bar','▲ تطليع الشريط':'▲ Show bar','تنزيل الشريط':'Hide bar','تطليع الشريط':'Show bar','رقم أمر العمل ده موجود قبل كده بنفس الكود':'This work order number already exists with the same code','رقم الأمر ده موجود بس بكود مختلف، متأكد؟':'This order number already exists but with a different code. Are you sure?'});
+var MOB_MQ='(max-width:768px), (max-height:500px) and (pointer:coarse)';
+var _mobCollapsed=false,_mobSwipeAt=0,_mobVVT=null;
+function mobOn(){return !!(window.matchMedia&&window.matchMedia(MOB_MQ).matches);}
+function mobHandleText(){return _mobCollapsed?'▲ تطليع الشريط':'▼ تنزيل الشريط';}
+function setMobCollapsed(v){
+ _mobCollapsed=!!v;
+ document.body.classList.toggle('mobCollapsed',_mobCollapsed);
+ document.querySelectorAll('.mobHandle').forEach(function(b){b.textContent=mobHandleText();b.setAttribute('aria-expanded',_mobCollapsed?'false':'true');});
+ if(typeof updateTopH==='function'){requestAnimationFrame(updateTopH);setTimeout(updateTopH,60);}
+}
+function mobEditable(el){
+ if(!el) return false;
+ if(el.tagName==='TEXTAREA') return true;
+ if(el.tagName!=='INPUT') return false;
+ return ['checkbox','radio','file','hidden','button','submit','date','time','month','week','datetime-local','color','range'].indexOf((el.type||'text').toLowerCase())<0;
+}
+function mobScrollTo(el){
+ if(!mobOn()||!el||document.activeElement!==el) return;
+ try{el.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){try{el.scrollIntoView();}catch(e2){}}
+ setTimeout(function(){
+  if(document.activeElement!==el||!mobOn()) return;
+  var vv=window.visualViewport;
+  var vTop=vv?vv.offsetTop:0,vBot=vv?vv.offsetTop+vv.height:window.innerHeight;
+  var head=0;
+  if(!el.closest('.modal,.loginScreen,.tableWrap.tblFull')){
+   var top=document.querySelector('.top');if(top) head+=top.offsetHeight;
+   if(!el.closest('.stickyBar')){
+    var bars=document.querySelectorAll('.stickyBar');
+    for(var i=0;i<bars.length;i++){if(bars[i].offsetParent!==null){head+=Math.min(bars[i].offsetHeight,Math.max(0,vBot-vTop-head-80));break;}}
+   }
+  }
+  var r=el.getBoundingClientRect(),wantTop=vTop+head+10,wantBot=vBot-16,delta=0;
+  if(r.bottom>wantBot) delta=r.bottom-wantBot+12;
+  else if(r.top<wantTop) delta=r.top-wantTop-12;
+  if(!delta) return;
+  var anc=el.parentElement;
+  while(anc&&anc!==document.body){
+   var st=window.getComputedStyle(anc);
+   if((st.overflowY==='auto'||st.overflowY==='scroll')&&anc.scrollHeight>anc.clientHeight+4) break;
+   anc=anc.parentElement;
+  }
+  if(anc&&anc!==document.body) anc.scrollTop+=delta;else window.scrollBy(0,delta);
+ },420);
+}
+function mobVV(){
+ if(!mobOn()){document.body.classList.remove('mobKb');return;}
+ var vv=window.visualViewport;
+ var h=vv?vv.height:window.innerHeight;
+ document.documentElement.style.setProperty('--mobVVH',h+'px');
+ var kb=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0;
+ document.documentElement.style.setProperty('--mobKb',kb+'px');
+ document.body.classList.toggle('mobKb',kb>120);
+}
+function mobBarVisible(){
+ var bars=document.querySelectorAll('.stickyBar');
+ for(var i=0;i<bars.length;i++){if(bars[i].offsetParent!==null) return true;}
+ return false;
+}
+function mobSyncBar(){document.body.classList.toggle('mobNoBar',!mobBarVisible());}
+document.addEventListener('focusin',function(e){
+ if(!mobOn()) return;
+ var el=e.target;if(!mobEditable(el)) return;
+ if(el.closest('.top,.stickyBar')){mobScrollTo(el);return;}
+ if(!el.closest('.modal,.loginScreen')&&mobBarVisible()) setMobCollapsed(true);
+ mobScrollTo(el);
+ setTimeout(function(){mobScrollTo(el);},650);
+});
+if(window.visualViewport){
+ window.visualViewport.addEventListener('resize',function(){
+  mobVV();
+  clearTimeout(_mobVVT);
+  _mobVVT=setTimeout(function(){var a=document.activeElement;if(mobEditable(a)) mobScrollTo(a);},180);
+ });
+}
+window.addEventListener('resize',function(){mobVV();if(!mobOn()&&_mobCollapsed) setMobCollapsed(false);});
+document.querySelectorAll('.stickyBar').forEach(function(bar){
+ if(bar.querySelector('.mobHandle')) return;
+ var b=document.createElement('button');
+ b.type='button';b.className='mobHandle';b.textContent=mobHandleText();
+ b.setAttribute('aria-expanded','true');
+ b.setAttribute('aria-label','تنزيل / تطليع الشريط - Hide / show bar');
+ b.addEventListener('click',function(){if(Date.now()-_mobSwipeAt<350) return;setMobCollapsed(!_mobCollapsed);});
+ var y0=null;
+ b.addEventListener('touchstart',function(e){y0=e.touches[0].clientY;},{passive:true});
+ b.addEventListener('touchmove',function(e){if(y0!==null&&Math.abs(e.touches[0].clientY-y0)>12) e.preventDefault();},{passive:false});
+ b.addEventListener('touchend',function(e){
+  if(y0===null) return;
+  var dy=e.changedTouches[0].clientY-y0;y0=null;
+  if(dy>36){_mobSwipeAt=Date.now();setMobCollapsed(true);}
+  else if(dy<-36){_mobSwipeAt=Date.now();setMobCollapsed(false);}
+ },{passive:true});
+ bar.insertBefore(b,bar.firstChild);
+});
+/* if the bar is lowered and the user moves to a page with no sticky bar
+   (add/team/...), the slim header keeps its own raise button */
+(function(){
+ var top=document.querySelector('.top');
+ if(top&&!document.getElementById('mobTopHandle')){
+  var b=document.createElement('button');
+  b.type='button';b.id='mobTopHandle';b.className='mobHandle';b.textContent=mobHandleText();
+  b.setAttribute('aria-expanded','true');
+  b.setAttribute('aria-label','تنزيل / تطليع الشريط - Hide / show bar');
+  b.addEventListener('click',function(){setMobCollapsed(!_mobCollapsed);});
+  top.appendChild(b);
+ }
+ mobSyncBar();
+ if(window.MutationObserver){
+  var queued=false;
+  new MutationObserver(function(){
+   if(queued) return;queued=true;
+   requestAnimationFrame(function(){queued=false;mobSyncBar();});
+  }).observe(document.body,{attributes:true,attributeFilter:['style'],subtree:true});
+ }
+})();
+mobVV();setTimeout(function(){mobSyncBar();if(typeof updateTopH==='function') updateTopH();},80);
 function syncAddList(){fillPlaceSelect();var ol=document.getElementById('oList');var list=ol?ol.value:currentList;document.querySelectorAll('.addListLabel').forEach(function(e){e.innerText=list;});var ns=document.getElementById('nextSerial');if(ns) ns.innerText=getListByName(list).length+1;}
 function deleteSelectedRows(){
  if(!canUserDelete()){alert('ماعندكش صلاحية الحذف');return;}
@@ -1478,7 +1644,7 @@ function doPaste(txt,target){
  if(target==='fl'){if(!can('fl','add')){alert('ماعندكش صلاحية');return false;}pushUndo();var newFl=rows.map(function(cells){return flCols.map(function(c,i){return cells[i]||'';});});flRows=newFl.concat(flRows);saveFL(true);renderFL();return true;}
  if(target==='asbuilt'){if(!can('asbuilt','add')){alert('ماعندكش صلاحية');return false;}pushUndo();var newAb=rows.map(function(cells){var a={by:currentUser?currentUser.name:'',time:new Date().toLocaleString('ar-EG')};asbuiltCols.forEach(function(c,i){a[c.k]=cells[i]||'';});return a;});asbuiltList=newAb.concat(asbuiltList);autoSave(true);renderAsBuilt();return true;}
  if(!can(currentList,'add')){alert('ماعندكش صلاحية');return false;}
- var accepted=[],seen={};
+ var accepted=[];
  rows.forEach(function(cells){
   var stage=1,note=cells[10]||'',file='';
   var sv=cells[10]||'';var si=stageNames.indexOf(sv);
@@ -1486,13 +1652,11 @@ function doPaste(txt,target){
   var o={no:cells[0]||'',code:cells[1]||'',fl:cells[2]||'',conn:cells[3]||'',place:cells[4]||'',survey:cells[7]||'',pdf:cells[8]||'',design:cells[9]||'',delivery:'',stage:stage,note:note,date:cells[5]||todayStr(),deadline:cells[6]||todayStr(),history:["من إكسل"],file:file,lat:null,lng:null};
   /* incomplete row with no order number and no code: skip it, keep pasting */
   if(!o.no&&!o.code) return;
-  /* duplicate against existing orders or an earlier row of this same paste:
+  /* duplicate = same order number only (a repeated code alone is normal),
+     against existing orders or an earlier accepted row of this same paste:
      ask for this row only - approve adds it, reject skips it, rest continue */
-  var kNo=normNS(o.no),kCode=normNS(o.code);
-  var isDup=!!findDup(o.no,o.code,null)||(kNo&&seen[kNo])||(kCode&&seen[kCode]);
-  if(isDup&&!confirm('رقم أمر العمل ده متكرر قبل كده، هل توافق عليه؟')) return;
-  if(kNo) seen[kNo]=1;
-  if(kCode) seen[kCode]=1;
+  var dupMsg=dupOrderMsg(o.no,o.code,null,accepted);
+  if(dupMsg&&!confirm(dupMsg)) return;
   accepted.push(o);
  });
  if(!accepted.length) return false;
