@@ -120,7 +120,7 @@ td.colSelected,th.colSelected{background:#3A2A00 !important;color:#FFB800;border
 /* map: compact icon controls on the map itself (no big menus) */
 .mapWrap{position:relative;margin:10px 12px}
 .mapWrap .mapBox{margin:0}
-.mapCtl{position:absolute;z-index:900;display:flex;gap:6px}
+.mapCtl{position:absolute;z-index:900;display:flex;gap:8px}
 .mapCtl button{min-width:46px;min-height:46px;padding:3px 6px;border-radius:12px;border:1px solid #FF7A00;background:rgba(18,35,63,.94);color:#fff;font-weight:900;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:18px;line-height:1.15;box-shadow:0 2px 8px #00000066}
 .mapCtl button small{font-size:9px;font-weight:900;white-space:nowrap}
 .mapCtl button.active{background:#FF7A00;color:#fff}
@@ -141,7 +141,7 @@ td.colSelected,th.colSelected{background:#3A2A00 !important;color:#FFB800;border
 #mapSearchResults{display:flex;flex-direction:column;gap:5px;padding-top:6px}
 #mapSearchResults button{background:var(--input);border:1px solid var(--border);color:#fff;border-radius:10px;padding:9px 10px;cursor:pointer;text-align:right;font-weight:700;font-size:13px;min-height:44px}
 [dir="ltr"] #mapSearchResults button{text-align:left}
-.mapFlyout{position:absolute;z-index:940;right:66px;background:rgba(18,35,63,.97);border:2px solid #FF7A00;border-radius:14px;padding:8px;display:none;box-shadow:0 10px 30px #00000099;max-width:calc(100% - 84px)}
+.mapFlyout{position:absolute;z-index:940;right:74px;background:rgba(18,35,63,.97);border:2px solid #FF7A00;border-radius:14px;padding:8px;display:none;box-shadow:0 10px 30px #00000099;max-width:calc(100% - 84px)}
 .mapFlyout .ttl{color:#FFB800;font-size:12px;font-weight:900;padding:2px 4px 7px}
 .mapFlyout .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .mapFlyout button{background:var(--input);border:1px solid var(--border);color:#fff;border-radius:10px;padding:9px 11px;cursor:pointer;font-weight:900;font-size:13px;min-height:44px;text-align:right}
@@ -149,7 +149,7 @@ td.colSelected,th.colSelected{background:#3A2A00 !important;color:#FFB800;border
 .mapFlyout button.active{background:#FF7A00;border-color:#FF7A00}
 #mapMorePanel{top:64px}
 #cableTypeFlyout{top:150px}
-.mapHintBar{position:absolute;z-index:890;bottom:66px;left:50%;transform:translateX(-50%);max-width:min(620px,calc(100% - 130px));background:rgba(10,22,40,.88);color:#FFB800;border:1px solid #FF7A0088;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:700;text-align:center;pointer-events:none;line-height:1.6}
+.mapHintBar{position:absolute;z-index:890;bottom:66px;left:50%;transform:translateX(-50%);max-width:min(620px,calc(100% - 180px));background:rgba(10,22,40,.88);color:#FFB800;border:1px solid #FF7A0088;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:700;text-align:center;pointer-events:none;line-height:1.6}
 .mapHintBar:empty{display:none}
 #cableFloatBar{position:absolute;z-index:945;bottom:112px;left:50%;transform:translateX(-50%);display:none;gap:8px}
 #cableFloatBar button{border:none;border-radius:12px;padding:12px 18px;font-weight:900;cursor:pointer;min-height:48px;box-shadow:0 4px 14px #00000088}
@@ -159,7 +159,7 @@ td.colSelected,th.colSelected{background:#3A2A00 !important;color:#FFB800;border
 .placeInfo .coords{direction:ltr;unicode-bidi:embed;font-weight:900}
 
 /* map: all drawing tools visible as fixed icons + top action bar */
-.mapWrap .mapBox{height:min(74vh,660px);min-height:500px}
+.mapWrap .mapBox{height:min(74vh,660px);min-height:340px}
 .mapTopBar{top:10px;left:10px}
 .mapRail button{width:54px}
 .mapRail button small{font-size:9px}
@@ -177,6 +177,60 @@ td.colSelected,th.colSelected{background:#3A2A00 !important;color:#FFB800;border
 @keyframes mapSpin{to{transform:rotate(360deg)}}
 .spinning{animation:mapSpin 1s linear infinite}
 @media(max-width:640px){.mapWrap{margin:8px}.mapCtl button{min-width:44px;min-height:44px}.mapHintBar{max-width:calc(100% - 20px);bottom:64px;font-size:11px}.mapTypeCtl button{min-width:40px;padding:3px 4px}}
+/* worker name directly above the pin; cable filter in one small rectangle;
+   the map stretches down to the bottom nav with nothing under it;
+   map icons keep clear gaps and never sit on top of each other */
+.workerPinWrap{position:relative;width:34px;height:34px}
+.workerName{position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);background:rgba(10,22,40,.93);color:#fff;border:1.5px solid #2196F3;border-radius:12px;padding:2px 9px;font-size:12.5px;font-weight:900;line-height:1.5;white-space:nowrap;box-shadow:0 2px 8px #00000066}
+.workerNameTip{background:rgba(10,22,40,.93);color:#fff;border:1.5px solid #2196F3;border-radius:12px;font-weight:900;font-size:12.5px;padding:2px 9px;box-shadow:0 2px 8px #00000066}
+.workerNameTip:before{display:none}
+body.mapFullPage{padding-bottom:0}
+.mapWrap{margin-bottom:8px}
+#trackMap{margin:8px;height:min(68dvh,640px);min-height:420px;background:#0A1628}
+.trackMapBar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 8px 0}
+.trackMapBar button{min-height:42px;padding:7px 10px;border-radius:10px;border:1px solid #FF7A00;background:rgba(18,35,63,.94);color:#fff;font-weight:900;font-size:12.5px;cursor:pointer}
+.trackMapBar button.active{background:#FF7A00}
+.trackMapBar button:disabled{opacity:.45;cursor:not-allowed}
+.trackMapBar #trackDeleteBtn{background:#D32F2F;border-color:#D32F2F}
+.trackMapBar #trackDeleteBtn:disabled{background:rgba(18,35,63,.94);border-color:#FF7A00}
+.trackMapBar .trackSelHint{flex:1;min-width:170px;font-size:12px;color:var(--muted);line-height:1.6}
+.workerPinWrap.trackSel .workerPin{outline:4px solid #FF00A8;outline-offset:2px}
+.workerPinWrap.trackSel .workerName{border-color:#FF00A8}
+@media(max-width:640px){#trackMap{height:62dvh;min-height:400px}.trackMapBar button{min-height:44px}}
+#trackList{max-height:190px;overflow-y:auto}
+.cableFilterBtn{position:absolute;z-index:920;top:64px;left:10px;min-height:40px;padding:8px 13px;border-radius:10px;border:1px solid #FF7A00;background:rgba(18,35,63,.94);color:#fff;font-weight:900;font-size:13px;cursor:pointer;box-shadow:0 2px 8px #00000066;white-space:nowrap}
+.cableFilterBtn.active{background:#FF7A00}
+.cableFilterPanel{position:absolute;z-index:935;top:112px;left:10px;width:min(304px,calc(100% - 86px));max-height:calc(100% - 190px);overflow-y:auto;background:rgba(18,35,63,.97);border:2px solid #FF7A00;border-radius:14px;padding:10px;display:none;box-shadow:0 10px 30px #00000099}
+.cableFilterPanel .cableFilterBar{padding:0}
+.cableFilterPanel .cableFilterBar button{min-height:40px;padding:8px 10px;font-size:12.5px}
+.cableFilterBar button i{display:inline-block;width:22px;vertical-align:middle;margin-inline-end:5px}
+.cableFilterPanel .legend{padding:9px 0 0}
+.cableFilterPanel .legend span{font-size:11.5px;padding:5px 9px}
+.mapWrap .leaflet-top.leaflet-left{top:112px;left:10px}
+.mapWrap .leaflet-control-zoom{margin:0;border:1px solid #FF7A00;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px #00000066}
+#cableFloatBar{max-width:calc(100% - 170px)}
+@media(min-width:641px){.mapWrap .leaflet-control-attribution{margin-right:164px;margin-bottom:12px}}
+@media(max-width:640px){
+ .mapTopBar{left:8px;gap:5px}.mapTopBar button{min-width:34px;min-height:44px;padding:3px 2px;font-size:15px}.mapTopBar button small{font-size:7.5px}
+ .mapCtlTop{right:8px;gap:5px}.mapCtlTop button{min-width:40px;min-height:44px}
+ .mapRail{top:62px;right:8px;gap:6px}.mapRail button{width:50px;min-height:44px}
+ .mapTypeCtl{bottom:8px;left:8px;gap:5px}.mapTypeCtl button{min-width:36px;min-height:42px;padding:3px 3px}
+ .mapRotCtl{bottom:8px;right:8px;gap:5px}.mapRotCtl button{min-width:40px;min-height:44px}
+ .mapHintBar{max-width:calc(100% - 150px);bottom:62px}
+ .mapFlyout{right:66px}
+ .cableFilterBtn{top:62px;left:8px}
+ .cableFilterPanel{top:110px;left:8px;width:min(304px,calc(100% - 78px));max-height:calc(100% - 182px)}
+ .mapWrap .leaflet-top.leaflet-left{top:110px;left:8px}
+ #cableFloatBar{max-width:calc(100% - 150px);bottom:108px}
+ #cableFloatBar button{padding:11px 13px}
+ #trackList{max-height:150px}
+}
+@media(max-width:380px){
+ .mapTopBar{gap:4px}.mapTopBar button{min-width:30px;font-size:14px}
+ .mapCtlTop{gap:4px}.mapCtlTop button{min-width:36px}
+ .mapTypeCtl{gap:4px}.mapTypeCtl button{min-width:32px}
+ .mapRotCtl{gap:4px}.mapRotCtl button{min-width:36px}
+}
 .themeRow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.themeRow button{padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:900;border:2px solid var(--border)}
 .themeSection{font-weight:900;margin-top:12px;color:#FFB800;font-size:13px}
 .ctxMenu{position:fixed;z-index:9999;min-width:280px;background:#12233F;border:2px solid #FF7A00;border-radius:14px;padding:6px;display:none;box-shadow:0 10px 30px #00000099;max-height:80vh;overflow:auto}
@@ -446,6 +500,56 @@ body.pm-noEdit .pEdit{display:none!important}
 @media(max-width:768px) and (prefers-reduced-motion:reduce){
  html,.tableWrap,.stickyBar,.modal{scroll-behavior:auto}
 }
+/* ===== compact header only: one slim line =====
+   Menu, RASED GIS + connection, the user (small, beside the name),
+   the credit line, Back, EN and the theme button all share one
+   compressed sticky bar, so the map/table below get the space.
+   On a phone everything stays on ONE main line (no wrapping of the
+   user/logout to a second row): Back, theme and the connection
+   shrink to compact icons (their full names stay in title/aria),
+   and the credit line - too long for that same line at 390px -
+   sits as one tiny 8px line inside the same bar, in full.
+   Nothing that was in the header is removed. */
+.top{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;padding:5px 10px;text-align:right;min-height:48px}
+.top .menuBtn{order:1;position:static;flex:0 0 auto;font-size:18px;padding:5px 10px;min-height:37px;border-radius:9px}
+.top .logo{order:2;flex:0 0 auto;display:flex;align-items:center;gap:6px;font-size:19px;line-height:1.15;padding:0;white-space:nowrap;direction:ltr}
+.top .logo .connBadge{font-size:10px!important;padding:2px 7px!important;white-space:nowrap}
+.top .userCenter{order:3;flex:0 1 auto;min-width:0;max-width:360px;display:flex;align-items:center;gap:4px;margin:0;font-size:12px;line-height:1.3;white-space:nowrap;text-align:right}
+.top #currentUserName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.top #userBadge{flex:0 0 auto;white-space:nowrap}
+.top .userCenter button{flex:0 0 auto;font-size:12px;padding:4px 2px;min-height:32px}
+.top .creditLine{order:4;flex:1 1 auto;min-width:0;font-size:10.5px!important;margin:0!important;padding:0!important;line-height:1.35!important;white-space:normal;overflow-wrap:anywhere}
+.top .topRow{order:5;flex:0 0 auto;display:flex;align-items:center;gap:6px;margin:0;padding:0}
+.top #topBack{padding:6px 11px;font-size:12.5px;min-height:37px;border-radius:9px;white-space:nowrap}
+.top #langBtn{padding:6px 11px;font-size:12.5px;min-height:37px;white-space:nowrap}
+.top .themeBtn{order:6;position:static;flex:0 0 auto;padding:6px 9px;font-size:11.5px;min-height:37px;white-space:nowrap}
+.top #mobTopHandle{order:7}
+@media(max-width:900px) and (min-width:561px){
+ .top{gap:6px;padding:4px 8px;min-height:44px}
+ .top .logo{font-size:16px;gap:5px}
+ .top .userCenter{font-size:11px}
+ .top .creditLine{font-size:9px!important;line-height:1.3!important}
+ .top #topBack,.top #langBtn{min-height:36px;padding:6px 8px;font-size:11.5px}
+ .top .themeBtn{min-height:36px;padding:6px 7px;font-size:11px}
+}
+@media(max-width:560px){
+ .top{flex-wrap:wrap;gap:2px;padding:4px 5px 3px;min-height:0}
+ .top .hdrWide,.top .hdrSep{display:none}
+ .top .menuBtn{order:1;min-width:32px;min-height:38px;padding:4px 6px;font-size:17px}
+ .top .logo{order:2;font-size:13px;gap:3px;letter-spacing:-.2px}
+ .top .logo .logoIco{font-size:11px}
+ .top .logo .connBadge{font-size:8.5px!important;padding:1px 4px!important;border-radius:8px}
+ .top .userCenter{order:3;flex:1 1 auto;min-width:0;max-width:none;gap:2px;font-size:10px;line-height:1.25}
+ .top #currentUserName{flex:0 1 auto}
+ .top .userCenter button{min-height:38px;font-size:10px;padding:4px 1px}
+ .top .topRow{order:4;gap:4px;margin:0}
+ .top #topBack{min-width:32px;min-height:38px;padding:5px 6px;font-size:13px;border-radius:9px}
+ .top #langBtn{min-width:34px;min-height:38px;padding:5px 6px;font-size:11.5px}
+ .top .themeBtn{order:5;min-width:32px;min-height:38px;padding:5px 5px;font-size:13px}
+ .top .creditLine{order:6;flex:0 0 100%;font-size:min(8px,2.05vw)!important;line-height:1.3!important;letter-spacing:-.1px;text-align:center;white-space:nowrap}
+ body.mobCollapsed .top{padding:4px 6px}
+ body.mobCollapsed.mobNoBar #mobTopHandle{width:auto;flex:0 1 auto;margin:0;min-height:38px;padding:6px 8px;font-size:12px;white-space:nowrap}
+}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database-compat.js"></script>
@@ -457,7 +561,7 @@ body.pm-noEdit .pEdit{display:none!important}
 <div id="sideMenu" class="sideMenu"><div style="display:flex;justify-content:space-between;align-items:center"><b>☰ القايمة</b><button onclick="toggleMenu(false)" style="background:#D32F2F;border:none;color:#fff;padding:6px 10px;border-radius:8px;cursor:pointer">✕</button></div><div id="sideLinks"></div><a onclick="openSettings()">⚙️ الإعدادات</a><div style="margin-top:14px;border-top:2px solid #FF7A00;padding-top:10px"><b>🎨 الثيمات - 16 لون</b><div class="themeSection">🌙 غامق</div><div class="themeRow"><button onclick="setTheme('dark')" style="background:#0A1628;color:#fff">غامق</button><button onclick="setTheme('blueDark')" style="background:#14365F;color:#fff">أزرق غامق</button><button onclick="setTheme('greenDark')" style="background:#14382A;color:#fff">أخضر غامق</button><button onclick="setTheme('orangeDark')" style="background:#2A1E0F;color:#FFB800">برتقالي غامق</button><button onclick="setTheme('purpleDark')" style="background:#2E1A4D;color:#fff">موف غامق</button><button onclick="setTheme('tealDark')" style="background:#0F4A4A;color:#fff">تركوازي غامق</button><button onclick="setTheme('redDark')" style="background:#4D1A1A;color:#fff">أحمر غامق</button><button onclick="setTheme('brownDark')" style="background:#3A2A14;color:#fff">بني غامق</button></div><div class="themeSection">☀️ فاتح</div><div class="themeRow"><button onclick="setTheme('light')" style="background:#fff;color:#000">فاتح</button><button onclick="setTheme('blueLight')" style="background:#DCE8FF;color:#0B1E3A">أزرق فاتح</button><button onclick="setTheme('greenLight')" style="background:#D6EDDE;color:#0A1F16">أخضر فاتح</button><button onclick="setTheme('orangeLight')" style="background:#FFEED6;color:#1A120A">برتقالي فاتح</button><button onclick="setTheme('purpleLight')" style="background:#E6DCFF;color:#1A0A2E">موف فاتح</button><button onclick="setTheme('tealLight')" style="background:#D0EDED;color:#062A2A">تركوازي فاتح</button><button onclick="setTheme('pinkLight')" style="background:#FFE0EC;color:#2A0A1E">وردي فاتح</button><button onclick="setTheme('grayLight')" style="background:#E2E8F0;color:#0F172A">رمادي فاتح</button></div></div></div>
 <div id="loginScreen" class="loginScreen"><div class="loginBox"><div style="font-size:36px;font-weight:900">📡 RASED <span style="color:#FF7A00">GIS</span></div><p style="color:#B8C6D9;margin:8px 0">Login <span style="width:10px;height:10px;border-radius:50%;background:#00C853;display:inline-block"></span> <small style="color:#7CFF9A">متصل</small></p><div style="background:#0A1628;border:1px solid #FF7A00;border-radius:12px;padding:10px;margin:10px 0"><b>Moaz Eljamal</b><br><small style="color:#B8C6D9">Eng. Elgamal - RASED GIS</small></div><label style="text-align:right">الإيميل</label><input id="loginEmail" type="email" value="mmeljamal@gmail.com" onkeydown="if(event.key==='Enter') doLogin()"><label style="text-align:right">PIN</label><input id="loginPin" type="password" maxlength="4" inputmode="numeric" onkeydown="if(event.key==='Enter') doLogin()"><button class="btn-green" style="width:100% !important;max-width:none;margin-top:12px" onclick="doLogin()">🔓 دخول</button><button onclick="openForgot()" style="background:none;border:none;color:#FFB800;cursor:pointer;margin-top:10px;font-weight:700;text-decoration:underline">نسيت الرقم؟</button><p id="loginMsg" style="color:#FF1744;margin-top:8px"></p><button onclick="hardReset()" style="background:none;border:1px solid #555;color:#888;padding:6px 10px;border-radius:8px;cursor:pointer;margin-top:10px;font-size:11px">لو مبيفتحش دوس هنا</button></div></div>
 <div id="forgotModal" class="modal"><div class="in"><h3>نسيت الرقم؟</h3><label>اكتب ايميلك</label><input id="forgotEmail" type="email"><div class="actions"><button class="btn-green" onclick="sendResetCode()">🔑 تغيير الرقم / Change PIN</button><button class="btn2" onclick="closeModal()">إلغاء</button></div><div id="forgotStep2" style="display:none;margin-top:12px"><label>اكتب الكود</label><input id="resetCodeInput" maxlength="6" inputmode="numeric"><label>الرقم الجديد</label><input id="newPinInput" type="password" maxlength="4" inputmode="numeric"><div class="actions"><button class="btn-green" onclick="confirmResetCode()">💾 غير الرقم</button></div></div><p id="forgotMsg" style="color:#7CFF9A;margin-top:8px"></p></div></div>
-<div id="mainApp" style="display:none"><div class="top"><button class="menuBtn" onclick="toggleMenu(true)">☰</button><button class="themeBtn" onclick="toggleThemeQuick()">🌙 / ☀️</button><div class="logo">📡 RASED <span>GIS</span> <span style="font-size:11px;background:#00C853;padding:2px 8px;border-radius:10px">🟢 متصل</span></div><div data-nt="1" dir="rtl" style="font-size:11px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.6;text-align:center;padding:0 10px">تطوير وتصميم: Eng. Moaaz Elgamal - mmeljamal@gmail.com - جميع الحقوق محفوظة © 2026</div><div class="userCenter"><span id="currentUserName"></span> - <button onclick="doLogout()">خروج</button> | <span id="userBadge">مدير</span></div><div class="topRow"><button id="topBack" onclick="goBack()" style="visibility:hidden">⬅ رجوع / Back</button><button id="langBtn" data-nt="1" onclick="toggleLang()">عربي | English</button></div></div>
+<div id="mainApp" style="display:none"><div class="top"><button class="menuBtn" title="القايمة / Menu" aria-label="القايمة / Menu" onclick="toggleMenu(true)">☰</button><button class="themeBtn" title="الوضع الليلي / Night mode" aria-label="الوضع الليلي / Night mode" onclick="toggleThemeQuick()">🌙<span class="hdrWide"> / ☀️</span></button><div class="logo"><span class="logoIco">📡</span> RASED <span>GIS</span> <span class="connBadge" title="متصل / Online" style="font-size:11px;background:#00C853;padding:2px 8px;border-radius:10px">🟢 <span class="hdrWide">متصل</span></span></div><div class="creditLine" data-nt="1" dir="rtl" style="font-size:11px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.6;text-align:center;padding:0 10px">تطوير وتصميم: Eng. Moaaz Elgamal - mmeljamal@gmail.com - جميع الحقوق محفوظة © 2026</div><div class="userCenter"><span id="currentUserName"></span><span class="hdrSep"> - </span><button title="خروج / Logout" onclick="doLogout()">خروج</button><span class="hdrSep"> | </span><span id="userBadge">مدير</span></div><div class="topRow"><button id="topBack" title="رجوع / Back" aria-label="رجوع / Back" onclick="goBack()" style="display:none">⬅<span class="hdrWide"> رجوع / Back</span></button><button id="langBtn" data-nt="1" title="EN / عربي" aria-label="EN / عربي" onclick="toggleLang()">EN</button></div></div>
 <div id="mainPage"><div class="pageTitle"><h1>🏠 <span>الرئيسية / Dashboard</span></h1><button class="btn noPrint pPrintBtn" title="طباعة" onclick="printDash()">🖨️</button><p style="color:#B8C6D9;font-size:13px;margin-top:4px">لامة كل شغلك - توصيلات + مشاريع - مش تقرير، التقرير للاكسيل بس</p></div>
 <div class="dashTop"><div class="dashCard" onclick="dashOpen('all')"><b id="dashTotal">0</b><span>📦 إجمالي شغلي كله</span><div id="dashTotalPct" style="color:#FFB800;font-weight:900;margin-top:4px"></div></div><div class="dashCard" onclick="dashOpen('late')" style="border-color:#D32F2F"><b id="dashLate" style="color:#FF5252">0</b><span>🔴 المتأخر - عدى الـ Deadline</span><div id="dashLatePct" style="color:#FF8A80;font-weight:900;margin-top:4px"></div></div><div class="dashCard" onclick="dashOpen('done')" style="border-color:#00C853"><b id="dashDone" style="color:#00C853">0</b><span>✅ تم / Done</span><div id="dashDonePct" style="color:#7CFF9A;font-weight:900;margin-top:4px"></div></div></div>
 <div class="card"><b>📊 الدايرة البيانية - النسب % - كل شغلك</b><div class="pieWrap"><div><div id="pieChart" class="pie" onclick="pieClick(event)"><div class="pieCenter"><b id="pieCenterTotal" style="font-size:22px">0</b><span style="font-size:11px;color:#B8C6D9">أمر / Order</span><span id="pieCenterDone" style="font-size:11px;color:#00C853;font-weight:900"></span></div></div></div><div style="flex:1;min-width:220px" id="pieLegend"></div></div><div id="dashBars" style="margin-top:10px"></div></div>
@@ -475,7 +579,8 @@ body.pm-noEdit .pEdit{display:none!important}
 <div id="mapPage" style="display:none"><div class="pageTitle"><h1>📍 <span>خريطة</span></h1></div><div class="card" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><div style="flex:1;min-width:150px"><label>اختار القايمة</label><select id="mapListSelect" onchange="mapList=this.value;renderMap()"><option value="توصيلات">التوصيلات / Small Works</option><option value="مشاريع">المشاريع</option><option value="الكل" selected>الكل</option></select></div><div style="flex:2;min-width:190px"><label>اختار أمر العمل</label><select id="mapOrderSelect" onchange="onMapOrderChosen()"></select></div></div>
 <div class="mapWrap"><div id="map" class="mapBox"></div>
 <div class="mapCtl mapTopBar">
-<button type="button" id="toolSelect" data-tool="select" class="active" onclick="setMapTool('select')" title="تحديد / Select">🎯<small>Select</small></button>
+<button type="button" id="toolNone" data-tool="none" class="active" onclick="setMapTool('none')" title="سهم عادي - إلغاء أداة الرسم / Normal arrow - no tool"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 L19 12 L12.5 13.5 L15.5 20 L12.8 21.2 L9.8 14.8 L5 18 Z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><small>سهم عادي</small></button>
+<button type="button" id="toolSelect" data-tool="select" onclick="setMapTool('select')" title="تحديد / Select">🎯<small>Select</small></button>
 <button type="button" id="deleteSelectedBtn" onclick="deleteSelectedDraw()" disabled title="حذف الرسم المحدد / Delete selected">🗑️<small>حذف</small></button>
 <button type="button" id="mapSaveBtn" onclick="saveMapDrawings()" title="حفظ الرسم / Save drawings">💾<small>حفظ</small></button>
 <button type="button" id="mapUndoBtn" onclick="mapUndo()" title="تراجع / Undo">↩️<small>Undo</small></button>
@@ -518,10 +623,12 @@ body.pm-noEdit .pEdit{display:none!important}
 <button type="button" onclick="rotateMapBy(15)" title="تدوير يمين / Rotate right">↻<small>Rotation</small></button>
 <button type="button" id="northBtn" onclick="resetMapNorth()" title="الشمال لفوق / North up"><span id="northNeedle">🧭</span><small>شمال</small></button>
 </div>
-<span id="mapToolHint" class="mapHintBar">دوس على أي مكان فاضي لمعلومات الموقع، أو اختار أداة من الأيقونات</span>
-</div>
-<div class="cableFilterBar"><b>🔎 فلتر الكيبلات:</b><button data-cf="all" class="active" onclick="setCableFilter('all')">الكل</button><button data-cf="MV" onclick="setCableFilter('MV')">MV بس</button><button data-cf="LV" onclick="setCableFilter('LV')">LV بس</button><button data-cf="UG" onclick="setCableFilter('UG')">UG بس</button><button data-cf="OH" onclick="setCableFilter('OH')">OH بس</button><span class="cableLegend"><i style="border-top:5px solid #D32F2F"></i>MV UG</span><span class="cableLegend"><i style="border-top:5px dashed #FF7A00"></i>MV OH</span><span class="cableLegend"><i style="border-top:4px solid #1565C0"></i>LV UG</span><span class="cableLegend"><i style="border-top:4px dashed #00A651"></i>LV OH</span></div><div class="legend"><span>🟠 مسح</span><span>🔵 PDF</span><span>🟣 تصميم</span><span>🟡 تسليم</span><span>🟢 تم</span><span>👷 عامل</span></div><div id="map" class="mapBox"></div><div id="drawCtxMenu" class="drawCtxMenu"></div><div id="mapList"></div></div>
-<div id="trackPage" style="display:none"><div class="pageTitle"><h1>🧭 <span>تتبع المساح</span></h1></div><div class="card" style="border:1px solid #00C853"><label>اختار أمر العمل</label><select id="trackOrderSelect"></select><div class="actions"><button class="btn-green" onclick="startTracking()">▶️ بدأت شغل</button><button class="btn-red" onclick="stopTracking()">⏹️ خلصت</button><button class="btn2" onclick="updateMyLocation()">📍 حدد مكاني</button></div></div><div class="card"><b>عند المدير</b><div class="actions"><button class="btn2" onclick="clearTracking('done')">🧹 مسح المنتهي</button><button class="btn-red" onclick="clearTracking('all')">🗑️ مسح الكل</button></div><div id="trackList"></div></div><div id="trackMap" class="mapBox"></div></div>
+<span id="mapToolHint" class="mapHintBar">اسحب الخريطة للتحريك، ودبل كليك على مكان فاضي لمعلومات الموقع، أو اختار أداة رسم من الأيقونات</span>
+<button type="button" id="cableFilterBtn" class="cableFilterBtn" onclick="toggleCableFilterPanel()" title="فلتر الكوابل / Cable filter" aria-expanded="false">🔎 فلتر الكوابل</button>
+<div class="cableFilterPanel" id="cableFilterPanel"><div class="cableFilterBar"><b>🔎 فلتر الكيبلات:</b><button data-cf="all" class="active" onclick="setCableFilter('all')">الكل</button><button data-cf="MV" onclick="setCableFilter('MV')">MV بس</button><button data-cf="LV" onclick="setCableFilter('LV')">LV بس</button><button data-cf="UG" onclick="setCableFilter('UG')">UG بس</button><button data-cf="OH" onclick="setCableFilter('OH')">OH بس</button><button data-cf="MV UG" onclick="setCableFilter('MV UG')"><i style="border-top:5px solid #D32F2F"></i>MV UG</button><button data-cf="MV OH" onclick="setCableFilter('MV OH')"><i style="border-top:5px dashed #FF7A00"></i>MV OH</button><button data-cf="LV UG" onclick="setCableFilter('LV UG')"><i style="border-top:4px solid #1565C0"></i>LV UG</button><button data-cf="LV OH" onclick="setCableFilter('LV OH')"><i style="border-top:4px dashed #00A651"></i>LV OH</button></div><div class="legend"><span>🟠 مسح</span><span>🔵 PDF</span><span>🟣 تصميم</span><span>🟡 تسليم</span><span>🟢 تم</span><span>👷 عامل</span></div></div>
+<div id="drawCtxMenu" class="drawCtxMenu"></div>
+</div></div>
+<div id="trackPage" style="display:none"><div class="pageTitle"><h1>🧭 <span>تتبع المساح</span></h1></div><div class="card" style="border:1px solid #00C853"><label>اختار أمر العمل</label><select id="trackOrderSelect"></select><div class="actions"><button class="btn-green" onclick="startTracking()">▶️ بدأت شغل</button><button class="btn-red" onclick="stopTracking()">⏹️ خلصت</button><button class="btn2" onclick="updateMyLocation()">📍 حدد مكاني</button></div><div id="trackAutoStatus" style="color:#FFB800;font-size:13px;font-weight:700;line-height:1.8;padding-top:6px"></div></div><div class="card"><b>عند المدير</b><div class="actions"><button class="btn2" onclick="clearTracking('done')">🧹 مسح المنتهي</button><button class="btn-red" onclick="clearTracking('all')">🗑️ مسح الكل</button></div><div id="trackList"></div></div><div class="trackMapBar"><button type="button" data-track-base="sat" onclick="setTrackBase('sat')" title="قمر صناعي / Satellite">🛰️ قمر</button><button type="button" data-track-base="streets" onclick="setTrackBase('streets')" title="شوارع / Streets">🛣️ شوارع</button><button type="button" data-track-base="hybrid" onclick="setTrackBase('hybrid')" title="الاتنين مع بعض / Hybrid">🌍 Hybrid</button><button type="button" data-track-base="plan" onclick="setTrackBase('plan')" title="مخططات / Plan">📐 مخططات</button><button type="button" id="trackDeleteBtn" onclick="deleteSelectedTrack()" disabled title="حذف المحدد / Delete selected">🗑️ حذف المحدد</button><span class="trackSelHint" id="trackSelHint">دوس على عامل على خريطة التتبع عشان تحدده، وبعدين حذف أو كليك يمين أو Delete - الرسم بيظهر في قائمة الخرائط بس</span></div><div id="trackMap" class="mapBox"></div><div id="trackCtxMenu" class="drawCtxMenu"></div></div>
 <div id="flPage" style="display:none"><div class="pageTitle"><h1>🔢 <span>FL</span></h1></div><div class="stickyBar"><div class="toolbarRow"><button class="pExport" onclick="exportFLExcel()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">📊 أكسيل</button><button class="pAdd" onclick="openPaste('fl')" style="background:#00C853;color:#fff">📋 لصق من اكسيل</button><button class="pAdd" onclick="pickExcelFile('fl')" style="background:#1565C0;color:#fff">📥 إضافة ملف إكسيل</button><button onclick="copySelectedInfo()" style="background:var(--input);border:1px solid #FF7A00;color:var(--text)">📋 نسخ المعلومة</button><button onclick="cutSelectedInfo()" style="background:#D32F2F;color:#fff">✂️ قص المعلومة</button><button onclick="pasteSelectedInfo()" style="background:#2196F3;color:#fff">📋 لصق المعلومة</button><div class="colWrap pAdd"><span>عمود</span><input id="newFLColName" class="smallColInput" placeholder="اسم العمود"><button onclick="addFLColumn()" style="background:#FF7A00;color:#fff;width:32px;height:32px;padding:0;font-size:18px">+</button></div><button class="pAdd" onclick="addFLRow()" style="background:#FF7A00;color:#fff">+ اضافه صف</button><button onclick="toggleTableFull('flTable')" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">⛶ تكبير الشاشة</button><div class="colCtl"><span>عمود</span><select id="flColSelect" onchange="selectColFromList('flTable',this.value)"></select><button onclick="resizeSelectedCol('flTable',-20)" title="صغّر عرض العمود">−</button><button onclick="resizeSelectedCol('flTable',20)" title="كبّر عرض العمود">+</button><span>الصف</span><button onclick="changeRowH(-6)" title="صغّر ارتفاع الصف">−</button><button onclick="changeRowH(6)" title="كبّر ارتفاع الصف">+</button></div><button onclick="undoLast()" style="background:#FFB800;color:#000">↩️ تراجع</button><button onclick="redoLast()" style="background:#2196F3;color:#fff">↪️ اعادة</button><button onclick="saveFL(true)" style="background:#00C853;color:#fff">💾 حفظ</button><span id="flSaveMsg" style="color:#7CFF9A;font-size:12px"></span></div></div><div class="searchCenter"><input id="flSearchInput" placeholder="🔍 بحث في FL" oninput="flSearch=this.value;renderFL()" onkeydown="if(event.key==='Enter'){event.preventDefault();flSearch=this.value;renderFL();}"><button onclick="flSearch=document.getElementById('flSearchInput').value;renderFL()" style="background:#FF7A00;border:none;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer">🔍 بحث</button><button onclick="flSearch='';document.getElementById('flSearchInput').value='';renderFL()" style="background:#00C853;border:none;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer">اظهر الكل</button><button onclick="flSearch='';document.getElementById('flSearchInput').value='';renderFL()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800;padding:9px 14px;border-radius:10px;cursor:pointer">مسح</button></div><div class="tableWrap"><table id="flTable"><thead><tr id="flHeadRow"></tr></thead><tbody id="flBodyRows"></tbody></table></div></div>
 <div id="asbuiltPage" style="display:none"><div class="pageTitle"><h1>🏗️ <span>As Built</span></h1></div><details class="card"><summary style="cursor:pointer;font-weight:900">➕ إضافة بالنموذج</summary><label>رقم الأمر *</label><input id="abNo"><label>Code *</label><input id="abCode"><label>رقم التوصيلة</label><input id="abConn"><label>FL</label><select id="abFL" aria-label="FL"></select><label>المكان / المدينة</label><div style="display:flex;gap:6px;align-items:center"><select id="abPlace" aria-label="المكان / المدينة" style="flex:1;min-width:0;margin:0"></select><button type="button" class="flBtn pAdd" style="white-space:nowrap" title="إضافة مدينة جديدة" onclick="openAddPlace('asbuiltForm')">+ إضافة مدينة جديدة</button></div><label>تاريخ التنفيذ</label><input type="date" id="abDate"><label>ملاحظات</label><textarea id="abNote" rows="2"></textarea><div class="saveRow"><button class="btn-green" onclick="addAsBuilt()">💾 حفظ</button></div></details><div class="card"><div class="actions"><button class="btn-green pAdd" onclick="abAddRow()">➕ صف</button><input id="abNewCol" placeholder="اسم عمود جديد" style="flex:1;min-width:120px"><button class="btn2 pAdd" onclick="abAddCol()">➕ عمود</button><button class="btn2 pAdd" onclick="openPaste('asbuilt')">📋 لصق من اكسيل</button><button class="btn2 pAdd" onclick="pickExcelFile('asbuilt')">📥 إضافة ملف إكسيل</button><button class="btn2 pExport" onclick="exportAsBuiltExcel()">📥 اكسيل</button><button class="btn2" onclick="undoLast()">↩️</button><button class="btn2" onclick="redoLast()">↪️</button><button class="btn2" onclick="toggleTableFull('abTable')">⛶ تكبير الشاشة</button><div class="colCtl"><span>عمود</span><select id="abColSelect" onchange="selectColFromList('abTable',this.value)"></select><button onclick="resizeSelectedCol('abTable',-20)" title="صغّر عرض العمود">−</button><button onclick="resizeSelectedCol('abTable',20)" title="كبّر عرض العمود">+</button><span>الصف</span><button onclick="changeRowH(-6)" title="صغّر ارتفاع الصف">−</button><button onclick="changeRowH(6)" title="كبّر ارتفاع الصف">+</button></div></div><input id="abSearchInput" placeholder="🔍 بحث في As Built" oninput="asbuiltSearch=this.value;renderAsBuilt()" style="margin-top:8px"><select id="abPlaceFilter" aria-label="فلترة على المكان / المدينة" onchange="abPlaceFilter=this.value;renderAsBuilt()" style="margin-top:8px"></select></div><div id="asbuiltList"></div></div>
 <div id="addPage" style="display:none"><div class="pageTitle"><h1>➕ <span>جديد</span></h1></div><div class="card"><label>ده توصيلات ولا مشاريع؟</label><select id="oList" onchange="syncAddList()"><option value="توصيلات">🏠 التوصيلات</option><option value="مشاريع">📁 المشاريع</option></select><div class="nextSerialBox">م: <span id="nextSerial">-</span> - في <span class="addListLabel">توصيلات</span></div><label>رقم الأمر *</label><input id="oNo" onblur="dupCheckAdd(this,'no')"><label>Code *</label><input id="oCode" onblur="dupCheckAdd(this,'code')"><label>FL</label><div style="display:flex;gap:6px"><select id="oFL" aria-label="FL" style="flex:1;min-width:0;margin:0"></select><button type="button" class="flBtn" onclick="openFL(document.getElementById('oFL').value)">🔢 FL</button></div><label>المكان</label><div style="display:flex;gap:6px;align-items:center"><select id="oPlace" aria-label="المكان / Location" style="flex:1;min-width:0;margin:0"></select><button type="button" class="flBtn pAdd" style="white-space:nowrap" title="إضافة مكان جديد" onclick="openAddPlace()">+ إضافة مكان جديد</button></div><label>📍 Lat / Lng</label><div style="display:flex;gap:6px"><input id="oLat" style="flex:1"><input id="oLng" style="flex:1"><button type="button" class="flBtn" onclick="go('mapPage')">📍 خريطة</button></div><label>تاريخ الأمر</label><input type="date" id="oDate"><label>آخر موعد</label><input type="date" id="oDeadline"><label>المسح بواسطة</label><select id="oSurveyBy"></select><label>PDF بواسطة</label><select id="oPdfBy"></select><label>التصميم بواسطة</label><select id="oDesignBy"></select><label>التسليم بواسطة</label><select id="oDeliveryBy"></select><label>ملاحظات</label><textarea id="oNote" rows="3"></textarea><div class="saveRow"><button class="btn-green" onclick="addOrder()">💾 حفظ</button></div></div></div>
@@ -626,7 +733,7 @@ var yearFilter="",colFilter={col:-1,val:""},filterColIndex=-1,selectedRows=new S
 var flCols=safeJSON('rased_flCols_v5',["الرقم الوظيفي / FL","طريقة الرقم الوظيفي / Method","اسم العمود","ملاحظات"]);
 var flRows=safeJSON('rased_flRows_v5',[]);
 var flSearch="",flSelectedRows=new Set(),flSelectedCol=-1,asbuiltSearch="",abPlaceFilter="",teamSearch="";
-var mapList="الكل",mapObj=null,mapMarkers=[],trackMapObj=null,mapLayers={},currentMapTool='select',mapDrawings=[],cablePoints=[];
+var mapList="الكل",mapObj=null,mapMarkers=[],trackMapObj=null,mapLayers={},currentMapTool='none',mapDrawings=[],cablePoints=[];
 var mapDrawData=safeJSON('rased_mapDraw_v1',[]);
 var trackingList=safeJSON('rased_tracking_v7',[]);
 var bottomOrder=["main","توصيلات","مشاريع","map","track","fl","asbuilt","add","team","report"];
@@ -1004,6 +1111,7 @@ function drawPopupHTML(item){
 function openDrawPopup(id){
  var item=findDrawItem(id);if(!item||!mapObj||!window.L) return;
  var ll=item.kind==='cable'?cableMidPoint(item.points):[item.lat,item.lng];
+ _drawPopupAt=Date.now();
  L.popup({maxWidth:320}).setLatLng(ll).setContent(drawPopupHTML(item)).openOn(mapObj);
 }
 function updateDrawToolUI(){
@@ -1028,9 +1136,12 @@ function deleteDrawItem(id,ask){
  if(ask&&!confirm(mapEn()?'Delete this drawing?':'تمسح الرسم ده؟')) return false;
  mapDrawData=mapDrawData.filter(function(x){return x.id!==id;});
  if(selectedDrawId===id){selectedDrawId=null;selectedPointIdx=-1;}
+ if(typeof _trackSel!=='undefined'&&_trackSel.type==='draw'&&_trackSel.id===id) _trackSel={type:null,idx:-1,key:'',id:null};
  hideDrawCtx();
  if(mapObj) mapObj.closePopup();
  autoSave(true);updateDrawToolUI();renderMapDrawings();
+ var _tpDel=document.getElementById('trackPage');
+ if(_tpDel&&_tpDel.style.display!=='none'&&typeof refreshTrackMap==='function') refreshTrackMap();
  return true;
 }
 function deleteSelectedDraw(){
@@ -1118,6 +1229,19 @@ function snapToDrawPoint(latlng){
  });
  return best||latlng;
 }
+/* Drawing tools win over layer popups: while a drawing tool is active, a press
+   on a pin / any equipment (meter/RMU/mini/pole/TR) / a cable is a drawing
+   point at that exact place - it never opens the item's popup or properties,
+   so a cable can start (or pass) right on the equipment. Leaflet markers
+   swallow the map click, so their handlers forward the press to
+   handleMapClick themselves. With no drawing tool (normal arrow / select /
+   move) a press on equipment keeps its old behaviour (select / properties),
+   and the place-info popup still opens on double-click only. */
+var DRAW_PLACEMENT_TOOLS={cable:1,pin:1,point:1,pole:1,rmu:1,mini:1,meter:1,tr:1,addpoint:1};
+function isDrawPlacementTool(){return !!DRAW_PLACEMENT_TOOLS[currentMapTool];}
+function drawPressOnLayer(latlng){if(!isDrawPlacementTool()) return false;handleMapClick({lat:latlng.lat,lng:latlng.lng});return true;}
+var _cableFinishDblAt=0,_drawPopupAt=0;
+function drawDblPressOnLayer(){if(currentMapTool!=='cable') return false;if(Date.now()-_cableFinishDblAt<700) return true;_cableFinishDblAt=Date.now();finishCable();return true;}
 
 /* every map popup/menu closes by itself on a press elsewhere - except search,
    which only closes with its X or by tapping the search icon again */
@@ -1127,6 +1251,16 @@ function closeMapPopups(){
  var mp=document.getElementById('mapMorePanel');if(mp) mp.style.display='none';
  var mb=document.getElementById('mapMoreBtn');if(mb) mb.classList.remove('active');
  var cf=document.getElementById('cableTypeFlyout');if(cf) cf.style.display='none';
+ var fp=document.getElementById('cableFilterPanel');if(fp) fp.style.display='none';
+ var fb=document.getElementById('cableFilterBtn');if(fb){fb.classList.remove('active');fb.setAttribute('aria-expanded','false');}
+}
+function toggleCableFilterPanel(force){
+ var p=document.getElementById('cableFilterPanel');if(!p) return;
+ var open=typeof force==='boolean'?force:p.style.display!=='block';
+ if(open) closeMapPopups();
+ p.style.display=open?'block':'none';
+ var b=document.getElementById('cableFilterBtn');
+ if(b){b.classList.toggle('active',open);b.setAttribute('aria-expanded',open?'true':'false');}
 }
 function saveMapDrawings(){
  closeMapPopups();
@@ -1141,6 +1275,8 @@ function showMapCtx(latlng,clientX,clientY,drawId,vertexIdx){
  if(mapObj&&window.L){try{mapObj.closePopup();}catch(e){}}
  var _mp2=document.getElementById('mapMorePanel');if(_mp2) _mp2.style.display='none';
  var _cf2=document.getElementById('cableTypeFlyout');if(_cf2) _cf2.style.display='none';
+ var _fpCtx=document.getElementById('cableFilterPanel');if(_fpCtx) _fpCtx.style.display='none';
+ var _fbCtx=document.getElementById('cableFilterBtn');if(_fbCtx){_fbCtx.classList.remove('active');_fbCtx.setAttribute('aria-expanded','false');}
  var item=drawId?findDrawItem(drawId):null;
  _ctxDrawId=item?item.id:null;_ctxVertex=(typeof vertexIdx==='number'?vertexIdx:-1);
  _ctxLatLng=latlng?{lat:latlng.lat,lng:latlng.lng}:null;
@@ -1214,19 +1350,33 @@ function drawCtxAction(act){
 document.addEventListener('mousedown',function(e){
  if(!e.target||!e.target.closest) return;
  if(!e.target.closest('#drawCtxMenu')) hideDrawCtx();
+ if(!e.target.closest('#trackCtxMenu')&&typeof hideTrackCtx==='function') hideTrackCtx();
  if(!e.target.closest('#mapMorePanel')&&!e.target.closest('#mapMoreBtn')){var mp=document.getElementById('mapMorePanel');if(mp&&mp.style.display==='block'){mp.style.display='none';var mb=document.getElementById('mapMoreBtn');if(mb) mb.classList.remove('active');}}
  if(!e.target.closest('#cableTypeFlyout')&&!e.target.closest('#toolCable')){var cf=document.getElementById('cableTypeFlyout');if(cf) cf.style.display='none';}
+ if(!e.target.closest('#cableFilterPanel')&&!e.target.closest('#cableFilterBtn')){var fp2=document.getElementById('cableFilterPanel');if(fp2&&fp2.style.display==='block'){fp2.style.display='none';var fb2=document.getElementById('cableFilterBtn');if(fb2){fb2.classList.remove('active');fb2.setAttribute('aria-expanded','false');}}}
 },true);
 document.addEventListener('keydown',function(e){
  if(e.key!=='Delete'&&e.key!=='Backspace') return;
- var mp=document.getElementById('mapPage');if(!mp||mp.style.display==='none') return;
  var a=document.activeElement;
  if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT'||a.isContentEditable)) return;
  var props=document.getElementById('drawPropsModal');if(props&&props.style.display==='block') return;
- if(!selectedDrawId) return;
- e.preventDefault();deleteSelectedDraw();
+ var mp=document.getElementById('mapPage');
+ if(mp&&mp.style.display!=='none'){
+  if(!selectedDrawId) return;
+  e.preventDefault();deleteSelectedDraw();
+  return;
+ }
+ var tp=document.getElementById('trackPage');
+ if(tp&&tp.style.display!=='none'){
+  var tm=document.getElementById('trackModal');if(tm&&tm.style.display==='block') return;
+  if(typeof _trackSel==='undefined'||!_trackSel.type) return;
+  e.preventDefault();deleteSelectedTrack();
+ }
 });
-/* place info popup: tap an empty place (select/move tools) */
+/* place info popup: DOUBLE-click an empty place only (normal arrow / select / move);
+   a single click never opens it, and with a drawing tool active double-click keeps
+   doing the tool's own job (e.g. finishing a cable) */
+var _placeInfoDblAt=0;
 var _placeInfoPopup=null,_placeInfoToken=0,_infoLatLng=null,_searchMarker=null,_searchLatLng=null,_searchResults=[];
 function fmtCoords(lat,lng){return Number(lat).toFixed(6)+', '+Number(lng).toFixed(6);}
 function copyCoords(lat,lng){
@@ -1378,6 +1528,7 @@ function setMapBase(type){
  ['sat','streets','hybrid','plan'].forEach(function(k){if(mapLayers[k]&&mapObj.hasLayer(mapLayers[k])) mapObj.removeLayer(mapLayers[k]);});
  if(mapLayers[type]) mapLayers[type].addTo(mapObj);
  if(_drawLayer) _drawLayer.eachLayer(function(l){if(l.bringToFront) l.bringToFront();});
+ if(typeof trackMapObj!=='undefined'&&trackMapObj&&typeof ensureTrackBaseLayer==='function') ensureTrackBaseLayer(true);
  setDrawHint(mapEn()?('Map view: '+(type==='sat'?'Satellite':type==='hybrid'?'Hybrid':type==='plan'?'Plan':'Streets')+' - drawings unchanged'):('عرض الخريطة: '+(type==='sat'?'قمر صناعي':type==='hybrid'?'قمر + أسماء (Hybrid)':type==='plan'?'مخططات':'شوارع')+' - الرسم زي ما هو في مكانه'));
 }
 /* show all work orders */
@@ -1424,6 +1575,7 @@ function cableVisible(item){
  if(cableFilter==='all') return true;
  var t=item.cableType||'';
  if(!t) return true; /* old cables without a type stay visible */
+ if(cableFilter.indexOf(' ')>=0) return t===cableFilter; /* exact type: MV UG / MV OH / LV UG / LV OH */
  if(cableFilter==='MV'||cableFilter==='LV') return t.indexOf(cableFilter)===0;
  return t.slice(3)===cableFilter; /* UG / OH */
 }
@@ -1443,17 +1595,17 @@ function cableMidPoint(points){
  }
  return points[points.length-1];
 }
-function trIcon(item){
+function trIcon(item,selOverride){
  var num=item.no?'<div class="trPinNo">'+esc(item.no)+'</div>':'';
- var sel=selectedDrawId===item.id?' drawSel':'';
+ var sel=(typeof selOverride==='boolean'?selOverride:selectedDrawId===item.id)?' drawSel':'';
  var ring=(showAllOrders||highlightedOrderKey===itemOrderKey(item))&&itemOrderKey(item)?' orderRing':'';
  var oc=orderColorForKey(itemOrderKey(item));
  return L.divIcon({className:'',html:'<div class="drawPinWrap'+sel+ring+'" style="--oc:'+oc+';width:48px;height:48px"><div><div class="trPin">TR</div>'+num+'</div></div>',iconSize:[48,48],iconAnchor:[24,24]});
 }
 var EQ_SYMBOLS={meter:['eq-meter','M','عداد'],rmu:['eq-rmu','RMU','RMU'],mini:['eq-mini','MP','ميني بيلر'],pole:['eq-pole','╥','عامود']};
-function drawPointIcon(item){
- if(item.kind==='tr') return trIcon(item);
- var sel=selectedDrawId===item.id?' drawSel':'';
+function drawPointIcon(item,selOverride){
+ if(item.kind==='tr') return trIcon(item,selOverride);
+ var sel=(typeof selOverride==='boolean'?selOverride:selectedDrawId===item.id)?' drawSel':'';
  var ring=(showAllOrders||highlightedOrderKey===itemOrderKey(item))&&itemOrderKey(item)?' orderRing':'';
  var oc=orderColorForKey(itemOrderKey(item));
  var eq=EQ_SYMBOLS[item.kind];
@@ -1483,15 +1635,17 @@ function renderMapDrawings(){
     rec.halo=L.polyline(item.points,{color:isSel?'#FF00A8':orderColorForKey(oKey),weight:st.weight+9,opacity:isSel?0.75:0.5,interactive:false});
     rec.halo.addTo(_drawLayer);
    }
-   var opts={color:st.color,weight:st.weight+(isSel?2:0),opacity:0.95};
+   var opts={color:st.color,weight:st.weight+(isSel?2:0),opacity:0.95,bubblingMouseEvents:false};
    if(st.dash) opts.dashArray=st.dash;
    var line=L.polyline(item.points,opts);
    rec.line=line;_drawLayersById[item.id]=rec;
    line.on('click',function(e){
     if(Date.now()-_justDraggedCableAt<350) return;
     if(currentMapTool==='addpoint'){addPointToCable(item.id,e.latlng);return;}
+    if(drawPressOnLayer(e.latlng)) return;
     selectDraw(item.id);openDrawPopup(item.id);
    });
+   line.on('dblclick',function(){drawDblPressOnLayer();});
    line.on('contextmenu',function(e){
     if(e.originalEvent){e.originalEvent.preventDefault();e.originalEvent.stopPropagation();}
     showDrawCtx(item.id,e.originalEvent?e.originalEvent.clientX:0,e.originalEvent?e.originalEvent.clientY:0,-1,e.latlng);
@@ -1513,6 +1667,9 @@ function renderMapDrawings(){
      mapObj.off('mousemove',onMove);mapObj.off('mouseup',onUp);
      if(mapObj.dragging) mapObj.dragging.enable();
      if(moved){_justDraggedCableAt=Date.now();autoSave();renderMapDrawings();setDrawHint(mapEn()?'Cable moved and saved':'اتحرك الكيبل واتحفظ');}
+     /* a plain tap: selecting on mousedown re-rendered the line, which eats
+        the click event, so open the cable popup here instead */
+     else setTimeout(function(){if(selectedDrawId===item.id&&(currentMapTool==='select'||currentMapTool==='move')) openDrawPopup(item.id);},0);
     }
     mapObj.on('mousemove',onMove);mapObj.on('mouseup',onUp);
    });
@@ -1532,13 +1689,14 @@ function renderMapDrawings(){
       var a=item.points[segIdx-1],b=item.points[segIdx];
       var mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];
       var mm=L.marker(mid,{icon:L.divIcon({className:'',html:'<div class="midHandle">+</div>',iconSize:[20,20],iconAnchor:[10,10]}),title:mapEn()?'Add point':'إضافة نقطة',zIndexOffset:950});
-      mm.on('click',function(){addPointToCable(item.id,{lat:mid[0],lng:mid[1]});});
+      mm.on('click',function(){if(currentMapTool!=='addpoint'&&drawPressOnLayer({lat:mid[0],lng:mid[1]})) return;addPointToCable(item.id,{lat:mid[0],lng:mid[1]});});
+      mm.on('dblclick',function(){drawDblPressOnLayer();});
       mm.addTo(_drawLayer);
      })(mi);
     }
     /* vertex handles: drag to move the point (and any pin on it), right-click to delete */
     item.points.forEach(function(p,idx){
-     var vm=L.marker(p,{draggable:true,icon:L.divIcon({className:'',html:'<div class="vertexHandle'+(selectedPointIdx===idx?' selPt':'')+'"></div>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:960});
+     var vm=L.marker(p,{draggable:!isDrawPlacementTool(),icon:L.divIcon({className:'',html:'<div class="vertexHandle'+(selectedPointIdx===idx?' selPt':'')+'"></div>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:960});
      var startPos=null;
      vm.on('dragstart',function(){startPos={lat:item.points[idx][0],lng:item.points[idx][1]};selectedPointIdx=idx;});
      vm.on('drag',function(){
@@ -1555,9 +1713,12 @@ function renderMapDrawings(){
       setDrawHint(mapEn()?'Point moved and saved':'اتحركت النقطة واتحفظت');
      });
      vm.on('click',function(){
+      if(currentMapTool!=='addpoint'&&drawPressOnLayer({lat:item.points[idx][0],lng:item.points[idx][1]})) return;
       selectedPointIdx=idx;renderMapDrawings();
+      _drawPopupAt=Date.now();
       L.popup({maxWidth:260}).setLatLng(item.points[idx]).setContent('<b>'+(mapEn()?'Cable point':'نقطة كيبل')+'</b><br>'+(mapEn()?'Drag to move it.':'اسحبها لتحريكها.')+'<div class="actions"><button class="btn-red" onclick="deleteCablePoint(\''+item.id+'\','+idx+')">🗑️ '+(mapEn()?'Delete this point':'حذف النقطة دي')+'</button></div>').openOn(mapObj);
      });
+     vm.on('dblclick',function(){drawDblPressOnLayer();});
      vm.on('contextmenu',function(e){
       if(e.originalEvent){e.originalEvent.preventDefault();e.originalEvent.stopPropagation();}
       selectedPointIdx=idx;
@@ -1568,7 +1729,7 @@ function renderMapDrawings(){
    }
   }else{
    /* pin / point / pole / RMU / mini / meter / TR : persisted, draggable */
-   var mk=L.marker([item.lat,item.lng],{icon:drawPointIcon(item),draggable:true,title:drawKindLabel(item.kind)+(item.orderNo?' - '+item.orderNo:''),zIndexOffset:item.kind==='tr'?900:850});
+   var mk=L.marker([item.lat,item.lng],{icon:drawPointIcon(item),draggable:!isDrawPlacementTool(),title:drawKindLabel(item.kind)+(item.orderNo?' - '+item.orderNo:''),zIndexOffset:item.kind==='tr'?900:850});
    _drawLayersById[item.id]={marker:mk};
    var dragStart=null;
    mk.on('dragstart',function(){var ll=mk.getLatLng();dragStart={lat:ll.lat,lng:ll.lng};});
@@ -1590,10 +1751,12 @@ function renderMapDrawings(){
     setDrawHint(mapEn()?'Moved and saved':'اتحرك واتحفظ');
    });
    mk.on('click',function(){
+    if(drawPressOnLayer({lat:item.lat,lng:item.lng})) return;
     selectDraw(item.id,true);
     if(item.kind==='tr'&&currentMapTool!=='select'&&currentMapTool!=='move'){openTRModal(item.id);return;}
     openDrawPopup(item.id);
    });
+   mk.on('dblclick',function(){drawDblPressOnLayer();});
    mk.on('contextmenu',function(e){
     if(e.originalEvent){e.originalEvent.preventDefault();e.originalEvent.stopPropagation();}
     showDrawCtx(item.id,e.originalEvent?e.originalEvent.clientX:0,e.originalEvent?e.originalEvent.clientY:0,-1,{lat:item.lat,lng:item.lng});
@@ -1651,6 +1814,8 @@ function updateCablePreview(){
   var pm=L.marker(p,{draggable:true,icon:L.divIcon({className:'',html:'<div class="vertexHandle" style="border-color:#FFB800"></div>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:970});
   pm.on('drag',function(){var ll=pm.getLatLng();cablePoints[idx]=[ll.lat,ll.lng];if(_cablePreview) _cablePreview.setLatLngs(cablePoints);});
   pm.on('dragend',function(){var ll=pm.getLatLng();cablePoints[idx]=[ll.lat,ll.lng];updateCablePreview();});
+  pm.on('click',function(){drawPressOnLayer({lat:cablePoints[idx][0],lng:cablePoints[idx][1]});});
+  pm.on('dblclick',function(){drawDblPressOnLayer();});
   pm.addTo(mapObj);_cablePreviewPts.push(pm);
  });
  var hint=document.getElementById('mapToolHint');
@@ -1722,7 +1887,7 @@ function deleteCable(id){
 }
 function handleMapClick(latlng){try{
  closeMapPopups();
- if(currentMapTool==='select'||currentMapTool==='move'){selectDraw(null,true);showPlaceInfo(latlng);return;}
+ if(currentMapTool==='none'||currentMapTool==='select'||currentMapTool==='move'){selectDraw(null,true);return;}
  if(currentMapTool==='addpoint'){
   var selItem=selectedDrawId?findDrawItem(selectedDrawId):null;
   if(selItem&&selItem.kind==='cable'){
@@ -1824,6 +1989,93 @@ function locateMe(){
 function fmtT(t){if(!t) return '—';try{return new Date(t).toLocaleString('ar-EG');}catch(e){return t;}}
 function toLocalInput(t){if(!t) return '';var d=new Date(t);if(isNaN(d)) return '';function p(n){return ('0'+n).slice(-2);}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes());}
 function canEditTrack(t){return isManagerUser()||(currentUser&&t.email===currentUser.email);}
+/* Firebase can hand trackingList back as an object ({0:..,1:..}) instead of
+   an array; every tracking render/delete must survive that or the list and
+   the tracking map die before they are drawn. */
+function normTrackList(v){
+ var arr=Array.isArray(v)?v:(v&&typeof v==='object'?Object.keys(v).sort(function(a,b){return (parseInt(a)||0)-(parseInt(b)||0);}).map(function(k){return v[k];}):[]);
+ arr=arr.filter(function(t){return t&&typeof t==='object';});
+ var seen={},out=[];
+ arr.forEach(function(t){
+  var k=String(t.email||'').toLowerCase()+'|'+String(t.start||'');
+  if(seen[k]!==undefined){
+   var prev=out[seen[k]];
+   if(String(t.updated||'')>String(prev.updated||'')) out[seen[k]]=t;
+  }else{seen[k]=out.length;out.push(t);}
+ });
+ return out;
+}
+function trackKeyOf(t){return t?String(t.email||'')+'|'+String(t.order||'')+'|'+String(t.start||''):'';}
+var _trackSel={type:null,idx:-1,key:'',id:null};
+function trackSelRecord(){
+ if(_trackSel.type!=='worker') return null;
+ trackingList=normTrackList(trackingList);
+ var i=trackingList.findIndex(function(t){return trackKeyOf(t)===_trackSel.key;});
+ if(i<0&&trackingList[_trackSel.idx]) i=_trackSel.idx;
+ if(i>=0) _trackSel.idx=i;
+ return i>=0?trackingList[i]:null;
+}
+function clearTrackSel(){_trackSel={type:null,idx:-1,key:'',id:null};updateTrackSelUI();}
+function updateTrackSelUI(){
+ var btn=document.getElementById('trackDeleteBtn'),hint=document.getElementById('trackSelHint');
+ var label='';
+ if(_trackSel.type==='worker'){var t=trackSelRecord();if(t) label=(mapEn()?'Selected worker: ':'متحدد العامل: ')+(t.name||'')+(t.order?' - '+t.order:'');}
+ if(btn) btn.disabled=!label;
+ if(hint) hint.innerText=label?label+(mapEn()?' - Delete button, right-click or Delete key removes it':' - زرار الحذف أو كليك يمين أو Delete بيمسحه'):(mapEn()?'Tap a worker on the tracking map to select him, then Delete / right-click / Delete key':'دوس على عامل على خريطة التتبع عشان تحدده، وبعدين حذف أو كليك يمين أو Delete');
+ /* selected worker outline without rebuilding markers (popup stays open) */
+ if(typeof _trkMk!=='undefined') _trkMk.forEach(function(mk){
+  var el=mk.getElement?mk.getElement():null;if(!el) return;
+  var w=el.querySelector('.workerPinWrap');if(!w) return;
+  w.classList.toggle('trackSel',_trackSel.type==='worker'&&mk._trackKey===_trackSel.key);
+ });
+}
+function selectTrackWorker(idx){
+ trackingList=normTrackList(trackingList);
+ var t=trackingList[idx];if(!t) return;
+ _trackSel={type:'worker',idx:idx,key:trackKeyOf(t),id:null};
+ updateTrackSelUI();
+}
+function hideTrackCtx(){var m=document.getElementById('trackCtxMenu');if(m) m.style.display='none';}
+function showTrackCtx(clientX,clientY){
+ var m=document.getElementById('trackCtxMenu');if(!m) return;
+ var en=mapEn(),title='',canDel=false,extra='';
+ if(_trackSel.type==='worker'){
+  var t=trackSelRecord();if(!t) return;
+  title='👷 '+(t.name||'')+(t.order?' - '+t.order:'');
+  canDel=canEditTrack(t);
+  if(canDel) extra='<button onclick="hideTrackCtx();editTrack('+_trackSel.idx+')">✏️ '+(en?'Edit':'تعديل')+'</button>';
+ }else return;
+ m.innerHTML='<div class="title">'+esc(title)+'</div>'
+  +'<button onclick="hideTrackCtx();deleteSelectedTrack()"'+(canDel?'':' disabled')+'>🗑️ '+(en?'Delete':'حذف')+'</button>'
+  +extra
+  +'<button onclick="hideTrackCtx();clearTrackSel()">✖ '+(en?'Clear selection':'إلغاء التحديد')+'</button>';
+ m.style.display='block';
+ var x=clientX,y=clientY;
+ m.style.left='0px';m.style.top='0px';
+ var mw=m.offsetWidth||240,mh=m.offsetHeight||180;
+ if(x+mw>window.innerWidth-6) x=window.innerWidth-mw-6;
+ if(y+mh>window.innerHeight-6) y=window.innerHeight-mh-6;
+ m.style.left=Math.max(5,x)+'px';m.style.top=Math.max(5,y)+'px';
+}
+function deleteSelectedTrack(){
+ hideTrackCtx();
+ if(_trackSel.type==='worker'){
+  var t=trackSelRecord();
+  if(!t){clearTrackSel();return;}
+  if(!canEditTrack(t)) return alert('معندكش صلاحية');
+  if(!confirm(mapEn()?('Delete tracking point for '+(t.name||'')+'?'):('تمسح نقطة تتبع '+(t.name||'')+'؟'))) return;
+  var idx=_trackSel.idx;
+  trackingList=normTrackList(trackingList);
+  var gone=trackingList[idx];
+  trackingList.splice(idx,1);
+  _trackSel={type:null,idx:-1,key:'',id:null};
+  if(gone&&currentUser&&String(gone.email||'').toLowerCase()===String(currentUser.email||'').toLowerCase()){_autoTrackSuppressed=true;trackAutoStatus(mapEn()?'⏸️ Your tracking point was deleted - tap "Started work" to appear again':'⏸️ اتمسحت نقطة تتبعك - دوس «بدأت شغل» عشان تظهر تاني');}
+  publishTrackingList();
+  renderTracking();
+  return;
+ }
+ alert(mapEn()?'Select a worker on the tracking map first':'حدد عامل على خريطة التتبع الأول');
+}
 /* ===== map + tracking activation: every order is a point, workers live ===== */
 var CITY_COORDS=[
  {ar:'أبها',en:'Abha',lat:18.2164,lng:42.5053},
@@ -1885,14 +2137,33 @@ function workerPopupHTML(t){
  h+='<br>'+(en?'Last update: ':'آخر تحديث: ')+esc(fmtT(t.updated||t.start));
  return h;
 }
-function addWorkerMarkers(map){
+function addWorkerMarkers(map,forTrack){
  var out=[];
- (trackingList||[]).forEach(function(t){
+ trackingList=normTrackList(trackingList);
+ trackingList.forEach(function(t,idx){
   if(t.status!=='شغال') return;
   var pt=validLatLng(t.lat,t.lng);if(!pt) return;
-  var icon=L.divIcon({className:'',html:'<div class="workerPin">👷</div>',iconSize:[34,34],iconAnchor:[17,17]});
+  var selCls=(forTrack&&_trackSel.type==='worker'&&_trackSel.key===trackKeyOf(t))?' trackSel':'';
+  var icon=L.divIcon({className:'',html:'<div class="workerPinWrap'+selCls+'"><div class="workerName">'+esc(t.name||'')+'</div><div class="workerPin">👷</div></div>',iconSize:[34,34],iconAnchor:[17,17]});
   var mk=L.marker([pt.lat,pt.lng],{icon:icon,zIndexOffset:1000,title:String(t.name||'')}).addTo(map);
-  mk.bindPopup(workerPopupHTML(t));out.push(mk);
+  mk._trackIdx=idx;mk._trackKey=trackKeyOf(t);
+  var pop=workerPopupHTML(t);
+  if(forTrack&&canEditTrack(t)) pop+='<div class="actions"><button class="btn-red" onclick="selectTrackWorker('+idx+');deleteSelectedTrack()">🗑️ '+(mapEn()?'Delete':'حذف')+'</button></div>';
+  mk.bindPopup(pop);
+  if(!forTrack){
+   mk.on('click',function(){drawPressOnLayer(pt);});
+   mk.on('dblclick',function(){drawDblPressOnLayer();});
+  }
+  if(forTrack){
+   mk.on('click',function(){selectTrackWorker(idx);});
+   mk.on('contextmenu',function(e){
+    if(e.originalEvent){e.originalEvent.preventDefault();e.originalEvent.stopPropagation();}
+    selectTrackWorker(idx);
+    if(map.closePopup) map.closePopup();
+    showTrackCtx(e.originalEvent?e.originalEvent.clientX:0,e.originalEvent?e.originalEvent.clientY:0);
+   });
+  }
+  out.push(mk);
  });
  return out;
 }
@@ -1908,25 +2179,118 @@ function ensureLeaflet(cb){
 }
 function geoErrAlert(err){
  var en=mapEn();
- if(err&&err.code===1) alert(en?'Location permission denied - allow location for this site in your browser settings, then try again':'إذن الموقع مرفوض - اسمح بالموقع للمتصفح من الإعدادات وبعدين جرّب تاني');
- else if(err&&err.code===3) alert(en?'Location timed out - turn on GPS and try again':'تحديد الموقع خد وقت طويل - فعّل الـ GPS وجرّب تاني');
- else alert(en?'Could not get your location - turn on GPS and allow location':'مقدرتش أحدد موقعك - فعّل الـ GPS واسمح بالموقع');
+ if(err&&err.code===1) alert(en?'⚠️ Location permission is OFF, so the manager cannot see you.\n1) Turn on GPS/location on the phone.\n2) In the browser, allow Location for this site (lock icon / site settings > Location > Allow).\n3) Open the app from its https link, then tap "Started work".':'⚠️ إذن الموقع مقفول، فالمدير مش شايفك.\n١) فعّل الـ GPS / الموقع من الموبايل.\n٢) من المتصفح اسمح بالموقع للموقع ده (علامة القفل / إعدادات الموقع > الموقع > سماح).\n٣) افتح التطبيق من رابطه https، وبعدين دوس «بدأت شغل».');
+ else if(err&&err.code===3) alert(en?'Location timed out - turn on GPS, go somewhere open, and tap "Started work" again':'تحديد الموقع خد وقت طويل - فعّل الـ GPS، واطلع لمكان مفتوح، ودوس «بدأت شغل» تاني');
+ else alert(en?'Could not get your location - turn on GPS and allow location, then tap "Started work"':'مقدرتش أحدد موقعك - فعّل الـ GPS واسمح بالموقع، وبعدين دوس «بدأت شغل»');
 }
-function myActiveTrack(){if(!currentUser) return null;return trackingList.find(function(t){return t.email===currentUser.email&&t.status==='شغال';})||null;}
+/* ===== live tracking publish =====
+   Root cause of "workers open the app and the manager cannot see them":
+   nothing published a worker's location on open/login (only a manual
+   "Started work" after choosing an order did), and every save from any
+   device rewrote the whole trackingList with its own stale copy, wiping
+   workers who had just appeared. Now: a worker auto-publishes on login,
+   updates on movement + a 30s heartbeat, and writes ONLY his own record
+   (trackingList/<his key>) so nobody else's save can erase him. The whole
+   list is written only for manager actions (delete/clear/edit). */
+var _autoTrackOn=false,_autoTrackSuppressed=false,_myTrackPublished=false,_lastTrackPos=null,_trackHeartbeat=null,_geoDeniedAlerted=false;
+function isWorkerUser(){return !!(currentUser&&String(currentUser.role||'').indexOf('مدير')<0&&String(currentUser.email||'').toLowerCase()!==MANAGER_EMAIL.toLowerCase());}
+function trackAutoStatus(msg){var e=document.getElementById('trackAutoStatus');if(e) e.innerText=msg||'';}
+function myTrackKey(){return String(currentUser?currentUser.email||'':'').toLowerCase().replace(/[^a-z0-9_-]/g,'_');}
+function myActiveTrack(){
+ if(!currentUser) return null;
+ trackingList=normTrackList(trackingList);
+ var mine=trackingList.filter(function(t){return String(t.email||'').toLowerCase()===String(currentUser.email||'').toLowerCase()&&t.status==='شغال';});
+ if(!mine.length) return null;
+ mine.sort(function(a,b){return String(b.updated||'')<String(a.updated||'')?-1:1;});
+ return mine[0];
+}
+function ensureMyTrack(pos){
+ var t=myActiveTrack();
+ if(t){t.name=currentUser.name;return t;}
+ t={name:currentUser.name,email:currentUser.email,order:'',status:'شغال',
+    lat:pos?pos.coords.latitude:null,lng:pos?pos.coords.longitude:null,
+    start:new Date().toISOString(),end:'',updated:new Date().toISOString()};
+ trackingList=normTrackList(trackingList);
+ trackingList.unshift(t);
+ return t;
+}
+function publishMyTrack(){
+ saveLocal();
+ var t=myActiveTrack();
+ if(!t&&currentUser){var _mine=trackingList.filter(function(x){return String(x.email||'').toLowerCase()===String(currentUser.email||'').toLowerCase();});_mine.sort(function(a,b){return String(b.updated||'')<String(a.updated||'')?-1:1;});t=_mine[0]||null;}
+ if(!t||!currentUser) return;
+ if(!(fbReady&&fbRef&&fbLoaded&&navigator.onLine)){
+  trackAutoStatus(mapEn()?'📴 Waiting for connection - your location will appear to the manager as soon as you are online':'📴 مستني الاتصال - موقعك هيظهر للمدير أول ما النت يوصل');
+  return;
+ }
+ fbRef.child('trackingList').child(myTrackKey()).set(t).then(function(){
+  _myTrackPublished=true;
+  if(_autoTrackOn&&!_autoTrackSuppressed) trackAutoStatus(mapEn()?'✅ Your location is visible to the manager - last update ':'✅ موقعك ظاهر للمدير - آخر تحديث '+new Date().toLocaleTimeString('ar-EG'));
+ }).catch(function(e){
+  console.log(e);
+  trackAutoStatus(mapEn()?'📴 Could not publish your location - check the connection':'📴 مقدرتش أنشر موقعك - اتأكد من النت');
+ });
+}
+function publishTrackingList(){
+ saveLocal();
+ if(!(fbReady&&fbRef&&fbLoaded&&navigator.onLine)){r2OfflineStore(true);return;}
+ fbRef.update({trackingList:trackingList,updatedAt:Date.now()}).then(function(){r2OfflineStore(false);}).catch(function(e){console.log(e);r2OfflineStore(true);});
+}
 function applyTrackPos(pos,saveNow){
- var t=myActiveTrack();if(!t) return;
+ _lastTrackPos=pos;
+ if(_autoTrackSuppressed) return;
+ var t=myActiveTrack();
+ if(!t){
+  if(!_autoTrackOn||!currentUser) return;
+  t=ensureMyTrack(pos);
+ }
  t.lat=pos.coords.latitude;t.lng=pos.coords.longitude;t.updated=new Date().toISOString();
  var now=Date.now();
- if(saveNow||now-_trackSaveAt>=15000){_trackSaveAt=now;autoSave();}
- if(trackMapObj&&window.L){try{if(_trkMe) trackMapObj.removeLayer(_trkMe);_trkMe=L.circleMarker([t.lat,t.lng],{radius:9,color:'#fff',weight:2,fillColor:'#2196F3',fillOpacity:1}).addTo(trackMapObj);_trkMe.bindPopup((mapEn()?'📍 My location - accuracy about ':'📍 موقعي - الدقة حوالي ')+Math.round(pos.coords.accuracy||0)+(mapEn()?' m':' متر'));}catch(e){}}
+ if(saveNow||now-_trackSaveAt>=15000){_trackSaveAt=now;publishMyTrack();}
+ if(trackMapObj&&window.L){try{if(_trkMe) trackMapObj.removeLayer(_trkMe);_trkMe=L.circleMarker([t.lat,t.lng],{radius:9,color:'#fff',weight:2,fillColor:'#2196F3',fillOpacity:1}).addTo(trackMapObj);if(currentUser&&currentUser.name)_trkMe.bindTooltip(esc(currentUser.name),{permanent:true,direction:'top',offset:[0,-12],className:'workerNameTip'});_trkMe.bindPopup((mapEn()?'📍 My location - accuracy about ':'📍 موقعي - الدقة حوالي ')+Math.round(pos.coords.accuracy||0)+(mapEn()?' m':' متر'));}catch(e){}}
  if(now-_trackUiAt>=10000){_trackUiAt=now;var tp=document.getElementById('trackPage');if(tp&&tp.style.display!=='none') renderTracking();}
 }
 function stopWatchTracking(){if(_trackWatchId!==null&&navigator.geolocation){try{navigator.geolocation.clearWatch(_trackWatchId);}catch(e){}}_trackWatchId=null;}
+function onTrackGeoError(err){
+ if(err&&err.code===1){
+  stopWatchTracking();
+  trackAutoStatus(mapEn()?'⚠️ Location permission is OFF - turn on GPS, allow Location for this site in the browser, then tap "Started work"':'⚠️ إذن الموقع مقفول والمدير مش شايفك - فعّل الـ GPS واسمح بالموقع للمتصفح، وبعدين دوس «بدأت شغل»');
+  if(!_geoDeniedAlerted){_geoDeniedAlerted=true;geoErrAlert(err);}
+ }else{
+  trackAutoStatus(mapEn()?'⏳ GPS has not fixed your location yet - turn on location and stay somewhere open':'⏳ الـ GPS لسه مجابش موقعك - فعّل الموقع وخليك في مكان مفتوح');
+ }
+}
 function watchTracking(){
  if(!navigator.geolocation||_trackWatchId!==null) return;
- _trackWatchId=navigator.geolocation.watchPosition(function(pos){applyTrackPos(pos,false);},function(err){if(err&&err.code===1){stopWatchTracking();geoErrAlert(err);}},{enableHighAccuracy:true,timeout:30000,maximumAge:5000});
+ _trackWatchId=navigator.geolocation.watchPosition(function(pos){applyTrackPos(pos,false);},function(err){onTrackGeoError(err);},{enableHighAccuracy:true,timeout:30000,maximumAge:5000});
 }
-function resumeTrackingIfActive(){if(myActiveTrack()) watchTracking();}
+function freshTrackFix(saveNow){
+ if(!navigator.geolocation||!currentUser||_autoTrackSuppressed) return;
+ navigator.geolocation.getCurrentPosition(function(pos){applyTrackPos(pos,saveNow);},function(err){onTrackGeoError(err);},{enableHighAccuracy:true,timeout:20000,maximumAge:10000});
+}
+function trackHeartbeat(){
+ if(!_autoTrackOn||_autoTrackSuppressed||!currentUser) return;
+ if(!myActiveTrack()&&_lastTrackPos){ensureMyTrack(_lastTrackPos);publishMyTrack();return;}
+ freshTrackFix(true);
+}
+function startAutoTracking(){
+ if(typeof appSettings!=='undefined'&&appSettings.enableTracking===false) return;
+ /* manager: only resume a manual session he started himself */
+ if(!isWorkerUser()){trackAutoStatus('');if(myActiveTrack()){_autoTrackOn=true;watchTracking();}return;}
+ _autoTrackOn=true;_autoTrackSuppressed=false;_geoDeniedAlerted=false;
+ if(!navigator.geolocation){
+  trackAutoStatus(mapEn()?'⚠️ This browser does not support GPS location - open the app in Chrome from its https link':'⚠️ المتصفح ده مش بيدعم الـ GPS - افتح التطبيق في كروم من رابطه https');
+  alert(mapEn()?'This browser does not support location (GPS), so the manager cannot see you. Open the app in Chrome from its https link.':'المتصفح ده مش بيدعم تحديد الموقع (GPS)، فالمدير مش هيشوفك. افتح التطبيق في كروم من رابطه https.');
+  return;
+ }
+ trackAutoStatus(mapEn()?'⏳ Publishing your location to the manager - allow location if the browser asks':'⏳ بننشر موقعك للمدير - اسمح بالموقع لو المتصفح طلب');
+ freshTrackFix(true);
+ watchTracking();
+ if(!_trackHeartbeat) _trackHeartbeat=setInterval(trackHeartbeat,30000);
+}
+function resumeTrackingIfActive(){startAutoTracking();}
+window.addEventListener('online',function(){if(_autoTrackOn&&!_autoTrackSuppressed&&currentUser) trackHeartbeat();});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&_autoTrackOn&&!_autoTrackSuppressed&&currentUser) trackHeartbeat();});
 function mapSig(){
  return JSON.stringify([
   connOrders.map(function(o){return [o.no,o.place,o.stage,o.lat,o.lng];}),
@@ -1961,19 +2325,24 @@ function startTracking(){
  if(!currentUser) return;
  var orderNo=document.getElementById('trackOrderSelect').value;
  if(!orderNo) return alert('اختار أمر');
- if(!navigator.geolocation) return alert('مفيش موقع');
+ if(!navigator.geolocation) return alert(mapEn()?'This browser does not support location (GPS)':'المتصفح ده مش بيدعم تحديد الموقع (GPS)');
+ _autoTrackOn=true;_autoTrackSuppressed=false;_geoDeniedAlerted=false;
+ trackAutoStatus(mapEn()?'⏳ Publishing your location - allow location if the browser asks':'⏳ بننشر موقعك - اسمح بالموقع لو المتصفح طلب');
  navigator.geolocation.getCurrentPosition(function(pos){
-  var t=myActiveTrack();
-  if(t){t.order=orderNo;}
-  else{t={name:currentUser.name,email:currentUser.email,order:orderNo,status:'شغال',lat:pos.coords.latitude,lng:pos.coords.longitude,start:new Date().toISOString(),end:'',updated:new Date().toISOString()};trackingList.unshift(t);}
-  applyTrackPos(pos,true);watchTracking();renderTracking();
- },function(err){geoErrAlert(err);},{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+  var t=ensureMyTrack(pos);
+  t.order=orderNo;t.status='شغال';t.end='';
+  applyTrackPos(pos,true);watchTracking();
+  if(!_trackHeartbeat) _trackHeartbeat=setInterval(trackHeartbeat,30000);
+  renderTracking();
+ },function(err){onTrackGeoError(err);watchTracking();},{enableHighAccuracy:true,timeout:20000,maximumAge:0});
 }
 function stopTracking(){
  stopWatchTracking();
+ _autoTrackOn=false;
  if(!currentUser) return;
  var t=myActiveTrack();
- if(t){t.status='خلص';t.end=new Date().toISOString();t.updated=t.end;autoSave();}
+ if(t){t.status='خلص';t.end=new Date().toISOString();t.updated=t.end;publishMyTrack();}
+ trackAutoStatus(mapEn()?'⏹️ Tracking stopped - the manager no longer sees your live location':'⏹️ التتبع واقف - المدير مش شايف موقعك الحي دلوقتي');
  renderTracking();
 }
 function updateMyLocation(){
@@ -1981,17 +2350,151 @@ function updateMyLocation(){
  navigator.geolocation.getCurrentPosition(function(pos){
   var lat=pos.coords.latitude,lng=pos.coords.longitude;
   var t=myActiveTrack();
-  if(t){applyTrackPos(pos,true);watchTracking();}
+  if(t||_autoTrackOn){applyTrackPos(pos,true);watchTracking();}
   renderTracking();
-  if(trackMapObj&&window.L){trackMapObj.invalidateSize();trackMapObj.setView([lat,lng],17);try{if(_trkMe) trackMapObj.removeLayer(_trkMe);}catch(e){}_trkMe=L.circleMarker([lat,lng],{radius:9,color:'#fff',weight:2,fillColor:'#2196F3',fillOpacity:1}).addTo(trackMapObj);_trkMe.bindPopup((mapEn()?'📍 My location - accuracy about ':'📍 موقعي - الدقة حوالي ')+Math.round(pos.coords.accuracy||0)+(mapEn()?' m':' متر')).openPopup();}
-  if(!t) alert(mapEn()?'This shows your location only to you - tap "Started work" so the manager can see you on the map':'ده موقعك انت بس - دوس «بدأت شغل» عشان المدير يشوفك على الخريطة');
+  if(trackMapObj&&window.L){trackMapObj.invalidateSize();trackMapObj.setView([lat,lng],17);try{if(_trkMe) trackMapObj.removeLayer(_trkMe);}catch(e){}_trkMe=L.circleMarker([lat,lng],{radius:9,color:'#fff',weight:2,fillColor:'#2196F3',fillOpacity:1}).addTo(trackMapObj);if(currentUser&&currentUser.name)_trkMe.bindTooltip(esc(currentUser.name),{permanent:true,direction:'top',offset:[0,-12],className:'workerNameTip'});_trkMe.bindPopup((mapEn()?'📍 My location - accuracy about ':'📍 موقعي - الدقة حوالي ')+Math.round(pos.coords.accuracy||0)+(mapEn()?' m':' متر')).openPopup();}
+  if(!t&&!_autoTrackOn) alert(mapEn()?'This shows your location only to you - tap "Started work" so the manager can see you on the map':'ده موقعك انت بس - دوس «بدأت شغل» عشان المدير يشوفك على الخريطة');
  },function(err){geoErrAlert(err);},{enableHighAccuracy:true,timeout:20000,maximumAge:0});
 }
 function editTrack(i){var t=trackingList[i];if(!t||!canEditTrack(t)) return alert('معندكش صلاحية');var all=connOrders.map(function(o){return o.no;}).concat(projOrders.map(function(o){return o.no;}));if(all.indexOf(t.order)<0) all.unshift(t.order);document.getElementById('tmOrder').innerHTML=all.map(function(n){return '<option'+(n===t.order?' selected':'')+'>'+esc(n)+'</option>';}).join('');document.getElementById('tmStatus').value=t.status==='خلص'?'خلص':'شغال';document.getElementById('tmStart').value=toLocalInput(t.start);document.getElementById('tmEnd').value=toLocalInput(t.end);document.getElementById('trackModal').setAttribute('data-i',i);document.getElementById('trackModal').style.display='block';}
-function saveTrack(){var m=document.getElementById('trackModal');var i=parseInt(m.getAttribute('data-i'));var t=trackingList[i];if(!t) return;t.order=document.getElementById('tmOrder').value;t.status=document.getElementById('tmStatus').value;var s=document.getElementById('tmStart').value,e=document.getElementById('tmEnd').value;t.start=s?new Date(s).toISOString():'';t.end=e?new Date(e).toISOString():'';autoSave();closeModal();renderTracking();}
-function deleteTrack(i){var t=trackingList[i];if(!t||!canEditTrack(t)) return alert('معندكش صلاحية');if(!confirm('تمسح السجل ده؟')) return;trackingList.splice(i,1);autoSave();renderTracking();}
-function clearTracking(mode){if(!isManagerUser()) return alert('المدير بس');var n=mode==='done'?trackingList.filter(function(t){return t.status!=='شغال';}).length:trackingList.length;if(!n) return alert('مفيش سجلات تتمسح');if(!confirm('تمسح '+n+' سجل؟')) return;trackingList=mode==='done'?trackingList.filter(function(t){return t.status==='شغال';}):[];autoSave();renderTracking();}
+function saveTrack(){var m=document.getElementById('trackModal');var i=parseInt(m.getAttribute('data-i'));var t=trackingList[i];if(!t) return;t.order=document.getElementById('tmOrder').value;t.status=document.getElementById('tmStatus').value;var s=document.getElementById('tmStart').value,e=document.getElementById('tmEnd').value;t.start=s?new Date(s).toISOString():'';t.end=e?new Date(e).toISOString():'';publishTrackingList();closeModal();renderTracking();}
+function deleteTrack(i){trackingList=normTrackList(trackingList);var t=trackingList[i];if(!t||!canEditTrack(t)) return alert('معندكش صلاحية');if(!confirm('تمسح السجل ده؟')) return;trackingList.splice(i,1);if(_trackSel.type==='worker'&&_trackSel.key===trackKeyOf(t)) _trackSel={type:null,idx:-1,key:'',id:null};if(currentUser&&String(t.email||'').toLowerCase()===String(currentUser.email||'').toLowerCase()) _autoTrackSuppressed=true;publishTrackingList();renderTracking();}
+function clearTracking(mode){if(!isManagerUser()) return alert('المدير بس');trackingList=normTrackList(trackingList);var n=mode==='done'?trackingList.filter(function(t){return t.status!=='شغال';}).length:trackingList.length;if(!n) return alert('مفيش سجلات تتمسح');if(!confirm('تمسح '+n+' سجل؟')) return;trackingList=mode==='done'?trackingList.filter(function(t){return t.status==='شغال';}):[];_trackSel={type:null,idx:-1,key:'',id:null};publishTrackingList();renderTracking();}
+/* ===== tracking map fix + maps stretch down to the bottom nav =====
+   The tracking map used to be built while its tab was hidden, so its
+   height was zero and it stayed white. It is now built only while the
+   tracking tab is open, sized to fill down to the bottom nav, and on
+   opening the tab invalidateSize() runs after 100ms and 500ms with the
+   base layer reloaded - the same basemap as the normal map. */
+var _trackBaseLayer=null,_trackBaseType='',_trkReload=false;
+function fitMapBoxHeight(el,pageId){
+ if(!el) return;
+ var page=document.getElementById(pageId);
+ if(!page||page.style.display==='none') return;
+ var nav=document.querySelector('.bottom');
+ var navH=nav?nav.offsetHeight:0;
+ var docTop=el.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0);
+ var avail=Math.floor(window.innerHeight-docTop-navH-10);
+ var h=Math.max(340,avail);
+ if(Math.abs(el.offsetHeight-h)>2) el.style.height=h+'px';
+}
+function refitVisibleMaps(){
+ var mp=document.getElementById('mapPage');
+ if(mp&&mp.style.display!=='none'){fitMapBoxHeight(document.getElementById('map'),'mapPage');if(mapObj) mapObj.invalidateSize();}
+ var tp=document.getElementById('trackPage');
+ if(tp&&tp.style.display!=='none'){fitTrackMapHeight(document.getElementById('trackMap'));if(trackMapObj) trackMapObj.invalidateSize();}
+}
+window.addEventListener('resize',function(){refitVisibleMaps();});
+function makeBaseLayer(type){
+ if(type==='sat') return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'});
+ if(type==='hybrid') return L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'}),L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap © CARTO'})]);
+ if(type==='plan') return L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap © CARTO'});
+ return L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
+}
+function redrawBaseLayer(l){
+ if(!l) return;
+ try{if(l.redraw) l.redraw();}catch(e){}
+ if(l.eachLayer) l.eachLayer(function(x){redrawBaseLayer(x);});
+}
+function ensureTrackBaseLayer(reload){
+ if(!trackMapObj||!window.L) return;
+ var type=(typeof mapBaseType!=='undefined'&&['sat','streets','hybrid','plan'].indexOf(mapBaseType)>=0)?mapBaseType:'streets';
+ if(_trackBaseLayer&&_trackBaseType===type){
+  if(!trackMapObj.hasLayer(_trackBaseLayer)) _trackBaseLayer.addTo(trackMapObj);
+  else if(reload) redrawBaseLayer(_trackBaseLayer);
+  syncTrackBaseUI();
+  return;
+ }
+ if(_trackBaseLayer){try{trackMapObj.removeLayer(_trackBaseLayer);}catch(e){}}
+ _trackBaseLayer=makeBaseLayer(type);_trackBaseType=type;_trackBaseLayer.addTo(trackMapObj);
+ syncTrackBaseUI();
+}
+function syncTrackBaseUI(){
+ document.querySelectorAll('[data-track-base]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-track-base')===mapBaseType);});
+}
+function setTrackBase(type){
+ if(['sat','streets','hybrid','plan'].indexOf(type)<0) return;
+ mapBaseType=type;
+ if(typeof updateDrawToolUI==='function') updateDrawToolUI();
+ syncTrackBaseUI();
+ /* keep the normal map on the same basemap, without building it hidden */
+ if(mapObj&&window.L){
+  ['sat','streets','hybrid','plan'].forEach(function(k){if(mapLayers[k]&&mapObj.hasLayer(mapLayers[k])) mapObj.removeLayer(mapLayers[k]);});
+  if(mapLayers[type]) mapLayers[type].addTo(mapObj);
+ }
+ var tp=document.getElementById('trackPage');
+ if(tp&&tp.style.display!=='none') refreshTrackMap();
+ if(trackMapObj){ensureTrackBaseLayer(true);trackMapObj.invalidateSize();}
+}
+function fitTrackMapHeight(el){
+ if(!el) return;
+ var nav=document.querySelector('.bottom');
+ var navH=nav?nav.offsetHeight:0;
+ var docTop=el.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0);
+ var avail=Math.floor(window.innerHeight-docTop-navH-10);
+ /* clear, big height: never collapses to zero under the cards above it */
+ var h=Math.max(420,Math.min(avail,720));
+ if(Math.abs(el.offsetHeight-h)>4) el.style.height=h+'px';
+}
+var _trackDrawLayer=null;
+/* Tracking map = tracking only. Drawings (meter/RMU/mini/pole/TR/cable/pins)
+   live on the Maps page only and are never rendered here; nothing is deleted
+   from Firebase, the layer is simply kept empty. */
+function renderTrackDrawings(){
+ if(_trackSel.type==='draw') _trackSel={type:null,idx:-1,key:'',id:null};
+ if(!trackMapObj||!window.L) return;
+ if(!_trackDrawLayer) _trackDrawLayer=L.layerGroup().addTo(trackMapObj);
+ _trackDrawLayer.clearLayers();
+}
+var _trkLeafletRetryAt=0;
+function refreshTrackMap(){
+ var tp=document.getElementById('trackPage');
+ if(!tp||tp.style.display==='none') return;
+ trackingList=normTrackList(trackingList);
+ if(!window.L){
+  var now=Date.now();
+  if(now-_trkLeafletRetryAt>8000){_trkLeafletRetryAt=now;_leafletTries=0;ensureLeaflet(function(){refreshTrackMap();});}
+  return;
+ }
+ var el=document.getElementById('trackMap');if(!el) return;
+ fitTrackMapHeight(el);
+ if(!trackMapObj){
+  try{
+   /* The options object is required: leaflet-rotate patches L.Map and
+      reads options.rotate, so L.map('trackMap') with no options throws
+      and the tracking map never gets built (blank box, no tiles). The
+      normal map passes options, which is why only tracking was blank. */
+   trackMapObj=L.map('trackMap',{}).setView([18.30,42.55],10);
+   trackMapObj.on('contextmenu',function(e){
+    if(e.originalEvent) e.originalEvent.preventDefault();
+    hideTrackCtx();
+   });
+   trackMapObj.on('click',function(){hideTrackCtx();});
+  }catch(e){trackMapObj=null;return;}
+ }
+ ensureTrackBaseLayer(false);
+ try{
+  _trkMk.forEach(function(m){trackMapObj.removeLayer(m);});
+  _trkMk=addWorkerMarkers(trackMapObj,true);
+  renderTrackDrawings();
+  updateTrackSelUI();
+  var pts=_trkMk.map(function(m){var ll=m.getLatLng();return [ll.lat,ll.lng];});
+  trackMapObj.invalidateSize();
+  [100,500].forEach(function(delay){
+   setTimeout(function(){
+    if(!trackMapObj) return;
+    var tp2=document.getElementById('trackPage');if(!tp2||tp2.style.display==='none') return;
+    fitTrackMapHeight(el);
+    trackMapObj.invalidateSize();
+    ensureTrackBaseLayer(_trkReload);
+    if(delay===500) _trkReload=false;
+    if(!_trkFitted&&pts.length){_trkFitted=true;if(pts.length>1) trackMapObj.fitBounds(pts,{padding:[30,30],maxZoom:15});else trackMapObj.setView(pts[0],14);}
+   },delay);
+  });
+ }catch(e){console.log(e);}
+}
 function renderTracking(){
+ trackingList=normTrackList(trackingList);
  var sel=document.getElementById('trackOrderSelect');
  var all=connOrders.map(function(o){return o.no;}).concat(projOrders.map(function(o){return o.no;}));
  if(sel){var cur=sel.value;sel.innerHTML=all.map(function(n){return '<option>'+esc(n)+'</option>';}).join('');if(cur&&all.indexOf(cur)>=0) sel.value=cur;}
@@ -2004,17 +2507,7 @@ function renderTracking(){
   var upd=t.status==='شغال'?'<br><small>'+(mapEn()?'Last update: ':'آخر تحديث: ')+esc(fmtT(t.updated||t.start))+'</small>':'';
   return '<div style="border-bottom:1px solid var(--border);padding:8px 0"><b>'+esc(t.name)+'</b> - '+esc(t.order)+' - '+esc(t.status)+extra+upd+'<br><small>▶ البداية: '+fmtT(t.start)+' | ⏹ النهاية: '+fmtT(t.end)+'</small>'+btns+'</div>';
  }).join('')||'لسه مفيش تتبع')+(trackingList.length>30?'<small style="color:var(--muted)">معروض أحدث 30 من '+trackingList.length+' سجل</small>':'');
- if(!window.L){ensureLeaflet(function(){renderTracking();});return;}
- if(!trackMapObj && document.getElementById('trackMap')){try{trackMapObj=L.map('trackMap').setView([18.30,42.55],10);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(trackMapObj);}catch(e){}}
- if(trackMapObj){try{
-  _trkMk.forEach(function(m){trackMapObj.removeLayer(m);});
-  _trkMk=addWorkerMarkers(trackMapObj);
-  var pts=_trkMk.map(function(m){var ll=m.getLatLng();return [ll.lat,ll.lng];});
-  var tp=document.getElementById('trackPage');
-  var visible=tp&&tp.style.display!=='none';
-  setTimeout(function(){if(!trackMapObj) return;trackMapObj.invalidateSize();if(visible&&!_trkFitted&&pts.length){_trkFitted=true;if(pts.length>1) trackMapObj.fitBounds(pts,{padding:[30,30],maxZoom:15});else trackMapObj.setView(pts[0],14);}},150);
-  setTimeout(function(){if(trackMapObj) trackMapObj.invalidateSize();},500);
- }catch(e){}}
+ refreshTrackMap();
 }
 /* ===== 12 + 13: settings switches, menu names + order ===== */
 function ensureSettings(){['enableMap','enableTracking','enableSearch','enableFL','enableAsbuilt','enableReport'].forEach(function(k){if(typeof appSettings[k]!=='boolean') appSettings[k]=true;});customPlaces();}
@@ -2338,7 +2831,7 @@ function adminUnlock(k){if(!isSuper()) return;delete locksData[k];delete myLocks
 if(fbReady&&fbRef){try{fbRef.child('locks').on('value',function(s){locksData=s.val()||{};applyDyn();});}catch(e){}}
 /* ===== navigation / back ===== */
 function goBack(){lockReleaseAll();var it=navStack.pop();_isBack=true;try{if(!it){if(can('main','open')) go('mainPage');else goFirst();}else{if(it.p==='homePage'&&it.l) setList(it.l);go(it.p);}}finally{_isBack=false;}}
-function updateTopBack(){var b=document.getElementById('topBack');if(b) b.style.visibility=(currentUser&&_curPage!=='mainPage')?'visible':'hidden';}
+function updateTopBack(){var b=document.getElementById('topBack');if(b) b.style.display=(currentUser&&_curPage!=='mainPage')?'':'none';updateTopH();}
 function updateTopH(){var t=document.querySelector('.top');if(t) document.documentElement.style.setProperty('--topH',t.offsetHeight+'px');}
 window.addEventListener('resize',updateTopH);
 function afterGo(){applyDyn();applyTitles();updateTopH();try{applyFeatures();}catch(e){}}
@@ -2373,7 +2866,7 @@ var lang={ar:{},en:EN_DICT};
 function t(k){return LANG==='en'&&lang.en[k]?lang.en[k]:k;}
 function setLang(v){if(v!=='ar'&&v!=='en') return;LANG=v;try{localStorage.setItem('rased_lang',LANG);}catch(e){}appSettings.lang=LANG;if(currentUser) autoSave();var sel=document.getElementById('langSelect');if(sel) sel.value=LANG;applyLang(false);}
 function toggleLang(){setLang(LANG==='en'?'ar':'en');}
-Object.assign(EN_DICT,{'عامل':'Worker','رجوع':'Back','صلاحيات الفريق':'Team permissions','تحديد الكل':'Select all','إلغاء الكل':'Clear all','انسخ صلاحيات من عامل تاني...':'Copy permissions from another worker...','انسخ':'Copy','تغيير اسماء القوائم':'Rename menus','المدير الأساسي له كل الصلاحيات دائما':'The main manager always has every permission','ماعندكش صلاحية':'You do not have permission','إعادة تعيين الصلاحيات الافتراضية':'Reset default permissions','الأوامر المقفولة حاليا':'Currently locked orders','فك القفل':'Unlock','مفيش أوامر مقفولة':'No locked orders','البحث مقفول من الإعدادات':'Search is locked from settings','بحث في الفريق':'Search team','اللغة':'Language','تعديل سجل التتبع':'Edit tracking record','أمر العمل':'Work order','البداية':'Start','النهاية':'End','مسح المنتهي':'Clear finished','مسح الكل':'Clear all','حدد مكاني':'Locate me','موقعي':'My location','صف':'Row','عمود':'Column','اسم عمود جديد':'New column name','إضافة بالنموذج':'Add with form','بحث في As Built':'Search As Built','تعيد الصلاحيات الافتراضية لكل الفريق؟':'Reset default permissions for the whole team?','اسم القايمة (سيبه فاضي للرجوع للاسم الأصلي)':'Menu name (leave empty to restore the default)','ماعندكش صلاحية':'You do not have permission','يشوف':'View','القوائم':'Menus','التوصيلات':'Small Works','توصيلات':'Small Works','مشاريع':'Projects','المشاريع':'Projects','كل الصلاحيات':'all permissions','· كل الصلاحيات':'· all permissions','رجّع الأسماء والترتيب الأصلي':'Restore original names and order','القوايم: الأسماء والترتيب':'Menus: names and order','الأوامر':'Orders','اكتب بحث':'Enter a search','مفيش سجلات تتمسح':'No records to clear','إعادة':'Redo','اكسيل':'Excel','خلص':'Finished','طباعة':'Print','اسحب لتغيير ترتيب العمود':'Drag to reorder the column','افتح FL':'Open FL','حدد موقعي بالـ GPS':'Locate me with GPS'});
+Object.assign(EN_DICT,{'عامل':'Worker','رجوع':'Back','صلاحيات الفريق':'Team permissions','تحديد الكل':'Select all','إلغاء الكل':'Clear all','انسخ صلاحيات من عامل تاني...':'Copy permissions from another worker...','انسخ':'Copy','تغيير اسماء القوائم':'Rename menus','المدير الأساسي له كل الصلاحيات دائما':'The main manager always has every permission','ماعندكش صلاحية':'You do not have permission','إعادة تعيين الصلاحيات الافتراضية':'Reset default permissions','الأوامر المقفولة حاليا':'Currently locked orders','فك القفل':'Unlock','مفيش أوامر مقفولة':'No locked orders','البحث مقفول من الإعدادات':'Search is locked from settings','بحث في الفريق':'Search team','اللغة':'Language','تعديل سجل التتبع':'Edit tracking record','أمر العمل':'Work order','البداية':'Start','النهاية':'End','مسح المنتهي':'Clear finished','مسح الكل':'Clear all','حدد مكاني':'Locate me','موقعي':'My location','صف':'Row','عمود':'Column','اسم عمود جديد':'New column name','إضافة بالنموذج':'Add with form','بحث في As Built':'Search As Built','تعيد الصلاحيات الافتراضية لكل الفريق؟':'Reset default permissions for the whole team?','اسم القايمة (سيبه فاضي للرجوع للاسم الأصلي)':'Menu name (leave empty to restore the default)','ماعندكش صلاحية':'You do not have permission','يشوف':'View','القوائم':'Menus','التوصيلات':'Small Works','توصيلات':'Small Works','مشاريع':'Projects','المشاريع':'Projects','كل الصلاحيات':'all permissions','· كل الصلاحيات':'· all permissions','رجّع الأسماء والترتيب الأصلي':'Restore original names and order','القوايم: الأسماء والترتيب':'Menus: names and order','الأوامر':'Orders','اكتب بحث':'Enter a search','مفيش سجلات تتمسح':'No records to clear','إعادة':'Redo','اكسيل':'Excel','خلص':'Finished','طباعة':'Print','اسحب لتغيير ترتيب العمود':'Drag to reorder the column','افتح FL':'Open FL','حدد موقعي بالـ GPS':'Locate me with GPS','فلتر الكوابل':'Cable filter','فلتر الكيبلات':'Cable filter'});
 EN_PAT.push([/^في حد بيحدث على الأمر ده دلوقتي - ([\s\S]*) - استنى لحد ما يخلص$/,'Someone is updating this order now - $1 - wait until they finish'],[/^الأمر ده مقفول بواسطة ([\s\S]*)، عايز تكسر القفل وتعدل؟$/,'This order is locked by $1. Do you want to break the lock and edit?'],[/^🔒 جاري التعديل في حساب آخر - بواسطة: ([\s\S]*) \| آخر ملاحظة محفوظة: ([\s\S]*)$/,'🔒 Being edited in another account - by: $1 | Last saved note: $2'],[/^🔑 صلاحيات: ([\s\S]*)$/,'🔑 Permissions: $1'],[/^تمسح (\d+) سجل؟$/,'Delete $1 records?'],[/^معروض أحدث 30 من (\d+) سجل$/,'Showing the latest 30 of $1 records']);
 /*N15-END*/
 
@@ -2512,13 +3005,14 @@ function setMapTool(tool,preset){
  var _cf=document.getElementById('cableTypeFlyout');if(_cf) _cf.style.display=tool==='cable'?'block':'none';
  var en=mapEn();
  var hints={
-  select:en?'Tap a drawing to select it, or tap an empty place for its info':'دوس على أي رسم عشان يتحدد، أو على مكان فاضي لمعلومات الموقع',
+  none:en?'Normal arrow - drag to move the map, double-click an empty place for its info, or pick a drawing tool':'سهم عادي - اسحب الخريطة للتحريك، ودبل كليك على مكان فاضي لمعلومات الموقع، أو اختار أداة رسم',
+  select:en?'Tap a drawing to select it, or double-click an empty place for its info':'دوس على أي رسم عشان يتحدد، أو دبل كليك على مكان فاضي لمعلومات الموقع',
   move:en?'Tap a drawing then drag it to move it whole':'دوس على الرسم واسحبه عشان تحركه كله',
   pin:en?'Tap the map to drop a pin':'دوس على الخريطة تحط دبوس',
   point:en?'Tap the map to drop a point':'دوس على الخريطة تحط نقطة',
   addpoint:en?'Tap a cable to select it, then tap on its line (or the + handles) to add a point':'دوس على كيبل عشان يتحدد، وبعدين دوس على خطه (أو علامات +) لإضافة نقطة',
   pole:en?'Tap to place a pole':'دوس تحط عامود',
-  cable:en?('Tap the cable points'+(cablePresetType?' ('+cablePresetType+')':'')+' then tap "Finish cable"'):('دوس نقط الكيبل'+(cablePresetType?' ('+cablePresetType+')':'')+' وبعدين دوس «إنهاء الكيبل»'),
+  cable:en?('Tap the cable points'+(cablePresetType?' ('+cablePresetType+')':'')+' - you can start right on a pin or equipment - then tap "Finish cable" or double-click'):('دوس نقط الكيبل'+(cablePresetType?' ('+cablePresetType+')':'')+' - وتقدر تبدأ من فوق دبوس أو أي معدة - وبعدين دوس «إنهاء الكيبل» أو دبل كليك'),
   rmu:en?'Tap to place an RMU':'دوس تحط RMU',
   mini:en?'Tap to place a mini pillar':'دوس تحط ميني بيلر',
   meter:en?'Tap to place a meter':'دوس تحط عداد',
@@ -2527,8 +3021,12 @@ function setMapTool(tool,preset){
  setDrawHint(hints[tool]||'');
  var _bar=document.getElementById('cableFloatBar');if(_bar) _bar.style.display=tool==='cable'?'flex':'none';
  if(mapObj&&mapObj.doubleClickZoom){if(tool==='cable') mapObj.doubleClickZoom.disable();else mapObj.doubleClickZoom.enable();}
+ applyMapCursor();
  updateDrawToolUI();
+ if(mapObj&&window.L) renderMapDrawings();
 }
+/* normal arrow / select / move = normal grab cursor; drawing tools = crosshair */
+function applyMapCursor(){if(!mapObj||!mapObj.getContainer) return;var c=mapObj.getContainer();if(c) c.style.cursor=(currentMapTool==='none'||currentMapTool==='select'||currentMapTool==='move')?'':'crosshair';}
 function parseCoordsQuery(q){
  var t=String(q||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})
   .replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);})
@@ -2555,6 +3053,8 @@ function goToSearchPoint(ll,name){
   +(en?'Coordinates: ':'الإحداثيات: ')+'<span class="coords">'+fmtCoords(ll.lat,ll.lng)+'</span>'
   +'<div class="actions"><button class="btn2" onclick="copyCoords('+ll.lat+','+ll.lng+')">📋 '+(en?'Copy coordinates':'انسخ الإحداثيات')+'</button>'
   +'<button class="btn2" onclick="addPinAtSearch()">📍 '+(en?'Add pin here':'أضف دبوس هنا')+'</button></div></div>').openPopup();
+ _searchMarker.on('click',function(){drawPressOnLayer(ll);});
+ _searchMarker.on('dblclick',function(){drawDblPressOnLayer();});
  setDrawHint('🔍 '+(name?name+' · ':'')+fmtCoords(ll.lat,ll.lng));
  var _sm=document.getElementById('mapSearchMsg');if(_sm) _sm.innerText='📍 '+(name?name+' · ':'')+fmtCoords(ll.lat,ll.lng);
 }
@@ -2622,7 +3122,8 @@ var ms=document.getElementById('mapListSelect');if(ms) ms.value=mapList;
 var sel=document.getElementById('mapOrderSelect');
 if(sel){var cur=sel.value;sel.innerHTML=list.map(function(o){return '<option value="'+esc(o.no)+'|'+o._list+'">'+esc(o.no)+' - '+esc(placeLabel(o))+'</option>';}).join('');var activeInfo=_mapActiveOrderKey?findOrderByKey(_mapActiveOrderKey):null;var want=activeInfo?(activeInfo.no+'|'+activeInfo.list):cur;if(want&&[].some.call(sel.options,function(op){return op.value===want;})) sel.value=want;}
 if(!window.L){var hint=document.getElementById('mapToolHint');if(hint) hint.innerText=mapEn()?'⏳ Loading the map...':'⏳ الخريطة بتحمّل...';ensureLeaflet(function(){renderMap();});return;}
-if(!mapObj){mapObj=L.map('map',{rotate:true,touchRotate:true,rotateControl:false,bearing:0}).setView([18.30,42.55],9);mapLayers.streets=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});mapLayers.sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'});mapLayers.hybrid=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'}),L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap © CARTO'})]);mapLayers.plan=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap © CARTO'});(mapLayers[mapBaseType]||mapLayers.streets).addTo(mapObj);mapObj.on('click',function(e){handleMapClick(e.latlng);});mapObj.on('dblclick',function(){if(currentMapTool==='cable') finishCable();});mapObj.on('contextmenu',function(e){if(e.originalEvent){e.originalEvent.preventDefault();}if(Date.now()-_ctxShownAt<350) return;showMapCtx(e.latlng,e.originalEvent?e.originalEvent.clientX:0,e.originalEvent?e.originalEvent.clientY:0,null,-1);});mapObj.on('movestart zoomstart',function(){hideDrawCtx();hidePlaceInfo();try{mapObj.closePopup();}catch(e){}var _cf3=document.getElementById('cableTypeFlyout');if(_cf3) _cf3.style.display='none';var _mp3=document.getElementById('mapMorePanel');if(_mp3) _mp3.style.display='none';});mapObj.on('rotate',function(){updateNorthNeedle();});updateNorthNeedle();if(currentMapTool==='cable'&&mapObj.doubleClickZoom) mapObj.doubleClickZoom.disable();}
+if(!mapObj){mapObj=L.map('map',{rotate:true,touchRotate:true,rotateControl:false,bearing:0}).setView([18.30,42.55],9);mapLayers.streets=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});mapLayers.sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'});mapLayers.hybrid=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'}),L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap © CARTO'})]);mapLayers.plan=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap © CARTO'});(mapLayers[mapBaseType]||mapLayers.streets).addTo(mapObj);mapObj.on('click',function(e){handleMapClick(e.latlng);});mapObj.on('dblclick',function(e){if(currentMapTool==='cable'){drawDblPressOnLayer();return;}if(currentMapTool==='none'||currentMapTool==='select'||currentMapTool==='move'){_placeInfoDblAt=Date.now();showPlaceInfo(e.latlng);}});mapObj.on('contextmenu',function(e){if(e.originalEvent){e.originalEvent.preventDefault();}if(Date.now()-_ctxShownAt<350) return;showMapCtx(e.latlng,e.originalEvent?e.originalEvent.clientX:0,e.originalEvent?e.originalEvent.clientY:0,null,-1);});mapObj.on('movestart zoomstart',function(){hideDrawCtx();if(Date.now()-_placeInfoDblAt>900&&Date.now()-_drawPopupAt>900){hidePlaceInfo();try{mapObj.closePopup();}catch(e){}}var _cf3=document.getElementById('cableTypeFlyout');if(_cf3) _cf3.style.display='none';var _mp3=document.getElementById('mapMorePanel');if(_mp3) _mp3.style.display='none';var _fp3=document.getElementById('cableFilterPanel');if(_fp3) _fp3.style.display='none';var _fb3=document.getElementById('cableFilterBtn');if(_fb3){_fb3.classList.remove('active');_fb3.setAttribute('aria-expanded','false');}});mapObj.on('rotate',function(){updateNorthNeedle();});updateNorthNeedle();applyMapCursor();if(currentMapTool==='cable'&&mapObj.doubleClickZoom) mapObj.doubleClickZoom.disable();}
+fitMapBoxHeight(document.getElementById('map'),'mapPage');
 mapMarkers.forEach(function(m){mapObj.removeLayer(m);});mapMarkers=[];mapMarkerByKey={};
 var pts=[];
 list.forEach(function(o){
@@ -2632,7 +3133,8 @@ list.forEach(function(o){
  var icon=L.divIcon({className:'',html:'<div class="mapPin" style="background:'+color+'">📍</div>',iconSize:[28,28]});
  var mk=L.marker([pt.lat,pt.lng],{icon:icon,title:String(o.no||'')}).addTo(mapObj);
  mk.bindPopup(orderPopupHTML(o,pt));
-  mk.on('click',function(){_mapActiveOrderKey=orderKeyOf(o._list,o.no);highlightedOrderKey=_mapActiveOrderKey;var sel2=document.getElementById('mapOrderSelect');if(sel2) sel2.value=o.no+'|'+o._list;renderMapDrawings();});
+  mk.on('click',function(){if(drawPressOnLayer(pt)) return;_mapActiveOrderKey=orderKeyOf(o._list,o.no);highlightedOrderKey=_mapActiveOrderKey;var sel2=document.getElementById('mapOrderSelect');if(sel2) sel2.value=o.no+'|'+o._list;renderMapDrawings();});
+ mk.on('dblclick',function(){drawDblPressOnLayer();});
  mapMarkers.push(mk);
  var key=o._list+'|'+o.no;if(!mapMarkerByKey[key]) mapMarkerByKey[key]=mk;
 });
@@ -2641,12 +3143,8 @@ var workers=addWorkerMarkers(mapObj);
 workers.forEach(function(mk){mapMarkers.push(mk);var ll=mk.getLatLng();pts.push([ll.lat,ll.lng]);});
 _lastMapSig=mapSig();
 var needFit=(_mapFittedFor!==mapList);
-setTimeout(function(){if(!mapObj) return;mapObj.invalidateSize();if(needFit&&_mapFittedFor!==mapList){_mapFittedFor=mapList;if(pts.length>1) mapObj.fitBounds(pts,{padding:[30,30],maxZoom:14});else if(pts.length===1) mapObj.setView(pts[0],14);else mapObj.setView([18.30,42.55],9);}},150);
+setTimeout(function(){if(!mapObj) return;fitMapBoxHeight(document.getElementById('map'),'mapPage');mapObj.invalidateSize();if(needFit&&_mapFittedFor!==mapList){_mapFittedFor=mapList;if(pts.length>1) mapObj.fitBounds(pts,{padding:[30,30],maxZoom:14});else if(pts.length===1) mapObj.setView(pts[0],14);else mapObj.setView([18.30,42.55],9);}},150);
 setTimeout(function(){if(mapObj) mapObj.invalidateSize();},500);
-var en=mapEn();
-var head='<div class="card"><b>📍 '+(en?list.length+' orders on the map':'عدد الأوامر على الخريطة: '+list.length)+(workers.length?(en?' · 👷 '+workers.length+' working now':' · 👷 عمال شغالين دلوقتي: '+workers.length):'')+'</b></div>';
-var mapListEl=document.getElementById('mapList');
-if(mapListEl) mapListEl.innerHTML=head+(list.map(function(o,i){return '<div class="card" style="cursor:pointer" onclick="centerMapMarker('+i+')">'+(showAllOrders?'<span class="orderDot" style="background:'+orderColorForKey(orderKeyOf(o._list,o.no))+'"></span>':'')+'<b>📍 '+esc(o.no)+'</b> - '+esc(placeLabel(o))+' - '+esc(stageLabel(o))+'</div>';}).join('')||(en?'No orders yet':'لسه مفيش أوامر'));
 }catch(e){console.log(e);}}
 function navCell(e){var tbl=e.target.closest('table');if(!tbl) return;var inputs=[].slice.call(tbl.querySelectorAll('tbody input:not(.rowCheck), tbody select'));var idx=inputs.indexOf(e.target);if(idx<0) return;var _tr=e.target.closest('tr');var colsPerRow=_tr?_tr.querySelectorAll('input:not(.rowCheck),select').length:(tbl.id==='flTable'?flCols.length:cols.length);if(e.key==='Enter'){e.preventDefault();var n=inputs[idx+1];if(n) n.focus();}else if(e.key==='ArrowDown'){e.preventDefault();var n2=inputs[idx+colsPerRow];if(n2) n2.focus();}else if(e.key==='ArrowUp'){e.preventDefault();var n3=inputs[idx-colsPerRow];if(n3) n3.focus();}else if(e.key==='ArrowLeft'){e.preventDefault();var n4=inputs[idx-1];if(n4) n4.focus();}else if(e.key==='ArrowRight'){e.preventDefault();var n5=inputs[idx+1];if(n5) n5.focus();}}
 function toggleRowCheck(idx,el){var tr=el.closest('tr');if(el.checked){selectedRows.add(idx);tr.classList.add('selected');}else{selectedRows.delete(idx);tr.classList.remove('selected');}syncSelectAllBox();}
@@ -2672,7 +3170,10 @@ function pushUndo(){undoStack.push(snapshotNow());redoStack=[];if(undoStack.leng
 function undoLast(){if(undoStack.length===0) return;redoStack.push(snapshotNow());var s=undoStack.pop();restoreSnapshot(s);}
 function redoLast(){if(redoStack.length===0) return;undoStack.push(snapshotNow());var s=redoStack.pop();restoreSnapshot(s);}
 function saveLocal(){syncList();try{localStorage.setItem('rased_orders_v4',JSON.stringify(connOrders));localStorage.setItem('rased_projects_v5',JSON.stringify(projOrders));localStorage.setItem('rased_team_v4',JSON.stringify(team));localStorage.setItem('rased_cols_v4',JSON.stringify(cols));localStorage.setItem('rased_asbuilt_v4',JSON.stringify(asbuiltList));localStorage.setItem('rased_logs_v4',JSON.stringify(logs));localStorage.setItem('rased_delete_allowed',deleteAllowed?'yes':'no');localStorage.setItem('rased_tracking_v7',JSON.stringify(trackingList));localStorage.setItem('rased_settings_v8',JSON.stringify(appSettings));localStorage.setItem('rased_asbuiltCols_v1',JSON.stringify(asbuiltCols));localStorage.setItem('rased_colw_v1',JSON.stringify(colW));localStorage.setItem('rased_colorder_v1',JSON.stringify(colOrder));localStorage.setItem('rased_flCols_v5',JSON.stringify(flCols));localStorage.setItem('rased_flRows_v5',JSON.stringify(flRows));localStorage.setItem('rased_mapDraw_v1',JSON.stringify(mapDrawData));}catch(e){}}
-function fbPayload(){return {orders:connOrders,projects:projOrders,team:team,cols:cols,asbuiltList:asbuiltList,logs:logs,deleteAllowed:deleteAllowed,updatedAt:Date.now(),trackingList:trackingList,settings:appSettings,asbuiltCols:asbuiltCols,colW:colW,colOrder:colOrder,flCols:flCols,flRows:flRows,mapDrawingsData:mapDrawData};}
+/* trackingList is deliberately NOT in the whole-app payload: it is written
+   only by the tracking publish functions, so no device's save can erase
+   live workers with a stale copy. fbRef.update() leaves it untouched. */
+function fbPayload(){return {orders:connOrders,projects:projOrders,team:team,cols:cols,asbuiltList:asbuiltList,logs:logs,deleteAllowed:deleteAllowed,updatedAt:Date.now(),settings:appSettings,asbuiltCols:asbuiltCols,colW:colW,colOrder:colOrder,flCols:flCols,flRows:flRows,mapDrawingsData:mapDrawData};}
 function autoSave(explicit){
  saveLocal();
  var data=fbPayload();
@@ -2684,20 +3185,20 @@ function autoSave(explicit){
  return fbRef.update(data).then(function(){fbUpdatedAt=data.updatedAt;r2OfflineStore(false);if(explicit) showSaveMsg('✅ تم الحفظ');return true;})
   .catch(function(e){console.log(e);lastFBJson='';r2OfflineStore(true);showSaveMsg('📴 مفيش اتصال بـ Firebase - اتحفظ على الجهاز وهيتزامن لما النت يرجع');return false;});
 }
-function applyFBData(d){if(!d) return;isSyncingFromFB=true;try{connOrders=d.orders||connOrders;projOrders=d.projects||projOrders;team=d.team||team;if(currentUser){var _cu=team.find(function(t){return String(t.email).toLowerCase()===String(currentUser.email).toLowerCase();});if(_cu) currentUser=_cu;}cols=d.cols||cols;asbuiltList=d.asbuiltList||[];logs=d.logs||[];if(typeof d.deleteAllowed==='boolean') deleteAllowed=d.deleteAllowed;if(d.trackingList) trackingList=d.trackingList;if(d.settings){var _prevPlaces=customPlaces().slice();appSettings=d.settings;appSettings.places=cleanPlaces(_prevPlaces.concat(cleanPlaces(appSettings.places)));}ensureSettings();appSettings.lang=LANG;if(d.asbuiltCols&&d.asbuiltCols.length&&d.asbuiltCols[0].k) asbuiltCols=ensureAbPlaceCol(d.asbuiltCols);if(d.colW&&typeof d.colW==='object') colW=d.colW;if(Array.isArray(d.colOrder)) colOrder=d.colOrder;if(Array.isArray(d.flCols)&&d.flCols.length) flCols=d.flCols;if(Array.isArray(d.flRows)) flRows=d.flRows;if(d.mapDrawingsData!==undefined) mapDrawData=cleanMapDrawData(d.mapDrawingsData);if(d.updatedAt) fbUpdatedAt=d.updatedAt;orders=getListByName(currentList);saveLocal();try{renderMapDrawings();}catch(e){}applyRowH();if(currentUser){render(currentSearch);renderFL();buildReportUI();renderAsBuilt();updateDeleteUI();renderBottomNav();renderTracking();refreshMapIfVisible();renderDashboard();applyStageColors();}}catch(e){}isSyncingFromFB=false;}
+function applyFBData(d){if(!d) return;isSyncingFromFB=true;try{connOrders=d.orders||connOrders;projOrders=d.projects||projOrders;team=d.team||team;if(currentUser){var _cu=team.find(function(t){return String(t.email).toLowerCase()===String(currentUser.email).toLowerCase();});if(_cu) currentUser=_cu;}cols=d.cols||cols;asbuiltList=d.asbuiltList||[];logs=d.logs||[];if(typeof d.deleteAllowed==='boolean') deleteAllowed=d.deleteAllowed;if(d.trackingList!==undefined){var _inTrack=normTrackList(d.trackingList);if(_autoTrackOn&&_myTrackPublished&&currentUser&&!_autoTrackSuppressed&&!_inTrack.some(function(t){return String(t.email||'').toLowerCase()===String(currentUser.email||'').toLowerCase()&&t.status==='شغال';})){_autoTrackSuppressed=true;trackAutoStatus(mapEn()?'⏸️ Your tracking point was removed - tap "Started work" to appear again':'⏸️ اتشالت نقطة تتبعك - دوس «بدأت شغل» عشان تظهر تاني');}trackingList=_inTrack;if(_autoTrackOn&&!_autoTrackSuppressed&&!_myTrackPublished&&_lastTrackPos) setTimeout(function(){if(_autoTrackOn&&!_autoTrackSuppressed) publishMyTrack();},0);}if(d.settings){var _prevPlaces=customPlaces().slice();appSettings=d.settings;appSettings.places=cleanPlaces(_prevPlaces.concat(cleanPlaces(appSettings.places)));}ensureSettings();appSettings.lang=LANG;if(d.asbuiltCols&&d.asbuiltCols.length&&d.asbuiltCols[0].k) asbuiltCols=ensureAbPlaceCol(d.asbuiltCols);if(d.colW&&typeof d.colW==='object') colW=d.colW;if(Array.isArray(d.colOrder)) colOrder=d.colOrder;if(Array.isArray(d.flCols)&&d.flCols.length) flCols=d.flCols;if(Array.isArray(d.flRows)) flRows=d.flRows;if(d.mapDrawingsData!==undefined) mapDrawData=cleanMapDrawData(d.mapDrawingsData);if(d.updatedAt) fbUpdatedAt=d.updatedAt;orders=getListByName(currentList);saveLocal();try{renderMapDrawings();}catch(e){}applyRowH();if(currentUser){render(currentSearch);renderFL();buildReportUI();renderAsBuilt();updateDeleteUI();renderBottomNav();renderTracking();refreshMapIfVisible();renderDashboard();applyStageColors();}}catch(e){}isSyncingFromFB=false;}
 if(fbReady && fbRef){fbRef.on('value',function(snap){var d=snap.val();var first=!fbLoaded;fbLoaded=true;if(!d){if(connOrders.length||projOrders.length||team.length>1){lastFBJson='';autoSave();}return;}var dd=Object.assign({},d);delete dd.locks;if(!Object.keys(dd).length){if(connOrders.length||projOrders.length){lastFBJson='';autoSave();}return;}fbHadData=((dd.orders||[]).length+(dd.projects||[]).length)>0;if(first){var off=safeJSON('r2OfflineStore',null);if(off&&off.pending&&off.base&&dd.updatedAt&&off.base===dd.updatedAt){fbUpdatedAt=dd.updatedAt;lastFBJson='';autoSave(true);return;}}var j=JSON.stringify(dd);if(j===lastFBJson) return;lastFBJson=j;applyFBData(dd);},function(err){console.log(err);});}
 function openForgot(){document.getElementById('forgotModal').style.display='block';document.getElementById('forgotStep2').style.display='none';}
 function sendResetCode(){var email=document.getElementById('forgotEmail').value.trim().toLowerCase();if(!email){alert('اكتب ايميلك');return;}resetEmail=email;resetCode='';document.getElementById('forgotStep2').style.display='none';document.getElementById('forgotMsg').innerText=(typeof LANG!=='undefined'&&LANG==='en')?'For your account safety, PIN changes are done by the manager from the Team page after verifying you own the account.':'لأمان حسابك، تغيير الرقم بيتم عن طريق المدير من صفحة الفريق بعد ما يتأكد إنك صاحب الحساب.';}
 function confirmResetCode(){alert((typeof LANG!=='undefined'&&LANG==='en')?'PIN changes are done by the manager from the Team page':'تغيير الرقم بيتم عن طريق المدير من صفحة الفريق');}
-function afterLogin(u){currentUser=u;logs.unshift({name:u.name,email:u.email,action:'دخل',time:new Date().toLocaleString('ar-EG')});autoSave();document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='block';document.getElementById('currentUserName').innerText=u.name;document.getElementById('userBadge').innerText=u.role;updateDeleteUI();updateBigTitle();renderBottomNav();render('');buildReportUI();renderAsBuilt();renderTracking();renderDashboard();applyStageColors();loadThemeForUser();applyDyn();updateTopH();updateTopBack();resumeTrackingIfActive();if(!can('main','open')) goFirst();}
+function afterLogin(u){currentUser=u;logs.unshift({name:u.name,email:u.email,action:'دخل',time:new Date().toLocaleString('ar-EG')});autoSave();document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='block';document.getElementById('currentUserName').innerText=u.name;document.getElementById('userBadge').innerText=u.role;updateDeleteUI();updateBigTitle();renderBottomNav();render('');buildReportUI();renderAsBuilt();renderTracking();renderDashboard();applyStageColors();loadThemeForUser();applyDyn();updateTopH();updateTopBack();startAutoTracking();if(!can('main','open')) goFirst();}
 function doLogin(){var email=document.getElementById('loginEmail').value.trim().toLowerCase();var pin=document.getElementById('loginPin').value.trim();if(email===MANAGER_EMAIL.toLowerCase() && MANAGER_PIN && pin===MANAGER_PIN){afterLogin({name:'المدير - الجمال',email:MANAGER_EMAIL,role:'مدير / Manager',pin:MANAGER_PIN,canDelete:'yes',active:'active'});return;}var u=team.find(function(x){return x.email && x.email.toLowerCase()===email && String(x.pin)===pin;});if(!u){document.getElementById('loginMsg').innerText=(email===MANAGER_EMAIL.toLowerCase()&&!fbLoaded&&!team.some(function(x){return x.email&&x.email.toLowerCase()===email&&x.pin;}))?'استنى الاتصال بـ Firebase يكمّل وبعدين دوس دخول تاني':'ايميل أو PIN غلط';return;}if(u.active==='stopped'&&email!==MANAGER_EMAIL.toLowerCase()){document.getElementById('loginMsg').innerText='حسابك موقوف';return;}afterLogin(u);}
-function doLogout(){stopWatchTracking();lockReleaseAll();if(currentUser) logs.unshift({name:currentUser.name,email:currentUser.email,action:'قفل',time:new Date().toLocaleString('ar-EG')});autoSave();currentUser=null;renderExportAllUI();document.getElementById('loginScreen').style.display='flex';document.getElementById('mainApp').style.display='none';document.getElementById('loginEmail').value='';document.getElementById('loginPin').value='';}
+function doLogout(){stopWatchTracking();_autoTrackOn=false;_autoTrackSuppressed=false;_myTrackPublished=false;_lastTrackPos=null;trackAutoStatus('');lockReleaseAll();if(currentUser) logs.unshift({name:currentUser.name,email:currentUser.email,action:'قفل',time:new Date().toLocaleString('ar-EG')});autoSave();currentUser=null;renderExportAllUI();document.getElementById('loginScreen').style.display='flex';document.getElementById('mainApp').style.display='none';document.getElementById('loginEmail').value='';document.getElementById('loginPin').value='';}
 function flipDelete(){deleteAllowed=!deleteAllowed;autoSave();updateDeleteUI();renderSettings();render(currentSearch);}
 function toggleDeletePermission(){if(!isManagerUser()) return alert('المدير بس');flipDelete();}
 function updateDeleteUI(){var btn=document.getElementById('deleteToggleBtn');var st=document.getElementById('deleteStatus');if(!btn) return;if(deleteAllowed){btn.innerText='🔓 مفتوح';btn.style.background='#00C853';if(st) st.innerText='مفتوح';}else{btn.innerText='🔒 مقفول';btn.style.background='#D32F2F';if(st) st.innerText='مقفول';}}
 function deleteRowSafe(no){var idx=orders.findIndex(function(x){return x.no===no;});if(idx>=0) deleteRowSafeIdx(idx);}
 function deleteRowSafeIdx(idx){if(isManagerUser()||isSuper()){deleteOrderAt(idx);return;}if(!can(currentList,'delete')){alert('ماعندكش صلاحية');return;}if(!deleteAllowed){alert('الحذف مقفول');return;}if(currentUser.canDelete!=='yes'&&!myPerms()){alert('معندكش صلاحية');return;}deleteOrderAt(idx);}
-function go(id,el){var _f={flPage:'enableFL',mapPage:'enableMap',trackPage:'enableTracking',asbuiltPage:'enableAsbuilt',reportPage:'enableReport'}[id];if(_f&&appSettings[_f]===false&&!(id==='reportPage'&&isSuper())){id='mainPage';el=null;}var _pk=pageKey(id);if(currentUser&&_pk&&!can(_pk,'open')){alert('ماعندكش صلاحية');return;}if(!_isBack&&_curPage&&_curPage!==id){navStack.push({p:_curPage,l:currentList});if(navStack.length>60) navStack.shift();}if(_curPage!==id) lockReleaseAll();_curPage=id;setTimeout(afterGo,0);['mainPage','homePage','asbuiltPage','addPage','teamPage','reportPage','flPage','mapPage','trackPage','settingsPage'].forEach(function(p){var e=document.getElementById(p);if(e)e.style.display='none';});document.getElementById(id).style.display='block';document.querySelectorAll('.bottom div').forEach(function(d){d.classList.remove('active');});if(el)el.classList.add('active');window.scrollTo(0,0);if(id==='mainPage') renderDashboard();if(id==='addPage'){var ol=document.getElementById('oList');if(ol) ol.value=currentList;syncAddList();var d=document.getElementById('oDate');if(d&&!d.value)d.value=todayStr();}if(id==='reportPage') buildReportUI();if(id==='asbuiltPage') renderAsBuilt();if(id==='flPage') renderFL();if(id==='mapPage'){_mapFittedFor=null;renderMap();}if(id==='trackPage'){_trkFitted=false;renderTracking();}if(id==='settingsPage') renderSettings();}
+function go(id,el){var _f={flPage:'enableFL',mapPage:'enableMap',trackPage:'enableTracking',asbuiltPage:'enableAsbuilt',reportPage:'enableReport'}[id];if(_f&&appSettings[_f]===false&&!(id==='reportPage'&&isSuper())){id='mainPage';el=null;}var _pk=pageKey(id);if(currentUser&&_pk&&!can(_pk,'open')){alert('ماعندكش صلاحية');return;}if(!_isBack&&_curPage&&_curPage!==id){navStack.push({p:_curPage,l:currentList});if(navStack.length>60) navStack.shift();}if(_curPage!==id) lockReleaseAll();_curPage=id;setTimeout(afterGo,0);['mainPage','homePage','asbuiltPage','addPage','teamPage','reportPage','flPage','mapPage','trackPage','settingsPage'].forEach(function(p){var e=document.getElementById(p);if(e)e.style.display='none';});document.getElementById(id).style.display='block';document.body.classList.toggle('mapFullPage',id==='mapPage'||id==='trackPage');document.querySelectorAll('.bottom div').forEach(function(d){d.classList.remove('active');});if(el)el.classList.add('active');window.scrollTo(0,0);if(id==='mainPage') renderDashboard();if(id==='addPage'){var ol=document.getElementById('oList');if(ol) ol.value=currentList;syncAddList();var d=document.getElementById('oDate');if(d&&!d.value)d.value=todayStr();}if(id==='reportPage') buildReportUI();if(id==='asbuiltPage') renderAsBuilt();if(id==='flPage') renderFL();if(id==='mapPage'){_mapFittedFor=null;renderMap();}if(id==='trackPage'){_trkFitted=false;_trkReload=true;renderTracking();}if(id==='settingsPage') renderSettings();}
 function closeModal(){lockReleaseAll();document.querySelectorAll('.modal').forEach(function(m){m.style.display='none';});}
 function isLate(o){if(o.stage===5) return false;if(!o.deadline) return false;var today=todayStr();return o.deadline < today;}
 function filterStage(s){currentFilter=s;document.querySelectorAll('.stat').forEach(function(el){el.classList.remove('active');});if(s>0)document.getElementById('st'+s).classList.add('active');render(currentSearch);}
@@ -2838,6 +3339,7 @@ function setMobCollapsed(v){
  document.body.classList.toggle('mobCollapsed',_mobCollapsed);
  document.querySelectorAll('.mobHandle').forEach(function(b){b.textContent=mobHandleText();b.setAttribute('aria-expanded',_mobCollapsed?'false':'true');});
  if(typeof updateTopH==='function'){requestAnimationFrame(updateTopH);setTimeout(updateTopH,60);}
+ setTimeout(function(){try{refitVisibleMaps();}catch(e){}},80);
 }
 function mobEditable(el){
  if(!el) return false;
