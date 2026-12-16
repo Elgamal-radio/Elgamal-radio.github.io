@@ -6,6 +6,7 @@
 <title>RASED GIS - الرئيسية</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-rotate@0.2.8/dist/leaflet-rotate.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <style>
 /* dark = default; the 15 other themes override below */
@@ -89,6 +90,93 @@ td.colSelected,th.colSelected{background:#3A2A00 !important;color:#FFB800;border
 .cableTypeList{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .cableTypeBtn{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--input);color:var(--text);font-size:16px;font-weight:900;cursor:pointer;text-align:right}
 .cableSample{display:inline-block;width:64px;flex-shrink:0}
+/* drawing tools: organised sections, selection, context menu (map only) */
+.mapTools{display:block;padding:8px 12px}
+.drawToolsTitle{font-weight:900;margin:2px 0 8px}
+.drawSection{border:1px solid var(--border);border-radius:12px;margin:0 0 8px;background:var(--card);overflow:hidden}
+.drawSectionHead{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 12px;background:var(--card2);color:var(--text);border:none;font-weight:900;font-size:14px;cursor:pointer;text-align:right;min-height:44px}
+.drawSection.open .drawSectionHead{background:#FF7A00;color:#fff}
+.drawSectionBody{display:none;flex-wrap:wrap;gap:6px;padding:8px}
+.drawSection.open .drawSectionBody{display:flex}
+.drawSectionBody button{padding:9px 12px;border-radius:10px;font-weight:900;cursor:pointer;border:1px solid var(--border);background:var(--input);color:var(--text);font-size:13px;min-height:44px}
+.drawSectionBody button.active{background:#FF7A00;color:#fff;border-color:#FF7A00}
+.drawSectionBody button:disabled{opacity:.45;cursor:not-allowed}
+.drawSectionBody button.dangerBtn{background:#D32F2F;color:#fff;border-color:#D32F2F}
+#mapToolHint{display:block;font-size:12px;color:#FFB800;padding:2px 2px 6px;line-height:1.7}
+.drawPinWrap{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;border:3px solid transparent}
+.drawPinWrap.drawSel{border-color:#FF00A8;background:#FF00A833;box-shadow:0 0 0 3px #fff,0 0 14px #FF00A8}
+.drawPinWrap.orderRing{border-color:var(--oc,#fff);background:#00000055}
+.drawPinWrap.drawSel .trPin{outline:4px solid #FF00A8;outline-offset:2px}
+.vertexHandle{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid #FF00A8;box-shadow:0 1px 6px #00000099;cursor:grab}
+.vertexHandle.selPt{background:#FF00A8;border-color:#fff}
+.midHandle{width:20px;height:20px;border-radius:50%;background:#FFB800;border:2px solid #111;color:#111;font-weight:900;font-size:15px;line-height:17px;text-align:center;cursor:pointer;box-shadow:0 1px 6px #00000099}
+.drawCtxMenu{position:fixed;z-index:1300;min-width:220px;max-width:calc(100vw - 16px);background:#12233F;border:2px solid #FF7A00;border-radius:14px;padding:6px;display:none;box-shadow:0 10px 30px #00000099}
+.drawCtxMenu .title{padding:8px 10px;font-size:12px;color:#FFB800;font-weight:900}
+.drawCtxMenu button{width:100%;display:block;background:transparent;border:none;color:#fff;padding:11px 10px;border-radius:10px;cursor:pointer;text-align:right;font-weight:700;font-size:14px;min-height:44px}
+.drawCtxMenu button:hover{background:#FF7A00}
+[dir="ltr"] .drawCtxMenu button,[dir="ltr"] .drawSectionHead{text-align:left}
+.orderDot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #fff;vertical-align:-2px;margin-inline-end:6px}
+
+/* map: compact icon controls on the map itself (no big menus) */
+.mapWrap{position:relative;margin:10px 12px}
+.mapWrap .mapBox{margin:0}
+.mapCtl{position:absolute;z-index:900;display:flex;gap:6px}
+.mapCtl button{min-width:46px;min-height:46px;padding:3px 6px;border-radius:12px;border:1px solid #FF7A00;background:rgba(18,35,63,.94);color:#fff;font-weight:900;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:18px;line-height:1.15;box-shadow:0 2px 8px #00000066}
+.mapCtl button small{font-size:9px;font-weight:900;white-space:nowrap}
+.mapCtl button.active{background:#FF7A00;color:#fff}
+.mapCtl button:disabled{opacity:.45;cursor:not-allowed}
+.mapCtlTop{top:10px;right:10px}
+.mapRail{top:64px;right:10px;flex-direction:column;max-height:calc(100% - 150px);overflow-y:auto;scrollbar-width:none;padding:1px}
+.mapRail::-webkit-scrollbar{display:none}
+.mapTypeCtl{bottom:10px;left:10px;background:rgba(18,35,63,.94);border:1px solid #FF7A00;border-radius:14px;padding:4px}
+.mapTypeCtl button{min-width:44px;min-height:42px;border:none;background:transparent;box-shadow:none;font-size:16px}
+.mapTypeCtl button.active{background:#FF7A00}
+.mapRotCtl{bottom:10px;right:10px}
+#northNeedle{display:inline-block;transition:transform .25s}
+.mapSearchBox{position:absolute;z-index:950;top:64px;right:10px;width:min(340px,calc(100% - 20px));background:rgba(18,35,63,.97);border:2px solid #FF7A00;border-radius:14px;padding:10px;display:none;box-shadow:0 10px 30px #00000099}
+.mapSearchBox .row{display:flex;gap:6px}
+.mapSearchBox input{flex:1;min-width:0;margin:0}
+.mapSearchBox .go{background:#FF7A00;border:none;color:#fff;padding:10px 16px;border-radius:10px;font-weight:900;cursor:pointer;min-height:46px}
+#mapSearchMsg{color:#FFB800;font-size:12px;font-weight:700;padding-top:6px;line-height:1.6}
+#mapSearchResults{display:flex;flex-direction:column;gap:5px;padding-top:6px}
+#mapSearchResults button{background:var(--input);border:1px solid var(--border);color:#fff;border-radius:10px;padding:9px 10px;cursor:pointer;text-align:right;font-weight:700;font-size:13px;min-height:44px}
+[dir="ltr"] #mapSearchResults button{text-align:left}
+.mapFlyout{position:absolute;z-index:940;right:66px;background:rgba(18,35,63,.97);border:2px solid #FF7A00;border-radius:14px;padding:8px;display:none;box-shadow:0 10px 30px #00000099;max-width:calc(100% - 84px)}
+.mapFlyout .ttl{color:#FFB800;font-size:12px;font-weight:900;padding:2px 4px 7px}
+.mapFlyout .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mapFlyout button{background:var(--input);border:1px solid var(--border);color:#fff;border-radius:10px;padding:9px 11px;cursor:pointer;font-weight:900;font-size:13px;min-height:44px;text-align:right}
+[dir="ltr"] .mapFlyout button{text-align:left}
+.mapFlyout button.active{background:#FF7A00;border-color:#FF7A00}
+#mapMorePanel{top:64px}
+#cableTypeFlyout{top:150px}
+.mapHintBar{position:absolute;z-index:890;bottom:66px;left:50%;transform:translateX(-50%);max-width:min(620px,calc(100% - 130px));background:rgba(10,22,40,.88);color:#FFB800;border:1px solid #FF7A0088;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:700;text-align:center;pointer-events:none;line-height:1.6}
+.mapHintBar:empty{display:none}
+#cableFloatBar{position:absolute;z-index:945;bottom:112px;left:50%;transform:translateX(-50%);display:none;gap:8px}
+#cableFloatBar button{border:none;border-radius:12px;padding:12px 18px;font-weight:900;cursor:pointer;min-height:48px;box-shadow:0 4px 14px #00000088}
+.drawCtxMenu button:disabled{opacity:.4;cursor:not-allowed}
+.drawCtxMenu button:disabled:hover{background:transparent}
+.placeInfo b{color:#FF7A00}
+.placeInfo .coords{direction:ltr;unicode-bidi:embed;font-weight:900}
+
+/* map: all drawing tools visible as fixed icons + top action bar */
+.mapWrap .mapBox{height:min(74vh,660px);min-height:500px}
+.mapTopBar{top:10px;left:10px}
+.mapRail button{width:54px}
+.mapRail button small{font-size:9px}
+.mapSearchBox .searchClose{background:#D32F2F;border:none;color:#fff;width:46px;min-height:46px;border-radius:10px;font-weight:900;cursor:pointer;font-size:16px;flex-shrink:0}
+.drawCtxMenu{max-height:min(78vh,620px);overflow-y:auto;min-width:238px}
+.drawCtxMenu button{padding:9px 10px;min-height:42px}
+.eqPin{width:42px;height:42px;border:3px solid #111;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1.05;box-shadow:0 2px 8px #00000088;text-align:center}
+.eqPin small{font-size:8px;font-weight:900;white-space:nowrap}
+.eq-meter{background:#00C853;color:#fff;border-radius:50%;font-size:17px}
+.eq-rmu{background:#7C4DFF;color:#fff;border-radius:8px;font-size:13px}
+.eq-mini{background:#00BCD4;color:#062A30;border-radius:6px 6px 12px 12px;font-size:12px}
+.eq-pole{background:#8D6E63;color:#fff;border-radius:20px 20px 6px 6px;font-size:16px}
+.drawPinWrap.drawSel .eqPin{outline:4px solid #FF00A8;outline-offset:2px}
+@media(max-width:640px){.mapWrap .mapBox{height:min(76vh,600px);min-height:520px}.mapTopBar{left:8px;gap:4px}.mapTopBar button{min-width:38px;min-height:44px;padding:3px 2px;font-size:16px}.mapTopBar button small{font-size:8px}.mapCtlTop{right:8px;gap:4px}.mapRail{top:62px;right:8px;gap:4px}.mapRail button{width:50px;min-height:44px}.mapSearchBox{top:62px;right:8px}}
+@keyframes mapSpin{to{transform:rotate(360deg)}}
+.spinning{animation:mapSpin 1s linear infinite}
+@media(max-width:640px){.mapWrap{margin:8px}.mapCtl button{min-width:44px;min-height:44px}.mapHintBar{max-width:calc(100% - 20px);bottom:64px;font-size:11px}.mapTypeCtl button{min-width:40px;padding:3px 4px}}
 .themeRow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.themeRow button{padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:900;border:2px solid var(--border)}
 .themeSection{font-weight:900;margin-top:12px;color:#FFB800;font-size:13px}
 .ctxMenu{position:fixed;z-index:9999;min-width:280px;background:#12233F;border:2px solid #FF7A00;border-radius:14px;padding:6px;display:none;box-shadow:0 10px 30px #00000099;max-height:80vh;overflow:auto}
@@ -384,7 +472,55 @@ body.pm-noEdit .pEdit{display:none!important}
 <div id="searchLockMsg" style="display:none;color:#FFB800;font-size:12px;padding:4px 8px">🔒 البحث مقفول من الإعدادات</div><div class="toolbarRow"><button class="pExport" onclick="exportExcel()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">📊 أكسيل</button><button class="pAdd" onclick="openPaste('orders')" style="background:#00C853;color:#fff">📋 لصق من اكسيل</button><button class="pAdd" onclick="pickExcelFile('orders')" style="background:#1565C0;color:#fff">📥 إضافة ملف إكسيل</button><button onclick="copySelectedInfo()" style="background:var(--input);border:1px solid #FF7A00;color:var(--text)">📋 نسخ المعلومة</button><button onclick="cutSelectedInfo()" style="background:#D32F2F;color:#fff">✂️ قص المعلومة</button><button onclick="pasteSelectedInfo()" style="background:#2196F3;color:#fff">📋 لصق المعلومة</button><div class="colWrap pAdd"><span>عمود</span><input id="newColName" class="smallColInput" placeholder="اسم العمود"><button onclick="addColumn()" style="background:#FF7A00;color:#fff;width:32px;height:32px;padding:0;font-size:18px">+</button></div><button class="pAdd" onclick="addRow()" style="background:#FF7A00;color:#fff">+ اضافه صف</button><button class="pDel" onclick="deleteSelectedRows()" style="background:#D32F2F;color:#fff">🗑️ حذف المحدد</button><button onclick="toggleTableFull('mainTable')" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">⛶ تكبير الشاشة</button><div class="colCtl"><span>عمود</span><select id="colSelect" onchange="selectColFromList('mainTable',this.value)"></select><button onclick="resizeSelectedCol('mainTable',-20)" title="صغّر عرض العمود">−</button><button onclick="resizeSelectedCol('mainTable',20)" title="كبّر عرض العمود">+</button><span>الصف</span><button onclick="changeRowH(-6)" title="صغّر ارتفاع الصف">−</button><button onclick="changeRowH(6)" title="كبّر ارتفاع الصف">+</button></div><button onclick="undoLast()" style="background:#FFB800;color:#000">↩️ تراجع</button><button onclick="redoLast()" style="background:#2196F3;color:#fff">↪️ اعادة</button><button onclick="saveAll()" style="background:#00C853;color:#fff">💾 حفظ</button></div></div>
 <div class="tableWrap"><table id="mainTable"><thead><tr id="headRow"></tr></thead><tbody id="bodyRows"></tbody></table></div><div class="emptyClick" onclick="clearAllSelection()">👆 دوس هنا تشيل التظليل</div><p style="text-align:center;color:#7CFF9A" id="saveMsg"></p><div id="ordersList"></div></div>
 <div id="settingsPage" style="display:none"><div class="pageTitle"><h1>⚙️ <span>الإعدادات</span></h1></div><div id="settingsLocked" style="display:none" class="card"><b>🔒 الإعدادات مقفولة - المدير بس</b></div><div id="settingsBody"><div class="card"><b>🎨 الألوان</b><div id="colorSettings"></div></div><div class="card"><b>⚙️ مفاتيح</b><div id="toggleSettings"></div></div><div class="card keepOn"><b>🌐 اللغة / Language</b><select id="langSelect" onchange="setLang(this.value)"><option value="ar">عربي</option><option value="en">English</option></select></div><div class="card"><b>🔑 صلاحيات الفريق / Permissions</b><div id="permSettings"></div><div class="actions"><button class="btn2" onclick="permResetAll()">♻️ إعادة تعيين الصلاحيات الافتراضية</button></div></div><div class="card"><b>🔒 الأوامر المقفولة حاليا</b><div id="locksAdmin"></div></div><div class="card"><b>📑 القوايم: الأسماء والترتيب</b><div id="menuSettings"></div></div><div class="card"><b>✏️ أسماء الأعمدة</b><div id="colRenameSettings"></div></div><div class="card keepOn" id="exportCtlCard" style="display:none"><b>📦 تصدير كل الداتا إكسيل - المدير الأساسي بس</b><div id="exportCtlBody"></div></div><div class="card"><b>🔐 الحذف - هنا بس</b><div class="setRow"><span>الحذف للعمال</span><button id="settingsDeleteBtn" class="toggle" onclick="toggleSetting('deleteAllowed')"></button></div><p id="settingsDeleteLabel" style="color:#FFB800;font-size:12px"></p><div class="setRow"><span>قفل / فتح سريع</span><button id="deleteToggleBtn" onclick="toggleDeletePermission()" style="padding:10px 16px;border-radius:10px;font-weight:900;cursor:pointer;border:none">🔒</button></div><span id="deleteStatus" style="font-size:12px;color:#FF8A80"></span></div></div></div>
-<div id="mapPage" style="display:none"><div class="pageTitle"><h1>📍 <span>خريطة</span></h1></div><div class="card"><label>🔍 بحث</label><div style="display:flex;gap:6px"><input id="mapSearchInput" placeholder="🔍 بحث برقم الأمر / المكان / الإحداثيات" onkeydown="if(event.key==='Enter'){event.preventDefault();searchMap();}"><button onclick="searchMap()" style="background:#FF7A00;border:none;color:#fff;padding:10px 16px;border-radius:10px;font-weight:900;cursor:pointer">بحث</button></div><label>اختار القايمة</label><select id="mapListSelect" onchange="mapList=this.value;renderMap()"><option value="توصيلات">التوصيلات / Small Works</option><option value="مشاريع">المشاريع</option><option value="الكل" selected>الكل</option></select><label>اختار أمر العمل</label><select id="mapOrderSelect" onchange="centerSelectedMapOrder()"></select></div><div class="mapTools"><b>✏️ أدوات الرسم:</b><button id="toolPin" onclick="setMapTool('pin')" class="active">📍 دبوس</button><button id="toolPole" onclick="setMapTool('pole')">🗼 عامود</button><button id="toolCable" onclick="setMapTool('cable')">〰️ كيبل</button><button id="toolRMU" onclick="setMapTool('rmu')">🔲 RMU</button><button id="toolMini" onclick="setMapTool('mini')">📦 ميني</button><button id="toolMeter" onclick="setMapTool('meter')">🔌 عداد</button><button id="toolTr" onclick="setMapTool('tr')">⚡ TR / محول</button><button id="cableFinishBtn" onclick="finishCable()" style="display:none;background:#00C853;color:#fff">✅ إنهاء الكيبل</button><button id="cableCancelBtn" onclick="cancelCable()" style="display:none">✖ إلغاء الكيبل</button><button onclick="mapUndo()">↩️ تراجع</button><button onclick="mapRedo()">↪️ إعادة</button><button onclick="locateMe()" title="حدد موقعي بالـ GPS">📍 موقعي</button><button onclick="clearMapDrawings()" style="background:#D32F2F;color:#fff">🗑️ مسح الرسم</button><span id="mapToolHint" style="font-size:12px;color:#FFB800">دوس على الخريطة تحط دبوس</span></div><div class="cableFilterBar"><b>🔎 فلتر الكيبلات:</b><button data-cf="all" class="active" onclick="setCableFilter('all')">الكل</button><button data-cf="MV" onclick="setCableFilter('MV')">MV بس</button><button data-cf="LV" onclick="setCableFilter('LV')">LV بس</button><button data-cf="UG" onclick="setCableFilter('UG')">UG بس</button><button data-cf="OH" onclick="setCableFilter('OH')">OH بس</button><span class="cableLegend"><i style="border-top:5px solid #D32F2F"></i>MV UG</span><span class="cableLegend"><i style="border-top:5px dashed #FF7A00"></i>MV OH</span><span class="cableLegend"><i style="border-top:4px solid #1565C0"></i>LV UG</span><span class="cableLegend"><i style="border-top:4px dashed #00A651"></i>LV OH</span></div><div class="legend"><span>🟠 مسح</span><span>🔵 PDF</span><span>🟣 تصميم</span><span>🟡 تسليم</span><span>🟢 تم</span><span>👷 عامل</span></div><div id="map" class="mapBox"></div><div id="mapList"></div></div>
+<div id="mapPage" style="display:none"><div class="pageTitle"><h1>📍 <span>خريطة</span></h1></div><div class="card" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><div style="flex:1;min-width:150px"><label>اختار القايمة</label><select id="mapListSelect" onchange="mapList=this.value;renderMap()"><option value="توصيلات">التوصيلات / Small Works</option><option value="مشاريع">المشاريع</option><option value="الكل" selected>الكل</option></select></div><div style="flex:2;min-width:190px"><label>اختار أمر العمل</label><select id="mapOrderSelect" onchange="onMapOrderChosen()"></select></div></div>
+<div class="mapWrap"><div id="map" class="mapBox"></div>
+<div class="mapCtl mapTopBar">
+<button type="button" id="toolSelect" data-tool="select" class="active" onclick="setMapTool('select')" title="تحديد / Select">🎯<small>Select</small></button>
+<button type="button" id="deleteSelectedBtn" onclick="deleteSelectedDraw()" disabled title="حذف الرسم المحدد / Delete selected">🗑️<small>حذف</small></button>
+<button type="button" id="mapSaveBtn" onclick="saveMapDrawings()" title="حفظ الرسم / Save drawings">💾<small>حفظ</small></button>
+<button type="button" id="mapUndoBtn" onclick="mapUndo()" title="تراجع / Undo">↩️<small>Undo</small></button>
+<button type="button" id="mapRedoBtn" onclick="mapRedo()" title="رجوع / Redo">↪️<small>Redo</small></button>
+<button type="button" id="showAllOrdersBtn" aria-pressed="false" onclick="toggleShowAllOrders()" title="إظهار كل الرسم الخاص بكل أوامر العمل / Show all drawings">👁️<small>إظهار الكل</small></button>
+</div>
+<div class="mapCtl mapCtlTop"><button type="button" id="mapSearchBtn" onclick="toggleMapSearch()" title="بحث / Search">🔍<small>بحث</small></button><button type="button" id="locateBtn" onclick="locateMe()" title="موقعي / My location">◎<small>موقعي</small></button></div>
+<div class="mapSearchBox" id="mapSearchBox"><div class="row"><input id="mapSearchInput" placeholder="🔍 إحداثيات أو اسم مكان / مستشفى / حي" onkeydown="if(event.key==='Enter'){event.preventDefault();searchMap();}"><button type="button" class="go" onclick="searchMap()">بحث</button><button type="button" class="searchClose" onclick="toggleMapSearch(false)" title="إغلاق البحث / Close search" aria-label="إغلاق البحث">✕</button></div><div id="mapSearchMsg"></div><div id="mapSearchResults"></div></div>
+<div class="mapCtl mapRail" id="mapToolsBox">
+<button type="button" id="toolPin" data-tool="pin" onclick="setMapTool('pin')" title="دبوس / Pin">📍<small>دبوس</small></button>
+<button type="button" id="toolMeter" data-tool="meter" onclick="setMapTool('meter')" title="عداد / Meter">🔌<small>عداد</small></button>
+<button type="button" id="toolRMU" data-tool="rmu" onclick="setMapTool('rmu')" title="RMU">🔲<small>RMU</small></button>
+<button type="button" id="toolMini" data-tool="mini" onclick="setMapTool('mini')" title="ميني بيلر / Mini Pillar">📦<small>ميني بيلر</small></button>
+<button type="button" id="toolPole" data-tool="pole" onclick="setMapTool('pole')" title="عامود / Pole">🗼<small>عامود</small></button>
+<button type="button" id="toolTr" data-tool="tr" onclick="setMapTool('tr')" title="TR / محول">⚡<small>TR</small></button>
+<button type="button" id="toolCable" data-tool="cable" onclick="setMapTool('cable')" title="رسم خط / كيبل - Cable">〰️<small>كيبل</small></button>
+<button type="button" id="mapMoreBtn" onclick="toggleMapMore()" title="أدوات تانية / More tools">⋯<small>المزيد</small></button>
+</div>
+<div class="mapFlyout" id="mapMorePanel"><div class="ttl">أدوات تانية / More tools</div><div class="grid">
+<button type="button" id="toolMove" data-tool="move" onclick="setMapTool('move')">✋ تحريك</button>
+<button type="button" id="toolPoint" data-tool="point" onclick="setMapTool('point')">● نقطة</button>
+<button type="button" id="toolAddPoint" data-tool="addpoint" onclick="setMapTool('addpoint')">➕ إضافة نقطة</button>
+<button type="button" onclick="clearMapDrawings()" title="يمسح الرسم المؤقت بس (دايرة الموقع ومسودة الكيبل)" style="background:#D32F2F;color:#fff">🗑️ مسح المؤقت</button>
+</div></div>
+<div class="mapFlyout" id="cableTypeFlyout"><div class="ttl">نوع الكيبل / Cable type</div><div class="grid">
+<button type="button" data-cable-type="MV UG" onclick="setCableTool('MV UG')"><span style="border-top:5px solid #D32F2F;display:inline-block;width:24px;vertical-align:middle"></span> MV UG</button>
+<button type="button" data-cable-type="MV OH" onclick="setCableTool('MV OH')"><span style="border-top:5px dashed #FF7A00;display:inline-block;width:24px;vertical-align:middle"></span> MV OH</button>
+<button type="button" data-cable-type="LV UG" onclick="setCableTool('LV UG')"><span style="border-top:4px solid #1565C0;display:inline-block;width:24px;vertical-align:middle"></span> LV UG</button>
+<button type="button" data-cable-type="LV OH" onclick="setCableTool('LV OH')"><span style="border-top:4px dashed #00A651;display:inline-block;width:24px;vertical-align:middle"></span> LV OH</button>
+</div></div>
+<div id="cableFloatBar"><button type="button" id="cableFinishBtn" onclick="finishCable()" style="background:#00C853;color:#fff">✅ إنهاء الكيبل</button><button type="button" id="cableCancelBtn" onclick="cancelCable()" style="background:#12233F;color:#fff;border:1px solid #FF7A00">✖ إلغاء</button></div>
+<div class="mapCtl mapTypeCtl">
+<button type="button" data-base="sat" onclick="setMapBase('sat')" title="قمر صناعي / Satellite">🛰️<small>قمر</small></button>
+<button type="button" data-base="streets" class="active" onclick="setMapBase('streets')" title="شوارع / Streets">🛣️<small>شوارع</small></button>
+<button type="button" data-base="hybrid" onclick="setMapBase('hybrid')" title="الاتنين مع بعض / Hybrid">🌍<small>Hybrid</small></button>
+<button type="button" data-base="plan" onclick="setMapBase('plan')" title="مخططات / Plan">📐<small>مخططات</small></button>
+</div>
+<div class="mapCtl mapRotCtl">
+<button type="button" onclick="rotateMapBy(-15)" title="تدوير شمال / Rotate left">↺<small>تدوير</small></button>
+<button type="button" onclick="rotateMapBy(15)" title="تدوير يمين / Rotate right">↻<small>Rotation</small></button>
+<button type="button" id="northBtn" onclick="resetMapNorth()" title="الشمال لفوق / North up"><span id="northNeedle">🧭</span><small>شمال</small></button>
+</div>
+<span id="mapToolHint" class="mapHintBar">دوس على أي مكان فاضي لمعلومات الموقع، أو اختار أداة من الأيقونات</span>
+</div>
+<div class="cableFilterBar"><b>🔎 فلتر الكيبلات:</b><button data-cf="all" class="active" onclick="setCableFilter('all')">الكل</button><button data-cf="MV" onclick="setCableFilter('MV')">MV بس</button><button data-cf="LV" onclick="setCableFilter('LV')">LV بس</button><button data-cf="UG" onclick="setCableFilter('UG')">UG بس</button><button data-cf="OH" onclick="setCableFilter('OH')">OH بس</button><span class="cableLegend"><i style="border-top:5px solid #D32F2F"></i>MV UG</span><span class="cableLegend"><i style="border-top:5px dashed #FF7A00"></i>MV OH</span><span class="cableLegend"><i style="border-top:4px solid #1565C0"></i>LV UG</span><span class="cableLegend"><i style="border-top:4px dashed #00A651"></i>LV OH</span></div><div class="legend"><span>🟠 مسح</span><span>🔵 PDF</span><span>🟣 تصميم</span><span>🟡 تسليم</span><span>🟢 تم</span><span>👷 عامل</span></div><div id="map" class="mapBox"></div><div id="drawCtxMenu" class="drawCtxMenu"></div><div id="mapList"></div></div>
 <div id="trackPage" style="display:none"><div class="pageTitle"><h1>🧭 <span>تتبع المساح</span></h1></div><div class="card" style="border:1px solid #00C853"><label>اختار أمر العمل</label><select id="trackOrderSelect"></select><div class="actions"><button class="btn-green" onclick="startTracking()">▶️ بدأت شغل</button><button class="btn-red" onclick="stopTracking()">⏹️ خلصت</button><button class="btn2" onclick="updateMyLocation()">📍 حدد مكاني</button></div></div><div class="card"><b>عند المدير</b><div class="actions"><button class="btn2" onclick="clearTracking('done')">🧹 مسح المنتهي</button><button class="btn-red" onclick="clearTracking('all')">🗑️ مسح الكل</button></div><div id="trackList"></div></div><div id="trackMap" class="mapBox"></div></div>
 <div id="flPage" style="display:none"><div class="pageTitle"><h1>🔢 <span>FL</span></h1></div><div class="stickyBar"><div class="toolbarRow"><button class="pExport" onclick="exportFLExcel()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">📊 أكسيل</button><button class="pAdd" onclick="openPaste('fl')" style="background:#00C853;color:#fff">📋 لصق من اكسيل</button><button class="pAdd" onclick="pickExcelFile('fl')" style="background:#1565C0;color:#fff">📥 إضافة ملف إكسيل</button><button onclick="copySelectedInfo()" style="background:var(--input);border:1px solid #FF7A00;color:var(--text)">📋 نسخ المعلومة</button><button onclick="cutSelectedInfo()" style="background:#D32F2F;color:#fff">✂️ قص المعلومة</button><button onclick="pasteSelectedInfo()" style="background:#2196F3;color:#fff">📋 لصق المعلومة</button><div class="colWrap pAdd"><span>عمود</span><input id="newFLColName" class="smallColInput" placeholder="اسم العمود"><button onclick="addFLColumn()" style="background:#FF7A00;color:#fff;width:32px;height:32px;padding:0;font-size:18px">+</button></div><button class="pAdd" onclick="addFLRow()" style="background:#FF7A00;color:#fff">+ اضافه صف</button><button onclick="toggleTableFull('flTable')" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">⛶ تكبير الشاشة</button><div class="colCtl"><span>عمود</span><select id="flColSelect" onchange="selectColFromList('flTable',this.value)"></select><button onclick="resizeSelectedCol('flTable',-20)" title="صغّر عرض العمود">−</button><button onclick="resizeSelectedCol('flTable',20)" title="كبّر عرض العمود">+</button><span>الصف</span><button onclick="changeRowH(-6)" title="صغّر ارتفاع الصف">−</button><button onclick="changeRowH(6)" title="كبّر ارتفاع الصف">+</button></div><button onclick="undoLast()" style="background:#FFB800;color:#000">↩️ تراجع</button><button onclick="redoLast()" style="background:#2196F3;color:#fff">↪️ اعادة</button><button onclick="saveFL(true)" style="background:#00C853;color:#fff">💾 حفظ</button><span id="flSaveMsg" style="color:#7CFF9A;font-size:12px"></span></div></div><div class="searchCenter"><input id="flSearchInput" placeholder="🔍 بحث في FL" oninput="flSearch=this.value;renderFL()" onkeydown="if(event.key==='Enter'){event.preventDefault();flSearch=this.value;renderFL();}"><button onclick="flSearch=document.getElementById('flSearchInput').value;renderFL()" style="background:#FF7A00;border:none;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer">🔍 بحث</button><button onclick="flSearch='';document.getElementById('flSearchInput').value='';renderFL()" style="background:#00C853;border:none;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer">اظهر الكل</button><button onclick="flSearch='';document.getElementById('flSearchInput').value='';renderFL()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800;padding:9px 14px;border-radius:10px;cursor:pointer">مسح</button></div><div class="tableWrap"><table id="flTable"><thead><tr id="flHeadRow"></tr></thead><tbody id="flBodyRows"></tbody></table></div></div>
 <div id="asbuiltPage" style="display:none"><div class="pageTitle"><h1>🏗️ <span>As Built</span></h1></div><details class="card"><summary style="cursor:pointer;font-weight:900">➕ إضافة بالنموذج</summary><label>رقم الأمر *</label><input id="abNo"><label>Code *</label><input id="abCode"><label>رقم التوصيلة</label><input id="abConn"><label>FL</label><select id="abFL" aria-label="FL"></select><label>المكان / المدينة</label><div style="display:flex;gap:6px;align-items:center"><select id="abPlace" aria-label="المكان / المدينة" style="flex:1;min-width:0;margin:0"></select><button type="button" class="flBtn pAdd" style="white-space:nowrap" title="إضافة مدينة جديدة" onclick="openAddPlace('asbuiltForm')">+ إضافة مدينة جديدة</button></div><label>تاريخ التنفيذ</label><input type="date" id="abDate"><label>ملاحظات</label><textarea id="abNote" rows="2"></textarea><div class="saveRow"><button class="btn-green" onclick="addAsBuilt()">💾 حفظ</button></div></details><div class="card"><div class="actions"><button class="btn-green pAdd" onclick="abAddRow()">➕ صف</button><input id="abNewCol" placeholder="اسم عمود جديد" style="flex:1;min-width:120px"><button class="btn2 pAdd" onclick="abAddCol()">➕ عمود</button><button class="btn2 pAdd" onclick="openPaste('asbuilt')">📋 لصق من اكسيل</button><button class="btn2 pAdd" onclick="pickExcelFile('asbuilt')">📥 إضافة ملف إكسيل</button><button class="btn2 pExport" onclick="exportAsBuiltExcel()">📥 اكسيل</button><button class="btn2" onclick="undoLast()">↩️</button><button class="btn2" onclick="redoLast()">↪️</button><button class="btn2" onclick="toggleTableFull('abTable')">⛶ تكبير الشاشة</button><div class="colCtl"><span>عمود</span><select id="abColSelect" onchange="selectColFromList('abTable',this.value)"></select><button onclick="resizeSelectedCol('abTable',-20)" title="صغّر عرض العمود">−</button><button onclick="resizeSelectedCol('abTable',20)" title="كبّر عرض العمود">+</button><span>الصف</span><button onclick="changeRowH(-6)" title="صغّر ارتفاع الصف">−</button><button onclick="changeRowH(6)" title="كبّر ارتفاع الصف">+</button></div></div><input id="abSearchInput" placeholder="🔍 بحث في As Built" oninput="asbuiltSearch=this.value;renderAsBuilt()" style="margin-top:8px"><select id="abPlaceFilter" aria-label="فلترة على المكان / المدينة" onchange="abPlaceFilter=this.value;renderAsBuilt()" style="margin-top:8px"></select></div><div id="asbuiltList"></div></div>
@@ -394,8 +530,9 @@ body.pm-noEdit .pEdit{display:none!important}
 
 <div class="modal" id="pasteModal"><div class="in"><h3>📋 لصق من إكسل</h3><textarea id="pasteText" rows="10" placeholder="الصق هنا من إكسيل... كل سطر هيبقى صف لوحده بنفس العدد"></textarea><div class="pasteColLabel">اختار عمود اللصق:</div><div id="pasteColList" class="pasteColList"></div><div class="pasteColHint">لصق عادي = البيانات تنزل بترتيب أعمدة الجدول زي ما هي. اختيار عمود = كل سطر يبقى صف جديد والقيمة تنزل في العمود ده بس.</div><div class="actions"><button class="btn-green" onclick="pasteFromExcel()">💾 إضافة</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="delSelModal"><div class="in"><h3>🗑️ حذف الصفوف المحددة</h3><p style="font-size:16px;font-weight:700;line-height:1.8">هيتم حذف كل الصفوف المحددة، متأكد؟</p><p id="delSelCount" style="color:var(--muted);font-size:13px"></p><div class="actions"><button class="btn-red" onclick="confirmDeleteSelected()">نعم</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="detailModal"><div class="in"><button class="btn2" style="font-size:15px;padding:10px 16px" onclick="closeModal()">⬅ رجوع / Back</button><div id="detailContent"></div><button class="btn2" onclick="closeModal()">إغلاق</button></div></div><div class="modal" id="headModal"><div class="in"><h3 id="headTitle">تعديل العمود</h3><label>اسم جديد</label><input id="newHead"><div class="actions"><button class="btn-green" onclick="saveHead()">💾 حفظ</button><button class="btn-red" onclick="deleteThisCol()">🗑️ حذف</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="editUserModal"><div class="in"><h3>تعديل العامل</h3><div id="editUserContent"></div></div></div><div class="modal" id="filterModal"><div class="in"><h3 id="filterTitle">فلتر العمود</h3><div id="filterContent"></div><div class="actions"><button class="btn-green" onclick="applyExcelFilter()">✅ تطبيق</button><button class="btn2" onclick="clearExcelFilter()">مسح</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div>
 <div class="modal" id="placeModal"><div class="in"><h3>➕ إضافة مكان جديد</h3><label>اسم المكان بالعربي</label><input id="placeAr" aria-label="اسم المكان بالعربي / Place name in Arabic" onkeydown="if(event.key==='Enter'){event.preventDefault();saveNewPlace();}"><label>اسم المكان بالإنجليزي</label><input id="placeEn" aria-label="اسم المكان بالإنجليزي / Place name in English" onkeydown="if(event.key==='Enter'){event.preventDefault();saveNewPlace();}"><div class="actions"><button class="btn-green" onclick="saveNewPlace()">💾 حفظ</button><button class="btn2" onclick="closePlaceModal()">إلغاء</button></div></div></div><div class="modal" id="trackModal"><div class="in"><h3>تعديل سجل التتبع</h3><label>أمر العمل</label><select id="tmOrder"></select><label>الحالة</label><select id="tmStatus"><option value="شغال">شغال</option><option value="خلص">خلص</option></select><label>البداية</label><input type="datetime-local" id="tmStart"><label>النهاية</label><input type="datetime-local" id="tmEnd"><div class="actions"><button class="btn-green" onclick="saveTrack()">💾 حفظ</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div>
-<div class="modal" id="trModal" style="z-index:1000"><div class="in"><h3 id="trModalTitle">⚡ محول TR</h3><label>رقم المحول</label><input id="trNo" placeholder="مثال: TR-101"><label>القدرة</label><input id="trCapacity" placeholder="مثال: 500 kVA"><label>المكان</label><input id="trPlace" list="trPlaceList" placeholder="المكان / المدينة"><datalist id="trPlaceList"></datalist><div class="actions"><button class="btn-green" onclick="saveTR()">💾 حفظ</button><button class="btn-red" onclick="deleteTR()">🗑️ حذف المحول</button><button class="btn2" onclick="closeTRModal()">إغلاق</button></div></div></div>
-<div class="modal" id="cableTypeModal" style="z-index:1000"><div class="in"><h3 id="cableTypeTitle">اختار نوع الكيبل (إجباري)</h3><div class="cableTypeList"><button class="cableTypeBtn" onclick="chooseCableType('MV UG')"><span class="cableSample" style="border-top:5px solid #D32F2F"></span>MV UG</button><button class="cableTypeBtn" onclick="chooseCableType('MV OH')"><span class="cableSample" style="border-top:5px dashed #FF7A00"></span>MV OH</button><button class="cableTypeBtn" onclick="chooseCableType('LV UG')"><span class="cableSample" style="border-top:4px solid #1565C0"></span>LV UG</button><button class="cableTypeBtn" onclick="chooseCableType('LV OH')"><span class="cableSample" style="border-top:4px dashed #00A651"></span>LV OH</button></div><div class="actions"><button class="btn2" onclick="closeCableTypeModal()">إلغاء</button></div></div></div>
+<div class="modal" id="trModal" style="z-index:1000" onclick="if(event.target===this)closeTRModal()"><div class="in"><h3 id="trModalTitle">⚡ محول TR</h3><div id="trOrderInfo" style="font-size:13px;color:#FFB800;font-weight:700;line-height:1.8"></div><label>رقم المحول</label><input id="trNo" placeholder="مثال: TR-101"><label>القدرة</label><input id="trCapacity" placeholder="مثال: 500 kVA"><label>المكان</label><input id="trPlace" list="trPlaceList" placeholder="المكان / المدينة"><datalist id="trPlaceList"></datalist><div class="actions"><button class="btn-green" onclick="saveTR()">💾 حفظ</button><button class="btn-red" onclick="deleteTR()">🗑️ حذف المحول</button><button class="btn2" onclick="closeTRModal()">إغلاق</button></div></div></div>
+<div class="modal" id="cableTypeModal" style="z-index:1000" onclick="if(event.target===this)closeCableTypeModal()"><div class="in"><h3 id="cableTypeTitle">اختار نوع الكيبل (إجباري)</h3><div class="cableTypeList"><button class="cableTypeBtn" onclick="chooseCableType('MV UG')"><span class="cableSample" style="border-top:5px solid #D32F2F"></span>MV UG</button><button class="cableTypeBtn" onclick="chooseCableType('MV OH')"><span class="cableSample" style="border-top:5px dashed #FF7A00"></span>MV OH</button><button class="cableTypeBtn" onclick="chooseCableType('LV UG')"><span class="cableSample" style="border-top:4px solid #1565C0"></span>LV UG</button><button class="cableTypeBtn" onclick="chooseCableType('LV OH')"><span class="cableSample" style="border-top:4px dashed #00A651"></span>LV OH</button></div><div class="actions"><button class="btn2" onclick="closeCableTypeModal()">إلغاء</button></div></div></div>
+<div class="modal" id="drawPropsModal" style="z-index:1100" onclick="if(event.target===this)closeDrawProps()"><div class="in"><h3 id="drawPropTitle">خصائص الرسم</h3><label>أمر العمل</label><select id="drawPropOrder"></select><div id="drawPropCableWrap"><label>نوع الكيبل</label><select id="drawPropCableType"><option value="">مش متحدد (رسم قديم)</option><option>MV UG</option><option>MV OH</option><option>LV UG</option><option>LV OH</option></select></div><label>اسم المشروع / الكود</label><input id="drawPropProject"><label>المكان / المدينة</label><input id="drawPropPlace"><label>FL</label><input id="drawPropFL"><div id="drawPropTRWrap"><label>رقم المحول</label><input id="drawPropTrNo"><label>القدرة</label><input id="drawPropTrCapacity"></div><div class="actions"><button class="btn-green" onclick="saveDrawProps()">💾 حفظ</button><button class="btn2" onclick="copyDrawItem(_propsDrawId);closeDrawProps()">📋 نسخ</button><button class="btn-red" onclick="if(deleteDrawItem(_propsDrawId,true))closeDrawProps()">🗑️ حذف</button><button class="btn2" onclick="closeDrawProps()">إغلاق</button></div></div></div>
 <div class="modal" id="permModal"><div class="in" style="max-height:92vh;overflow:auto;max-width:900px"><h3 id="permTitle"></h3><div id="permBody"></div></div></div>
 <div class="modal" id="exportPassModal"><div class="in"><h3>📦 تصدير كل الداتا إكسيل</h3><label>كلمة سر التصدير</label><input type="password" id="exportPassInput" autocomplete="current-password" placeholder="كلمة السر" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmExportPass();}"><p id="exportPassMsg" style="color:#FF8A80;font-size:13px;min-height:18px"></p><div class="actions"><button class="btn-green" onclick="confirmExportPass()">📦 تصدير</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="attModal"><div class="in" style="max-width:760px"><h3 id="attTitle"></h3><div id="attContent"></div><div class="actions"><button class="btn2" onclick="closeModal()">إغلاق</button></div></div></div><input type="file" id="attFileInput" accept="image/*,.pdf,application/pdf" style="display:none" onchange="attFileChosen(this)"><input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" style="display:none" onchange="excelFileChosen(this)"><div class="bottom" id="bottomNav"></div></div>
 <script>
@@ -489,7 +626,7 @@ var yearFilter="",colFilter={col:-1,val:""},filterColIndex=-1,selectedRows=new S
 var flCols=safeJSON('rased_flCols_v5',["الرقم الوظيفي / FL","طريقة الرقم الوظيفي / Method","اسم العمود","ملاحظات"]);
 var flRows=safeJSON('rased_flRows_v5',[]);
 var flSearch="",flSelectedRows=new Set(),flSelectedCol=-1,asbuiltSearch="",abPlaceFilter="",teamSearch="";
-var mapList="الكل",mapObj=null,mapMarkers=[],trackMapObj=null,mapLayers={},currentMapTool='pin',mapDrawings=[],cablePoints=[];
+var mapList="الكل",mapObj=null,mapMarkers=[],trackMapObj=null,mapLayers={},currentMapTool='select',mapDrawings=[],cablePoints=[];
 var mapDrawData=safeJSON('rased_mapDraw_v1',[]);
 var trackingList=safeJSON('rased_tracking_v7',[]);
 var bottomOrder=["main","توصيلات","مشاريع","map","track","fl","asbuilt","add","team","report"];
@@ -769,6 +906,8 @@ function _mapOrder(ref){if(!ref) return null;return getListByName(ref.list).find
 var CABLE_TYPES=['MV UG','MV OH','LV UG','LV OH'];
 var CABLE_STYLE={'MV UG':{color:'#D32F2F',weight:5,dash:null},'MV OH':{color:'#FF7A00',weight:5,dash:'12 8'},'LV UG':{color:'#1565C0',weight:4,dash:null},'LV OH':{color:'#00A651',weight:4,dash:'6 6'}};
 var cableFilter='all',_drawLayer=null,_cablePreview=null,_cablePreviewPts=[],_trEditId=null,_cableModalMode='new',_cableEditId=null;
+var selectedDrawId=null,selectedPointIdx=-1,showAllOrders=false,mapBaseType='streets',cablePresetType='';
+var _mapActiveOrderKey='',highlightedOrderKey='',_ctxDrawId=null,_ctxVertex=-1,_ctxLatLng=null,_propsDrawId=null,_drawLayersById={},_justDraggedCableAt=0;
 function drawId(){return 'd'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
 function _drawArr(v){
  if(Array.isArray(v)) return v;
@@ -797,13 +936,489 @@ function cleanMapDrawData(v){
   }
   if(CABLE_TYPES.indexOf(x.cableType)>=0) item.cableType=x.cableType;
   else if(kind==='cable') item.cableType='';
-  ['no','capacity','place','by','time'].forEach(function(k){if(x[k]!=null) item[k]=String(x[k]).slice(0,200);});
+  ['no','capacity','place','by','time','orderNo','orderList','projectName','code','fl'].forEach(function(k){if(x[k]!=null) item[k]=String(x[k]).slice(0,200);});
   out.push(item);
  });
  return out;
 }
 mapDrawData=cleanMapDrawData(mapDrawData);
 function findDrawItem(id){return mapDrawData.find(function(x){return x.id===id;})||null;}
+
+/* ----- selection / order linking / show-all / basemap (drawing tools) ----- */
+var DRAW_POINT_KINDS={pin:'📍',point:'●',pole:'🗼',rmu:'🔲',mini:'📦',meter:'🔌'};
+var ORDER_COLORS=['#E91E63','#2196F3','#00A651','#FF7A00','#9C27B0','#00BCD4','#FFC400','#795548','#3F51B5','#009688','#CDDC39','#FF5722','#673AB7','#4CAF50'];
+function drawKindLabel(kind){var en=mapEn();if(kind==='tr') return en?'Transformer TR':'محول TR';if(kind==='cable') return en?'Cable':'كيبل';if(kind==='pin') return en?'Pin':'دبوس';if(kind==='point') return en?'Point':'نقطة';if(kind==='pole') return en?'Pole':'عامود';if(kind==='rmu') return 'RMU';if(kind==='mini') return en?'Mini Pillar':'ميني بيلر';if(kind==='meter') return en?'Meter':'عداد';return kind||'';}
+function orderKeyOf(list,no){return String(list||'')+'|'+String(no==null?'':no);}
+function itemOrderKey(item){return item&&item.orderNo?orderKeyOf(item.orderList||'',item.orderNo):'';}
+function orderColorForKey(key){
+ if(!key) return '#9E9E9E';
+ var keys=connOrders.map(function(o){return orderKeyOf('توصيلات',o.no);}).concat(projOrders.map(function(o){return orderKeyOf('مشاريع',o.no);}));
+ var idx=keys.indexOf(key);
+ if(idx>=0) return ORDER_COLORS[idx%ORDER_COLORS.length];
+ var h=5381;for(var i=0;i<key.length;i++){h=((h<<5)+h+key.charCodeAt(i))>>>0;}return ORDER_COLORS[h%ORDER_COLORS.length];
+}
+function findOrderByKey(key){
+ if(!key) return null;
+ var lists=['توصيلات','مشاريع'];
+ for(var i=0;i<lists.length;i++){var pre=lists[i]+'|';if(key.indexOf(pre)===0){var no=key.slice(pre.length);var o=getListByName(lists[i]).find(function(x){return String(x.no)===String(no);});return o?{o:o,list:lists[i],no:String(o.no)}:null;}}
+ /* legacy select value format: no|list */
+ var parts=key.split('|');var list=parts[parts.length-1];var no2=parts.slice(0,-1).join('|');
+ if(lists.indexOf(list)>=0){var o2=getListByName(list).find(function(x){return String(x.no)===String(no2);});return o2?{o:o2,list:list,no:String(o2.no)}:null;}
+ return null;
+}
+function currentMapOrder(){
+ if(_mapActiveOrderKey){var a=findOrderByKey(_mapActiveOrderKey);if(a) return a;}
+ var sel=document.getElementById('mapOrderSelect');
+ if(sel&&sel.value){var b=findOrderByKey(sel.value);if(b) return b;}
+ return null;
+}
+function attachOrderMeta(item,info){
+ info=info||currentMapOrder();
+ if(!info||!info.o) return item;
+ var o=info.o;
+ item.orderNo=String(o.no||'');item.orderList=info.list;
+ item.projectName=String(o.projectName||o.name||o.code||o.note||'');
+ item.code=String(o.code||'');
+ if(!item.place) item.place=String(o.place||'');
+ item.fl=String(o.fl||'');
+ return item;
+}
+function drawInfoLines(item){
+ var en=mapEn(),h='';
+ h+=(en?'Work order: ':'أمر العمل: ')+'<b>'+esc(item.orderNo||(en?'Not linked (old drawing)':'مش مربوط (رسم قديم)'))+'</b><br>';
+ if(item.projectName) h+=(en?'Project: ':'اسم المشروع: ')+esc(item.projectName)+'<br>';
+ if(item.place) h+=(en?'Place / City: ':'المكان / المدينة: ')+esc(item.place)+'<br>';
+ if(item.fl) h+='FL: '+esc(item.fl)+'<br>';
+ if(item.kind==='cable') h+=(en?'Cable type: ':'نوع الكيبل: ')+'<b>'+esc(item.cableType||(en?'Not set (old drawing)':'مش متحدد (رسم قديم)'))+'</b><br>';
+ if(item.kind==='tr'){if(item.no) h+=(en?'Transformer No.: ':'رقم المحول: ')+esc(item.no)+'<br>';if(item.capacity) h+=(en?'Capacity: ':'القدرة: ')+esc(item.capacity)+'<br>';}
+ return h;
+}
+function drawPopupHTML(item){
+ var en=mapEn();
+ return '<b>'+esc(drawKindLabel(item.kind))+'</b><br>'+drawInfoLines(item)
+  +'<div class="actions"><button class="btn2" onclick="openDrawProps(\''+item.id+'\')">✏️ '+(en?'Edit / Properties':'تعديل / خصائص')+'</button>'
+  +'<button class="btn2" onclick="copyDrawItem(\''+item.id+'\')">📋 '+(en?'Copy':'نسخ')+'</button>'
+  +(item.kind==='cable'?'<button class="btn2" onclick="setMapTool(\'addpoint\');selectDraw(\''+item.id+'\')">➕ '+(en?'Add point':'إضافة نقطة')+'</button>':'')
+  +'<button class="btn-red" onclick="deleteDrawItem(\''+item.id+'\',true)">🗑️ '+(en?'Delete':'حذف')+'</button></div>';
+}
+function openDrawPopup(id){
+ var item=findDrawItem(id);if(!item||!mapObj||!window.L) return;
+ var ll=item.kind==='cable'?cableMidPoint(item.points):[item.lat,item.lng];
+ L.popup({maxWidth:320}).setLatLng(ll).setContent(drawPopupHTML(item)).openOn(mapObj);
+}
+function updateDrawToolUI(){
+ var btn=document.getElementById('deleteSelectedBtn');
+ if(btn) btn.disabled=!selectedDrawId;
+ var ub=document.getElementById('mapUndoBtn');if(ub) ub.disabled=!(typeof mapActs!=='undefined'&&mapActs.length);
+ var rb=document.getElementById('mapRedoBtn');if(rb) rb.disabled=!(typeof mapRedoActs!=='undefined'&&mapRedoActs.length);
+ var sa=document.getElementById('showAllOrdersBtn');
+ if(sa){sa.classList.toggle('active',showAllOrders);sa.setAttribute('aria-pressed',showAllOrders?'true':'false');}
+ document.querySelectorAll('[data-base]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-base')===mapBaseType);});
+}
+function setDrawHint(t){var h=document.getElementById('mapToolHint');if(h) h.innerText=t;}
+function selectDraw(id,quiet){
+ selectedDrawId=id||null;
+ if(!id) selectedPointIdx=-1;
+ updateDrawToolUI();
+ renderMapDrawings();
+ if(id&&!quiet){var item=findDrawItem(id);if(item) setDrawHint(mapEn()?('Selected: '+drawKindLabel(item.kind)+(item.orderNo?' - order '+item.orderNo:'')+' - drag to move, Delete key or the delete button removes it'):('متحدد: '+drawKindLabel(item.kind)+(item.orderNo?' - أمر '+item.orderNo:'')+' - اسحبه للتحريك، وزرار الحذف أو Delete بيمسحه'));}
+}
+function deleteDrawItem(id,ask){
+ var item=findDrawItem(id);if(!item) return false;
+ if(ask&&!confirm(mapEn()?'Delete this drawing?':'تمسح الرسم ده؟')) return false;
+ mapDrawData=mapDrawData.filter(function(x){return x.id!==id;});
+ if(selectedDrawId===id){selectedDrawId=null;selectedPointIdx=-1;}
+ hideDrawCtx();
+ if(mapObj) mapObj.closePopup();
+ autoSave(true);updateDrawToolUI();renderMapDrawings();
+ return true;
+}
+function deleteSelectedDraw(){
+ if(selectedDrawId&&selectedPointIdx>=0){var it=findDrawItem(selectedDrawId);if(it&&it.kind==='cable'){deleteCablePoint(selectedDrawId,selectedPointIdx);return;}}
+ if(!selectedDrawId){alert(mapEn()?'Select a drawing first (Select tool)':'حدد رسم الأول بأداة التحديد');return;}
+ deleteDrawItem(selectedDrawId,true);
+}
+function offsetDrawCopy(item){
+ var c=JSON.parse(JSON.stringify(item));
+ c.id=drawId();c.time=new Date().toISOString();c.by=currentUser?currentUser.name:(c.by||'');
+ var d=0.00035;
+ if(c.kind==='cable'&&Array.isArray(c.points)) c.points=c.points.map(function(p){return [p[0]+d,p[1]+d];});
+ else{c.lat+=d;c.lng+=d;}
+ return c;
+}
+function copyDrawItem(id){
+ var item=findDrawItem(id);if(!item) return;
+ var c=offsetDrawCopy(item);
+ mapDrawData.push(c);
+ mapActs.push({t:'drawItem',item:c});mapRedoActs=[];
+ hideDrawCtx();autoSave(true);
+ selectDraw(c.id);
+ setDrawHint(mapEn()?'Copied - drag the copy to its place':'اتنسخ - اسحب النسخة لمكانها');
+}
+function nearestSegmentInsert(points,lat,lng){
+ var best=null;
+ for(var i=1;i<points.length;i++){
+  var a=points[i-1],b=points[i];
+  var dx=b[1]-a[1],dy=b[0]-a[0];
+  var len2=dx*dx+dy*dy;
+  var t=len2?((lng-a[1])*dx+(lat-a[0])*dy)/len2:0;
+  t=Math.max(0,Math.min(1,t));
+  var plat=a[0]+dy*t,plng=a[1]+dx*t;
+  var dist=Math.hypot(lat-plat,lng-plng);
+  if(!best||dist<best.dist) best={index:i,point:[plat,plng],dist:dist};
+ }
+ return best;
+}
+function addPointToCable(id,latlng){
+ var item=findDrawItem(id);if(!item||item.kind!=='cable') return;
+ var ins=nearestSegmentInsert(item.points,latlng.lat,latlng.lng);
+ if(!ins) return;
+ item.points.splice(ins.index,0,ins.point);
+ selectedDrawId=id;selectedPointIdx=ins.index;
+ autoSave(true);updateDrawToolUI();renderMapDrawings();
+ setDrawHint(mapEn()?'Point added - drag it to move it, right-click it to delete it':'اتضافت نقطة - اسحبها لتحريكها، وكليك يمين عليها لحذفها');
+}
+function deleteCablePoint(id,idx){
+ var item=findDrawItem(id);if(!item||item.kind!=='cable') return;
+ if(item.points.length<=2){alert(mapEn()?'A cable needs at least two points':'الكيبل لازم نقطتين على الأقل');return;}
+ if(idx<0||idx>=item.points.length) return;
+ item.points.splice(idx,1);
+ selectedPointIdx=-1;hideDrawCtx();
+ autoSave(true);renderMapDrawings();
+ setDrawHint(mapEn()?'Point deleted':'اتمسحت النقطة');
+}
+function moveCoincidentVertices(oldLL,newLL){
+ mapDrawData.forEach(function(item){
+  if(item.kind!=='cable') return;
+  var changed=false;
+  item.points=item.points.map(function(p){
+   if(Math.abs(p[0]-oldLL.lat)<1e-7&&Math.abs(p[1]-oldLL.lng)<1e-7){changed=true;return [newLL.lat,newLL.lng];}
+   return p;
+  });
+  if(changed){var rec=_drawLayersById[item.id];if(rec&&rec.line) rec.line.setLatLngs(item.points);if(rec&&rec.halo) rec.halo.setLatLngs(item.points);}
+ });
+}
+function moveCoincidentPins(oldLL,newLL){
+ mapDrawData.forEach(function(item){
+  if(item.kind==='cable') return;
+  if(Math.abs(item.lat-oldLL.lat)<1e-7&&Math.abs(item.lng-oldLL.lng)<1e-7){
+   item.lat=newLL.lat;item.lng=newLL.lng;
+   var rec=_drawLayersById[item.id];if(rec&&rec.marker) rec.marker.setLatLng([newLL.lat,newLL.lng]);
+  }
+ });
+}
+function snapToDrawPoint(latlng){
+ if(!mapObj||!window.L) return latlng;
+ var pt=mapObj.latLngToContainerPoint(latlng),best=null,bestD=26;
+ mapDrawData.forEach(function(item){
+  if(item.kind==='cable') return;
+  var q=mapObj.latLngToContainerPoint([item.lat,item.lng]);
+  var d=Math.hypot(pt.x-q.x,pt.y-q.y);
+  if(d<bestD){bestD=d;best={lat:item.lat,lng:item.lng};}
+ });
+ return best||latlng;
+}
+
+/* every map popup/menu closes by itself on a press elsewhere - except search,
+   which only closes with its X or by tapping the search icon again */
+function closeMapPopups(){
+ hideDrawCtx();hidePlaceInfo();
+ if(mapObj&&window.L){try{mapObj.closePopup();}catch(e){}}
+ var mp=document.getElementById('mapMorePanel');if(mp) mp.style.display='none';
+ var mb=document.getElementById('mapMoreBtn');if(mb) mb.classList.remove('active');
+ var cf=document.getElementById('cableTypeFlyout');if(cf) cf.style.display='none';
+}
+function saveMapDrawings(){
+ closeMapPopups();
+ setDrawHint(mapEn()?'💾 Saving drawings...':'💾 بيتحفظ الرسم...');
+ var p=autoSave(true);
+ if(p&&p.then) p.then(function(ok){setDrawHint(ok?(mapEn()?'✅ Drawings saved in Firebase':'✅ اتحفظ الرسم في Firebase'):(mapEn()?'📴 Saved on this device - will sync when the connection returns':'📴 اتحفظ على الجهاز - هيتزامن لما النت يرجع'));});
+}
+/* right-click menu: anywhere on the map or on a drawing */
+var _ctxShownAt=0;
+function showMapCtx(latlng,clientX,clientY,drawId,vertexIdx){
+ hidePlaceInfo();
+ if(mapObj&&window.L){try{mapObj.closePopup();}catch(e){}}
+ var _mp2=document.getElementById('mapMorePanel');if(_mp2) _mp2.style.display='none';
+ var _cf2=document.getElementById('cableTypeFlyout');if(_cf2) _cf2.style.display='none';
+ var item=drawId?findDrawItem(drawId):null;
+ _ctxDrawId=item?item.id:null;_ctxVertex=(typeof vertexIdx==='number'?vertexIdx:-1);
+ _ctxLatLng=latlng?{lat:latlng.lat,lng:latlng.lng}:null;
+ if(item) selectDraw(item.id,true);
+ var en=mapEn(),m=document.getElementById('drawCtxMenu');if(!m) return;
+ var dis=item?'':' disabled';
+ var undoDis=(typeof mapActs!=='undefined'&&mapActs.length)?'':' disabled';
+ var redoDis=(typeof mapRedoActs!=='undefined'&&mapRedoActs.length)?'':' disabled';
+ var h='<div class="title">'+(item?esc(drawKindLabel(item.kind))+(item.orderNo?' - '+esc(item.orderNo):'')+(item.cableType?' - '+esc(item.cableType):''):(en?'Map':'الخريطة')+(_ctxLatLng?' · '+_ctxLatLng.lat.toFixed(5)+', '+_ctxLatLng.lng.toFixed(5):''))+'</div>';
+ h+='<button onclick="drawCtxAction(\'addmeter\')">🔌 '+(en?'Add meter':'إضافة عداد')+'</button>';
+ h+='<button onclick="drawCtxAction(\'addrmu\')">🔲 '+(en?'Add RMU':'إضافة RMU')+'</button>';
+ h+='<button onclick="drawCtxAction(\'addmini\')">📦 '+(en?'Add mini pillar':'إضافة ميني بيلر')+'</button>';
+ h+='<button onclick="drawCtxAction(\'addpole\')">🗼 '+(en?'Add pole':'إضافة عامود')+'</button>';
+ h+='<button onclick="drawCtxAction(\'addpin\')">📍 '+(en?'Add pin':'إضافة دبوس')+'</button>';
+ h+='<button onclick="drawCtxAction(\'addtr\')">⚡ '+(en?'Add TR':'إضافة TR')+'</button>';
+ h+='<button onclick="drawCtxAction(\'addcable\')">〰️ '+(en?'Add line / cable':'إضافة خط / كيبل')+'</button>';
+ h+='<button onclick="drawCtxAction(\'edit\')"'+dis+'>✏️ '+(en?'Edit drawing':'تعديل الرسم')+'</button>';
+ h+='<button onclick="drawCtxAction(\'move\')"'+dis+'>✋ '+(en?'Move drawing':'تحريك الرسم')+'</button>';
+ h+='<button onclick="drawCtxAction(\'delete\')"'+dis+'>🗑️ '+(en?'Delete drawing':'حذف الرسم')+'</button>';
+ h+='<button onclick="drawCtxAction(\'copy\')"'+dis+'>📋 '+(en?'Copy':'نسخ')+'</button>';
+ h+='<button onclick="drawCtxAction(\'props\')"'+dis+'>⚙️ '+(en?'Properties':'خصائص')+'</button>';
+ if(item&&item.kind==='cable') h+='<button onclick="drawCtxAction(\'addpoint\')">➕ '+(en?'Add point here':'إضافة نقطة هنا')+'</button>';
+ if(_ctxVertex>=0) h+='<button onclick="drawCtxAction(\'delpoint\')">🗑️ '+(en?'Delete this point':'حذف النقطة دي')+'</button>';
+ h+='<button onclick="drawCtxAction(\'undo\')"'+undoDis+'>↩️ '+(en?'Undo':'تراجع / Undo')+'</button>';
+ h+='<button onclick="drawCtxAction(\'redo\')"'+redoDis+'>↪️ '+(en?'Redo':'رجوع / Redo')+'</button>';
+ h+='<button onclick="drawCtxAction(\'select\')">🎯 '+(en?'Select':'Select / تحديد')+'</button>';
+ m.innerHTML=h;m.style.display='block';_ctxShownAt=Date.now();
+ var x=clientX,y=clientY;
+ m.style.left='0px';m.style.top='0px';
+ var mw=m.offsetWidth||240,mh=m.offsetHeight||340;
+ if(x+mw>window.innerWidth-6) x=window.innerWidth-mw-6;
+ if(y+mh>window.innerHeight-6) y=window.innerHeight-mh-6;
+ m.style.left=Math.max(5,x)+'px';m.style.top=Math.max(5,y)+'px';
+}
+function showDrawCtx(id,clientX,clientY,vertexIdx,latlng){
+ var item=findDrawItem(id);if(!item) return;
+ var ll=latlng||(item.kind==='cable'?{lat:cableMidPoint(item.points)[0],lng:cableMidPoint(item.points)[1]}:{lat:item.lat,lng:item.lng});
+ showMapCtx(ll,clientX,clientY,id,vertexIdx);
+}
+function hideDrawCtx(){var m=document.getElementById('drawCtxMenu');if(m) m.style.display='none';_ctxDrawId=null;_ctxVertex=-1;}
+function placePinAt(ll){
+ if(!ll) return;
+ var prev=currentMapTool;currentMapTool='pin';handleMapClick(ll);currentMapTool=prev;
+}
+function placeKindAt(kind,ll){
+ if(!ll) return;
+ var prev=currentMapTool;currentMapTool=kind;handleMapClick(ll);currentMapTool=prev;
+}
+function drawCtxAction(act){
+ var id=_ctxDrawId,vertex=_ctxVertex,ll=_ctxLatLng;
+ hideDrawCtx();
+ if(act==='addmeter'){placeKindAt('meter',ll);return;}
+ if(act==='addrmu'){placeKindAt('rmu',ll);return;}
+ if(act==='addmini'){placeKindAt('mini',ll);return;}
+ if(act==='addpole'){placeKindAt('pole',ll);return;}
+ if(act==='addpin'){placePinAt(ll);return;}
+ if(act==='addtr'){if(ll) placeTR(ll);return;}
+ if(act==='addcable'||act==='drawhere'){setMapTool('cable');if(ll) handleMapClick(ll);return;}
+ if(act==='undo'){mapUndo();return;}
+ if(act==='redo'){mapRedo();return;}
+ if(act==='select'){setMapTool('select');if(id) selectDraw(id);return;}
+ if(act==='copy'){if(id) copyDrawItem(id);else if(ll) copyCoords(ll.lat,ll.lng);return;}
+ if(!id) return;
+ if(act==='edit'){var it=findDrawItem(id);if(it&&it.kind==='tr') openTRModal(id);else openDrawProps(id);}
+ else if(act==='props') openDrawProps(id);
+ else if(act==='move'){setMapTool('move');selectDraw(id);setDrawHint(mapEn()?'Drag the drawing to move it whole':'اسحب الرسم عشان تحركه كله');}
+ else if(act==='delete') deleteDrawItem(id,true);
+ else if(act==='addpoint'){var item=findDrawItem(id);if(item&&ll) addPointToCable(id,ll);else{setMapTool('addpoint');selectDraw(id);}}
+ else if(act==='delpoint') deleteCablePoint(id,vertex);
+}
+document.addEventListener('mousedown',function(e){
+ if(!e.target||!e.target.closest) return;
+ if(!e.target.closest('#drawCtxMenu')) hideDrawCtx();
+ if(!e.target.closest('#mapMorePanel')&&!e.target.closest('#mapMoreBtn')){var mp=document.getElementById('mapMorePanel');if(mp&&mp.style.display==='block'){mp.style.display='none';var mb=document.getElementById('mapMoreBtn');if(mb) mb.classList.remove('active');}}
+ if(!e.target.closest('#cableTypeFlyout')&&!e.target.closest('#toolCable')){var cf=document.getElementById('cableTypeFlyout');if(cf) cf.style.display='none';}
+},true);
+document.addEventListener('keydown',function(e){
+ if(e.key!=='Delete'&&e.key!=='Backspace') return;
+ var mp=document.getElementById('mapPage');if(!mp||mp.style.display==='none') return;
+ var a=document.activeElement;
+ if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT'||a.isContentEditable)) return;
+ var props=document.getElementById('drawPropsModal');if(props&&props.style.display==='block') return;
+ if(!selectedDrawId) return;
+ e.preventDefault();deleteSelectedDraw();
+});
+/* place info popup: tap an empty place (select/move tools) */
+var _placeInfoPopup=null,_placeInfoToken=0,_infoLatLng=null,_searchMarker=null,_searchLatLng=null,_searchResults=[];
+function fmtCoords(lat,lng){return Number(lat).toFixed(6)+', '+Number(lng).toFixed(6);}
+function copyCoords(lat,lng){
+ var t=fmtCoords(lat,lng);
+ function done(){setDrawHint((mapEn()?'📋 Coordinates copied: ':'📋 اتنسخت الإحداثيات: ')+t);}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallbackCopy(t);done();});}
+ else{fallbackCopy(t);done();}
+}
+function fallbackCopy(t){
+ var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+ document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}
+ document.body.removeChild(ta);
+}
+function placeInfoHTML(ll,info){
+ var en=mapEn();
+ var h='<div class="placeInfo"><b>📍 '+(en?'Location info':'معلومات الموقع')+'</b><br>';
+ h+=(en?'Coordinates: ':'الإحداثيات: ')+'<span class="coords">'+fmtCoords(ll.lat,ll.lng)+'</span><br>';
+ if(info===null) h+='<span style="color:#888">'+(en?'Looking up the place name...':'بجيب اسم المكان...')+'</span><br>';
+ else if(info){
+  if(info.name) h+=(en?'Place: ':'المكان: ')+esc(info.name)+'<br>';
+  if(info.city) h+=(en?'City / Area: ':'المنطقة / المدينة: ')+esc(info.city)+'<br>';
+  if(info.country) h+=(en?'Country: ':'البلد: ')+esc(info.country)+'<br>';
+ }else h+='<span style="color:#888">'+(en?'Place name not available (offline?)':'اسم المكان مش متاح (النت؟)')+'</span><br>';
+ h+='<div class="actions"><button class="btn2" onclick="copyCoords('+ll.lat+','+ll.lng+')">📋 '+(en?'Copy coordinates':'انسخ الإحداثيات')+'</button>'
+   +'<button class="btn2" onclick="addPinAtInfo()">📍 '+(en?'Add pin here':'أضف دبوس هنا')+'</button></div></div>';
+ return h;
+}
+function showPlaceInfo(ll){
+ if(!mapObj||!window.L) return;
+ _infoLatLng={lat:ll.lat,lng:ll.lng};
+ var token=++_placeInfoToken;
+ _placeInfoPopup=L.popup({maxWidth:300,autoPan:false,closeButton:true}).setLatLng([ll.lat,ll.lng]).setContent(placeInfoHTML(ll,null)).openOn(mapObj);
+ var url='https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=16&accept-language='+(mapEn()?'en,ar':'ar,en')+'&lat='+ll.lat+'&lon='+ll.lng;
+ fetch(url).then(function(r){return r.json();}).then(function(d){
+  if(token!==_placeInfoToken||!_placeInfoPopup||!mapObj||!mapObj.hasLayer(_placeInfoPopup)) return;
+  var a=(d&&d.address)||{};
+  var info={
+   name:(d&&d.name)||a.amenity||a.building||a.road||'',
+   city:a.city||a.town||a.village||a.county||a.state_district||a.state||'',
+   country:a.country||''
+  };
+  if(!info.name&&!info.city&&d&&d.display_name) info.name=String(d.display_name).split(',').slice(0,2).join('،');
+  _placeInfoPopup.setContent(placeInfoHTML(ll,info));
+ }).catch(function(){
+  if(token===_placeInfoToken&&_placeInfoPopup&&mapObj&&mapObj.hasLayer(_placeInfoPopup)) _placeInfoPopup.setContent(placeInfoHTML(ll,false));
+ });
+}
+function hidePlaceInfo(){
+ _placeInfoToken++;
+ if(_placeInfoPopup&&mapObj){try{mapObj.removeLayer(_placeInfoPopup);}catch(e){}}
+ _placeInfoPopup=null;
+}
+function addPinAtInfo(){var ll=_infoLatLng;hidePlaceInfo();placePinAt(ll);}
+function addPinAtSearch(){var ll=_searchLatLng;if(mapObj) mapObj.closePopup();placePinAt(ll);}
+function toggleMapSearch(force){
+ var b=document.getElementById('mapSearchBox');if(!b) return;
+ var open=typeof force==='boolean'?force:b.style.display!=='block';
+ b.style.display=open?'block':'none';
+ var btn=document.getElementById('mapSearchBtn');if(btn) btn.classList.toggle('active',open);
+ if(open){closeMapPopups();var i=document.getElementById('mapSearchInput');if(i) setTimeout(function(){i.focus();i.select();},50);}
+}
+function toggleMapMore(){
+ var p=document.getElementById('mapMorePanel');if(!p) return;
+ var open=p.style.display!=='block';
+ if(open){hideDrawCtx();hidePlaceInfo();if(mapObj&&window.L){try{mapObj.closePopup();}catch(e){}}var cf=document.getElementById('cableTypeFlyout');if(cf) cf.style.display='none';}
+ p.style.display=open?'block':'none';
+ var b=document.getElementById('mapMoreBtn');if(b) b.classList.toggle('active',open);
+}
+/* map rotation (leaflet-rotate); north-up reset */
+function updateNorthNeedle(){
+ var n=document.getElementById('northNeedle');if(!n) return;
+ var b=(mapObj&&mapObj.getBearing)?mapObj.getBearing():0;
+ n.style.transform='rotate('+(-b)+'deg)';
+ var btn=document.getElementById('northBtn');if(btn) btn.classList.toggle('active',Math.abs(((b%360)+360)%360)<0.5);
+}
+function rotateMapBy(deg){
+ if(!mapObj) renderMap();
+ if(!mapObj||!mapObj.setBearing){setDrawHint(mapEn()?'⚠️ Rotation is not available - check your connection and reopen the map':'⚠️ التدوير مش متاح دلوقتي - اتأكد من النت وافتح الخريطة تاني');return;}
+ hidePlaceInfo();hideDrawCtx();
+ mapObj.setBearing(((mapObj.getBearing?mapObj.getBearing():0)+deg)%360);
+ updateNorthNeedle();
+ setDrawHint(mapEn()?'🧭 Map rotated - tap the compass to put north up again':'🧭 اتدوّرت الخريطة - دوس البوصلة عشان الشمال يرجع لفوق');
+}
+function resetMapNorth(){
+ if(!mapObj) renderMap();
+ if(!mapObj||!mapObj.setBearing){setDrawHint(mapEn()?'⚠️ Rotation is not available - check your connection and reopen the map':'⚠️ التدوير مش متاح دلوقتي - اتأكد من النت وافتح الخريطة تاني');return;}
+ mapObj.setBearing(0);updateNorthNeedle();
+ setDrawHint(mapEn()?'🧭 North is up':'🧭 الشمال لفوق');
+}
+/* properties / edit */
+function openDrawProps(id){
+ var item=findDrawItem(id);if(!item) return;
+ _propsDrawId=id;selectDraw(id,true);
+ var en=mapEn();
+ document.getElementById('drawPropTitle').innerText=(en?'Properties: ':'خصائص: ')+drawKindLabel(item.kind);
+ var sel=document.getElementById('drawPropOrder');
+ var curKey=itemOrderKey(item);
+ var opts='<option value="">'+(en?'No work order':'بدون أمر عمل')+'</option>';
+ connOrders.forEach(function(o){var k=orderKeyOf('توصيلات',o.no);opts+='<option value="'+esc(k)+'"'+(k===curKey?' selected':'')+'>'+esc(o.no)+' - '+esc(placeLabel(Object.assign({},o,{_list:'توصيلات'})))+' ('+(en?'Connections':'التوصيلات')+')</option>';});
+ projOrders.forEach(function(o){var k=orderKeyOf('مشاريع',o.no);opts+='<option value="'+esc(k)+'"'+(k===curKey?' selected':'')+'>'+esc(o.no)+' - '+esc(placeLabel(Object.assign({},o,{_list:'مشاريع'})))+' ('+(en?'Projects':'المشاريع')+')</option>';});
+ sel.innerHTML=opts;
+ document.getElementById('drawPropCableWrap').style.display=item.kind==='cable'?'':'none';
+ document.getElementById('drawPropCableType').value=item.cableType||'';
+ document.getElementById('drawPropProject').value=item.projectName||'';
+ document.getElementById('drawPropPlace').value=item.place||'';
+ document.getElementById('drawPropFL').value=item.fl||'';
+ document.getElementById('drawPropTRWrap').style.display=item.kind==='tr'?'':'none';
+ document.getElementById('drawPropTrNo').value=item.no||'';
+ document.getElementById('drawPropTrCapacity').value=item.capacity||'';
+ document.getElementById('drawPropsModal').style.display='block';
+}
+function closeDrawProps(){var m=document.getElementById('drawPropsModal');if(m) m.style.display='none';}
+function saveDrawProps(){
+ var item=findDrawItem(_propsDrawId);if(!item){closeDrawProps();return;}
+ var key=document.getElementById('drawPropOrder').value;
+ var oldKey=itemOrderKey(item),oldProject=item.projectName||'',oldPlace=item.place||'',oldFL=item.fl||'';
+ var info=key?findOrderByKey(key):null;
+ if(info){item.orderNo=String(info.o.no||'');item.orderList=info.list;item.code=String(info.o.code||'');}
+ else{item.orderNo='';item.orderList='';}
+ item.projectName=document.getElementById('drawPropProject').value.trim();
+ item.place=document.getElementById('drawPropPlace').value.trim();
+ item.fl=document.getElementById('drawPropFL').value.trim();
+ if(info&&key!==oldKey){
+  if(item.projectName===oldProject) item.projectName=String(info.o.projectName||info.o.name||info.o.code||info.o.note||'');
+  if(item.place===oldPlace) item.place=String(info.o.place||'');
+  if(item.fl===oldFL) item.fl=String(info.o.fl||'');
+ }
+ if(item.kind==='cable'){var t=document.getElementById('drawPropCableType').value;item.cableType=CABLE_TYPES.indexOf(t)>=0?t:'';}
+ if(item.kind==='tr'){item.no=document.getElementById('drawPropTrNo').value.trim();item.capacity=document.getElementById('drawPropTrCapacity').value.trim();}
+ closeDrawProps();autoSave(true);renderMapDrawings();
+ setDrawHint(mapEn()?'Saved':'اتحفظ');
+}
+/* organised tool sections: one open at a time */
+function openDrawSection(name){
+ document.querySelectorAll('.drawSection').forEach(function(sec){sec.classList.toggle('open',sec.getAttribute('data-section')===name);});
+}
+function toggleDrawSection(name){
+ var sec=document.querySelector('.drawSection[data-section="'+name+'"]');
+ var wasOpen=sec&&sec.classList.contains('open');
+ document.querySelectorAll('.drawSection').forEach(function(x){x.classList.remove('open');});
+ if(sec&&!wasOpen) sec.classList.add('open');
+}
+function setCableTool(type){setMapTool('cable',type);var cf=document.getElementById('cableTypeFlyout');if(cf) cf.style.display='none';}
+/* basemap switch: drawings stay exactly where they are */
+function setMapBase(type){
+ if(['sat','streets','hybrid','plan'].indexOf(type)<0) return;
+ mapBaseType=type;updateDrawToolUI();
+ if(!mapObj||!window.L){renderMap();return;}
+ ['sat','streets','hybrid','plan'].forEach(function(k){if(mapLayers[k]&&mapObj.hasLayer(mapLayers[k])) mapObj.removeLayer(mapLayers[k]);});
+ if(mapLayers[type]) mapLayers[type].addTo(mapObj);
+ if(_drawLayer) _drawLayer.eachLayer(function(l){if(l.bringToFront) l.bringToFront();});
+ setDrawHint(mapEn()?('Map view: '+(type==='sat'?'Satellite':type==='hybrid'?'Hybrid':type==='plan'?'Plan':'Streets')+' - drawings unchanged'):('عرض الخريطة: '+(type==='sat'?'قمر صناعي':type==='hybrid'?'قمر + أسماء (Hybrid)':type==='plan'?'مخططات':'شوارع')+' - الرسم زي ما هو في مكانه'));
+}
+/* show all work orders */
+function toggleShowAllOrders(){
+ showAllOrders=!showAllOrders;
+ _mapFittedFor=null;
+ updateDrawToolUI();
+ renderMap();
+ setDrawHint(showAllOrders?(mapEn()?'Showing all work orders and their drawings - each order has its own colour. Select, move, edit and delete still work.':'معروض كل أوامر العمل ورسماتها - كل أمر بلون مختلف. التحديد والتحريك والتعديل والحذف شغالين عادي.'):(mapEn()?'Back to the normal view':'رجعنا للوضع العادي'));
+}
+/* choosing a work order highlights its drawings */
+function highlightOrderDrawings(key){
+ highlightedOrderKey=key||'';
+ renderMapDrawings();
+}
+function fitToOrderDrawings(info){
+ if(!mapObj||!window.L||!info) return false;
+ var pts=[];
+ mapDrawData.forEach(function(item){
+  if(itemOrderKey(item)!==orderKeyOf(info.list,info.no)) return;
+  if(item.kind==='cable') item.points.forEach(function(p){pts.push(p);});
+  else pts.push([item.lat,item.lng]);
+ });
+ if(!pts.length) return false;
+ var pt=orderMapPoint(Object.assign({},info.o,{_list:info.list}));
+ pts.push([pt.lat,pt.lng]);
+ mapObj.invalidateSize();
+ if(pts.length>1) mapObj.fitBounds(pts,{padding:[40,40],maxZoom:17});
+ else mapObj.setView(pts[0],16);
+ return true;
+}
+function onMapOrderChosen(){
+ var sel=document.getElementById('mapOrderSelect');if(!sel||!sel.value) return;
+ var info=findOrderByKey(sel.value);if(!info) return;
+ _mapActiveOrderKey=orderKeyOf(info.list,info.no);
+ highlightOrderDrawings(_mapActiveOrderKey);
+ var n=mapDrawData.filter(function(x){return itemOrderKey(x)===_mapActiveOrderKey;}).length;
+ if(!fitToOrderDrawings(info)) centerMapOrder(info.list,info.no);
+ setDrawHint(mapEn()?('Order '+info.no+': '+n+' drawing(s) highlighted - anything you draw now takes this order\'s data'):('أمر '+info.no+': '+n+' رسم متحدد - أي رسم ترسمه دلوقتي هياخد معلومات الأمر ده أوتوماتيك'));
+}
+
 function cableVisible(item){
  if(item.kind!=='cable') return true;
  if(cableFilter==='all') return true;
@@ -830,45 +1445,171 @@ function cableMidPoint(points){
 }
 function trIcon(item){
  var num=item.no?'<div class="trPinNo">'+esc(item.no)+'</div>':'';
- return L.divIcon({className:'',html:'<div class="trPin">TR</div>'+num,iconSize:[44,44],iconAnchor:[22,22]});
+ var sel=selectedDrawId===item.id?' drawSel':'';
+ var ring=(showAllOrders||highlightedOrderKey===itemOrderKey(item))&&itemOrderKey(item)?' orderRing':'';
+ var oc=orderColorForKey(itemOrderKey(item));
+ return L.divIcon({className:'',html:'<div class="drawPinWrap'+sel+ring+'" style="--oc:'+oc+';width:48px;height:48px"><div><div class="trPin">TR</div>'+num+'</div></div>',iconSize:[48,48],iconAnchor:[24,24]});
 }
-function cablePopupHTML(item){
- var en=mapEn();
- var t=item.cableType||'';
- return '<b>〰️ '+(en?'Cable':'كيبل')+'</b><br>'+(en?'Cable type: ':'نوع الكيبل: ')+'<b>'+esc(t||(en?'Not set (old drawing)':'مش متحدد (رسم قديم)'))+'</b>'
-  +'<div class="actions"><button class="btn2" onclick="openCableTypeEdit(\''+item.id+'\')">✏️ '+(en?'Edit type':'تعديل النوع')+'</button>'
-  +'<button class="btn-red" onclick="deleteCable(\''+item.id+'\')">🗑️ '+(en?'Delete':'حذف')+'</button></div>';
+var EQ_SYMBOLS={meter:['eq-meter','M','عداد'],rmu:['eq-rmu','RMU','RMU'],mini:['eq-mini','MP','ميني بيلر'],pole:['eq-pole','╥','عامود']};
+function drawPointIcon(item){
+ if(item.kind==='tr') return trIcon(item);
+ var sel=selectedDrawId===item.id?' drawSel':'';
+ var ring=(showAllOrders||highlightedOrderKey===itemOrderKey(item))&&itemOrderKey(item)?' orderRing':'';
+ var oc=orderColorForKey(itemOrderKey(item));
+ var eq=EQ_SYMBOLS[item.kind];
+ if(eq){
+  var sub=item.no?esc(item.no):eq[2];
+  return L.divIcon({className:'',html:'<div class="drawPinWrap'+sel+ring+'" style="--oc:'+oc+';width:48px;height:48px"><div class="eqPin '+eq[0]+'">'+eq[1]+'<small>'+sub+'</small></div></div>',iconSize:[48,48],iconAnchor:[24,24]});
+ }
+ var glyph=DRAW_POINT_KINDS[item.kind]||'📍';
+ return L.divIcon({className:'',html:'<div class="drawPinWrap'+sel+ring+'" style="--oc:'+oc+'">'+glyph+'</div>',iconSize:[36,36],iconAnchor:[18,18]});
 }
+function cablePopupHTML(item){return drawPopupHTML(item);}
 function renderMapDrawings(){
  if(!mapObj||!window.L) return;
+ if(selectedDrawId&&!findDrawItem(selectedDrawId)){selectedDrawId=null;selectedPointIdx=-1;}
  if(!_drawLayer){_drawLayer=L.layerGroup().addTo(mapObj);}
  _drawLayer.clearLayers();
+ _drawLayersById={};
  mapDrawData.forEach(function(item){
-  if(item.kind==='tr'){
-   var mk=L.marker([item.lat,item.lng],{icon:trIcon(item),draggable:true,title:'TR '+(item.no||''),zIndexOffset:900});
-   mk.on('click',function(){openTRModal(item.id);});
-   mk.on('dragend',function(){var ll=mk.getLatLng();item.lat=ll.lat;item.lng=ll.lng;autoSave();});
-   mk.addTo(_drawLayer);
-  }else if(item.kind==='cable'){
+  var isSel=selectedDrawId===item.id;
+  var oKey=itemOrderKey(item);
+  var isHi=!!oKey&&highlightedOrderKey===oKey;
+  if(item.kind==='cable'){
    if(!cableVisible(item)) return;
    var st=CABLE_STYLE[item.cableType]||{color:'#FF7A00',weight:4,dash:null};
-   var opts={color:st.color,weight:st.weight,opacity:0.95};
+   var rec={};
+   if(isSel||isHi||showAllOrders){
+    rec.halo=L.polyline(item.points,{color:isSel?'#FF00A8':orderColorForKey(oKey),weight:st.weight+9,opacity:isSel?0.75:0.5,interactive:false});
+    rec.halo.addTo(_drawLayer);
+   }
+   var opts={color:st.color,weight:st.weight+(isSel?2:0),opacity:0.95};
    if(st.dash) opts.dashArray=st.dash;
    var line=L.polyline(item.points,opts);
-   line.bindPopup(cablePopupHTML(item));
+   rec.line=line;_drawLayersById[item.id]=rec;
+   line.on('click',function(e){
+    if(Date.now()-_justDraggedCableAt<350) return;
+    if(currentMapTool==='addpoint'){addPointToCable(item.id,e.latlng);return;}
+    selectDraw(item.id);openDrawPopup(item.id);
+   });
+   line.on('contextmenu',function(e){
+    if(e.originalEvent){e.originalEvent.preventDefault();e.originalEvent.stopPropagation();}
+    showDrawCtx(item.id,e.originalEvent?e.originalEvent.clientX:0,e.originalEvent?e.originalEvent.clientY:0,-1,e.latlng);
+   });
+   line.on('mousedown',function(e){
+    if(currentMapTool!=='move'&&currentMapTool!=='select') return;
+    selectDraw(item.id,true);
+    var startLL=e.latlng,orig=item.points.map(function(p){return p.slice();}),moved=false;
+    if(mapObj.dragging) mapObj.dragging.disable();
+    function onMove(ev){
+     var dLat=ev.latlng.lat-startLL.lat,dLng=ev.latlng.lng-startLL.lng;
+     if(Math.abs(dLat)>1e-9||Math.abs(dLng)>1e-9) moved=true;
+     item.points=orig.map(function(p){return [p[0]+dLat,p[1]+dLng];});
+     var r=_drawLayersById[item.id];
+     if(r&&r.line) r.line.setLatLngs(item.points);
+     if(r&&r.halo) r.halo.setLatLngs(item.points);
+    }
+    function onUp(){
+     mapObj.off('mousemove',onMove);mapObj.off('mouseup',onUp);
+     if(mapObj.dragging) mapObj.dragging.enable();
+     if(moved){_justDraggedCableAt=Date.now();autoSave();renderMapDrawings();setDrawHint(mapEn()?'Cable moved and saved':'اتحرك الكيبل واتحفظ');}
+    }
+    mapObj.on('mousemove',onMove);mapObj.on('mouseup',onUp);
+   });
    line.addTo(_drawLayer);
-   if(item.cableType){
-    var lab=L.marker(cableMidPoint(item.points),{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:'<div class="cableLabel" style="border-color:'+st.color+';color:'+st.color+'">'+esc(item.cableType)+'</div>',iconSize:[64,22],iconAnchor:[32,11]})});
-    lab.addTo(_drawLayer);
+   if(item.cableType||showAllOrders){
+    var labText=item.cableType||'';
+    if(showAllOrders&&item.orderNo) labText=(labText?labText+' · ':'')+item.orderNo;
+    if(labText){
+     var lab=L.marker(cableMidPoint(item.points),{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:'<div class="cableLabel" style="border-color:'+(isSel?'#FF00A8':st.color)+';color:'+st.color+'">'+esc(labText)+'</div>',iconSize:[96,22],iconAnchor:[48,11]})});
+     lab.addTo(_drawLayer);rec.label=lab;
+    }
    }
+   if(isSel){
+    /* midpoint handles: tap to add a point in the middle of the line */
+    for(var mi=1;mi<item.points.length;mi++){
+     (function(segIdx){
+      var a=item.points[segIdx-1],b=item.points[segIdx];
+      var mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+      var mm=L.marker(mid,{icon:L.divIcon({className:'',html:'<div class="midHandle">+</div>',iconSize:[20,20],iconAnchor:[10,10]}),title:mapEn()?'Add point':'إضافة نقطة',zIndexOffset:950});
+      mm.on('click',function(){addPointToCable(item.id,{lat:mid[0],lng:mid[1]});});
+      mm.addTo(_drawLayer);
+     })(mi);
+    }
+    /* vertex handles: drag to move the point (and any pin on it), right-click to delete */
+    item.points.forEach(function(p,idx){
+     var vm=L.marker(p,{draggable:true,icon:L.divIcon({className:'',html:'<div class="vertexHandle'+(selectedPointIdx===idx?' selPt':'')+'"></div>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:960});
+     var startPos=null;
+     vm.on('dragstart',function(){startPos={lat:item.points[idx][0],lng:item.points[idx][1]};selectedPointIdx=idx;});
+     vm.on('drag',function(){
+      var ll=vm.getLatLng();
+      item.points[idx]=[ll.lat,ll.lng];
+      var r=_drawLayersById[item.id];
+      if(r&&r.line) r.line.setLatLngs(item.points);
+      if(r&&r.halo) r.halo.setLatLngs(item.points);
+      if(startPos){moveCoincidentPins(startPos,ll);startPos={lat:ll.lat,lng:ll.lng};}
+     });
+     vm.on('dragend',function(){
+      var ll=vm.getLatLng();item.points[idx]=[ll.lat,ll.lng];
+      autoSave();renderMapDrawings();
+      setDrawHint(mapEn()?'Point moved and saved':'اتحركت النقطة واتحفظت');
+     });
+     vm.on('click',function(){
+      selectedPointIdx=idx;renderMapDrawings();
+      L.popup({maxWidth:260}).setLatLng(item.points[idx]).setContent('<b>'+(mapEn()?'Cable point':'نقطة كيبل')+'</b><br>'+(mapEn()?'Drag to move it.':'اسحبها لتحريكها.')+'<div class="actions"><button class="btn-red" onclick="deleteCablePoint(\''+item.id+'\','+idx+')">🗑️ '+(mapEn()?'Delete this point':'حذف النقطة دي')+'</button></div>').openOn(mapObj);
+     });
+     vm.on('contextmenu',function(e){
+      if(e.originalEvent){e.originalEvent.preventDefault();e.originalEvent.stopPropagation();}
+      selectedPointIdx=idx;
+      showDrawCtx(item.id,e.originalEvent?e.originalEvent.clientX:0,e.originalEvent?e.originalEvent.clientY:0,idx,{lat:item.points[idx][0],lng:item.points[idx][1]});
+     });
+     vm.addTo(_drawLayer);
+    });
+   }
+  }else{
+   /* pin / point / pole / RMU / mini / meter / TR : persisted, draggable */
+   var mk=L.marker([item.lat,item.lng],{icon:drawPointIcon(item),draggable:true,title:drawKindLabel(item.kind)+(item.orderNo?' - '+item.orderNo:''),zIndexOffset:item.kind==='tr'?900:850});
+   _drawLayersById[item.id]={marker:mk};
+   var dragStart=null;
+   mk.on('dragstart',function(){var ll=mk.getLatLng();dragStart={lat:ll.lat,lng:ll.lng};});
+   mk.on('drag',function(){
+    var ll=mk.getLatLng();
+    if(dragStart){moveCoincidentVertices(dragStart,ll);dragStart={lat:ll.lat,lng:ll.lng};}
+   });
+   mk.on('dragend',function(){
+    var ll=mk.getLatLng();
+    var old={lat:item.lat,lng:item.lng};
+    item.lat=ll.lat;item.lng=ll.lng;
+    moveCoincidentVertices(old,ll);
+    if(item.kind==='pin'&&item.orderNo){
+     var info=findOrderByKey(itemOrderKey(item));
+     if(info){info.o.lat=ll.lat;info.o.lng=ll.lng;}
+    }
+    autoSave();
+    if(item.kind==='pin'&&item.orderNo) renderMap();else renderMapDrawings();
+    setDrawHint(mapEn()?'Moved and saved':'اتحرك واتحفظ');
+   });
+   mk.on('click',function(){
+    selectDraw(item.id,true);
+    if(item.kind==='tr'&&currentMapTool!=='select'&&currentMapTool!=='move'){openTRModal(item.id);return;}
+    openDrawPopup(item.id);
+   });
+   mk.on('contextmenu',function(e){
+    if(e.originalEvent){e.originalEvent.preventDefault();e.originalEvent.stopPropagation();}
+    showDrawCtx(item.id,e.originalEvent?e.originalEvent.clientX:0,e.originalEvent?e.originalEvent.clientY:0,-1,{lat:item.lat,lng:item.lng});
+   });
+   mk.addTo(_drawLayer);
   }
  });
+ updateDrawToolUI();
 }
 /* ----- TR transformer symbol ----- */
 function placeTR(latlng){
  var item={id:drawId(),kind:'tr',lat:latlng.lat,lng:latlng.lng,no:'',capacity:'',place:'',by:currentUser?currentUser.name:'',time:new Date().toISOString()};
+ attachOrderMeta(item);
  mapDrawData.push(item);
  mapActs.push({t:'drawItem',item:item});mapRedoActs=[];
+ selectedDrawId=item.id;
  autoSave();renderMapDrawings();
  openTRModal(item.id);
 }
@@ -881,6 +1622,7 @@ function openTRModal(id){
  document.getElementById('trPlace').value=item.place||'';
  var dl=document.getElementById('trPlaceList');
  if(dl) dl.innerHTML=allPlaces().map(function(x){return '<option value="'+esc(placeValue(x))+'">';}).join('');
+ var _oi=document.getElementById('trOrderInfo');if(_oi) _oi.innerHTML=drawInfoLines(item);
  document.getElementById('trModal').style.display='block';
  setTimeout(function(){var e=document.getElementById('trNo');if(e) e.focus();},50);
 }
@@ -896,7 +1638,8 @@ function deleteTR(){
  var item=findDrawItem(_trEditId);if(!item){closeTRModal();return;}
  if(!confirm(mapEn()?'Delete this transformer TR?':'تمسح المحول TR ده؟')) return;
  mapDrawData=mapDrawData.filter(function(x){return x.id!==item.id;});
- closeTRModal();autoSave(true);renderMapDrawings();
+ if(selectedDrawId===item.id) selectedDrawId=null;
+ closeTRModal();autoSave(true);updateDrawToolUI();renderMapDrawings();
 }
 /* ----- cable drawing with a mandatory type ----- */
 function updateCablePreview(){
@@ -904,7 +1647,12 @@ function updateCablePreview(){
  if(_cablePreview){mapObj.removeLayer(_cablePreview);_cablePreview=null;}
  _cablePreviewPts.forEach(function(m){mapObj.removeLayer(m);});_cablePreviewPts=[];
  if(cablePoints.length>=2) _cablePreview=L.polyline(cablePoints.slice(),{color:'#FFB800',weight:4,dashArray:'4 6',opacity:0.9}).addTo(mapObj);
- cablePoints.forEach(function(p){_cablePreviewPts.push(L.circleMarker(p,{radius:5,color:'#FFB800',weight:2,fillColor:'#0A1628',fillOpacity:1}).addTo(mapObj));});
+ cablePoints.forEach(function(p,idx){
+  var pm=L.marker(p,{draggable:true,icon:L.divIcon({className:'',html:'<div class="vertexHandle" style="border-color:#FFB800"></div>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:970});
+  pm.on('drag',function(){var ll=pm.getLatLng();cablePoints[idx]=[ll.lat,ll.lng];if(_cablePreview) _cablePreview.setLatLngs(cablePoints);});
+  pm.on('dragend',function(){var ll=pm.getLatLng();cablePoints[idx]=[ll.lat,ll.lng];updateCablePreview();});
+  pm.addTo(mapObj);_cablePreviewPts.push(pm);
+ });
  var hint=document.getElementById('mapToolHint');
  if(hint&&currentMapTool==='cable'&&cablePoints.length) hint.innerText=mapEn()?('Cable points: '+cablePoints.length+' - tap "Finish cable" then choose the cable type'):('نقط الكيبل: '+cablePoints.length+' - دوس «إنهاء الكيبل» وبعدين اختار نوع الكيبل');
 }
@@ -923,9 +1671,22 @@ function finishCable(){
  }
  if(cablePoints.length<2){alert(mapEn()?'Tap at least two points on the map first':'دوس نقطتين على الأقل على الخريطة الأول');updateCablePreview();return;}
  updateCablePreview();
+ if(cablePresetType&&CABLE_TYPES.indexOf(cablePresetType)>=0){createCable(cablePresetType);return;}
  _cableModalMode='new';_cableEditId=null;
  document.getElementById('cableTypeTitle').innerText=mapEn()?'Choose the cable type (required)':'اختار نوع الكيبل (إجباري)';
  document.getElementById('cableTypeModal').style.display='block';
+}
+function createCable(type){
+ if(cablePoints.length<2) return null;
+ var item={id:drawId(),kind:'cable',cableType:type,points:cablePoints.slice(),by:currentUser?currentUser.name:'',time:new Date().toISOString()};
+ attachOrderMeta(item);
+ mapDrawData.push(item);
+ clearCableDraft();
+ mapActs.push({t:'drawItem',item:item});mapRedoActs=[];
+ selectedDrawId=item.id;selectedPointIdx=-1;
+ autoSave(true);renderMapDrawings();
+ setDrawHint(mapEn()?('✅ Cable saved: '+type+(item.orderNo?' - order '+item.orderNo:'')+' - tap points for the next cable, or Select to edit it'):('✅ اتحفظ الكيبل: '+type+(item.orderNo?' - أمر '+item.orderNo:'')+' - دوس نقط للكيبل اللي بعده، أو حدده بالتحديد للتعديل'));
+ return item;
 }
 function openCableTypeEdit(id){
  var item=findDrawItem(id);if(!item) return;
@@ -942,13 +1703,7 @@ function chooseCableType(type){
   if(item){item.cableType=type;autoSave(true);renderMapDrawings();}
  }else{
   if(cablePoints.length<2){closeCableTypeModal();return;}
-  var item2={id:drawId(),kind:'cable',cableType:type,points:cablePoints.slice(),by:currentUser?currentUser.name:'',time:new Date().toISOString()};
-  mapDrawData.push(item2);
-  clearCableDraft();
-  mapActs.push({t:'drawItem',item:item2});mapRedoActs=[];
-  autoSave(true);renderMapDrawings();
-  var hint=document.getElementById('mapToolHint');
-  if(hint) hint.innerText=mapEn()?('✅ Cable saved: '+type+' - tap points for the next cable'):('✅ اتحفظ الكيبل: '+type+' - دوس نقط للكيبل اللي بعده');
+  createCable(type);
  }
  closeCableTypeModal();
 }
@@ -962,57 +1717,108 @@ function deleteCable(id){
  if(!confirm(mapEn()?'Delete this cable?':'تمسح الكيبل ده؟')) return;
  if(mapObj) mapObj.closePopup();
  mapDrawData=mapDrawData.filter(function(x){return x.id!==id;});
- autoSave(true);renderMapDrawings();
+ if(selectedDrawId===id){selectedDrawId=null;selectedPointIdx=-1;}
+ autoSave(true);updateDrawToolUI();renderMapDrawings();
 }
 function handleMapClick(latlng){try{
+ closeMapPopups();
+ if(currentMapTool==='select'||currentMapTool==='move'){selectDraw(null,true);showPlaceInfo(latlng);return;}
+ if(currentMapTool==='addpoint'){
+  var selItem=selectedDrawId?findDrawItem(selectedDrawId):null;
+  if(selItem&&selItem.kind==='cable'){
+   var ins=nearestSegmentInsert(selItem.points,latlng.lat,latlng.lng);
+   var near=false;
+   if(ins&&mapObj&&window.L){
+    var a=mapObj.latLngToContainerPoint(latlng),b=mapObj.latLngToContainerPoint(ins.point);
+    near=Math.hypot(a.x-b.x,a.y-b.y)<=48;
+   }
+   if(near){addPointToCable(selItem.id,latlng);return;}
+   setDrawHint(mapEn()?'Tap on the cable line itself to add a point there':'دوس على خط الكيبل نفسه عشان تضيف نقطة في المكان ده');
+   return;
+  }
+  setDrawHint(mapEn()?'Tap a cable first to select it, then tap on its line to add a point':'دوس على كيبل الأول عشان يتحدد، وبعدين دوس على خطه لإضافة نقطة');
+  return;
+ }
  if(currentMapTool==='tr'){placeTR(latlng);return;}
- if(currentMapTool==='cable'){var _lastPt=cablePoints[cablePoints.length-1];if(_lastPt&&Math.abs(_lastPt[0]-latlng.lat)<1e-9&&Math.abs(_lastPt[1]-latlng.lng)<1e-9) return;cablePoints.push([latlng.lat,latlng.lng]);updateCablePreview();mapActs.push({t:'cable',pt:[latlng.lat,latlng.lng]});mapRedoActs=[];return;}
- var icons={pin:'📍',pole:'🗼',rmu:'🔲',mini:'📦',meter:'🔌'};
- var icon=L.divIcon({className:'',html:'<div style="font-size:26px">'+icons[currentMapTool]+'</div>',iconSize:[30,30]});
- var mk=L.marker([latlng.lat,latlng.lng],{icon:icon,draggable:true}).addTo(mapObj);mapDrawings.push(mk);
- var act={t:'mk',layer:mk,ord:null};
- var v=document.getElementById('mapOrderSelect').value;
- if(v&&currentMapTool==='pin'){var parts=v.split('|');var arr=getListByName(parts[1]);var o=arr.find(function(x){return x.no===parts[0];});if(o){act.ord={list:parts[1],no:parts[0],pl:o.lat,pn:o.lng,nl:latlng.lat,nn:latlng.lng};o.lat=latlng.lat;o.lng=latlng.lng;autoSave();renderMap();}}
+ if(currentMapTool==='cable'){var snapped=snapToDrawPoint(latlng);var _lastPt=cablePoints[cablePoints.length-1];if(_lastPt&&Math.abs(_lastPt[0]-snapped.lat)<1e-9&&Math.abs(_lastPt[1]-snapped.lng)<1e-9) return;cablePoints.push([snapped.lat,snapped.lng]);updateCablePreview();mapActs.push({t:'cable',pt:[snapped.lat,snapped.lng]});mapRedoActs=[];return;}
+ /* pin / point / pole / RMU / mini / meter: saved drawing, linked to the chosen work order */
+ var kind=DRAW_POINT_KINDS[currentMapTool]?currentMapTool:'pin';
+ var item={id:drawId(),kind:kind,lat:latlng.lat,lng:latlng.lng,by:currentUser?currentUser.name:'',time:new Date().toISOString()};
+ var info=currentMapOrder();
+ attachOrderMeta(item,info);
+ mapDrawData.push(item);
+ var act={t:'drawItem',item:item,ord:null};
+ if(info&&kind==='pin'){
+  act.ord={list:info.list,no:info.no,pl:info.o.lat,pn:info.o.lng,nl:latlng.lat,nn:latlng.lng};
+  info.o.lat=latlng.lat;info.o.lng=latlng.lng;
+ }
  mapActs.push(act);mapRedoActs=[];
+ selectedDrawId=item.id;selectedPointIdx=-1;
+ autoSave();
+ if(info&&kind==='pin') renderMap();else renderMapDrawings();
+ setDrawHint(mapEn()?(drawKindLabel(kind)+' saved'+(item.orderNo?' - order '+item.orderNo:'')+' - drag it to move it, right-click for options'):(drawKindLabel(kind)+' اتحفظ'+(item.orderNo?' - أمر '+item.orderNo:'')+' - اسحبه للتحريك، وكليك يمين للاختيارات'));
 }catch(e){console.log(e);}}
 function mapUndo(){
  var a=mapActs.pop();if(!a) return;
  try{
-  if(a.t==='drawItem'){mapDrawData=mapDrawData.filter(function(x){return x.id!==a.item.id;});renderMapDrawings();autoSave();}
+  if(a.t==='drawItem'){mapDrawData=mapDrawData.filter(function(x){return x.id!==a.item.id;});if(selectedDrawId===a.item.id) selectedDrawId=null;if(a.ord){var o0=_mapOrder(a.ord);if(o0){o0.lat=a.ord.pl==null?null:a.ord.pl;o0.lng=a.ord.pn==null?null:a.ord.pn;}}renderMapDrawings();autoSave();}
   else if(a.t==='cable'){if(cablePoints.length) cablePoints.pop();updateCablePreview();}
   else{mapObj.removeLayer(a.layer);mapDrawings=mapDrawings.filter(function(x){return x!==a.layer;});if(a.extra){mapObj.removeLayer(a.extra);mapDrawings=mapDrawings.filter(function(x){return x!==a.extra;});}if(a.ord){var o=_mapOrder(a.ord);if(o){o.lat=a.ord.pl==null?null:a.ord.pl;o.lng=a.ord.pn==null?null:a.ord.pn;autoSave();renderMap();}}}
  }catch(e){console.log(e);}
- mapRedoActs.push(a);
+ mapRedoActs.push(a);updateDrawToolUI();
 }
 function mapRedo(){
  var a=mapRedoActs.pop();if(!a) return;
  try{
-  if(a.t==='drawItem'){if(!findDrawItem(a.item.id)) mapDrawData.push(a.item);renderMapDrawings();autoSave();}
+  if(a.t==='drawItem'){if(!findDrawItem(a.item.id)) mapDrawData.push(a.item);if(a.ord){var o1=_mapOrder(a.ord);if(o1){o1.lat=a.ord.nl;o1.lng=a.ord.nn;}}renderMapDrawings();autoSave();}
   else if(a.t==='cable'){cablePoints.push(a.pt);updateCablePreview();}
   else{a.layer.addTo(mapObj);mapDrawings.push(a.layer);if(a.extra){a.extra.addTo(mapObj);mapDrawings.push(a.extra);}if(a.ord){var o=_mapOrder(a.ord);if(o){o.lat=a.ord.nl;o.lng=a.ord.nn;autoSave();renderMap();}}}
  }catch(e){console.log(e);}
- mapActs.push(a);
+ mapActs.push(a);updateDrawToolUI();
 }
-function clearMapDrawings(){mapDrawings.forEach(function(l){try{mapObj.removeLayer(l);}catch(e){}});mapDrawings=[];clearCableDraft();mapActs=[];mapRedoActs=[];}
+function clearMapDrawings(){mapDrawings.forEach(function(l){try{mapObj.removeLayer(l);}catch(e){}});mapDrawings=[];clearCableDraft();mapActs=[];mapRedoActs=[];closeMapPopups();updateDrawToolUI();}
+var _locating=false;
 function locateMe(){
+ if(_locating) return;
  if(!mapObj) renderMap();
  var hint=document.getElementById('mapToolHint');
- if(!navigator.geolocation){alert('المتصفح ده مش بيدعم تحديد الموقع');return;}
- if(hint) hint.innerText='⏳ بحدد موقعك بالـ GPS...';
- navigator.geolocation.getCurrentPosition(function(pos){
-  if(!mapObj) renderMap();if(!mapObj){ensureLeaflet(function(){locateMe();});return;}
+ var btn=document.getElementById('locateBtn');
+ var en=mapEn();
+ if(!navigator.geolocation){alert(en?'This browser does not support location (GPS)':'المتصفح ده مش بيدعم تحديد الموقع (GPS)');return;}
+ _locating=true;
+ if(btn){btn.disabled=true;btn.classList.add('spinning');}
+ if(hint) hint.innerText=en?'⏳ Getting your GPS location...':'⏳ بجيب موقعك بالـ GPS...';
+ function finish(){_locating=false;if(btn){btn.disabled=false;btn.classList.remove('spinning');}}
+ function onPos(pos){
+  finish();
+  if(!mapObj) renderMap();
+  if(!mapObj){ensureLeaflet(function(){locateMe();});return;}
   var ll={lat:pos.coords.latitude,lng:pos.coords.longitude},acc=Math.round(pos.coords.accuracy||0);
+  hidePlaceInfo();
   mapObj.invalidateSize();mapObj.setView([ll.lat,ll.lng],18);
   var circle=L.circle([ll.lat,ll.lng],{radius:acc,color:'#2196F3',weight:1,fillOpacity:0.12}).addTo(mapObj);mapDrawings.push(circle);
-  var prev=currentMapTool;currentMapTool='pin';handleMapClick(ll);currentMapTool=prev;
+  placePinAt(ll);
   var last=mapActs[mapActs.length-1];if(last) last.extra=circle;
-  if(hint) hint.innerText='📍 تم تحديد موقعك - الدقة حوالي '+acc+' متر'+(acc>50?' (الدقة ضعيفة، افتح الـ GPS وانتظر ثواني)':'');
- },function(err){
+  if(hint) hint.innerText=(en?'📍 You are here: ':'📍 موقعك: ')+fmtCoords(ll.lat,ll.lng)+(en?' - accuracy about ':' - الدقة حوالي ')+acc+(en?' m':' متر')+(acc>50?(en?' (weak accuracy - turn on GPS and wait a few seconds)':' (الدقة ضعيفة، فعّل الـ GPS واستنى ثواني)'):'');
+ }
+ function onErr(err,retried){
+  if(!retried&&err&&err.code!==1){attempt(false,true);return;}
+  finish();
   if(hint) hint.innerText='';
-  if(err&&err.code===1) alert('إذن الموقع مرفوض - اسمح بالموقع للمتصفح من الإعدادات وبعدين دوس موقعي تاني');
-  else if(err&&err.code===3) alert('تحديد الموقع خد وقت طويل - فعّل الـ GPS وجرّب تاني');
-  else alert('مقدرتش أحدد موقعك - فعّل الـ GPS واسمح للموقع');
- },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+  if(err&&err.code===1) alert(en?'Location permission denied - allow location for this site in your browser settings, then tap My location again':'إذن الموقع مرفوض - اسمح بالموقع للمتصفح من الإعدادات وبعدين دوس «موقعي» تاني');
+  else if(err&&err.code===3) alert(en?'GPS timed out - turn on location/GPS, go somewhere open, and try again':'الـ GPS خد وقت طويل ومجابش موقع - فعّل الموقع، واطلع لمكان مفتوح، وجرّب تاني');
+  else alert(en?'Could not get your location - turn on GPS and allow location, then try again':'مقدرتش أحدد موقعك - فعّل الـ GPS واسمح بالموقع، وجرّب تاني');
+ }
+ function attempt(high,retried){
+  var done=false;
+  var guard=setTimeout(function(){if(done) return;done=true;onErr({code:3},retried);},high?9000:11000);
+  navigator.geolocation.getCurrentPosition(function(pos){
+   if(done) return;done=true;clearTimeout(guard);onPos(pos);
+  },function(err){
+   if(done) return;done=true;clearTimeout(guard);onErr(err,retried);
+  },{enableHighAccuracy:high,timeout:high?8000:10000,maximumAge:10000});
+ }
+ attempt(true,false);
 }
 /* ===== 14: tracking ===== */
 function fmtT(t){if(!t) return '—';try{return new Date(t).toLocaleString('ar-EG');}catch(e){return t;}}
@@ -1096,7 +1902,7 @@ function ensureLeaflet(cb){
  _leafletTries++;
  if(!document.querySelector('link[href*="leaflet"]')){var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(lk);}
  var sc=document.createElement('script');sc.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
- sc.onload=function(){if(window.L) cb();};
+ sc.onload=function(){if(!window.L) return;var rs=document.createElement('script');rs.src='https://unpkg.com/leaflet-rotate@0.2.8/dist/leaflet-rotate.js';rs.onload=function(){cb();};rs.onerror=function(){cb();};document.head.appendChild(rs);};
  sc.onerror=function(){var hint=document.getElementById('mapToolHint');if(hint) hint.innerText=mapEn()?'⚠️ Map could not load - check your connection and reopen the page':'⚠️ الخريطة مش محملة - اتأكد من النت وافتح الصفحة تاني';};
  document.head.appendChild(sc);
 }
@@ -1126,7 +1932,7 @@ function mapSig(){
   connOrders.map(function(o){return [o.no,o.place,o.stage,o.lat,o.lng];}),
   projOrders.map(function(o){return [o.no,o.place,o.stage,o.lat,o.lng];}),
   (trackingList||[]).map(function(t){return [t.email,t.order,t.status,t.lat,t.lng,t.updated];}),
-  (mapDrawData||[]).map(function(x){return [x.id,x.kind,x.cableType||'',x.lat,x.lng,x.no||'',x.capacity||'',x.place||'',JSON.stringify(x.points||'')];})
+  (mapDrawData||[]).map(function(x){return [x.id,x.kind,x.cableType||'',x.lat,x.lng,x.no||'',x.capacity||'',x.place||'',x.orderNo||'',x.orderList||'',x.projectName||'',x.fl||'',JSON.stringify(x.points||'')];})
  ]);
 }
 function refreshMapIfVisible(){
@@ -1139,6 +1945,8 @@ function refreshMapIfVisible(){
 function centerMapMarker(i){
  var mk=mapMarkers[i];if(!mk||!mapObj) return false;
  _mapFittedFor=mapList;
+ var list=getMapOrders();
+ if(list[i]){_mapActiveOrderKey=orderKeyOf(list[i]._list,list[i].no);highlightedOrderKey=_mapActiveOrderKey;var sel=document.getElementById('mapOrderSelect');if(sel) sel.value=list[i].no+'|'+list[i]._list;renderMapDrawings();}
  mapObj.invalidateSize();mapObj.setView(mk.getLatLng(),15);mk.openPopup();return true;
 }
 function centerMapOrder(list,no){
@@ -1148,10 +1956,7 @@ function centerMapOrder(list,no){
  _mapFittedFor=mapList;
  mapObj.invalidateSize();mapObj.setView(mk.getLatLng(),15);mk.openPopup();return true;
 }
-function centerSelectedMapOrder(){
- var sel=document.getElementById('mapOrderSelect');if(!sel||!sel.value) return;
- var parts=sel.value.split('|');centerMapOrder(parts[1]||'توصيلات',parts[0]);
-}
+function centerSelectedMapOrder(){onMapOrderChosen();}
 function startTracking(){
  if(!currentUser) return;
  var orderNo=document.getElementById('trackOrderSelect').value;
@@ -1229,7 +2034,7 @@ function applyMenuNames(){
 function applyFeatures(){
  document.querySelectorAll('[data-feat]').forEach(function(e){var f=e.getAttribute('data-feat');e.style.display=(featOn(f)||(f==='enableReport'&&isSuper()))?'':'none';});
  var s=searchOn();
- [['searchInput','🔍 بحث برقم الأمر / Code / FL / المكان / رقم التوصيلة'],['abSearchInput','🔍 بحث في As Built'],['flSearchInput','🔍 بحث في FL'],['mapSearchInput','🔍 بحث برقم الأمر / المكان / الإحداثيات'],['teamSearchInput','🔍 بحث في الفريق']].forEach(function(p){var e=document.getElementById(p[0]);if(e){e.style.display='';e.readOnly=!s;e.setAttribute('placeholder',s?p[1]:'🔒 البحث مقفول من الإعدادات');if(LANG==='en') trAttr(e);}});
+ [['searchInput','🔍 بحث برقم الأمر / Code / FL / المكان / رقم التوصيلة'],['abSearchInput','🔍 بحث في As Built'],['flSearchInput','🔍 بحث في FL'],['mapSearchInput','🔍 إحداثيات أو اسم مكان / مستشفى'],['teamSearchInput','🔍 بحث في الفريق']].forEach(function(p){var e=document.getElementById(p[0]);if(e){e.style.display='';e.readOnly=!s;e.setAttribute('placeholder',s?p[1]:'🔒 البحث مقفول من الإعدادات');if(LANG==='en') trAttr(e);}});
  var si=document.getElementById('searchInput');if(si) si.style.display=s?'':'none';
  var sb=document.getElementById('searchBtn');if(sb) sb.style.display=s?'':'none';
  var lm=document.getElementById('searchLockMsg');if(lm) lm.style.display=s?'none':'block';
@@ -1696,38 +2501,138 @@ function addFLColumn(){var n=document.getElementById('newFLColName').value.trim(
 function editFLCol(i){var n=prompt('غير اسم العمود',flCols[i]);if(n===null) return;pushUndo();flCols[i]=n;saveFL();renderFL();}
 function openFL(fl){go('flPage');if(fl){flSearch=fl;var inp=document.getElementById('flSearchInput');if(inp) inp.value=fl;}else{flSearch='';var inp2=document.getElementById('flSearchInput');if(inp2) inp2.value='';}renderFL();}
 function exportFLExcel(){var rows=[['م'].concat(flCols)];flRows.forEach(function(r,i){rows.push([i+1].concat(r));});downloadXLSX('FL.xlsx','FL',rows,{headerRows:[0],textCols:[1],autoFilter:true});}
-function setMapTool(tool){if(currentMapTool==='cable'&&tool!=='cable') clearCableDraft();currentMapTool=tool;document.querySelectorAll('.mapTools button').forEach(function(b){b.classList.remove('active');});var el=document.getElementById('tool'+tool.charAt(0).toUpperCase()+tool.slice(1));if(el) el.classList.add('active');if(tool==='pin') document.getElementById('toolPin').classList.add('active');var hints={pin:'دوس على الخريطة تحط دبوس',pole:'دوس تحط عامود',cable:'دوس نقط الكيبل وبعدين دوس «إنهاء الكيبل»',rmu:'دوس تحط RMU',mini:'دوس تحط ميني',meter:'دوس تحط عداد',tr:'دوس على الخريطة تحط محول TR'};document.getElementById('mapToolHint').innerText=hints[tool]||'';var _fb=document.getElementById('cableFinishBtn'),_cb=document.getElementById('cableCancelBtn');if(_fb) _fb.style.display=tool==='cable'?'':'none';if(_cb) _cb.style.display=tool==='cable'?'':'none';if(mapObj&&mapObj.doubleClickZoom){if(tool==='cable') mapObj.doubleClickZoom.disable();else mapObj.doubleClickZoom.enable();}}
+function setMapTool(tool,preset){
+ if(currentMapTool==='cable'&&tool!=='cable') clearCableDraft();
+ currentMapTool=tool;
+ cablePresetType=(tool==='cable'&&preset&&CABLE_TYPES.indexOf(preset)>=0)?preset:'';
+ document.querySelectorAll('#mapPage [data-tool]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-tool')===tool&&!(tool==='cable'&&cablePresetType));});
+ document.querySelectorAll('#mapPage [data-cable-type]').forEach(function(b){b.classList.toggle('active',tool==='cable'&&b.getAttribute('data-cable-type')===cablePresetType);});
+ hidePlaceInfo();hideDrawCtx();if(mapObj&&window.L){try{mapObj.closePopup();}catch(e){}}
+ var _mp=document.getElementById('mapMorePanel');if(_mp) _mp.style.display='none';var _mb=document.getElementById('mapMoreBtn');if(_mb) _mb.classList.remove('active');
+ var _cf=document.getElementById('cableTypeFlyout');if(_cf) _cf.style.display=tool==='cable'?'block':'none';
+ var en=mapEn();
+ var hints={
+  select:en?'Tap a drawing to select it, or tap an empty place for its info':'دوس على أي رسم عشان يتحدد، أو على مكان فاضي لمعلومات الموقع',
+  move:en?'Tap a drawing then drag it to move it whole':'دوس على الرسم واسحبه عشان تحركه كله',
+  pin:en?'Tap the map to drop a pin':'دوس على الخريطة تحط دبوس',
+  point:en?'Tap the map to drop a point':'دوس على الخريطة تحط نقطة',
+  addpoint:en?'Tap a cable to select it, then tap on its line (or the + handles) to add a point':'دوس على كيبل عشان يتحدد، وبعدين دوس على خطه (أو علامات +) لإضافة نقطة',
+  pole:en?'Tap to place a pole':'دوس تحط عامود',
+  cable:en?('Tap the cable points'+(cablePresetType?' ('+cablePresetType+')':'')+' then tap "Finish cable"'):('دوس نقط الكيبل'+(cablePresetType?' ('+cablePresetType+')':'')+' وبعدين دوس «إنهاء الكيبل»'),
+  rmu:en?'Tap to place an RMU':'دوس تحط RMU',
+  mini:en?'Tap to place a mini pillar':'دوس تحط ميني بيلر',
+  meter:en?'Tap to place a meter':'دوس تحط عداد',
+  tr:en?'Tap the map to place a transformer TR':'دوس على الخريطة تحط محول TR'
+ };
+ setDrawHint(hints[tool]||'');
+ var _bar=document.getElementById('cableFloatBar');if(_bar) _bar.style.display=tool==='cable'?'flex':'none';
+ if(mapObj&&mapObj.doubleClickZoom){if(tool==='cable') mapObj.doubleClickZoom.disable();else mapObj.doubleClickZoom.enable();}
+ updateDrawToolUI();
+}
+function parseCoordsQuery(q){
+ var t=String(q||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})
+  .replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);})
+  .replace(/[،;]/g,',').trim();
+ var m=t.match(/^(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)$/);
+ if(!m) return null;
+ var lat=parseFloat(m[1]),lng=parseFloat(m[2]);
+ if(Math.abs(lat)>90&&Math.abs(lng)<=90){var tmp=lat;lat=lng;lng=tmp;}
+ if(Math.abs(lat)>90||Math.abs(lng)>180) return null;
+ return {lat:lat,lng:lng};
+}
+function goToSearchPoint(ll,name){
+ if(!mapObj) renderMap();
+ if(!mapObj||!window.L){ensureLeaflet(function(){goToSearchPoint(ll,name);});return;}
+ hidePlaceInfo();
+ _mapFittedFor=mapList;
+ mapObj.invalidateSize();
+ mapObj.setView([ll.lat,ll.lng],17);
+ if(_searchMarker){try{mapObj.removeLayer(_searchMarker);}catch(e){}}
+ _searchLatLng={lat:ll.lat,lng:ll.lng};
+ _searchMarker=L.marker([ll.lat,ll.lng],{zIndexOffset:1200}).addTo(mapObj);
+ var en=mapEn();
+ _searchMarker.bindPopup('<div class="placeInfo"><b>🔍 '+esc(name||(en?'Search result':'نتيجة البحث'))+'</b><br>'
+  +(en?'Coordinates: ':'الإحداثيات: ')+'<span class="coords">'+fmtCoords(ll.lat,ll.lng)+'</span>'
+  +'<div class="actions"><button class="btn2" onclick="copyCoords('+ll.lat+','+ll.lng+')">📋 '+(en?'Copy coordinates':'انسخ الإحداثيات')+'</button>'
+  +'<button class="btn2" onclick="addPinAtSearch()">📍 '+(en?'Add pin here':'أضف دبوس هنا')+'</button></div></div>').openPopup();
+ setDrawHint('🔍 '+(name?name+' · ':'')+fmtCoords(ll.lat,ll.lng));
+ var _sm=document.getElementById('mapSearchMsg');if(_sm) _sm.innerText='📍 '+(name?name+' · ':'')+fmtCoords(ll.lat,ll.lng);
+}
+function pickSearchResult(i){
+ var r=_searchResults[i];if(!r) return;
+ goToSearchPoint({lat:parseFloat(r.lat),lng:parseFloat(r.lon)},r.name||String(r.display_name||'').split(',')[0]);
+}
 function searchMap(){
- var q=document.getElementById('mapSearchInput').value.trim();
- if(!q) return alert('اكتب بحث');
- var m=q.match(/^(-?\d+\.?\d*)\s*[, ]\s*(-?\d+\.?\d*)$/);
- if(m){var lat=parseFloat(m[1]),lng=parseFloat(m[2]);if(mapObj){_mapFittedFor=mapList;mapObj.invalidateSize();mapObj.setView([lat,lng],17);}return;}
+ var inp=document.getElementById('mapSearchInput');
+ var q=inp?inp.value.trim():'';
+ var msg=document.getElementById('mapSearchMsg');
+ var resBox=document.getElementById('mapSearchResults');
+ var en=mapEn();
+ if(resBox) resBox.innerHTML='';
+ if(!q){if(msg) msg.innerText=en?'Type coordinates, a place name, or a work order number':'اكتب إحداثيات، أو اسم مكان، أو رقم أمر عمل';return;}
+ var coords=parseCoordsQuery(q);
+ if(coords){if(msg) msg.innerText='';goToSearchPoint(coords,en?'Coordinates':'الإحداثيات');return;}
  var all=connOrders.map(function(o){return Object.assign({},o,{_list:'توصيلات'});}).concat(projOrders.map(function(o){return Object.assign({},o,{_list:'مشاريع'});}));
- var found=all.find(function(o){return universalMatch(o,q);});
+ var found=all.find(function(o){return String(o.no)===q;})||all.find(function(o){return q.length>=4&&String(o.code||'')===q;});
  if(found){
+  if(msg) msg.innerText='';
   if(mapList!=='الكل'&&mapList!==found._list){mapList='الكل';var ms=document.getElementById('mapListSelect');if(ms) ms.value='الكل';}
   renderMap();
-  if(centerMapOrder(found._list,found.no)) return;
+  if(centerMapOrder(found._list,found.no)){
+   var pt=orderMapPoint(Object.assign({},found,{_list:found._list}));
+   setDrawHint('🔍 '+(en?'Order ':'أمر ')+found.no+' · '+fmtCoords(pt.lat,pt.lng));
+   return;
+  }
  }
- alert('مش لاقيه');
+ var city=cityForPlace(q);
+ if(msg) msg.innerText=en?'⏳ Searching for the place...':'⏳ بدور على المكان...';
+ var center=mapObj?mapObj.getCenter():{lat:18.30,lng:42.55};
+ var hasAr=/[\u0600-\u06FF]/.test(q);
+ var url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&addressdetails=1&bounded=0&accept-language='+(hasAr?'ar,en':'en,ar')
+  +'&viewbox='+(center.lng-2)+','+(center.lat+2)+','+(center.lng+2)+','+(center.lat-2)
+  +'&q='+encodeURIComponent(q);
+ var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
+ var timer=ctrl?setTimeout(function(){ctrl.abort();},12000):null;
+ fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){return r.json();}).then(function(list){
+  if(timer) clearTimeout(timer);
+  if(!list||!list.length){
+   if(city){if(msg) msg.innerText='';goToSearchPoint({lat:city.lat,lng:city.lng},en?city.en:city.ar);return;}
+   if(msg) msg.innerText=en?'❌ Not found - check the name, or type coordinates like 18.123, 42.456':'❌ ملقتش المكان ده - اتأكد من الاسم، أو اكتب إحداثيات زي 18.123, 42.456';
+   return;
+  }
+  if(msg) msg.innerText='';
+  if(list.length===1){pickSearchResultDirect(list[0]);return;}
+  _searchResults=list;
+  if(resBox) resBox.innerHTML=list.map(function(r,i){
+   return '<button type="button" onclick="pickSearchResult('+i+')">📍 '+esc(r.display_name||r.name||'')+'</button>';
+  }).join('');
+ }).catch(function(){
+  if(timer) clearTimeout(timer);
+  if(city){if(msg) msg.innerText='';goToSearchPoint({lat:city.lat,lng:city.lng},en?city.en:city.ar);return;}
+  if(msg) msg.innerText=en?'❌ Place search failed - check your internet connection and try again':'❌ البحث عن المكان فشل - اتأكد من النت وجرّب تاني';
+ });
+ function pickSearchResultDirect(r){
+  goToSearchPoint({lat:parseFloat(r.lat),lng:parseFloat(r.lon)},r.name||String(r.display_name||'').split(',')[0]);
+ }
 }
-function getMapOrders(){if(mapList==='توصيلات') return connOrders.map(function(o){return Object.assign({},o,{_list:'توصيلات'});});if(mapList==='مشاريع') return projOrders.map(function(o){return Object.assign({},o,{_list:'مشاريع'});});return connOrders.map(function(o){return Object.assign({},o,{_list:'توصيلات'});}).concat(projOrders.map(function(o){return Object.assign({},o,{_list:'مشاريع'});}));}
+function getMapOrders(){if(showAllOrders) return connOrders.map(function(o){return Object.assign({},o,{_list:'توصيلات'});}).concat(projOrders.map(function(o){return Object.assign({},o,{_list:'مشاريع'});}));if(mapList==='توصيلات') return connOrders.map(function(o){return Object.assign({},o,{_list:'توصيلات'});});if(mapList==='مشاريع') return projOrders.map(function(o){return Object.assign({},o,{_list:'مشاريع'});});return connOrders.map(function(o){return Object.assign({},o,{_list:'توصيلات'});}).concat(projOrders.map(function(o){return Object.assign({},o,{_list:'مشاريع'});}));}
 function renderMap(){try{if(!appSettings.enableMap) return;
 var list=getMapOrders();
 var ms=document.getElementById('mapListSelect');if(ms) ms.value=mapList;
 var sel=document.getElementById('mapOrderSelect');
-if(sel){var cur=sel.value;sel.innerHTML=list.map(function(o){return '<option value="'+esc(o.no)+'|'+o._list+'">'+esc(o.no)+' - '+esc(placeLabel(o))+'</option>';}).join('');if(cur&&[].some.call(sel.options,function(op){return op.value===cur;})) sel.value=cur;}
+if(sel){var cur=sel.value;sel.innerHTML=list.map(function(o){return '<option value="'+esc(o.no)+'|'+o._list+'">'+esc(o.no)+' - '+esc(placeLabel(o))+'</option>';}).join('');var activeInfo=_mapActiveOrderKey?findOrderByKey(_mapActiveOrderKey):null;var want=activeInfo?(activeInfo.no+'|'+activeInfo.list):cur;if(want&&[].some.call(sel.options,function(op){return op.value===want;})) sel.value=want;}
 if(!window.L){var hint=document.getElementById('mapToolHint');if(hint) hint.innerText=mapEn()?'⏳ Loading the map...':'⏳ الخريطة بتحمّل...';ensureLeaflet(function(){renderMap();});return;}
-if(!mapObj){mapObj=L.map('map').setView([18.30,42.55],9);mapLayers.streets=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapObj);mapLayers.sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19});mapObj.on('click',function(e){handleMapClick(e.latlng);});mapObj.on('dblclick',function(){if(currentMapTool==='cable') finishCable();});if(currentMapTool==='cable'&&mapObj.doubleClickZoom) mapObj.doubleClickZoom.disable();}
+if(!mapObj){mapObj=L.map('map',{rotate:true,touchRotate:true,rotateControl:false,bearing:0}).setView([18.30,42.55],9);mapLayers.streets=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});mapLayers.sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'});mapLayers.hybrid=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'}),L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap © CARTO'})]);mapLayers.plan=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap © CARTO'});(mapLayers[mapBaseType]||mapLayers.streets).addTo(mapObj);mapObj.on('click',function(e){handleMapClick(e.latlng);});mapObj.on('dblclick',function(){if(currentMapTool==='cable') finishCable();});mapObj.on('contextmenu',function(e){if(e.originalEvent){e.originalEvent.preventDefault();}if(Date.now()-_ctxShownAt<350) return;showMapCtx(e.latlng,e.originalEvent?e.originalEvent.clientX:0,e.originalEvent?e.originalEvent.clientY:0,null,-1);});mapObj.on('movestart zoomstart',function(){hideDrawCtx();hidePlaceInfo();try{mapObj.closePopup();}catch(e){}var _cf3=document.getElementById('cableTypeFlyout');if(_cf3) _cf3.style.display='none';var _mp3=document.getElementById('mapMorePanel');if(_mp3) _mp3.style.display='none';});mapObj.on('rotate',function(){updateNorthNeedle();});updateNorthNeedle();if(currentMapTool==='cable'&&mapObj.doubleClickZoom) mapObj.doubleClickZoom.disable();}
 mapMarkers.forEach(function(m){mapObj.removeLayer(m);});mapMarkers=[];mapMarkerByKey={};
 var pts=[];
 list.forEach(function(o){
  var pt=orderMapPoint(o);
  pts.push([pt.lat,pt.lng]);
- var color=(stageColors()||[])[(o.stage||1)-1]||'#FF7A00';
+ var color=showAllOrders?orderColorForKey(orderKeyOf(o._list,o.no)):((stageColors()||[])[(o.stage||1)-1]||'#FF7A00');
  var icon=L.divIcon({className:'',html:'<div class="mapPin" style="background:'+color+'">📍</div>',iconSize:[28,28]});
  var mk=L.marker([pt.lat,pt.lng],{icon:icon,title:String(o.no||'')}).addTo(mapObj);
  mk.bindPopup(orderPopupHTML(o,pt));
+  mk.on('click',function(){_mapActiveOrderKey=orderKeyOf(o._list,o.no);highlightedOrderKey=_mapActiveOrderKey;var sel2=document.getElementById('mapOrderSelect');if(sel2) sel2.value=o.no+'|'+o._list;renderMapDrawings();});
  mapMarkers.push(mk);
  var key=o._list+'|'+o.no;if(!mapMarkerByKey[key]) mapMarkerByKey[key]=mk;
 });
@@ -1741,7 +2646,7 @@ setTimeout(function(){if(mapObj) mapObj.invalidateSize();},500);
 var en=mapEn();
 var head='<div class="card"><b>📍 '+(en?list.length+' orders on the map':'عدد الأوامر على الخريطة: '+list.length)+(workers.length?(en?' · 👷 '+workers.length+' working now':' · 👷 عمال شغالين دلوقتي: '+workers.length):'')+'</b></div>';
 var mapListEl=document.getElementById('mapList');
-if(mapListEl) mapListEl.innerHTML=head+(list.map(function(o,i){return '<div class="card" style="cursor:pointer" onclick="centerMapMarker('+i+')"><b>📍 '+esc(o.no)+'</b> - '+esc(placeLabel(o))+' - '+esc(stageLabel(o))+'</div>';}).join('')||(en?'No orders yet':'لسه مفيش أوامر'));
+if(mapListEl) mapListEl.innerHTML=head+(list.map(function(o,i){return '<div class="card" style="cursor:pointer" onclick="centerMapMarker('+i+')">'+(showAllOrders?'<span class="orderDot" style="background:'+orderColorForKey(orderKeyOf(o._list,o.no))+'"></span>':'')+'<b>📍 '+esc(o.no)+'</b> - '+esc(placeLabel(o))+' - '+esc(stageLabel(o))+'</div>';}).join('')||(en?'No orders yet':'لسه مفيش أوامر'));
 }catch(e){console.log(e);}}
 function navCell(e){var tbl=e.target.closest('table');if(!tbl) return;var inputs=[].slice.call(tbl.querySelectorAll('tbody input:not(.rowCheck), tbody select'));var idx=inputs.indexOf(e.target);if(idx<0) return;var _tr=e.target.closest('tr');var colsPerRow=_tr?_tr.querySelectorAll('input:not(.rowCheck),select').length:(tbl.id==='flTable'?flCols.length:cols.length);if(e.key==='Enter'){e.preventDefault();var n=inputs[idx+1];if(n) n.focus();}else if(e.key==='ArrowDown'){e.preventDefault();var n2=inputs[idx+colsPerRow];if(n2) n2.focus();}else if(e.key==='ArrowUp'){e.preventDefault();var n3=inputs[idx-colsPerRow];if(n3) n3.focus();}else if(e.key==='ArrowLeft'){e.preventDefault();var n4=inputs[idx-1];if(n4) n4.focus();}else if(e.key==='ArrowRight'){e.preventDefault();var n5=inputs[idx+1];if(n5) n5.focus();}}
 function toggleRowCheck(idx,el){var tr=el.closest('tr');if(el.checked){selectedRows.add(idx);tr.classList.add('selected');}else{selectedRows.delete(idx);tr.classList.remove('selected');}syncSelectAllBox();}
@@ -2281,9 +3186,9 @@ function orderHasFL(o,set){if(!o) return false;if(o.fl&&String(o.fl).trim()) ret
 function openFLForOrder(idx){var o=orders[idx];if(!o) return;closeModal();go('flPage');flSearch=o.no;var inp=document.getElementById('flSearchInput');if(inp) inp.value=o.no;renderFL();}
 function openFLForAsBuilt(i){var a=asbuiltList[i];if(!a) return;closeModal();go('flPage');flSearch=a.no||'';var inp=document.getElementById('flSearchInput');if(inp) inp.value=flSearch;renderFL();}
 /* location */
-function openOrderLocation(idx){var o=orders[idx];if(!o) return;closeModal();mapList='الكل';var ms=document.getElementById('mapListSelect');if(ms) ms.value='الكل';go('mapPage');
+function openOrderLocation(idx){var o=orders[idx];if(!o) return;closeModal();mapList='الكل';var ms=document.getElementById('mapListSelect');if(ms) ms.value='الكل';_mapActiveOrderKey=orderKeyOf(currentList,o.no);highlightedOrderKey=_mapActiveOrderKey;go('mapPage');
  var sel=document.getElementById('mapOrderSelect');if(sel) sel.value=o.no+'|'+currentList;
- setTimeout(function(){centerMapOrder(currentList,o.no);},650);}
+ setTimeout(function(){var info=findOrderByKey(_mapActiveOrderKey);renderMapDrawings();if(!info||!fitToOrderDrawings(info)) centerMapOrder(currentList,o.no);},650);}
 /* attachments */
 function attLabel(o){var a=[];if(o.imgFile) a.push('يوجد صورة');if(o.pdfFile) a.push('يوجد PDF');if(a.length) return a.join(' + ');return o.file||'مفيش';}
 function attCellHTML(o,idx){var h='';
