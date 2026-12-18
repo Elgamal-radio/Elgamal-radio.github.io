@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>RASED GIS - الرئيسية</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -692,6 +692,258 @@ body.pm-noEdit .colArrowBtn{display:none!important}
 .tblHeadClone table{border-collapse:collapse}
 .tblHeadClone th{background:var(--input);color:#FFB800;box-shadow:inset 0 -1px 0 var(--border)}
 @media print{.tblHeadClone{display:none!important}}
+/* ===== responsive device fit: computer / tablet / phone / car =====
+   Layout only: the same pages, buttons, colours and data adapt to the
+   screen they run on. Wide screens centre the work instead of stretching
+   it edge to edge, touch screens get finger-sized targets, short wide
+   screens (car / landscape) compact the bars and keep every map tool
+   visible, and tables always scroll inside their own box with the head
+   pinned. Nothing here changes a function or a saved value. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:clip}
+body{padding-bottom:calc(var(--navH,72px) + 16px)}
+img,canvas,video,iframe{max-width:100%}
+input,select,textarea,button{min-width:0}
+.card,.toolbarRow,.tableWrap,.repTbl{max-width:100%}
+.modal .in{max-width:min(520px,calc(100vw - 24px))}
+.sideMenu{width:min(320px,88vw)}
+.ctxMenu,#colMenu{max-width:calc(100vw - 16px)}
+#colMenu{max-height:calc(100dvh - 16px);overflow-y:auto}
+.modal{padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.modal .in{max-height:calc(100dvh - 24px);overflow-y:auto}
+.loginScreen{overflow-y:auto;padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.loginBox{max-width:min(400px,100%)}
+.setRow{flex-wrap:wrap;gap:8px}
+.setRow>span{min-width:0;overflow-wrap:anywhere}
+.setRow input{flex:1 1 160px}
+.setRow .btn,.setRow .btn2{min-width:0}
+.tableWrap,div.repTbl{max-height:calc(100dvh - var(--topH,52px) - var(--navH,68px) - 150px)}
+/* bottom nav: every item gets an equal, tappable slice on every screen;
+   on a wide screen the items stay together in the middle instead of
+   drifting to the edges, and the Small Works label stays label-sized */
+.bottom{justify-content:center;overflow:hidden;padding-top:6px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px),8px);padding-inline:max(4px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+.bottom>div{flex:1 1 0;min-width:0;max-width:124px;min-height:52px;padding:3px 2px;text-align:center;line-height:1.2;overflow-wrap:anywhere}
+.bottom div>span:first-child{font-size:21px;line-height:1.15}
+.bottom span[data-l]{display:inline;font-size:inherit;line-height:1.2}
+/* chat fills exactly the space between the header and the bottom nav */
+#chatPage #chatWrap{height:max(190px,calc(100dvh - var(--topH,52px) - var(--navH,68px) - 64px));min-height:190px}
+body.mobKb #chatPage #chatWrap{height:max(190px,calc(var(--mobVVH,100dvh) - var(--topH,52px) - 64px))}
+/* map selector card: fields shrink instead of pushing the map down */
+#mapPage>.card{gap:8px!important}
+#mapPage>.card>div{min-width:0!important}
+#mapPage>.card label{margin-top:2px}
+#mapOrderSearchMsg{min-height:0!important}
+/* the fitted map height wins over the old fixed minimums on short screens */
+.mapWrap .mapBox{min-height:240px}
+#trackMap{min-height:300px}
+/* ---- touch screens (tablet, car, touch laptop): finger-sized targets ---- */
+@media(pointer:coarse){
+ button,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]),select,textarea{min-height:44px}
+ input,select,textarea{font-size:16px}
+ td input,td select{font-size:1em}
+ td input:focus,td select:focus{font-size:16px}
+ .smallColInput{font-size:16px!important}
+ .filterRow input{font-size:16px}
+ .sideMenu a{min-height:48px;display:flex;align-items:center}
+ .toggle{height:44px}
+ .toggle::after{width:36px;height:36px;top:4px;left:4px}
+ .toggle.on::after{left:16px}
+ .colArrowBtn{min-width:36px;min-height:36px}
+ .chatChip{min-height:44px}
+ body.mobKb .bottom{display:none}
+ /* the clear horizontal table bar + arrows, on tablet/car too */
+ .tableWrap+.tblHScroll{display:flex;align-items:center;gap:8px;margin:2px 10px 12px;padding:4px 6px;background:var(--card2);border:1px solid #FF7A00;border-radius:14px;touch-action:pan-x;direction:ltr}
+ .modal .tableWrap+.tblHScroll{margin:2px 0 14px}
+ .tblHScroll.tblNoX{opacity:.45}
+ .tblHArrow{flex:0 0 auto;width:52px;min-width:52px;height:48px;min-height:48px;padding:0;background:#FF7A00;color:#fff;border:none;border-radius:12px;font-size:24px;font-weight:900;line-height:1;cursor:pointer;touch-action:pan-x;-webkit-tap-highlight-color:transparent}
+ .tblHArrow:disabled{background:var(--border);color:var(--muted);cursor:default}
+ .tblHRange{flex:1 1 auto;min-width:0;width:100%;height:48px;min-height:48px;margin:0;padding:0;background:transparent;-webkit-appearance:none;appearance:none;touch-action:pan-x;cursor:pointer}
+ .tblHRange::-webkit-slider-runnable-track{height:12px;border-radius:8px;background:var(--input);border:1px solid var(--border)}
+ .tblHRange::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:var(--tblThumb,64px);height:30px;margin-top:-10px;border-radius:10px;background:#FF7A00;border:2px solid #FFB800;box-shadow:0 1px 4px #00000088}
+ .tblHRange::-moz-range-track{height:12px;border-radius:8px;background:var(--input);border:1px solid var(--border)}
+ .tblHRange::-moz-range-thumb{width:var(--tblThumb,64px);height:28px;border-radius:10px;background:#FF7A00;border:2px solid #FFB800}
+ .tableWrap.tblFull+.tblHScroll{position:fixed;left:8px;right:8px;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px),0px));z-index:94;margin:0}
+ body.mobKb .tableWrap.tblFull+.tblHScroll{display:none}
+}
+/* ---- tablet and up: forms read label-beside-field, not one long column ---- */
+@media(pointer:coarse) and (min-width:769px){
+ .top .menuBtn,.top .themeBtn,.top #topBack,.top #langBtn{min-height:44px}
+}
+@media(min-width:769px){
+ #settingsBody{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 12px;align-items:start}
+ #settingsBody>.card{margin:0}
+ #addPage .card,#teamPage .card{display:grid;grid-template-columns:minmax(150px,220px) 1fr;align-items:center;column-gap:14px;row-gap:4px}
+ #addPage .card>label,#teamPage .card>label{margin-top:0}
+ #addPage .card input,#addPage .card select,#addPage .card textarea,#teamPage .card input,#teamPage .card select{margin:0}
+ #addPage .card>.nextSerialBox,#addPage .card>.saveRow,#teamPage .card>.saveRow{grid-column:1/-1}
+}
+/* ---- tablet ---- */
+@media(min-width:769px) and (max-width:1180px){
+ .pageTitle{padding:12px 12px 2px}
+ .pageTitle h1{font-size:28px}
+ .card{margin:10px;padding:12px}
+ .toolbarRow{margin:8px 10px;padding:8px}
+ .toolbarRow button{flex:1 1 auto;padding:9px 10px}
+ .colWrap,.colCtl{flex:1 1 auto}
+ .stats,.dashTop,.bigNav{padding-inline:10px}
+ .mapWrap{margin:10px}
+ #trackMap{margin:10px}
+}
+/* ---- computer / wide screens: centred work, tables and map stay wide ---- */
+@media(min-width:1024px){
+ #mainPage,#reportPage{max-width:1320px;margin-inline:auto}
+ #settingsPage{max-width:1240px;margin-inline:auto}
+ #addPage,#teamPage,#chatPage{max-width:1040px;margin-inline:auto}
+ #homePage,#flPage,#asbuiltPage,#mapPage,#trackPage{max-width:1680px;margin-inline:auto}
+}
+@media(min-width:1680px){
+ .top{padding-inline:max(12px,calc((100vw - 1680px)/2))}
+}
+/* ---- landscape with a short height (tablet landscape, laptop, car):
+   every drawing tool visible in two columns instead of a hidden scroll ---- */
+@media(min-width:641px) and (max-height:900px) and (orientation:landscape){
+ .mapRail{display:grid;grid-template-columns:repeat(2,48px);gap:5px;top:62px;right:8px;max-height:none;overflow:visible;padding:0}
+ .mapRail button{width:48px;min-height:44px;font-size:17px}
+ .mapRail button small{font-size:8.5px}
+ .mapFlyout{right:116px}
+ .mapSearchBox{right:116px;width:min(340px,calc(100% - 128px))}
+ .mapHintBar{max-width:min(560px,calc(100% - 430px))}
+ #selFloatBar,#cableFloatBar{max-width:calc(100% - 260px)}
+ #rotFloatBar{width:min(720px,calc(100% - 260px))}
+ .mobHandle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:40px;padding:7px 10px;background:var(--card2);border:none;border-bottom:2px solid #FF7A00;color:#FFB800;font-size:14px;font-weight:900;cursor:pointer;position:sticky;top:0;z-index:6}
+ body.mobCollapsed .stickyBar{max-height:none;overflow:visible;padding:0}
+ body.mobCollapsed .stickyBar>*:not(.mobHandle){display:none!important}
+ body.mobCollapsed.mobNoBar #mobTopHandle{display:flex;position:static;width:auto;flex:0 1 auto;margin:0;min-height:38px;padding:6px 8px;font-size:12px;white-space:nowrap}
+}
+/* ---- short wide screens (car head unit, landscape phone): compact bars,
+   the table/map/chat get the height, nothing is cut off ---- */
+@media(min-width:641px) and (max-height:760px){
+ .top{min-height:44px;padding:4px max(8px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+ .top .logo{font-size:16px}
+ .top .creditLine{font-size:8.5px!important;line-height:1.3!important}
+ .pageTitle{padding:8px 10px 2px}
+ .pageTitle h1{font-size:24px;line-height:1.25}
+ .card{margin:8px 10px;padding:10px}
+ .listTabs{padding:6px 10px;gap:6px}
+ .listTabs button{min-height:42px;padding:8px 12px}
+ .stats{gap:6px;padding:0 10px}
+ .stat{padding:8px 4px}
+ .stat b{font-size:18px}
+ .dashTop,.bigNav{gap:8px;padding:0 10px}
+ .dashCard{padding:10px 6px}
+ .dashCard b{font-size:22px}
+ .bigNavBtn{padding:11px 8px}
+ .pie{width:150px;height:150px}
+ .pieCenter{width:88px;height:88px}
+ .stickyBar{max-height:min(32dvh,220px);overflow-y:auto;padding-bottom:4px}
+ .compactBar{margin:4px auto;padding:6px}
+ .toolbarRow{margin:6px 10px;padding:7px;gap:5px}
+ .toolbarRow button{min-height:42px;padding:8px 10px;font-size:12.5px}
+ .searchCenter{margin:6px auto;padding:6px}
+ .tableWrap{margin:8px 10px}
+ .tableWrap,div.repTbl{max-height:calc(100dvh - var(--topH,46px) - var(--navH,62px) - 170px);min-height:170px}
+ .bottom>div{min-height:50px;font-size:11px}
+ .bottom div>span:first-child{font-size:20px}
+ #mapPage>.card{padding:8px 10px}
+ #mapPage>.card label{font-size:11px}
+ #mapPage>.card select,#mapPage>.card input{min-height:42px;padding:8px 10px}
+ .mapWrap{margin:8px 10px}
+ .mapTopBar{top:8px;left:8px;gap:5px}
+ .mapCtlTop{top:8px;right:8px;gap:5px}
+ .cableFilterBtn{top:60px;left:8px;min-height:42px}
+ .showAllOrdersBtn{top:108px;left:8px;min-height:42px}
+ .cableFilterPanel{top:156px;left:8px;max-height:calc(100% - 220px)}
+ .mapWrap .leaflet-top.leaflet-left{top:156px;left:8px}
+ .mapTypeCtl{bottom:8px;left:8px;gap:5px}
+ .mapRotCtl{bottom:8px;right:8px;gap:5px}
+ .mapHintBar{bottom:60px;font-size:11px;padding:5px 12px}
+ #selFloatBar,#cableFloatBar,#rotFloatBar{bottom:76px}
+ #rotFloatBar{padding:7px 8px}
+ #trackMap{margin:8px 10px}
+ .trackMapBar{margin:6px 10px 0}
+ #chatThreads{max-height:64px;padding:7px 10px}
+ #chatHead{padding:4px 12px}
+ #chatMsgs{padding:8px 10px}
+ #chatComposer{padding:6px 8px}
+ .chatBtn{width:44px;height:44px;flex-basis:44px}
+ .modal{padding:10px}
+ .modal .in{padding:12px;max-height:calc(100dvh - 20px)}
+ .loginBox{padding:16px}
+ .loginBox>div:first-child{font-size:28px!important}
+ body.mapFullPage{padding-bottom:calc(var(--navH,62px) + 8px)}
+}
+/* ---- very short screens (800x480 car, landscape phone): drawing tools
+   in a 4x2 block so all of them fit above the bottom map controls ---- */
+@media(min-width:641px) and (max-height:520px){
+ .top{min-height:42px}
+ .pageTitle{padding:6px 10px 0}
+ .pageTitle h1{font-size:20px}
+ .stickyBar{max-height:min(34dvh,190px)}
+ .listTabs button{min-height:38px;padding:6px 10px}
+ .stat{padding:6px 3px}
+ .stat b{font-size:16px}
+ #homePage .stats+div button{min-height:38px;padding:6px 12px!important}
+ .mobHandle{min-height:36px;padding:6px 10px}
+ .tableWrap,div.repTbl{min-height:150px}
+ .bottom>div{min-height:48px;font-size:10.5px}
+ .bottom div>span:first-child{font-size:18px}
+ .mapRail{grid-template-columns:repeat(4,48px);top:58px}
+ .mapFlyout{right:8px;top:158px!important}
+ .mapSearchBox{right:8px;top:158px;width:min(360px,calc(100% - 16px))}
+ .mapHintBar{bottom:60px;max-width:min(480px,calc(100% - 430px));font-size:10.5px;line-height:1.45}
+ #selFloatBar,#cableFloatBar,#rotFloatBar{bottom:64px}
+ #chatThreads{max-height:52px}
+}
+/* ---- phone refinements (the phone layout itself is unchanged) ---- */
+@media(max-width:768px){
+ .bottom>div{min-height:52px}
+ .bottom div>span:first-child{font-size:18px}
+ .bottom span[data-l]{font-size:8px;white-space:nowrap}
+ #chatThreads{max-height:88px}
+}
+@media(max-width:768px) and (orientation:portrait){
+ /* list + order side by side, search under them: the map starts on screen */
+ #mapPage>.card{display:grid!important;grid-template-columns:1fr 1fr;align-items:start}
+ #mapPage>.card>div:nth-child(2){grid-column:1/-1;order:3}
+ #mapPage>.card>div:nth-child(3){order:2}
+ /* every drawing tool visible in two columns, no hidden rail scroll */
+ .mapRail{display:grid;grid-template-columns:repeat(2,48px);gap:4px;top:60px;right:8px;max-height:none;overflow:visible;padding:0}
+ .mapRail button{width:48px;min-height:44px;font-size:17px}
+ .mapRail button small{font-size:8.5px}
+ .mapFlyout{right:116px}
+ .mapSearchBox{right:116px;width:min(340px,calc(100% - 128px))}
+}
+@media(max-width:560px){
+ /* one slim header line plus the credit line, even with Back showing */
+ .top{gap:2px;padding:4px 5px 3px}
+ .top .menuBtn{min-width:30px;min-height:38px;padding:4px 5px}
+ .top .logo{font-size:12.5px;gap:3px}
+ .top .userCenter{flex:1 1 0;min-width:0;font-size:9.5px;gap:2px}
+ .top .userCenter button{min-height:32px;padding:4px 1px}
+ .top .topRow{gap:2px}
+ .top #topBack,.top #langBtn,.top .themeBtn{min-width:30px;min-height:38px;padding:4px 5px;font-size:11.5px}
+ .top .creditLine{white-space:normal;overflow-wrap:anywhere;font-size:7px!important;line-height:1.3!important;text-align:center}
+}
+@media(max-width:380px){
+ .top .menuBtn{min-width:28px;padding:4px}
+ .top .logo{font-size:11.5px;gap:2px}
+ .top .userCenter{font-size:8.5px}
+ .top #topBack,.top #langBtn,.top .themeBtn{min-width:28px;padding:4px}
+ .top .creditLine{font-size:6.5px!important}
+ .cableFilterBtn,.showAllOrdersBtn{font-size:11px;padding:7px 8px;max-width:calc(100% - 124px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .dashTop{gap:5px;padding:0 6px}
+ .dashCard{padding:9px 3px}
+ .dashCard b{font-size:19px}
+ .bigNav{gap:6px;padding:0 6px}
+ .stats{gap:4px;padding:0 6px}
+}
+@media print{
+ #mainPage,#reportPage,#settingsPage,#addPage,#teamPage,#chatPage,#homePage,#flPage,#asbuiltPage,#mapPage,#trackPage{max-width:none;margin-inline:0}
+ #settingsBody{display:block;padding:0}
+ #settingsBody>.card{margin:10px 12px}
+ #addPage .card,#teamPage .card{display:block}
+ .tblHScroll{display:none!important}
+}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database-compat.js"></script>
@@ -3749,7 +4001,10 @@ function fitMapBoxHeight(el,pageId){
  var navH=nav?nav.offsetHeight:0;
  var docTop=el.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0);
  var avail=Math.floor(window.innerHeight-docTop-navH-10);
- var h=Math.max(340,avail);
+ /* short wide screens (car / landscape phone) get a map that fits the
+    height they have instead of a fixed tall box under the bottom nav */
+ var minH=window.innerHeight<=520?240:(window.innerHeight<=760?300:340);
+ var h=Math.max(minH,avail);
  if(Math.abs(el.offsetHeight-h)>2) el.style.height=h+'px';
 }
 function refitVisibleMaps(){
@@ -3807,7 +4062,8 @@ function fitTrackMapHeight(el){
  var docTop=el.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0);
  var avail=Math.floor(window.innerHeight-docTop-navH-10);
  /* clear, big height: never collapses to zero under the cards above it */
- var h=Math.max(420,Math.min(avail,720));
+ var minH=window.innerHeight<=520?300:(window.innerHeight<=760?340:420);
+ var h=Math.max(minH,Math.min(avail,720));
  if(Math.abs(el.offsetHeight-h)>4) el.style.height=h+'px';
 }
 var _trackDrawLayer=null;
@@ -3933,7 +4189,7 @@ function applyFeatures(){
    permissions, menu rename) never wipes the mark */
 function bottomKeyForPage(){var p=(typeof _curPage!=='undefined')?_curPage:'mainPage';if(p==='homePage') return currentList;return {mainPage:'main',mapPage:'map',trackPage:'track',flPage:'fl',asbuiltPage:'asbuilt',addPage:'add',teamPage:'team',chatPage:'chat',reportPage:'report'}[p]||null;}
 function updateBottomActive(){var k=bottomKeyForPage();document.querySelectorAll('#bottomNav > div').forEach(function(d){var on=d.getAttribute('data-k')===k;d.classList.toggle('active',on);if(on) d.setAttribute('aria-current','page');else d.removeAttribute('aria-current');});}
-function renderBottomNav(){var nav=document.getElementById('bottomNav');nav.innerHTML=getMenuOrder().filter(menuVisible).map(function(k){var m=bottomMeta[k];return '<div data-k="'+k+'" onclick="'+m.go+'"><span>'+m.icon+'</span>'+bottomLabel(k)+'</div>';}).join('');renderSideMenu();applyMenuNames();applyFeatures();applyTitles();updateBottomActive();if(typeof chatUpdateBadge==='function') chatUpdateBadge();}
+function renderBottomNav(){var nav=document.getElementById('bottomNav');nav.innerHTML=getMenuOrder().filter(menuVisible).map(function(k){var m=bottomMeta[k];return '<div data-k="'+k+'" onclick="'+m.go+'"><span>'+m.icon+'</span>'+bottomLabel(k)+'</div>';}).join('');renderSideMenu();applyMenuNames();applyFeatures();applyTitles();updateBottomActive();updateTopH();if(typeof chatUpdateBadge==='function') chatUpdateBadge();}
 function updateBigTitle(){var t=document.getElementById('bigListTitle');if(t){var icon=currentList==='توصيلات'?'🏠':'📁';var nm=(currentList==='توصيلات'||currentList==='مشاريع')?menuName(currentList,true):currentList;t.innerHTML=icon+' <span>'+esc(nm)+'</span>';}}
 function lockSettingsBody(locked){var sb=document.getElementById('settingsBody');if(!sb) return;sb.style.pointerEvents='';sb.style.opacity='';[].forEach.call(sb.children,function(c){var keep=c.classList.contains('keepOn')||(c.querySelector('#menuSettings')&&canRenameMenus());c.style.pointerEvents=(locked&&!keep)?'none':'';c.style.opacity=(locked&&!keep)?'.5':'';});}
 function renderMenuSettings(){
@@ -4275,8 +4531,18 @@ function goBack(){
  }finally{_isBack=false;}
 }
 function updateTopBack(){var b=document.getElementById('topBack');if(b) b.style.display=(currentUser&&_curPage!=='mainPage')?'':'none';updateTopH();}
-function updateTopH(){var t=document.querySelector('.top');if(t) document.documentElement.style.setProperty('--topH',t.offsetHeight+'px');}
+function updateTopH(){var t=document.querySelector('.top');if(t) document.documentElement.style.setProperty('--topH',t.offsetHeight+'px');var n=document.getElementById('bottomNav');if(n&&n.offsetHeight) document.documentElement.style.setProperty('--navH',n.offsetHeight+'px');}
 window.addEventListener('resize',updateTopH);
+/* rotating the phone/tablet or resizing the car screen re-fits the bars,
+   the maps and the pinned table head at the new size */
+window.addEventListener('orientationchange',function(){
+ [80,350].forEach(function(ms){setTimeout(function(){
+  updateTopH();
+  if(typeof mobVV==='function') mobVV();
+  if(typeof refitVisibleMaps==='function') refitVisibleMaps();
+  if(typeof headCloneQueue==='function') headCloneQueue();
+ },ms);});
+});
 function afterGo(){applyDyn();applyTitles();updateTopH();try{applyFeatures();}catch(e){}}
 /* ===== titles ===== */
 var TITLE_DEF={mainPage:['main','الرئيسية / Dashboard'],mapPage:['map','خريطة'],trackPage:['track','تتبع المساح'],flPage:['fl','FL'],asbuiltPage:['asbuilt','As Built'],addPage:['add','جديد'],teamPage:['team','الفريق'],chatPage:['chat','محادثة'],reportPage:['report','تقرير - اكسيل']};
@@ -5171,7 +5437,9 @@ function dupCheckAdd(el,field){
 }
 /* ===== mobile only: lower/raise the fixed header+toolbar, never cover input ===== */
 Object.assign(EN_DICT,{'− ▼ تنزيل الشريط':'− ▼ Hide bar','+ ▲ تطليع الشريط':'+ ▲ Show bar','▼ تنزيل الشريط':'▼ Hide bar','▲ تطليع الشريط':'▲ Show bar','تنزيل الشريط':'Hide bar','تطليع الشريط':'Show bar','رقم أمر العمل ده موجود قبل كده بنفس الكود':'This work order number already exists with the same code','رقم الأمر ده موجود بس بكود مختلف، متأكد؟':'This order number already exists but with a different code. Are you sure?'});
-var MOB_MQ='(max-width:768px), (max-height:500px) and (pointer:coarse)';
+/* touch behaviour (table axis lock, keyboard room, table arrows) follows
+   the finger: phone, tablet and car screens, not only narrow phones */
+var MOB_MQ='(max-width:768px), (pointer:coarse) and (max-width:1366px), (pointer:coarse) and (max-height:760px)';
 var _mobCollapsed=false,_mobSwipeAt=0,_mobVVT=null;
 function mobOn(){return !!(window.matchMedia&&window.matchMedia(MOB_MQ).matches);}
 function mobHandleText(){return _mobCollapsed?'+ ▲ تطليع الشريط':'− ▼ تنزيل الشريط';}
@@ -5235,7 +5503,7 @@ document.addEventListener('focusin',function(e){
  if(!mobOn()) return;
  var el=e.target;if(!mobEditable(el)) return;
  if(el.closest('.top,.stickyBar')){mobScrollTo(el);return;}
- if(!el.closest('.modal,.loginScreen')&&mobBarVisible()) setMobCollapsed(true);
+ if(!el.closest('.modal,.loginScreen')&&mobBarVisible()&&(window.innerWidth<=768||window.innerHeight<=900)) setMobCollapsed(true);
  mobScrollTo(el);
  setTimeout(function(){mobScrollTo(el);},650);
 });
