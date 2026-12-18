@@ -693,7 +693,7 @@ body.pm-noEdit .colArrowBtn{display:none!important}
 <div id="searchLockMsg" style="display:none;color:#FFB800;font-size:12px;padding:4px 8px">🔒 البحث مقفول من الإعدادات</div><div class="toolbarRow"><button class="pExport" onclick="exportExcel()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">📊 أكسيل</button><button class="pAdd" onclick="openPaste('orders')" style="background:#00C853;color:#fff">📋 لصق من اكسيل</button><button class="pAdd" onclick="pickExcelFile('orders')" style="background:#1565C0;color:#fff">📥 إضافة ملف إكسيل</button><button onclick="copySelectedInfo()" style="background:var(--input);border:1px solid #FF7A00;color:var(--text)">📋 نسخ المعلومة</button><button onclick="cutSelectedInfo()" style="background:#D32F2F;color:#fff">✂️ قص المعلومة</button><button onclick="pasteSelectedInfo()" style="background:#2196F3;color:#fff">📋 لصق المعلومة</button><div class="colWrap pAdd"><span>عمود</span><input id="newColName" class="smallColInput" placeholder="اسم العمود"><button onclick="addColumn()" style="background:#FF7A00;color:#fff;width:32px;height:32px;padding:0;font-size:18px">+</button></div><button class="pAdd" onclick="addRow()" style="background:#FF7A00;color:#fff">+ اضافه صف</button><button class="pDel" onclick="deleteSelectedRows()" style="background:#D32F2F;color:#fff">🗑️ حذف المحدد</button><button onclick="clearAllSelection()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">✕ إلغاء التحديد</button><button onclick="toggleTableFull('mainTable')" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">⛶ تكبير الشاشة</button><div class="colCtl"><span>عمود</span><select id="colSelect" onchange="selectColFromList('mainTable',this.value)"></select><button onclick="resizeSelectedCol('mainTable',-20)" title="صغّر عرض العمود">−</button><button onclick="resizeSelectedCol('mainTable',20)" title="كبّر عرض العمود">+</button><span>الصف</span><button onclick="changeRowH(-6)" title="صغّر ارتفاع الصف">−</button><button onclick="changeRowH(6)" title="كبّر ارتفاع الصف">+</button></div><button onclick="undoLast()" style="background:#FFB800;color:#000">↩️ تراجع</button><button onclick="redoLast()" style="background:#2196F3;color:#fff">↪️ اعادة</button><button onclick="saveAll()" style="background:#00C853;color:#fff">💾 حفظ</button></div></div>
 <div class="tableWrap"><table id="mainTable"><thead><tr id="headRow"></tr></thead><tbody id="bodyRows"></tbody></table></div><div class="emptyClick" onclick="clearAllSelection()">👆 دوس هنا تشيل التظليل</div><p style="text-align:center;color:#7CFF9A" id="saveMsg"></p><div id="ordersList"></div></div>
 <div id="settingsPage" style="display:none"><div class="pageTitle"><h1>⚙️ <span>الإعدادات</span></h1></div><div id="settingsLocked" style="display:none" class="card"><b>🔒 الإعدادات مقفولة - المدير بس</b></div><div id="settingsBody"><div class="card"><b>🎨 الألوان</b><div id="colorSettings"></div></div><div class="card"><b>⚙️ مفاتيح</b><div id="toggleSettings"></div></div><div class="card keepOn"><b>🌐 اللغة / Language</b><select id="langSelect" onchange="setLang(this.value)"><option value="ar">عربي</option><option value="en">English</option></select></div><div class="card"><b>🔑 صلاحيات الفريق / Permissions</b><div id="permSettings"></div><div class="actions"><button class="btn2" onclick="permResetAll()">♻️ إعادة تعيين الصلاحيات الافتراضية</button></div></div><div class="card"><b>🔒 الأوامر المقفولة حاليا</b><div id="locksAdmin"></div></div><div class="card"><b>📑 القوايم: الأسماء والترتيب</b><div id="menuSettings"></div></div><div class="card"><b>✏️ أسماء الأعمدة</b><div id="colRenameSettings"></div></div><div class="card keepOn" id="exportCtlCard" style="display:none"><b>📦 تصدير كل الداتا إكسيل - المدير الأساسي بس</b><div id="exportCtlBody"></div></div><div class="card"><b>🔐 الحذف - هنا بس</b><div class="setRow"><span>الحذف للعمال</span><button id="settingsDeleteBtn" class="toggle" onclick="toggleSetting('deleteAllowed')"></button></div><p id="settingsDeleteLabel" style="color:#FFB800;font-size:12px"></p><div class="setRow"><span>قفل / فتح سريع</span><button id="deleteToggleBtn" onclick="toggleDeletePermission()" style="padding:10px 16px;border-radius:10px;font-weight:900;cursor:pointer;border:none">🔒</button></div><span id="deleteStatus" style="font-size:12px;color:#FF8A80"></span></div></div></div>
-<div id="mapPage" style="display:none"><div class="pageTitle"><h1>📍 <span>خريطة</span></h1></div><div class="card" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><div style="flex:1;min-width:150px"><label>اختار القايمة</label><select id="mapListSelect" onchange="mapList=this.value;renderMap()"><option value="توصيلات">التوصيلات / Small Works</option><option value="مشاريع">المشاريع</option><option value="الكل" selected>الكل</option></select></div><div style="flex:2;min-width:190px"><label>اختار أمر العمل</label><select id="mapOrderSelect" onchange="onMapOrderChosen()"></select></div></div>
+<div id="mapPage" style="display:none"><div class="pageTitle"><h1>📍 <span>خريطة</span></h1></div><div class="card" style="display:flex;gap:8px;flex-wrap:wrap;align-items:start"><div style="flex:1;min-width:150px"><label>اختار القايمة</label><select id="mapListSelect" onchange="onMapListChosen(this.value)"><option value="توصيلات">التوصيلات / Small Works</option><option value="مشاريع">المشاريع</option><option value="الكل" selected>الكل</option></select></div><div style="flex:2;min-width:230px"><label>بحث بأمر العمل</label><div style="display:flex;gap:6px;align-items:center"><input id="mapOrderSearchInput" placeholder="🔍 رقم أمر العمل" autocomplete="off" enterkeyhint="search" aria-label="بحث برقم أمر العمل" style="flex:1;min-width:0;margin:0" oninput="onMapOrderSearchInput(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();runMapOrderSearch(true);}"><button type="button" onclick="runMapOrderSearch(true)" title="بحث" style="background:#FF7A00;border:none;color:#fff;padding:11px 13px;border-radius:10px;font-weight:900;cursor:pointer;white-space:nowrap;min-height:44px">🔍 بحث</button><button type="button" onclick="clearMapOrderSearch()" title="مسح البحث" aria-label="مسح البحث" style="background:#D32F2F;border:none;color:#fff;padding:11px 13px;border-radius:10px;font-weight:900;cursor:pointer;white-space:nowrap;min-height:44px">🧹 مسح</button></div><div id="mapOrderSearchMsg" style="font-size:12.5px;font-weight:700;line-height:1.7;min-height:20px;padding-top:2px;color:#FFB800"></div></div><div style="flex:2;min-width:190px"><label>اختار أمر العمل</label><select id="mapOrderSelect" onchange="onMapOrderChosen()"></select></div></div>
 <div class="mapWrap"><div id="map" class="mapBox"></div>
 <div class="mapCtl mapTopBar">
 <button type="button" id="toolNone" data-tool="none" class="active" onclick="setMapTool('none')" title="سهم عادي - دوس على رسم لتحديده، أو اسحب مستطيل لتحديد كله مرة واحدة زي الأوتوكاد / Normal arrow - tap a drawing, or drag a rectangle to select everything inside at once (AutoCAD style)"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 L19 12 L12.5 13.5 L15.5 20 L12.8 21.2 L9.8 14.8 L5 18 Z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><small>سهم عادي</small></button>
@@ -1631,7 +1631,7 @@ var CABLE_STYLE={'MV UG':{color:'#D32F2F',weight:5,dash:null},'MV OH':{color:'#F
 var cableFilter='all',_drawLayer=null,_cablePreview=null,_cablePreviewPts=[],_trEditId=null,_cableModalMode='new',_cableEditId=null;
 var selectedDrawId=null,selectedDrawIds={},selectedPointIdx=-1,showAllOrders=false,mapBaseType='streets',cablePresetType='';
 var orderPinsOn=true,_orderPinLayer=null,_orderPinCache={},_mapWorkerMarkers=[],_mapWorkerSig='',_orderColorCache=null,_mapOrderSelSig='',_trackOrderSelSig='';
-var _mapActiveOrderKey='',highlightedOrderKey='',_ctxDrawId=null,_ctxVertex=-1,_ctxLatLng=null,_propsDrawId=null,_drawLayersById={},_justDraggedCableAt=0;
+var _mapActiveOrderKey='',highlightedOrderKey='',_mapOrderSearchKey='',_mapOrderSearchJumping=false,_ctxDrawId=null,_ctxVertex=-1,_ctxLatLng=null,_propsDrawId=null,_drawLayersById={},_justDraggedCableAt=0;
 function drawId(){return 'd'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
 /* equipment rotation (روتيشن): meter/RMU/mini/pole/TR/pin symbols can be
    turned around their own centre so a tilted drawing can be straightened.
@@ -1886,6 +1886,7 @@ function drawingsInRect(r,crossing){
  if(!mapObj||!window.L) return [];
  var out=[];
  mapDrawData.forEach(function(item){
+  if(_mapOrderSearchKey&&itemOrderKey(item)!==_mapOrderSearchKey) return;
   if(item.kind==='cable'){
    if(!cableVisible(item)) return;
    var pts=item.points.map(function(p){return mapObj.latLngToContainerPoint(p);});
@@ -2478,6 +2479,7 @@ function toggleOrderPins(){
 }
 /* show all work orders */
 function toggleShowAllOrders(){
+ _endMapOrderSearchSession();
  showAllOrders=!showAllOrders;
  _mapFittedFor=null;
  updateDrawToolUI();
@@ -2506,6 +2508,7 @@ function fitToOrderDrawings(info){
  return true;
 }
 function onMapOrderChosen(){
+ if(!_mapOrderSearchJumping) _endMapOrderSearchSession();
  var sel=document.getElementById('mapOrderSelect');if(!sel||!sel.value) return;
  var info=findOrderByKey(sel.value);if(!info) return;
  _mapActiveOrderKey=orderKeyOf(info.list,info.no);
@@ -2513,6 +2516,149 @@ function onMapOrderChosen(){
  var n=mapDrawData.filter(function(x){return itemOrderKey(x)===_mapActiveOrderKey;}).length;
  if(!fitToOrderDrawings(info)) centerMapOrder(info.list,info.no);
  setDrawHint(mapEn()?('Order '+info.no+': '+n+' drawing(s) highlighted - anything you draw now takes this order\'s data'):('أمر '+info.no+': '+n+' رسم متحدد - أي رسم ترسمه دلوقتي هياخد معلومات الأمر ده أوتوماتيك'));
+}
+
+/* ----- map work-order search (between اختار القايمة and اختار أمر العمل) -----
+   Type a work-order number: while typing, and with بحث / Enter, the order
+   is chosen in اختار أمر العمل, the map goes to its drawings, and ONLY
+   that order's drawings stay on the map (every other drawing is hidden,
+   including unlinked old drawings) so it can be edited on its own.
+   مسح empties the box and puts the view back exactly as it was before the
+   search (list, chosen order, highlight, كل الرسم). Picking an order or a
+   list by hand, or pressing كل الرسم, ends the search the same way.
+   Search only reads connOrders/projOrders - it never saves anything. */
+var _mapOrderSearchKey='',_mapOrderSearchPrev=null,_mapOrderSearchTimer=null,_mapOrderSearchJumping=false;
+function _mosMsg(t,color){var m=document.getElementById('mapOrderSearchMsg');if(m){m.innerText=t||'';m.style.color=color||'#FFB800';}}
+function _mosCapturePrev(){
+ if(_mapOrderSearchPrev) return;
+ var sel=document.getElementById('mapOrderSelect');
+ var cam=null;
+ try{if(mapObj){var c=mapObj.getCenter();cam={lat:c.lat,lng:c.lng,zoom:mapObj.getZoom()};}}catch(e){}
+ _mapOrderSearchPrev={mapList:mapList,activeKey:_mapActiveOrderKey,highlighted:highlightedOrderKey,selValue:sel?sel.value:'',showAll:showAllOrders,cam:cam,jumped:false};
+}
+function _endMapOrderSearchSession(keepKey){
+ if(keepKey&&keepKey===_mapOrderSearchKey) return;
+ var inp=document.getElementById('mapOrderSearchInput');
+ if(!_mapOrderSearchKey&&!_mapOrderSearchPrev&&!(inp&&inp.value)) return;
+ if(_mapOrderSearchTimer){clearTimeout(_mapOrderSearchTimer);_mapOrderSearchTimer=null;}
+ _mapOrderSearchKey='';_mapOrderSearchPrev=null;
+ if(inp) inp.value='';
+ _mosMsg('');
+ if(mapObj&&window.L) renderMapDrawings();
+}
+function onMapListChosen(v){
+ _endMapOrderSearchSession();
+ mapList=v;renderMap();
+}
+function _mosMatches(q){
+ var qn=normNS(q);
+ var out={exact:[],partial:[]};
+ if(!qn) return out;
+ var all=connOrders.map(function(o){return Object.assign({},o,{_list:'توصيلات'});}).concat(projOrders.map(function(o){return Object.assign({},o,{_list:'مشاريع'});}));
+ all.forEach(function(o){
+  var n=normNS(o.no);
+  if(n===qn) out.exact.push(o);
+  else if(n.indexOf(qn)>=0) out.partial.push(o);
+ });
+ function pref(a,b){
+  var pa=(mapList!=='الكل'&&a._list===mapList)?0:1,pb=(mapList!=='الكل'&&b._list===mapList)?0:1;
+  if(pa!==pb) return pa-pb;
+  var sa=normNS(a.no).indexOf(qn)===0?0:1,sb=normNS(b.no).indexOf(qn)===0?0:1;
+  if(sa!==sb) return sa-sb;
+  return String(a.no).length-String(b.no).length;
+ }
+ out.exact.sort(pref);out.partial.sort(pref);
+ return out;
+}
+function _mosGoTo(o,note){
+ var key=orderKeyOf(o._list,o.no);
+ if(_mapOrderSearchPrev) _mapOrderSearchPrev.jumped=true;
+ var already=(_mapOrderSearchKey===key&&_mapActiveOrderKey===key);
+ _mapOrderSearchKey=key;
+ /* a selection left on a now-hidden drawing must not stay deletable unseen */
+ var keep=Object.keys(selectedDrawIds).filter(function(id){var it=findDrawItem(id);return it&&itemOrderKey(it)===key;});
+ if(keep.length!==drawSelCount()) _setDrawSelection(keep);
+ if(mapList!=='الكل'&&mapList!==o._list){mapList='الكل';var ms=document.getElementById('mapListSelect');if(ms) ms.value='الكل';renderMap();}
+ var sel=document.getElementById('mapOrderSelect');
+ if(sel) sel.value=o.no+'|'+o._list;
+ if(already){renderMapDrawings();}
+ else{
+  _mapOrderSearchJumping=true;
+  try{onMapOrderChosen();}finally{_mapOrderSearchJumping=false;}
+ }
+ if(!mapObj||!window.L) ensureLeaflet(function(){if(_mapOrderSearchKey!==key) return;renderMap();var s2=document.getElementById('mapOrderSelect');if(s2) s2.value=o.no+'|'+o._list;_mapOrderSearchJumping=true;try{onMapOrderChosen();}finally{_mapOrderSearchJumping=false;}});
+ var n=mapDrawData.filter(function(x){return itemOrderKey(x)===key;}).length;
+ var en=mapEn();
+ _mosMsg((en?('✅ Order '+o.no+' ('+(o._list==='مشاريع'?'Projects':'Small Works')+') - showing only its '+n+' drawing(s), everything else is hidden. Clear brings the view back.')
+             :('✅ أمر '+o.no+' ('+o._list+') - ظاهر رسمه بس ('+n+' رسم) وباقي الرسومات مخفية. دوس مسح عشان العرض يرجع زي ما كان.'))+(note?' '+note:''),'#7CFF9A');
+}
+function runMapOrderSearch(explicit){
+ var inp=document.getElementById('mapOrderSearchInput');
+ var q=inp?inp.value.trim():'';
+ var en=mapEn();
+ if(_mapOrderSearchTimer){clearTimeout(_mapOrderSearchTimer);_mapOrderSearchTimer=null;}
+ if(!q){
+  if(explicit) _mosMsg(en?'Type a work order number first':'اكتب رقم أمر العمل الأول');
+  return;
+ }
+ _mosCapturePrev();
+ var m=_mosMatches(q);
+ var total=m.exact.length+m.partial.length;
+ if(!total){
+  _mosMsg(en?('❌ No work order with number "'+q+'" in Small Works or Projects'):('❌ مفيش أمر عمل برقم «'+q+'» لا في التوصيلات ولا في المشاريع'),'#FF8A80');
+  return;
+ }
+ if(explicit){
+  if(m.exact.length){
+   var note='';
+   if(m.exact.length>1) note=en?('This number exists in both lists - this is the '+(m.exact[0]._list==='مشاريع'?'Projects':'Small Works')+' one.'):('الرقم ده موجود في القايمتين - ده بتاع '+m.exact[0]._list+'.');
+   _mosGoTo(m.exact[0],note);
+  }else if(m.partial.length===1){
+   _mosGoTo(m.partial[0],'');
+  }else{
+   _mosGoTo(m.partial[0],en?('Found '+m.partial.length+' orders matching "'+q+'" - showing the first, '+m.partial[0].no+'. Type more of the number if it is not the one.'):('لقيت '+m.partial.length+' أمر شبه «'+q+'» - ده أول واحد: '+m.partial[0].no+'. كمّل الرقم لو مش هو.'));
+  }
+  return;
+ }
+ /* while typing: jump only when the match is already unambiguous, so the
+    map does not fly to a shorter order that is a prefix of the real one */
+ if(total===1){_mosGoTo(m.exact[0]||m.partial[0],'');return;}
+ if(m.exact.length){
+  _mosMsg(en?('Order '+m.exact[0].no+' found - press Search (or Enter) to go to it, or keep typing.'):('لقيت أمر '+m.exact[0].no+' - دوس بحث أو Enter عشان تروحله، أو كمّل كتابة الرقم.'));
+ }else{
+  _mosMsg(en?(total+' orders match "'+q+'" - keep typing the number.'):('في '+total+' أمر شبه «'+q+'» - كمّل كتابة الرقم.'));
+ }
+}
+function onMapOrderSearchInput(v){
+ if(_mapOrderSearchTimer){clearTimeout(_mapOrderSearchTimer);_mapOrderSearchTimer=null;}
+ if(!String(v||'').trim()){
+  /* box emptied by hand: same as مسح, the view goes back as it was */
+  if(_mapOrderSearchKey||_mapOrderSearchPrev) clearMapOrderSearch();
+  else _mosMsg('');
+  return;
+ }
+ _mapOrderSearchTimer=setTimeout(function(){_mapOrderSearchTimer=null;runMapOrderSearch(false);},250);
+}
+function clearMapOrderSearch(){
+ if(_mapOrderSearchTimer){clearTimeout(_mapOrderSearchTimer);_mapOrderSearchTimer=null;}
+ var inp=document.getElementById('mapOrderSearchInput');
+ if(inp) inp.value='';
+ _mosMsg('');
+ var prev=_mapOrderSearchPrev;
+ _mapOrderSearchKey='';_mapOrderSearchPrev=null;
+ if(!prev){if(mapObj&&window.L) renderMapDrawings();return;}
+ showAllOrders=prev.showAll;
+ mapList=prev.mapList;
+ var ms=document.getElementById('mapListSelect');if(ms) ms.value=mapList;
+ _mapActiveOrderKey=prev.activeKey;
+ highlightedOrderKey=prev.highlighted;
+ renderMap();
+ if(prev.jumped&&prev.cam&&mapObj){_mapFittedFor=mapList;try{mapObj.setView([prev.cam.lat,prev.cam.lng],prev.cam.zoom);}catch(e){}}
+ var sel=document.getElementById('mapOrderSelect');
+ if(sel&&prev.selValue&&[].some.call(sel.options,function(op){return op.value===prev.selValue;})) sel.value=prev.selValue;
+ updateDrawToolUI();
+ renderMapDrawings();
+ setDrawHint(mapEn()?'Search cleared - the view is back as it was':'اتمسح البحث - العرض رجع زي ما كان');
 }
 
 function cableVisible(item){
@@ -2586,6 +2732,7 @@ function renderMapDrawings(){
   var isSingleSel=isSel&&_selCount===1;
   var oKey=itemOrderKey(item);
   var isHi=!!oKey&&highlightedOrderKey===oKey;
+  if(_mapOrderSearchKey&&oKey!==_mapOrderSearchKey) return;
   if(item.kind==='cable'&&!cableVisible(item)) return;
   var _sig=drawItemSig(item,isSel,isHi,isSingleSel);
   var _cached=_drawCache[item.id];
@@ -3334,7 +3481,7 @@ function centerMapMarker(i){
  if(typeof setOrderPins==='function') setOrderPins(true);
  _mapFittedFor=mapList;
  var list=getMapOrders();
- if(list[i]){_mapActiveOrderKey=orderKeyOf(list[i]._list,list[i].no);highlightedOrderKey=_mapActiveOrderKey;var sel=document.getElementById('mapOrderSelect');if(sel) sel.value=list[i].no+'|'+list[i]._list;renderMapDrawings();}
+ if(list[i]){_endMapOrderSearchSession(orderKeyOf(list[i]._list,list[i].no));_mapActiveOrderKey=orderKeyOf(list[i]._list,list[i].no);highlightedOrderKey=_mapActiveOrderKey;var sel=document.getElementById('mapOrderSelect');if(sel) sel.value=list[i].no+'|'+list[i]._list;renderMapDrawings();}
  mapObj.invalidateSize();mapObj.setView(mk.getLatLng(),15);mk.openPopup();return true;
 }
 function centerMapOrder(list,no){
@@ -3597,7 +3744,7 @@ var EN_DICT={
 'أمر':'Order','4 ارقام':'4 digits','PDF بواسطة':'PDF by','آخر موعد':'Deadline',
 'أحمر غامق':'Dark red','أخضر غامق':'Dark green','أخضر فاتح':'Light green','أزرق غامق':'Dark blue','أزرق فاتح':'Light blue','برتقالي غامق':'Dark orange','برتقالي فاتح':'Light orange','بني غامق':'Dark brown','تركوازي غامق':'Dark teal','تركوازي فاتح':'Light teal','رمادي فاتح':'Light gray','موف غامق':'Dark purple','موف فاتح':'Light purple','وردي فاتح':'Light pink','غامق':'Dark','فاتح':'Light',
 'أيوه':'Yes','لا':'No','إغلاق':'Close','إلغاء':'Cancel',
-'اختار أمر':'Pick an order','اختار أمر العمل':'Pick a work order','اختار القايمة':'Pick a list','اختار قيمة':'Pick a value',
+'اختار أمر':'Pick an order','اختار أمر العمل':'Pick a work order','اختار القايمة':'Pick a list','بحث بأمر العمل':'Search by work order','رقم أمر العمل':'Work order number','بحث برقم أمر العمل':'Search by work order number','اختار قيمة':'Pick a value',
 'اسم العمود':'Column name','اسم العمود الجديد':'New column name','اسم جديد':'New name',
 'اكتب الاسم + الايميل + PIN':'Enter name + email + PIN','اكتب الكود':'Enter the code','اكتب ايميلك':'Enter your email','اكتب بحث':'Enter a search','اكتب جزء من القيمة':'Type part of the value','اكتب رقم الأمر':'Enter the order number',
 'الإعدادات':'Settings','الإيميل':'Email','الاسم':'Name','الايميل':'Email','التسليم بواسطة':'Delivery by','التصميم بواسطة':'Design by','التوصيلات':'Connections','الحالة':'Status','الحذف للعمال':'Delete for workers','الحذف مفتوح':'Delete is open','الحذف مقفول':'Delete is locked','الخريطة':'Map','الرئيسية':'Home','الرقم الجديد':'New PIN','الصق هنا':'Paste here','الفريق':'Team','الكل':'All','الكود':'Code','الكود غلط':'Wrong code','المدير':'Manager','المدير - الجمال':'Manager - Elgamal','المدير بس':'Managers only','المسح بواسطة':'Survey by','المشاريع':'Projects','المكان':'Location','المكان / المدينة':'Place / City','+ إضافة مدينة جديدة':'+ Add new city','إضافة مدينة جديدة':'Add new city','الموبايل':'Mobile','الوظيفة':'Role',
@@ -4339,7 +4486,7 @@ list.forEach(function(o){
   var icon=L.divIcon({className:'',html:'<div class="mapPin" style="background:'+color+'">📍</div>',iconSize:[28,28]});
   mk=L.marker([pt.lat,pt.lng],{icon:icon,title:String(o.no||'')});
   mk.bindPopup(pop);
-  (function(oo,pp){mk.on('click',function(){if(drawPressOnLayer(pp)) return;_mapActiveOrderKey=orderKeyOf(oo._list,oo.no);highlightedOrderKey=_mapActiveOrderKey;var sel2=document.getElementById('mapOrderSelect');if(sel2) sel2.value=oo.no+'|'+oo._list;renderMapDrawings();});})(o,pt);
+  (function(oo,pp){mk.on('click',function(){if(drawPressOnLayer(pp)) return;_endMapOrderSearchSession(orderKeyOf(oo._list,oo.no));_mapActiveOrderKey=orderKeyOf(oo._list,oo.no);highlightedOrderKey=_mapActiveOrderKey;var sel2=document.getElementById('mapOrderSelect');if(sel2) sel2.value=oo.no+'|'+oo._list;renderMapDrawings();});})(o,pt);
   mk.on('dblclick',function(){drawDblPressOnLayer();});
   mk.addTo(_orderPinLayer);
   _orderPinCache[cacheKey]={sig:sig,mk:mk};
@@ -5345,7 +5492,7 @@ function orderHasFL(o,set){if(!o) return false;if(o.fl&&String(o.fl).trim()) ret
 function openFLForOrder(idx){var o=orders[idx];if(!o) return;closeModal();go('flPage');flSearch=o.no;var inp=document.getElementById('flSearchInput');if(inp) inp.value=o.no;renderFL();}
 function openFLForAsBuilt(i){var a=asbuiltList[i];if(!a) return;closeModal();go('flPage');flSearch=a.no||'';var inp=document.getElementById('flSearchInput');if(inp) inp.value=flSearch;renderFL();}
 /* location */
-function openOrderLocation(idx){var o=orders[idx];if(!o) return;closeModal();mapList='الكل';var ms=document.getElementById('mapListSelect');if(ms) ms.value='الكل';_mapActiveOrderKey=orderKeyOf(currentList,o.no);highlightedOrderKey=_mapActiveOrderKey;go('mapPage');
+function openOrderLocation(idx){var o=orders[idx];if(!o) return;closeModal();_endMapOrderSearchSession(orderKeyOf(currentList,o.no));mapList='الكل';var ms=document.getElementById('mapListSelect');if(ms) ms.value='الكل';_mapActiveOrderKey=orderKeyOf(currentList,o.no);highlightedOrderKey=_mapActiveOrderKey;go('mapPage');
  var sel=document.getElementById('mapOrderSelect');if(sel) sel.value=o.no+'|'+currentList;
  setTimeout(function(){var info=findOrderByKey(_mapActiveOrderKey);renderMapDrawings();if(!info||!fitToOrderDrawings(info)) centerMapOrder(currentList,o.no);},650);}
 /* attachments */
