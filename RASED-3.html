@@ -169,7 +169,7 @@ td.colSelected,th.colSelected{background:#3A2A00 !important;color:#FFB800;border
    tilted meter/RMU/mini/pole/TR/pin can be straightened; the bar shows
    only while exactly one rotatable drawing is selected */
 .drawRot{display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:center center}
-#rotFloatBar{position:absolute;z-index:946;bottom:112px;left:50%;transform:translateX(-50%);display:none;gap:6px;align-items:center;background:rgba(10,22,40,.95);border:2px solid #FF7A00;border-radius:16px;padding:8px 10px;box-shadow:0 4px 14px #00000088;width:min(720px,calc(100% - 170px))}
+#rotFloatBar{position:absolute;z-index:946;bottom:112px;left:50%;transform:translateX(-50%);display:none;flex-wrap:wrap;gap:6px;align-items:center;background:rgba(10,22,40,.95);border:2px solid #FF7A00;border-radius:16px;padding:8px 10px;box-shadow:0 4px 14px #00000088;width:min(720px,calc(100% - 170px))}
 #rotFloatBar .rotTitle{color:#FFB800;font-weight:900;font-size:13px;white-space:nowrap}
 #rotFloatBar button{border:1px solid #FF7A00;background:#12233F;color:#fff;border-radius:12px;padding:10px 11px;font-weight:900;cursor:pointer;min-height:46px;white-space:nowrap;font-size:14px}
 #rotFloatBar button:active{background:#FF7A00}
@@ -177,7 +177,12 @@ td.colSelected,th.colSelected{background:#3A2A00 !important;color:#FFB800;border
 #rotFloatBar input[type=range]{flex:1;min-width:80px;accent-color:#FF7A00;height:34px;margin:0}
 #rotFloatBar .rotDeg{display:flex;align-items:center;gap:2px;color:#fff;font-weight:900;white-space:nowrap}
 #rotFloatBar .rotDeg input{width:58px;min-height:44px;margin:0;padding:6px 4px;text-align:center;font-weight:900;font-size:15px;border-radius:10px}
-@media(max-width:640px){#rotFloatBar{bottom:108px;width:calc(100% - 16px);flex-wrap:wrap;justify-content:center;gap:5px;padding:7px 8px}#rotFloatBar button{padding:9px 9px;font-size:13px;min-height:44px}#rotFloatBar input[type=range]{order:5;flex-basis:100%}}
+#sizeRow{flex-basis:100%;display:flex;gap:6px;align-items:center;border-top:1px solid #FF7A0055;padding-top:8px}
+#sizeRow .sizeTitle{color:#FFB800;font-weight:900;font-size:13px;white-space:nowrap}
+#sizeRow input[type=range]{flex:1;min-width:70px;accent-color:#FF7A00;height:34px;margin:0}
+#sizeRow .sizePct{display:flex;align-items:center;gap:2px;color:#fff;font-weight:900;white-space:nowrap}
+#sizeRow .sizePct input{width:58px;min-height:44px;margin:0;padding:6px 4px;text-align:center;font-weight:900;font-size:15px;border-radius:10px}
+@media(max-width:640px){#rotFloatBar{bottom:108px;width:calc(100% - 16px);flex-wrap:wrap;justify-content:center;gap:5px;padding:7px 8px}#rotFloatBar button{padding:8px 7px;font-size:13px;min-height:44px}#rotFloatBar .rotTitle,#sizeRow .sizeTitle{display:none}#rotFloatBar .rotDeg input,#sizeRow .sizePct input{width:48px}#rotRange{order:5;flex-basis:100%}#sizeRow{order:6;flex-wrap:wrap;justify-content:center}#sizeRange{order:5;flex-basis:100%}}
 .placeInfo b{color:#FF7A00}
 .placeInfo .coords{direction:ltr;unicode-bidi:embed;font-weight:900}
 
@@ -730,7 +735,7 @@ body.pm-noEdit .colArrowBtn{display:none!important}
 </div></div>
 <div id="cableFloatBar"><button type="button" id="cableFinishBtn" onclick="finishCable()" style="background:#00C853;color:#fff">✅ إنهاء الكيبل</button><button type="button" id="cableCancelBtn" onclick="cancelCable()" style="background:#12233F;color:#fff;border:1px solid #FF7A00">✖ إلغاء</button></div>
 <div id="selFloatBar"><span class="selCount" id="selCountTxt"></span><button type="button" class="selDel" onclick="deleteSelectedDraw()">🗑️ حذف المحدد</button><button type="button" class="selClear" onclick="clearDrawSelection()">✕ إلغاء التحديد</button></div>
-<div id="rotFloatBar" dir="ltr"><span class="rotTitle" id="rotTitleTxt">🔄 روتيشن / Rotation</span><button type="button" onclick="rotateSelectedBy(-15)" title="تدوير شمال 15 درجة / Rotate left 15°">↺15°</button><button type="button" onclick="rotateSelectedBy(-1)" title="تدوير شمال درجة واحدة / Rotate left 1°">↺1°</button><input type="range" id="rotRange" min="-180" max="180" step="1" value="0" aria-label="زاوية تدوير المعدة / Equipment rotation angle" oninput="setSelectedRotation(this.value,false)" onchange="setSelectedRotation(this.value,true)"><span class="rotDeg"><input type="number" id="rotDegInput" min="-180" max="180" step="1" value="0" aria-label="الزاوية بالدرجة / Angle in degrees" onchange="setSelectedRotation(this.value,true)" onkeydown="if(event.key==='Enter'){event.preventDefault();setSelectedRotation(this.value,true);this.blur();}">°</span><button type="button" onclick="rotateSelectedBy(1)" title="تدوير يمين درجة واحدة / Rotate right 1°">↻1°</button><button type="button" onclick="rotateSelectedBy(15)" title="تدوير يمين 15 درجة / Rotate right 15°">↻15°</button><button type="button" class="rotReset" onclick="resetSelectedRotation()" title="رجّعها مستقيمة - صفر درجة / Straighten back to 0°">⟲ 0° مستقيمة</button></div>
+<div id="rotFloatBar" dir="ltr"><span class="rotTitle rotCtl" id="rotTitleTxt">🔄 روتيشن / Rotation</span><button type="button" class="rotCtl" onclick="rotateSelectedBy(-15)" title="تدوير شمال 15 درجة / Rotate left 15°">↺15°</button><button type="button" class="rotCtl" onclick="rotateSelectedBy(-1)" title="تدوير شمال درجة واحدة / Rotate left 1°">↺1°</button><input type="range" class="rotCtl" id="rotRange" min="-180" max="180" step="1" value="0" aria-label="زاوية تدوير المعدة / Equipment rotation angle" oninput="setSelectedRotation(this.value,false)" onchange="setSelectedRotation(this.value,true)"><span class="rotDeg rotCtl"><input type="number" id="rotDegInput" min="-180" max="180" step="1" value="0" aria-label="الزاوية بالدرجة / Angle in degrees" onchange="setSelectedRotation(this.value,true)" onkeydown="if(event.key==='Enter'){event.preventDefault();setSelectedRotation(this.value,true);this.blur();}">°</span><button type="button" class="rotCtl" onclick="rotateSelectedBy(1)" title="تدوير يمين درجة واحدة / Rotate right 1°">↻1°</button><button type="button" class="rotCtl" onclick="rotateSelectedBy(15)" title="تدوير يمين 15 درجة / Rotate right 15°">↻15°</button><button type="button" class="rotReset rotCtl" onclick="resetSelectedRotation()" title="رجّعها مستقيمة - صفر درجة / Straighten back to 0°">⟲ 0° مستقيمة</button><div id="sizeRow"><span class="sizeTitle" id="sizeTitleTxt">📐 حجم الأيقونة</span><button type="button" onclick="resizeSelectedBy(-10)" title="صغّر الأيقونة / Make the icon smaller">− صغّر</button><input type="range" id="sizeRange" min="40" max="250" step="5" value="100" aria-label="حجم أيقونة المعدة / Equipment icon size" oninput="setSelectedIconSize(this.value,false)" onchange="setSelectedIconSize(this.value,true)"><span class="sizePct"><input type="number" id="sizePctInput" min="40" max="250" step="5" value="100" aria-label="حجم الأيقونة بالنسبة المئوية / Icon size percent" onchange="setSelectedIconSize(this.value,true)" onkeydown="if(event.key==='Enter'){event.preventDefault();setSelectedIconSize(this.value,true);this.blur();}">%</span><button type="button" onclick="resizeSelectedBy(10)" title="كبّر الأيقونة / Make the icon bigger">+ كبّر</button><button type="button" class="rotReset" onclick="resetSelectedIconSize()" title="رجّع الحجم الطبيعي 100% / Back to normal size 100%">⟲ 100%</button></div></div>
 <div class="mapCtl mapTypeCtl">
 <button type="button" data-base="sat" onclick="setMapBase('sat')" title="قمر صناعي / Satellite">🛰️<small>قمر</small></button>
 <button type="button" data-base="streets" class="active" onclick="setMapBase('streets')" title="شوارع / Streets">🛣️<small>شوارع</small></button>
@@ -755,6 +760,59 @@ body.pm-noEdit .colArrowBtn{display:none!important}
 <div id="teamPage" style="display:none"><div class="pageTitle"><h1>👥 <span>الفريق</span></h1></div><div class="card"><label>الاسم</label><input id="uName"><label>الإيميل</label><input id="uEmail" type="email"><label>الموبايل</label><input id="uPhone"><label>PIN</label><input id="uPin" maxlength="4" inputmode="numeric"><label>الوظيفة</label><select id="uRole"><option value="مساح">مساح</option><option value="مساح PDF">مساح PDF</option><option value="مصمم Arc Pro">مصمم Arc Pro</option><option value="مشرف تسليم">مشرف تسليم</option><option value="كهربائي">كهربائي</option><option value="مدير">مدير</option></select><label>يقدر يحذف؟</label><select id="uCanDelete"><option value="no">لا</option><option value="yes">أيوه</option></select><label>الحالة</label><select id="uActive"><option value="active">شغال</option><option value="stopped">موقوف</option></select><div class="saveRow"><button class="btn-green" onclick="addUser()">💾 حفظ</button></div></div><input id="teamSearchInput" placeholder="🔍 بحث في الفريق" oninput="teamSearch=this.value;render(currentSearch)" style="margin:8px 0"><div id="teamList"></div></div>
 <div id="reportPage" style="display:none"><div class="pageTitle"><h1>📄 <span>تقرير - اكسيل</span></h1></div><div class="card"><b>سجل الدخول</b><div id="logList"></div></div><div class="card"><div class="repRange"><div><label>From / من تاريخ</label><input type="date" id="fromDate" onchange="makeReport()"></div><div><label>To / إلى تاريخ</label><input type="date" id="toDate" onchange="makeReport()"></div></div><div class="actions"><button class="btn-green pExport" onclick="exportReport()">📊 Export Excel</button><button class="btn-green exportAllBtn" style="display:none" onclick="exportAllData()">📦 تصدير كل الداتا إكسيل</button><button class="btn pPrintBtn" onclick="window.print()">🖨️ Print</button><button class="btn2" onclick="document.getElementById('fromDate').value='';document.getElementById('toDate').value='';makeReport()">مسح الفلتر</button></div><div id="repPrint" dir="ltr"></div></div></div>
 
+<style>
+#bottomNav>div{position:relative}
+#bottomNav>div[data-badge]::after{content:attr(data-badge);position:absolute;top:0;inset-inline-end:calc(50% - 24px);background:#FF1744;color:#fff;border-radius:10px;min-width:18px;height:18px;font-size:11px;line-height:18px;padding:0 4px;font-weight:900;z-index:2}
+#chatWrap{display:flex;flex-direction:column;height:calc(100dvh - var(--topH,110px) - 196px);min-height:330px;margin:6px 10px 0;background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+#chatThreads{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-bottom:1px solid var(--border);max-height:118px;overflow-y:auto}
+.chatChip{background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:20px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;position:relative}
+.chatChip.on{background:#FF7A00;color:#fff;border-color:#FF7A00}
+.chatChip .cu{background:#FF1744;color:#fff;border-radius:10px;min-width:18px;height:18px;line-height:18px;font-size:11px;padding:0 4px;display:inline-block;text-align:center;margin-inline-start:4px;font-weight:900}
+#chatHead{padding:7px 12px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--border);font-weight:700}
+#chatMsgs{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:8px}
+.chatMsg{max-width:82%;background:var(--card2);border:1px solid var(--border);border-radius:14px;border-start-start-radius:4px;padding:8px 11px;align-self:flex-start;word-break:break-word}
+.chatMsg.mine{align-self:flex-end;background:#14532D;border-color:#1E7A46;border-start-start-radius:14px;border-end-end-radius:4px}
+.chatMsg .who{font-size:12px;font-weight:900;color:#FFB800;margin-bottom:2px}
+.chatMsg .txt{white-space:pre-wrap;font-size:15px;line-height:1.5}
+.chatMsg .when{font-size:11px;color:var(--muted);margin-top:4px;text-align:end}
+.chatMsg .del{background:none;border:none;color:#FF8A80;cursor:pointer;font-size:13px;padding:0 2px}
+.chatMsg img.chatImg{max-width:100%;max-height:280px;border-radius:10px;display:block;cursor:pointer}
+.chatFile{display:flex;align-items:center;gap:8px;color:#7CFF9A;font-weight:700;text-decoration:none;font-size:14px}
+.chatVoice{display:flex;align-items:center;gap:8px;min-width:210px}
+.chatVoice .vp{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:none;background:#FF7A00;color:#fff;font-size:18px;cursor:pointer}
+.chatVoice .vbar{flex:1;height:6px;background:#2A4A73;border-radius:3px;cursor:pointer;position:relative}
+.chatVoice .vfill{position:absolute;top:0;inset-inline-start:0;height:100%;width:0;background:#FFB800;border-radius:3px}
+.chatVoice .vtime{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap;direction:ltr}
+#chatStatus{padding:4px 12px;font-size:12px;color:#FFB800;min-height:20px;font-weight:700}
+#chatComposer{display:flex;gap:6px;align-items:flex-end;padding:8px;border-top:1px solid var(--border)}
+#chatComposer textarea{flex:1;margin:0;max-height:96px;resize:none;border-radius:22px;padding:11px 14px}
+.chatBtn{width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:1px solid var(--border);background:var(--input);color:var(--text);font-size:20px;cursor:pointer}
+.chatBtn.send{background:#00C853;color:#fff;border-color:#00C853}
+#chatRecBar{display:none;gap:8px;align-items:center;padding:10px;border-top:1px solid var(--border)}
+#chatRecBar .dot{width:14px;height:14px;border-radius:50%;background:#FF1744;animation:chatPulse 1s infinite}
+@keyframes chatPulse{50%{opacity:.25}}
+#chatRecTime{font-weight:900;font-size:17px;direction:ltr}
+#chatImgView{position:fixed;inset:0;background:#000000E6;z-index:300;display:none;align-items:center;justify-content:center;padding:14px}
+#chatImgView img{max-width:100%;max-height:92dvh;border-radius:12px}
+.chatEmpty{text-align:center;color:var(--muted);padding:26px 10px;font-size:14px;line-height:1.9}
+</style>
+<div id="chatPage" style="display:none"><div class="pageTitle"><h1>💬 <span>محادثة</span></h1></div>
+<div id="chatWrap">
+<div id="chatThreads"></div>
+<div id="chatHead"></div>
+<div id="chatMsgs"></div>
+<div id="chatStatus"></div>
+<div id="chatComposer">
+<button type="button" class="chatBtn" title="إرفاق صورة" onclick="document.getElementById('chatImgInput').click()">🖼️</button>
+<button type="button" class="chatBtn" title="إرفاق ملف" onclick="document.getElementById('chatFileInput').click()">📎</button>
+<textarea id="chatInput" rows="1" placeholder="اكتب رسالة..." oninput="chatInputChanged()" onkeydown="chatInputKey(event)"></textarea>
+<button type="button" class="chatBtn send" id="chatSendBtn" title="رسالة صوتية" onclick="chatSendOrMic()">🎤</button>
+</div>
+<div id="chatRecBar"><span class="dot"></span><span id="chatRecTime">0:00</span><span style="flex:1;font-size:13px;color:var(--muted)">بيسجل... دوس إرسال لما تخلص</span><button type="button" class="chatBtn" title="إلغاء التسجيل" onclick="chatRecCancel()">✕</button><button type="button" class="chatBtn send" title="إرسال الرسالة الصوتية" onclick="chatRecSend()">➤</button></div>
+<input type="file" id="chatImgInput" accept="image/*" style="display:none" onchange="chatImageChosen(this)">
+<input type="file" id="chatFileInput" style="display:none" onchange="chatFileChosen(this)">
+</div></div>
+<div id="chatImgView" onclick="this.style.display='none'"><img id="chatImgViewImg" alt="صورة مرفقة"></div>
 <div class="modal" id="pasteModal"><div class="in"><h3>📋 لصق من إكسل</h3><textarea id="pasteText" rows="10" placeholder="الصق هنا من إكسيل... كل سطر هيبقى صف لوحده بنفس العدد"></textarea><div class="pasteColLabel">اختار عمود اللصق:</div><div id="pasteColList" class="pasteColList"></div><div class="pasteColHint">لصق عادي = البيانات تنزل بترتيب أعمدة الجدول زي ما هي. اختيار عمود = كل سطر يبقى صف جديد والقيمة تنزل في العمود ده بس.</div><div class="actions"><button class="btn-green" onclick="pasteFromExcel()">💾 إضافة</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="delSelModal"><div class="in"><h3>🗑️ حذف الصفوف المحددة</h3><p style="font-size:16px;font-weight:700;line-height:1.8">هيتم حذف كل الصفوف المحددة، متأكد؟</p><p id="delSelCount" style="color:var(--muted);font-size:13px"></p><div class="actions"><button class="btn-red" onclick="confirmDeleteSelected()">نعم</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="detailModal"><div class="in"><button class="btn2" style="font-size:15px;padding:10px 16px" onclick="closeModal()">⬅ رجوع / Back</button><div id="detailContent"></div><button class="btn2" onclick="closeModal()">إغلاق</button></div></div><div class="modal" id="headModal"><div class="in"><h3 id="headTitle">تعديل العمود</h3><label>اسم جديد</label><input id="newHead"><div class="actions"><button class="btn-green" onclick="saveHead()">💾 حفظ</button><button class="btn-red" onclick="deleteThisCol()">🗑️ حذف</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="editUserModal"><div class="in"><h3>تعديل العامل</h3><div id="editUserContent"></div></div></div><div class="modal" id="filterModal"><div class="in"><h3 id="filterTitle">فلتر العمود</h3><div id="filterContent"></div><div class="actions"><button class="btn-green" onclick="applyExcelFilter()">✅ تطبيق</button><button class="btn2" onclick="clearExcelFilter()">مسح</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div>
 <div class="modal" id="placeModal"><div class="in"><h3>➕ إضافة مكان جديد</h3><label>اسم المكان بالعربي</label><input id="placeAr" aria-label="اسم المكان بالعربي / Place name in Arabic" onkeydown="if(event.key==='Enter'){event.preventDefault();saveNewPlace();}"><label>اسم المكان بالإنجليزي</label><input id="placeEn" aria-label="اسم المكان بالإنجليزي / Place name in English" onkeydown="if(event.key==='Enter'){event.preventDefault();saveNewPlace();}"><div class="actions"><button class="btn-green" onclick="saveNewPlace()">💾 حفظ</button><button class="btn2" onclick="closePlaceModal()">إلغاء</button></div></div></div><div class="modal" id="trackModal"><div class="in"><h3>تعديل سجل التتبع</h3><label>أمر العمل</label><select id="tmOrder"></select><label>الحالة</label><select id="tmStatus"><option value="شغال">شغال</option><option value="خلص">خلص</option></select><label>البداية</label><input type="datetime-local" id="tmStart"><label>النهاية</label><input type="datetime-local" id="tmEnd"><div class="actions"><button class="btn-green" onclick="saveTrack()">💾 حفظ</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div>
 <div class="modal" id="trModal" style="z-index:1000" onclick="if(event.target===this)closeTRModal()"><div class="in"><h3 id="trModalTitle">⚡ محول TR</h3><div id="trOrderInfo" style="font-size:13px;color:#FFB800;font-weight:700;line-height:1.8"></div><label>رقم المحول</label><input id="trNo" placeholder="مثال: TR-101"><label>القدرة</label><input id="trCapacity" placeholder="مثال: 500 kVA"><label>المكان</label><input id="trPlace" list="trPlaceList" placeholder="المكان / المدينة"><datalist id="trPlaceList"></datalist><div class="actions"><button class="btn-green" onclick="saveTR()">💾 حفظ</button><button class="btn-red" onclick="deleteTR()">🗑️ حذف المحول</button><button class="btn2" onclick="closeTRModal()">إغلاق</button></div></div></div>
@@ -862,8 +920,8 @@ function pageShown(id){var e=document.getElementById(id);return !!(e&&e.style.di
 function markDirty(id){_dirtyPages[id]=true;}
 var mapDrawData=safeJSON('rased_mapDraw_v1',[]);
 var trackingList=safeJSON('rased_tracking_v7',[]);
-var bottomOrder=["main","توصيلات","مشاريع","map","track","fl","asbuilt","add","team","report"];
-var bottomMeta={"main":{icon:"🏠",label:"الرئيسية",go:"go('mainPage',this)"},"توصيلات":{icon:"🏠",label:'<span data-l="ar">التوصيلات</span><br>Small Works',go:"setList('توصيلات');go('homePage',this)"},"مشاريع":{icon:"📁",label:"المشاريع",go:"setList('مشاريع');go('homePage',this)"},"map":{icon:"📍",label:"الخريطة",go:"go('mapPage',this)"},"track":{icon:"🧭",label:"تتبع",go:"go('trackPage',this)"},"fl":{icon:"🔢",label:"FL",go:"go('flPage',this)"},"asbuilt":{icon:"🏗️",label:"As Built",go:"go('asbuiltPage',this)"},"add":{icon:"➕",label:"جديد",go:"go('addPage',this)"},"team":{icon:"👥",label:"الفريق",go:"go('teamPage',this)"},"report":{icon:"📄",label:"تقرير",go:"go('reportPage',this)"}};
+var bottomOrder=["main","توصيلات","مشاريع","map","track","fl","asbuilt","add","team","chat","report"];
+var bottomMeta={"main":{icon:"🏠",label:"الرئيسية",go:"go('mainPage',this)"},"توصيلات":{icon:"🏠",label:'<span data-l="ar">التوصيلات</span><br>Small Works',go:"setList('توصيلات');go('homePage',this)"},"مشاريع":{icon:"📁",label:"المشاريع",go:"setList('مشاريع');go('homePage',this)"},"map":{icon:"📍",label:"الخريطة",go:"go('mapPage',this)"},"track":{icon:"🧭",label:"تتبع",go:"go('trackPage',this)"},"fl":{icon:"🔢",label:"FL",go:"go('flPage',this)"},"asbuilt":{icon:"🏗️",label:"As Built",go:"go('asbuiltPage',this)"},"add":{icon:"➕",label:"جديد",go:"go('addPage',this)"},"team":{icon:"👥",label:"الفريق",go:"go('teamPage',this)"},"chat":{icon:"💬",label:"محادثة",go:"go('chatPage',this)"},"report":{icon:"📄",label:"تقرير",go:"go('reportPage',this)"}};
 var defaultSettings={showHints:false,enableMap:true,enableTracking:true,enableSearch:true,enableFL:true,enableAsbuilt:true,enableReport:true,stageColors:["#FF7A00","#2196F3","#9C27B0","#FFB800","#00C853"]};
 var appSettings=safeJSON('rased_settings_v8',defaultSettings);
 if(!appSettings.stageColors) appSettings.stageColors=defaultSettings.stageColors;
@@ -1641,6 +1699,21 @@ function drawId(){return 'd'+Date.now().toString(36)+Math.random().toString(36).
    exactly like every old drawing. Cables never rotate. */
 var ROTATABLE_DRAW_KINDS={meter:1,rmu:1,mini:1,pole:1,tr:1,pin:1};
 function isRotatableDraw(item){return !!(item&&ROTATABLE_DRAW_KINDS[item.kind]);}
+/* equipment icon size (حجم الأيقونة): the same symbols, plus the point,
+   can be made smaller or bigger. The scale (0.4..2.5, 1 = normal) is
+   stored on the drawing itself as item.iconScale, so it saves to
+   Firebase with the rest of mapDrawingsData and survives close/reopen,
+   exactly like item.rotation; absent/1 means normal size, exactly like
+   every old drawing. Cables never resize. */
+var SIZEABLE_DRAW_KINDS={meter:1,rmu:1,mini:1,pole:1,tr:1,pin:1,point:1};
+function isSizeableDraw(item){return !!(item&&SIZEABLE_DRAW_KINDS[item.kind]);}
+function normDrawIconScale(v){
+ var n=Number(v);if(!isFinite(n)||n<=0) return 1;
+ n=Math.max(0.4,Math.min(2.5,n));
+ return Math.round(n*100)/100;
+}
+function drawIconScale(item){return normDrawIconScale(item?item.iconScale:1);}
+function drawIconPct(item){return Math.round(drawIconScale(item)*100);}
 function normDrawRot(v){
  var n=Number(v);if(!isFinite(n)) return 0;
  n=((n%360)+360)%360;if(n>180) n-=360;
@@ -1674,6 +1747,7 @@ function cleanMapDrawData(v){
   if(CABLE_TYPES.indexOf(x.cableType)>=0) item.cableType=x.cableType;
   else if(kind==='cable') item.cableType='';
   if(kind!=='cable'&&x.rotation!=null){var _rot=normDrawRot(x.rotation);if(_rot) item.rotation=_rot;}
+  if(kind!=='cable'&&x.iconScale!=null){var _sc=normDrawIconScale(x.iconScale);if(_sc!==1) item.iconScale=_sc;}
   ['no','capacity','place','by','time','orderNo','orderList','projectName','code','fl'].forEach(function(k){if(x[k]!=null) item[k]=String(x[k]).slice(0,200);});
   out.push(item);
  });
@@ -1742,6 +1816,7 @@ function drawPopupHTML(item){
   +'<button class="btn2" onclick="copyDrawItem(\''+item.id+'\')">📋 '+(en?'Copy':'نسخ')+'</button>'
   +(item.kind==='cable'?'<button class="btn2" onclick="setMapTool(\'addpoint\');selectDraw(\''+item.id+'\')">➕ '+(en?'Add point':'إضافة نقطة')+'</button>':'')
   +(isRotatableDraw(item)?'<button class="btn2" onclick="focusRotationBar(\''+item.id+'\')">🔄 '+(en?'Rotation ('+normDrawRot(item.rotation)+'°)':'روتيشن ('+normDrawRot(item.rotation)+'°)')+'</button>':'')
+  +(isSizeableDraw(item)?'<button class="btn2" onclick="focusSizeBar(\''+item.id+'\')">📐 '+(en?'Icon size ('+drawIconPct(item)+'%)':'حجم الأيقونة ('+drawIconPct(item)+'%)')+'</button>':'')
   +'<button class="btn-red" onclick="deleteDrawItem(\''+item.id+'\',true)">🗑️ '+(en?'Delete':'حذف')+'</button></div>';
 }
 function openDrawPopup(id){
@@ -1760,12 +1835,20 @@ function updateDrawToolUI(){
  if(_rb){
   var _ritem=(_selN===1&&selectedDrawId)?findDrawItem(selectedDrawId):null;
   var _showRot=!!(_ritem&&isRotatableDraw(_ritem)&&currentMapTool!=='cable');
-  _rb.style.display=_showRot?'flex':'none';
+  var _showSize=!!(_ritem&&isSizeableDraw(_ritem)&&currentMapTool!=='cable');
+  _rb.style.display=(_showRot||_showSize)?'flex':'none';
+  _rb.querySelectorAll('.rotCtl').forEach(function(el){el.style.display=_showRot?'':'none';});
   if(_showRot){
    var _deg=normDrawRot(_ritem.rotation);
    var _rt=document.getElementById('rotTitleTxt');if(_rt) _rt.textContent='🔄 '+(mapEn()?'Rotation: ':'روتيشن: ')+drawKindLabel(_ritem.kind);
    var _rr=document.getElementById('rotRange');if(_rr&&document.activeElement!==_rr) _rr.value=_deg;
    var _ri=document.getElementById('rotDegInput');if(_ri&&document.activeElement!==_ri) _ri.value=_deg;
+  }
+  if(_showSize){
+   var _pct=drawIconPct(_ritem);
+   var _st=document.getElementById('sizeTitleTxt');if(_st) _st.textContent='📐 '+(mapEn()?'Icon size: ':'حجم الأيقونة: ')+drawKindLabel(_ritem.kind);
+   var _sr=document.getElementById('sizeRange');if(_sr&&document.activeElement!==_sr) _sr.value=_pct;
+   var _si=document.getElementById('sizePctInput');if(_si&&document.activeElement!==_si) _si.value=_pct;
   }
  }
  var ub=document.getElementById('mapUndoBtn');if(ub) ub.disabled=!(typeof mapActs!=='undefined'&&mapActs.length);
@@ -1801,7 +1884,7 @@ function selectDraw(id,quiet){
  if(!id) selectedPointIdx=-1;
  updateDrawToolUI();
  renderMapDrawings();
- if(id&&!quiet){var item=findDrawItem(id);if(item) setDrawHint(mapEn()?('Selected: '+drawKindLabel(item.kind)+(item.orderNo?' - order '+item.orderNo:'')+' - drag to move, Delete key or the delete button removes it'+(isRotatableDraw(item)?', and the 🔄 Rotation bar below straightens its tilt':'')):('متحدد: '+drawKindLabel(item.kind)+(item.orderNo?' - أمر '+item.orderNo:'')+' - اسحبه للتحريك، وزرار الحذف أو Delete بيمسحه'+(isRotatableDraw(item)?'، وشريط 🔄 الروتيشن تحت بيعدّل ميلها':'')));}
+ if(id&&!quiet){var item=findDrawItem(id);if(item) setDrawHint(mapEn()?('Selected: '+drawKindLabel(item.kind)+(item.orderNo?' - order '+item.orderNo:'')+' - drag to move, Delete key or the delete button removes it'+(isRotatableDraw(item)?', and the bar below straightens its tilt (🔄 Rotation) and resizes its icon (📐 Icon size)':'')):('متحدد: '+drawKindLabel(item.kind)+(item.orderNo?' - أمر '+item.orderNo:'')+' - اسحبه للتحريك، وزرار الحذف أو Delete بيمسحه'+(isRotatableDraw(item)?'، والشريط اللي تحت بيعدّل ميلها (🔄 روتيشن) وبيكبّر ويصغّر أيقونتها (📐 حجم الأيقونة)':'')));}
 }
 function selectDrawMulti(ids,add){
  var next=add?Object.keys(selectedDrawIds):[];
@@ -1857,6 +1940,53 @@ function setSelectedRotation(v,save){
 function resetSelectedRotation(){
  var it=selectedRotatableItem();if(!it) return;
  applyDrawRotation(it,0,true);
+}
+/* resize the one selected equipment icon; the scale is saved with the
+   drawing (item.iconScale in mapDrawingsData). Rapid taps / slider moves
+   batch into a single Firebase write once the user settles. */
+var _sizeSaveTimer=null;
+function selectedSizeableItem(){
+ if(drawSelCount()!==1||!selectedDrawId) return null;
+ var it=findDrawItem(selectedDrawId);
+ return isSizeableDraw(it)?it:null;
+}
+function applyDrawIconSize(item,pct,save){
+ var sc=normDrawIconScale(Number(pct)/100);
+ if(sc!==1) item.iconScale=sc;else delete item.iconScale;
+ renderMapDrawings();
+ if(!save) return;
+ if(_sizeSaveTimer) clearTimeout(_sizeSaveTimer);
+ var _id=item.id,_pct=Math.round(sc*100),_kind=item.kind;
+ _sizeSaveTimer=setTimeout(function(){
+  _sizeSaveTimer=null;
+  var p=autoSave(true);
+  if(p&&p.then) p.then(function(ok){
+   if(selectedDrawId!==_id) return;
+   var en=mapEn(),what=drawKindLabel(_kind);
+   setDrawHint(ok
+    ?(en?('✅ '+what+' icon size '+_pct+'%'+(_pct===100?' (normal)':'')+' - saved in Firebase'):('✅ حجم أيقونة '+what+' بقى '+_pct+'%'+(_pct===100?' (الحجم الطبيعي)':'')+' - اتحفظ في Firebase'))
+    :(en?('📴 '+what+' icon size '+_pct+'% saved on this device - will sync when the connection returns'):('📴 حجم أيقونة '+what+' '+_pct+'% اتحفظ على الجهاز - هيتزامن لما النت يرجع')));
+  });
+ },500);
+}
+function resizeSelectedBy(deltaPct){
+ var it=selectedSizeableItem();
+ if(!it){setDrawHint(mapEn()?'Select one equipment drawing first (meter / RMU / mini pillar / pole / TR / pin), then resize its icon':'حدد معدة واحدة الأول (عداد / RMU / ميني بيلر / عامود / TR / دبوس) وبعدين كبّر أو صغّر أيقونتها');return;}
+ applyDrawIconSize(it,drawIconPct(it)+Number(deltaPct||0),true);
+}
+function setSelectedIconSize(pct,save){
+ var it=selectedSizeableItem();if(!it) return;
+ applyDrawIconSize(it,pct,!!save);
+}
+function resetSelectedIconSize(){
+ var it=selectedSizeableItem();if(!it) return;
+ applyDrawIconSize(it,100,true);
+}
+function focusSizeBar(id){
+ if(mapObj&&window.L){try{mapObj.closePopup();}catch(e){}}
+ if(currentMapTool==='cable') setMapTool('select');
+ selectDraw(id,true);
+ setDrawHint(mapEn()?'📐 Use the Icon size row below: − smaller / + bigger, the slider, or type the percent - ⟲ 100% is the normal size':'📐 استخدم صف حجم الأيقونة تحت: − صغّر / + كبّر، أو السلايدر، أو اكتب النسبة - و⟲ 100% هو الحجم الطبيعي');
 }
 function focusRotationBar(id){
  if(mapObj&&window.L){try{mapObj.closePopup();}catch(e){}}
@@ -2206,6 +2336,7 @@ function showMapCtx(latlng,clientX,clientY,drawId,vertexIdx){
  h+='<button onclick="drawCtxAction(\'edit\')"'+dis+'>✏️ '+(en?'Edit drawing':'تعديل الرسم')+'</button>';
  h+='<button onclick="drawCtxAction(\'move\')"'+dis+'>✋ '+(en?'Move drawing':'تحريك الرسم')+'</button>';
  if(item&&isRotatableDraw(item)) h+='<button onclick="drawCtxAction(\'rotate\')">🔄 '+(en?'Rotation - straighten tilt ('+normDrawRot(item.rotation)+'°)':'روتيشن - عدّل الميل ('+normDrawRot(item.rotation)+'°)')+'</button>';
+ if(item&&isSizeableDraw(item)) h+='<button onclick="drawCtxAction(\'iconsize\')">📐 '+(en?'Icon size - smaller / bigger ('+drawIconPct(item)+'%)':'حجم الأيقونة - صغّر / كبّر ('+drawIconPct(item)+'%)')+'</button>';
  h+='<button onclick="drawCtxAction(\'delete\')"'+dis+'>🗑️ '+(en?'Delete drawing':'حذف الرسم')+'</button>';
  h+='<button onclick="drawCtxAction(\'copy\')"'+dis+'>📋 '+(en?'Copy':'نسخ')+'</button>';
  h+='<button onclick="drawCtxAction(\'props\')"'+dis+'>⚙️ '+(en?'Properties':'خصائص')+'</button>';
@@ -2254,6 +2385,7 @@ function drawCtxAction(act){
  if(act==='edit'){var it=findDrawItem(id);if(it&&it.kind==='tr') openTRModal(id);else openDrawProps(id);}
  else if(act==='props') openDrawProps(id);
  else if(act==='move'){setMapTool('move');if(!isDrawSelected(id)) selectDraw(id);setDrawHint(mapEn()?'Drag the drawing to move it whole':'اسحب الرسم عشان تحركه كله');}
+ else if(act==='iconsize'){focusSizeBar(id);}
  else if(act==='rotate'){if(currentMapTool==='cable') setMapTool('select');if(!isDrawSelected(id)||drawSelCount()!==1) selectDraw(id,true);else updateDrawToolUI();setDrawHint(mapEn()?'🔄 Use the Rotation bar below: ↺/↻ 1° or 15°, the slider, or type the angle - ⟲ 0° makes it straight':'🔄 استخدم شريط الروتيشن تحت: ↺/↻ درجة أو 15 درجة، أو السلايدر، أو اكتب الزاوية - و⟲ 0° بترجعها مستقيمة');}
  else if(act==='delete'){if(drawSelCount()>1&&isDrawSelected(id)) deleteSelectedDraw();else deleteDrawItem(id,true);}
  else if(act==='addpoint'){var item=findDrawItem(id);if(item&&ll) addPointToCable(id,ll);else{setMapTool('addpoint');selectDraw(id);}}
@@ -2491,20 +2623,33 @@ function highlightOrderDrawings(key){
  highlightedOrderKey=key||'';
  renderMapDrawings();
 }
+/* Pressing a work order zooms IN on its drawing: the camera flies to the
+   drawing itself (only the order's own drawings count - never the order
+   location pin, whose synthetic city point used to drag the view far out)
+   and closes in until the whole drawing fills the screen. A single
+   drawing goes right in to zoom 18; a spread-out drawing fits whole. */
 function fitToOrderDrawings(info){
  if(!mapObj||!window.L||!info) return false;
  var pts=[];
  mapDrawData.forEach(function(item){
   if(itemOrderKey(item)!==orderKeyOf(info.list,info.no)) return;
-  if(item.kind==='cable') item.points.forEach(function(p){pts.push(p);});
-  else pts.push([item.lat,item.lng]);
+  if(item.kind==='cable') item.points.forEach(function(p){if(p&&isFinite(p[0])&&isFinite(p[1])) pts.push([p[0],p[1]]);});
+  else if(isFinite(item.lat)&&isFinite(item.lng)) pts.push([item.lat,item.lng]);
  });
  if(!pts.length) return false;
- var pt=orderMapPoint(Object.assign({},info.o,{_list:info.list}));
- pts.push([pt.lat,pt.lng]);
+ _mapFittedFor=mapList; /* a pending renderMap fit must not zoom back out */
  mapObj.invalidateSize();
- if(pts.length>1) mapObj.fitBounds(pts,{padding:[40,40],maxZoom:17});
- else mapObj.setView(pts[0],16);
+ var bounds=L.latLngBounds(pts);
+ var tiny=pts.length===1||(Math.abs(bounds.getNorth()-bounds.getSouth())<0.0002&&Math.abs(bounds.getEast()-bounds.getWest())<0.0002);
+ if(tiny){
+  var c=bounds.getCenter();
+  if(mapObj.flyTo) mapObj.flyTo(c,18,{duration:0.8});
+  else mapObj.setView(c,18);
+ }else if(mapObj.flyToBounds){
+  mapObj.flyToBounds(bounds,{padding:[60,70],maxZoom:18,duration:0.8});
+ }else{
+  mapObj.fitBounds(bounds,{padding:[60,70],maxZoom:18});
+ }
  return true;
 }
 function onMapOrderChosen(){
@@ -2515,7 +2660,7 @@ function onMapOrderChosen(){
  highlightOrderDrawings(_mapActiveOrderKey);
  var n=mapDrawData.filter(function(x){return itemOrderKey(x)===_mapActiveOrderKey;}).length;
  if(!fitToOrderDrawings(info)) centerMapOrder(info.list,info.no);
- setDrawHint(mapEn()?('Order '+info.no+': '+n+' drawing(s) highlighted - anything you draw now takes this order\'s data'):('أمر '+info.no+': '+n+' رسم متحدد - أي رسم ترسمه دلوقتي هياخد معلومات الأمر ده أوتوماتيك'));
+ setDrawHint(mapEn()?('Order '+info.no+': '+(n?('zoomed in on its '+n+' drawing(s) - '):'no drawings yet - ')+'anything you draw now takes this order\'s data'):('أمر '+info.no+': '+(n?('الخريطة زوّمت إن على رسمه ('+n+' رسم) - '):'لسه مفيش رسم - ')+'أي رسم ترسمه دلوقتي هياخد معلومات الأمر ده أوتوماتيك'));
 }
 
 /* ----- map work-order search (between اختار القايمة and اختار أمر العمل) -----
@@ -2581,7 +2726,7 @@ function _mosGoTo(o,note){
  if(mapList!=='الكل'&&mapList!==o._list){mapList='الكل';var ms=document.getElementById('mapListSelect');if(ms) ms.value='الكل';renderMap();}
  var sel=document.getElementById('mapOrderSelect');
  if(sel) sel.value=o.no+'|'+o._list;
- if(already){renderMapDrawings();}
+ if(already){renderMapDrawings();var _ai=findOrderByKey(key);if(_ai) fitToOrderDrawings(_ai);}
  else{
   _mapOrderSearchJumping=true;
   try{onMapOrderChosen();}finally{_mapOrderSearchJumping=false;}
@@ -2691,7 +2836,8 @@ function trIcon(item,selOverride){
  var sel=(typeof selOverride==='boolean'?selOverride:isDrawSelected(item.id))?' drawSel':'';
  var ring=(showAllOrders||highlightedOrderKey===itemOrderKey(item))&&itemOrderKey(item)?' orderRing':'';
  var oc=orderColorForKey(itemOrderKey(item));
- return L.divIcon({className:'',html:'<div class="drawPinWrap'+sel+ring+'" style="--oc:'+oc+';width:48px;height:48px"><div class="drawRot" style="transform:rotate('+normDrawRot(item.rotation)+'deg)"><div class="trPin">TR</div>'+num+'</div></div>',iconSize:[48,48],iconAnchor:[24,24]});
+ var _s=drawIconScale(item),_box=Math.round(48*_s);
+ return L.divIcon({className:'',html:'<div class="drawPinWrap'+sel+ring+'" style="--oc:'+oc+';width:'+_box+'px;height:'+_box+'px"><div class="drawRot" style="transform:rotate('+normDrawRot(item.rotation)+'deg) scale('+_s+')"><div class="trPin">TR</div>'+num+'</div></div>',iconSize:[_box,_box],iconAnchor:[_box/2,_box/2]});
 }
 var EQ_SYMBOLS={meter:['eq-meter','M','عداد'],rmu:['eq-rmu','RMU','RMU'],mini:['eq-mini','MP','ميني بيلر'],pole:['eq-pole','╥','عامود']};
 function drawPointIcon(item,selOverride){
@@ -2702,10 +2848,12 @@ function drawPointIcon(item,selOverride){
  var eq=EQ_SYMBOLS[item.kind];
  if(eq){
   var sub=item.no?esc(item.no):eq[2];
-  return L.divIcon({className:'',html:'<div class="drawPinWrap'+sel+ring+'" style="--oc:'+oc+';width:48px;height:48px"><div class="drawRot" style="transform:rotate('+normDrawRot(item.rotation)+'deg)"><div class="eqPin '+eq[0]+'">'+eq[1]+'<small>'+sub+'</small></div></div></div>',iconSize:[48,48],iconAnchor:[24,24]});
+  var _s2=drawIconScale(item),_box2=Math.round(48*_s2);
+  return L.divIcon({className:'',html:'<div class="drawPinWrap'+sel+ring+'" style="--oc:'+oc+';width:'+_box2+'px;height:'+_box2+'px"><div class="drawRot" style="transform:rotate('+normDrawRot(item.rotation)+'deg) scale('+_s2+')"><div class="eqPin '+eq[0]+'">'+eq[1]+'<small>'+sub+'</small></div></div></div>',iconSize:[_box2,_box2],iconAnchor:[_box2/2,_box2/2]});
  }
  var glyph=DRAW_POINT_KINDS[item.kind]||'📍';
- return L.divIcon({className:'',html:'<div class="drawPinWrap'+sel+ring+'" style="--oc:'+oc+'"><span class="drawRot" style="transform:rotate('+normDrawRot(item.rotation)+'deg)">'+glyph+'</span></div>',iconSize:[36,36],iconAnchor:[18,18]});
+ var _s3=drawIconScale(item),_box3=Math.round(36*_s3);
+ return L.divIcon({className:'',html:'<div class="drawPinWrap'+sel+ring+'" style="--oc:'+oc+';width:'+_box3+'px;height:'+_box3+'px"><span class="drawRot" style="transform:rotate('+normDrawRot(item.rotation)+'deg) scale('+_s3+')">'+glyph+'</span></div>',iconSize:[_box3,_box3],iconAnchor:[_box3/2,_box3/2]});
 }
 function cablePopupHTML(item){return drawPopupHTML(item);}
 /* Drawing layers are reused: only a drawing whose data/selection actually
@@ -2715,7 +2863,7 @@ var _drawCache={},_drawObjUid=(typeof WeakMap!=='undefined'?new WeakMap():null),
 function _drawUid(item){if(!_drawObjUid) return 0;var u=_drawObjUid.get(item);if(!u){u=++_drawUidSeq;_drawObjUid.set(item,u);}return u;}
 function addDrawLayer(l){l.addTo(_drawLayer);if(_curDrawLayers) _curDrawLayers.push(l);return l;}
 function drawItemSig(item,isSel,isHi,isSingleSel){
- return JSON.stringify([_drawUid(item),item.kind,item.kind==='cable'?item.points:[item.lat,item.lng],item.cableType||'',item.no||'',item.capacity||'',item.place||'',item.orderNo||'',item.orderList||'',item.projectName||'',item.fl||'',normDrawRot(item.rotation),isSel?1:0,isSingleSel?1:0,isSingleSel?selectedPointIdx:-1,isHi?1:0,showAllOrders?1:0,((item.kind!=='cable'||isSel)&&isDrawPlacementTool())?1:0,(typeof LANG!=='undefined'?LANG:'')]);
+ return JSON.stringify([_drawUid(item),item.kind,item.kind==='cable'?item.points:[item.lat,item.lng],item.cableType||'',item.no||'',item.capacity||'',item.place||'',item.orderNo||'',item.orderList||'',item.projectName||'',item.fl||'',normDrawRot(item.rotation),drawIconScale(item),isSel?1:0,isSingleSel?1:0,isSingleSel?selectedPointIdx:-1,isHi?1:0,showAllOrders?1:0,((item.kind!=='cable'||isSel)&&isDrawPlacementTool())?1:0,(typeof LANG!=='undefined'?LANG:'')]);
 }
 function renderMapDrawings(){
  if(!mapObj||!window.L) return;
@@ -3466,7 +3614,7 @@ function mapSig(){
   connOrders.map(function(o){return [o.no,o.place,o.stage,o.lat,o.lng];}),
   projOrders.map(function(o){return [o.no,o.place,o.stage,o.lat,o.lng];}),
   (trackingList||[]).map(function(t){return [t.email,t.order,t.status,t.lat,t.lng];}),
-  (mapDrawData||[]).map(function(x){return [x.id,x.kind,x.cableType||'',x.lat,x.lng,x.no||'',x.capacity||'',x.place||'',x.orderNo||'',x.orderList||'',x.projectName||'',x.fl||'',JSON.stringify(x.points||'')];})
+  (mapDrawData||[]).map(function(x){return [x.id,x.kind,x.cableType||'',x.lat,x.lng,x.no||'',x.capacity||'',x.place||'',x.orderNo||'',x.orderList||'',x.projectName||'',x.fl||'',x.rotation||0,x.iconScale||1,JSON.stringify(x.points||'')];})
  ]);
 }
 function refreshMapIfVisible(){
@@ -3482,7 +3630,7 @@ function centerMapMarker(i){
  _mapFittedFor=mapList;
  var list=getMapOrders();
  if(list[i]){_endMapOrderSearchSession(orderKeyOf(list[i]._list,list[i].no));_mapActiveOrderKey=orderKeyOf(list[i]._list,list[i].no);highlightedOrderKey=_mapActiveOrderKey;var sel=document.getElementById('mapOrderSelect');if(sel) sel.value=list[i].no+'|'+list[i]._list;renderMapDrawings();}
- mapObj.invalidateSize();mapObj.setView(mk.getLatLng(),15);mk.openPopup();return true;
+ mapObj.invalidateSize();if(mapObj.flyTo) mapObj.flyTo(mk.getLatLng(),17,{duration:0.8});else mapObj.setView(mk.getLatLng(),17);mk.openPopup();return true;
 }
 function centerMapOrder(list,no){
  if(typeof setOrderPins==='function') setOrderPins(true);
@@ -3490,7 +3638,7 @@ function centerMapOrder(list,no){
  if(!mk&&mapList!=='الكل'){mapList='الكل';var ms=document.getElementById('mapListSelect');if(ms) ms.value='الكل';renderMap();mk=mapMarkerByKey[list+'|'+no];}
  if(!mk||!mapObj) return false;
  _mapFittedFor=mapList;
- mapObj.invalidateSize();mapObj.setView(mk.getLatLng(),15);mk.openPopup();return true;
+ mapObj.invalidateSize();if(mapObj.flyTo) mapObj.flyTo(mk.getLatLng(),17,{duration:0.8});else mapObj.setView(mk.getLatLng(),17);mk.openPopup();return true;
 }
 function centerSelectedMapOrder(){onMapOrderChosen();}
 function startTracking(){
@@ -3697,7 +3845,7 @@ function renderTracking(){
 function ensureSettings(){['enableMap','enableTracking','enableSearch','enableFL','enableAsbuilt','enableReport'].forEach(function(k){if(typeof appSettings[k]!=='boolean') appSettings[k]=true;});customPlaces();}
 function featOn(k){return appSettings[k]!==false;}
 var MENU_FEAT={map:'enableMap',track:'enableTracking',fl:'enableFL',asbuilt:'enableAsbuilt',report:'enableReport'};
-var MENU_SIDE={main:{icon:'🏠',name:'الرئيسية / Dashboard - لامة كل شغلك',go:"go('mainPage');toggleMenu(false)"},"توصيلات":{icon:'🏠',name:'التوصيلات / Small Works',go:"setList('توصيلات');go('homePage');toggleMenu(false)"},"مشاريع":{icon:'📁',name:'المشاريع',go:"setList('مشاريع');go('homePage');toggleMenu(false)"},map:{icon:'📍',name:'الخريطة',go:"go('mapPage');toggleMenu(false)"},track:{icon:'🧭',name:'تتبع',go:"go('trackPage');toggleMenu(false)"},fl:{icon:'🔢',name:'FL',go:"go('flPage');toggleMenu(false)"},asbuilt:{icon:'🏗️',name:'As Built',go:"go('asbuiltPage');toggleMenu(false)"},add:{icon:'➕',name:'جديد',go:"go('addPage');toggleMenu(false)"},team:{icon:'👥',name:'الفريق',go:"go('teamPage');toggleMenu(false)"},report:{icon:'📄',name:'تقرير - اكسيل',go:"go('reportPage');toggleMenu(false)"}};
+var MENU_SIDE={main:{icon:'🏠',name:'الرئيسية / Dashboard - لامة كل شغلك',go:"go('mainPage');toggleMenu(false)"},"توصيلات":{icon:'🏠',name:'التوصيلات / Small Works',go:"setList('توصيلات');go('homePage');toggleMenu(false)"},"مشاريع":{icon:'📁',name:'المشاريع',go:"setList('مشاريع');go('homePage');toggleMenu(false)"},map:{icon:'📍',name:'الخريطة',go:"go('mapPage');toggleMenu(false)"},track:{icon:'🧭',name:'تتبع',go:"go('trackPage');toggleMenu(false)"},fl:{icon:'🔢',name:'FL',go:"go('flPage');toggleMenu(false)"},asbuilt:{icon:'🏗️',name:'As Built',go:"go('asbuiltPage');toggleMenu(false)"},add:{icon:'➕',name:'جديد',go:"go('addPage');toggleMenu(false)"},team:{icon:'👥',name:'الفريق',go:"go('teamPage');toggleMenu(false)"},chat:{icon:'💬',name:'محادثة',go:"go('chatPage');toggleMenu(false)"},report:{icon:'📄',name:'تقرير - اكسيل',go:"go('reportPage');toggleMenu(false)"}};
 function menuName(k,side){var c=appSettings.menuNames&&appSettings.menuNames[k];if(c) return c;return side?MENU_SIDE[k].name:MENU_SIDE[k].name;}
 function bottomLabel(k){var c=appSettings.menuNames&&appSettings.menuNames[k];return c?esc(c):bottomMeta[k].label;}
 function getMenuOrder(){var base=bottomOrder.slice();var o=(appSettings.menuOrder||[]).filter(function(k){return base.indexOf(k)>=0;});base.forEach(function(k){if(o.indexOf(k)<0) o.push(k);});return o;}
@@ -3722,9 +3870,9 @@ function applyFeatures(){
    marked, however the user got there (bottom bar, side menu, dashboard,
    back, or switching توصيلات/مشاريع), and re-rendering the bar (sync,
    permissions, menu rename) never wipes the mark */
-function bottomKeyForPage(){var p=(typeof _curPage!=='undefined')?_curPage:'mainPage';if(p==='homePage') return currentList;return {mainPage:'main',mapPage:'map',trackPage:'track',flPage:'fl',asbuiltPage:'asbuilt',addPage:'add',teamPage:'team',reportPage:'report'}[p]||null;}
+function bottomKeyForPage(){var p=(typeof _curPage!=='undefined')?_curPage:'mainPage';if(p==='homePage') return currentList;return {mainPage:'main',mapPage:'map',trackPage:'track',flPage:'fl',asbuiltPage:'asbuilt',addPage:'add',teamPage:'team',chatPage:'chat',reportPage:'report'}[p]||null;}
 function updateBottomActive(){var k=bottomKeyForPage();document.querySelectorAll('#bottomNav > div').forEach(function(d){var on=d.getAttribute('data-k')===k;d.classList.toggle('active',on);if(on) d.setAttribute('aria-current','page');else d.removeAttribute('aria-current');});}
-function renderBottomNav(){var nav=document.getElementById('bottomNav');nav.innerHTML=getMenuOrder().filter(menuVisible).map(function(k){var m=bottomMeta[k];return '<div data-k="'+k+'" onclick="'+m.go+'"><span>'+m.icon+'</span>'+bottomLabel(k)+'</div>';}).join('');renderSideMenu();applyMenuNames();applyFeatures();applyTitles();updateBottomActive();}
+function renderBottomNav(){var nav=document.getElementById('bottomNav');nav.innerHTML=getMenuOrder().filter(menuVisible).map(function(k){var m=bottomMeta[k];return '<div data-k="'+k+'" onclick="'+m.go+'"><span>'+m.icon+'</span>'+bottomLabel(k)+'</div>';}).join('');renderSideMenu();applyMenuNames();applyFeatures();applyTitles();updateBottomActive();if(typeof chatUpdateBadge==='function') chatUpdateBadge();}
 function updateBigTitle(){var t=document.getElementById('bigListTitle');if(t){var icon=currentList==='توصيلات'?'🏠':'📁';var nm=(currentList==='توصيلات'||currentList==='مشاريع')?menuName(currentList,true):currentList;t.innerHTML=icon+' <span>'+esc(nm)+'</span>';}}
 function lockSettingsBody(locked){var sb=document.getElementById('settingsBody');if(!sb) return;sb.style.pointerEvents='';sb.style.opacity='';[].forEach.call(sb.children,function(c){var keep=c.classList.contains('keepOn')||(c.querySelector('#menuSettings')&&canRenameMenus());c.style.pointerEvents=(locked&&!keep)?'none':'';c.style.opacity=(locked&&!keep)?'.5':'';});}
 function renderMenuSettings(){
@@ -3870,10 +4018,10 @@ window.confirm=function(m){return _cf.call(window,trText(String(m)));};
 var navStack=[],_curPage='mainPage',_isBack=false;
 var locksData={},myLocks={},LOCK_MS=10*60*1000,lockRelT=null,_lockTick=0,_dynQ=false,_lastLockMsg=0;
 try{myLocks=JSON.parse(localStorage.getItem('rased_mylocks_v1')||'{}')||{};}catch(e){myLocks={};}
-var MENU_KEYS=['main','توصيلات','مشاريع','map','track','fl','asbuilt','add','team','report'];
+var MENU_KEYS=['main','توصيلات','مشاريع','map','track','fl','asbuilt','add','team','chat','report'];
 var PERM_ACTS=['view','open','add','edit','delete','print','export','search'];
 var PERM_ACT_LBL={view:'يشوف / View',open:'يدخل / Open',add:'يضيف / Add',edit:'يعدل / Edit','delete':'يحذف / Delete',print:'يطبع / Print',export:'يخرج إكسيل / Export Excel',search:'يبحث / Search'};
-var PAGE_KEY={mainPage:'main',mapPage:'map',trackPage:'track',flPage:'fl',asbuiltPage:'asbuilt',addPage:'add',teamPage:'team',reportPage:'report'};
+var PAGE_KEY={mainPage:'main',mapPage:'map',trackPage:'track',flPage:'fl',asbuiltPage:'asbuilt',addPage:'add',teamPage:'team',chatPage:'chat',reportPage:'report'};
 /* ===== search ===== */
 function normS(s){s=String(s==null?'':s).toLowerCase();return s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[٠-٩]/g,function(d){return String(d.charCodeAt(0)-1632);}).replace(/[۰-۹]/g,function(d){return String(d.charCodeAt(0)-1776);});}
 function normNS(s){return normS(s).replace(/\s+/g,'');}
@@ -3904,18 +4052,18 @@ function searchOn(){if(appSettings.enableSearch===false) return false;if(!curren
 /* ===== permissions ===== */
 function isSuper(){return !!(currentUser&&String(currentUser.email||'').toLowerCase()===MANAGER_EMAIL.toLowerCase());}
 function myPerms(){return currentUser&&currentUser.perms&&typeof currentUser.perms==='object'?currentUser.perms:null;}
-function can(key,act){if(!currentUser) return false;if(isSuper()) return true;var p=myPerms();if(!p) return true;var k=p[key];if(!k) return false;if(act==='search'&&k.search===undefined) return !!k.view;return !!k[act];}
+function can(key,act){if(!currentUser) return false;if(isSuper()) return true;var p=myPerms();if(!p) return true;var k=p[key];if(!k) return key==='chat'&&(act==='view'||act==='open'||act==='add'||act==='edit'||act==='search');if(act==='search'&&k.search===undefined) return !!k.view;return !!k[act];}
 function canRenameMenus(){if(!currentUser) return false;if(isSuper()) return true;var p=myPerms();return p?!!p._rename:isManagerUser();}
 function pageKey(id){if(id==='homePage') return currentList;return PAGE_KEY[id]||null;}
 function curKey(){return pageKey(_curPage);}
 function permAll(v){var p={};MENU_KEYS.forEach(function(k){p[k]={};PERM_ACTS.forEach(function(a){p[k][a]=v;});});p._rename=v;return p;}
-function permDefaultWorker(){var p=permAll(false);p['توصيلات'].view=true;p['توصيلات'].open=true;return p;}
+function permDefaultWorker(){var p=permAll(false);p['توصيلات'].view=true;p['توصيلات'].open=true;p.chat.view=true;p.chat.open=true;p.chat.add=true;p.chat.edit=true;p.chat.search=true;return p;}
 function permDefaultFor(role,email){return (String(email||'').toLowerCase()===MANAGER_EMAIL.toLowerCase()||String(role||'').indexOf('مدير')>=0)?permAll(true):permDefaultWorker();}
 function permClone(p){return JSON.parse(JSON.stringify(p));}
 function canUserDelete(){if(!currentUser) return false;if(isSuper()) return true;var p=myPerms();var k=curKey()||currentList;if(p){return !!(p[k]&&p[k]['delete'])&&(isManagerUser()||deleteAllowed);}if(isManagerUser()) return true;if(!deleteAllowed) return false;return currentUser.canDelete==='yes';}
 function menuVisible(k){var f=MENU_FEAT[k];if(f&&!featOn(f)&&!(k==='report'&&isSuper())) return false;return k==='asbuilt'?abCan('view'):can(k,'view');}
 function firstAllowed(){var o=getMenuOrder();for(var i=0;i<o.length;i++){var k=o[i];if(menuVisible(k)&&can(k,'open')) return k;}return null;}
-function goFirst(){var k=firstAllowed();if(!k){alert('ماعندكش صلاحية');return;}if(k==='توصيلات'||k==='مشاريع'){setList(k);go('homePage');}else go({main:'mainPage',map:'mapPage',track:'trackPage',fl:'flPage',asbuilt:'asbuiltPage',add:'addPage',team:'teamPage',report:'reportPage'}[k]);}
+function goFirst(){var k=firstAllowed();if(!k){alert('ماعندكش صلاحية');return;}if(k==='توصيلات'||k==='مشاريع'){setList(k);go('homePage');}else go({main:'mainPage',map:'mapPage',track:'trackPage',fl:'flPage',asbuilt:'asbuiltPage',add:'addPage',team:'teamPage',chat:'chatPage',report:'reportPage'}[k]);}
 var PM_KEEP='.filterRow input,.rowCheck,[data-keep],.colWrap input,.searchCenter input';
 function applyPerms(){
  var k=currentUser?curKey():null,b=document.body;
@@ -4057,7 +4205,7 @@ function goBack(){
    for(var i=0;i<order.length;i++){
     var k=order[i];
     if(!menuVisible(k)||!can(k,'open')) continue;
-    var pid=(k==='توصيلات'||k==='مشاريع')?'homePage':{main:'mainPage',map:'mapPage',track:'trackPage',fl:'flPage',asbuilt:'asbuiltPage',add:'addPage',team:'teamPage',report:'reportPage'}[k];
+    var pid=(k==='توصيلات'||k==='مشاريع')?'homePage':{main:'mainPage',map:'mapPage',track:'trackPage',fl:'flPage',asbuilt:'asbuiltPage',add:'addPage',team:'teamPage',chat:'chatPage',report:'reportPage'}[k];
     if(!pid||pid===_curPage) continue;
     if(pid==='homePage') setList(k);
     go(pid);break;
@@ -4070,7 +4218,7 @@ function updateTopH(){var t=document.querySelector('.top');if(t) document.docume
 window.addEventListener('resize',updateTopH);
 function afterGo(){applyDyn();applyTitles();updateTopH();try{applyFeatures();}catch(e){}}
 /* ===== titles ===== */
-var TITLE_DEF={mainPage:['main','الرئيسية / Dashboard'],mapPage:['map','خريطة'],trackPage:['track','تتبع المساح'],flPage:['fl','FL'],asbuiltPage:['asbuilt','As Built'],addPage:['add','جديد'],teamPage:['team','الفريق'],reportPage:['report','تقرير - اكسيل']};
+var TITLE_DEF={mainPage:['main','الرئيسية / Dashboard'],mapPage:['map','خريطة'],trackPage:['track','تتبع المساح'],flPage:['fl','FL'],asbuiltPage:['asbuilt','As Built'],addPage:['add','جديد'],teamPage:['team','الفريق'],chatPage:['chat','محادثة'],reportPage:['report','تقرير - اكسيل']};
 function applyTitles(){
  Object.keys(TITLE_DEF).forEach(function(pid){var el=document.querySelector('#'+pid+' .pageTitle h1 span');if(!el) return;var k=TITLE_DEF[pid][0],c=appSettings.menuNames&&appSettings.menuNames[k];
   if(c){if(el.textContent!==c){el.textContent=c;}el.setAttribute('data-nt','1');}
@@ -4078,7 +4226,7 @@ function applyTitles(){
 }
 /* ===== permissions UI ===== */
 var permDraft=null,permIdx=-1;
-function permOpen(i){if(!(isManagerUser()||isSuper())) return alert('المدير بس');var t=team[i];if(!t) return;permIdx=i;permDraft=t.perms?permClone(t.perms):permAll(true);MENU_KEYS.forEach(function(k){if(!permDraft[k]) permDraft[k]={};PERM_ACTS.forEach(function(a){if(typeof permDraft[k][a]!=='boolean') permDraft[k][a]=(a==='search'?!!permDraft[k].view:false);});});permRender();document.getElementById('permModal').style.display='block';}
+function permOpen(i){if(!(isManagerUser()||isSuper())) return alert('المدير بس');var t=team[i];if(!t) return;permIdx=i;permDraft=t.perms?permClone(t.perms):permAll(true);MENU_KEYS.forEach(function(k){if(!permDraft[k]) permDraft[k]={};PERM_ACTS.forEach(function(a){if(typeof permDraft[k][a]!=='boolean') permDraft[k][a]=(k==='chat'&&(a==='view'||a==='open'||a==='add'||a==='edit'||a==='search'))?true:(a==='search'?!!permDraft[k].view:false);});});permRender();document.getElementById('permModal').style.display='block';}
 function permRender(){
  var t=team[permIdx],sup=String(t.email||'').toLowerCase()===MANAGER_EMAIL.toLowerCase();
  var h=sup?'<p style="color:#FFB800;font-size:12px">👑 المدير الأساسي له كل الصلاحيات دائما</p>':'';
@@ -4091,7 +4239,7 @@ function permRender(){
 }
 function permRow(k,v){PERM_ACTS.forEach(function(a){permDraft[k][a]=v;});permRender();}
 function permAllToggle(v){MENU_KEYS.forEach(function(k){PERM_ACTS.forEach(function(a){permDraft[k][a]=v;});});permDraft._rename=v;permRender();}
-function permCopy(){var v=document.getElementById('permCopyFrom').value;if(v==='') return;var src=team[parseInt(v)];permDraft=src&&src.perms?permClone(src.perms):permAll(true);MENU_KEYS.forEach(function(k){if(!permDraft[k]) permDraft[k]={};PERM_ACTS.forEach(function(a){if(typeof permDraft[k][a]!=='boolean') permDraft[k][a]=(a==='search'?!!permDraft[k].view:false);});});permRender();}
+function permCopy(){var v=document.getElementById('permCopyFrom').value;if(v==='') return;var src=team[parseInt(v)];permDraft=src&&src.perms?permClone(src.perms):permAll(true);MENU_KEYS.forEach(function(k){if(!permDraft[k]) permDraft[k]={};PERM_ACTS.forEach(function(a){if(typeof permDraft[k][a]!=='boolean') permDraft[k][a]=(k==='chat'&&(a==='view'||a==='open'||a==='add'||a==='edit'||a==='search'))?true:(a==='search'?!!permDraft[k].view:false);});});permRender();}
 function permSave(){var t=team[permIdx];if(!t) return;pushUndo();t.perms=permClone(permDraft);if(currentUser&&String(currentUser.email).toLowerCase()===String(t.email).toLowerCase()) currentUser=t;autoSave();closeModal();renderBottomNav();renderPermSettings();render(currentSearch);}
 function permResetAll(){if(!(isManagerUser()||isSuper())) return alert('المدير بس');if(!confirm('تعيد الصلاحيات الافتراضية لكل الفريق؟')) return;pushUndo();team.forEach(function(m){m.perms=permDefaultFor(m.role,m.email);});if(currentUser){var u=team.find(function(m){return String(m.email).toLowerCase()===String(currentUser.email).toLowerCase();});if(u) currentUser=u;}autoSave();renderPermSettings();renderBottomNav();render(currentSearch);}
 function renderPermSettings(){var box=document.getElementById('permSettings');if(!box) return;box.innerHTML=team.map(function(m,i){return '<div class="setRow"><span>'+esc(m.name)+' <small>'+esc(m.role||'')+'</small>'+(m.perms?'':' <small>· كل الصلاحيات</small>')+'</span><button class="btn2" onclick="permOpen('+i+')">🔑</button></div>';}).join('');}
@@ -4486,7 +4634,7 @@ list.forEach(function(o){
   var icon=L.divIcon({className:'',html:'<div class="mapPin" style="background:'+color+'">📍</div>',iconSize:[28,28]});
   mk=L.marker([pt.lat,pt.lng],{icon:icon,title:String(o.no||'')});
   mk.bindPopup(pop);
-  (function(oo,pp){mk.on('click',function(){if(drawPressOnLayer(pp)) return;_endMapOrderSearchSession(orderKeyOf(oo._list,oo.no));_mapActiveOrderKey=orderKeyOf(oo._list,oo.no);highlightedOrderKey=_mapActiveOrderKey;var sel2=document.getElementById('mapOrderSelect');if(sel2) sel2.value=oo.no+'|'+oo._list;renderMapDrawings();});})(o,pt);
+  (function(oo,pp){mk.on('click',function(){if(drawPressOnLayer(pp)) return;_endMapOrderSearchSession(orderKeyOf(oo._list,oo.no));_mapActiveOrderKey=orderKeyOf(oo._list,oo.no);highlightedOrderKey=_mapActiveOrderKey;var sel2=document.getElementById('mapOrderSelect');if(sel2) sel2.value=oo.no+'|'+oo._list;renderMapDrawings();if(fitToOrderDrawings({o:oo,list:oo._list,no:String(oo.no)})){try{mapObj.closePopup();}catch(e){}}});})(o,pt);
   mk.on('dblclick',function(){drawDblPressOnLayer();});
   mk.addTo(_orderPinLayer);
   _orderPinCache[cacheKey]={sig:sig,mk:mk};
@@ -4573,7 +4721,7 @@ function _stableCore(v){
 }
 function fbCoreSig(d){
  var c={};
- Object.keys(d||{}).forEach(function(k){if(k!=='updatedAt'&&k!=='trackingList'&&k!=='locks') c[k]=d[k];});
+ Object.keys(d||{}).forEach(function(k){if(k!=='updatedAt'&&k!=='trackingList'&&k!=='locks'&&k!=='chat') c[k]=d[k];});
  try{return JSON.stringify(_stableCore(c));}catch(e){return '';}
 }
 function _flushAutoSaveWaiters(v){var w=_autoSaveWaiters;_autoSaveWaiters=[];w.forEach(function(f){f(v);});}
@@ -4640,23 +4788,23 @@ function applyTrackingFromFB(d,quiet){
  if(!quiet){saveLocalSoon();renderTracking();refreshMapIfVisible();}
 }
 
-function applyFBData(d,firstSnap){if(!d) return;isSyncingFromFB=true;try{connOrders=d.orders||connOrders;projOrders=d.projects||projOrders;team=d.team||team;if(currentUser){var _cu=team.find(function(t){return String(t.email).toLowerCase()===String(currentUser.email).toLowerCase();});if(_cu) currentUser=_cu;}cols=d.cols||cols;asbuiltList=abNormList(d.asbuiltList);abMergePendingAdds(firstSnap);logs=d.logs||[];if(typeof d.deleteAllowed==='boolean') deleteAllowed=d.deleteAllowed;applyTrackingFromFB(d,true);if(d.settings){var _prevPlaces=customPlaces().slice();appSettings=d.settings;appSettings.places=cleanPlaces(_prevPlaces.concat(cleanPlaces(appSettings.places)));}ensureSettings();appSettings.lang=LANG;if(d.asbuiltCols!==undefined){var _abc=abNormCols(d.asbuiltCols);if(_abc.length) asbuiltCols=_abc;}if(d.colW&&typeof d.colW==='object') colW=d.colW;if(Array.isArray(d.colOrder)) colOrder=d.colOrder;if(Array.isArray(d.flCols)&&d.flCols.length) flCols=d.flCols;if(Array.isArray(d.flRows)){if(JSON.stringify(d.flRows)!==JSON.stringify(flRows)) flSelectedRows.clear();flRows=d.flRows;}if(d.mapDrawingsData!==undefined) mapDrawData=cleanMapDrawData(d.mapDrawingsData);if(d.updatedAt) fbUpdatedAt=d.updatedAt;orders=getListByName(currentList);_orderColorCache=null;saveLocalSoon();applyRowH();if(currentUser){updateDeleteUI();renderBottomNav();applyStageColors();if(pageShown('homePage')||pageShown('teamPage')) render(currentSearch);else{markDirty('homePage');markDirty('teamPage');}renderFL();buildReportUI();renderAsBuilt();renderTracking();if(pageShown('mapPage')) refreshMapIfVisible();else markDirty('mapPage');renderDashboard();if(pageShown('settingsPage')) renderSettings();else markDirty('settingsPage');}}catch(e){}isSyncingFromFB=false;}
-if(fbReady && fbRef){fbRef.on('value',function(snap){var d=snap.val();var first=!fbLoaded;fbLoaded=true;if(!d){if(connOrders.length||projOrders.length||team.length>1){lastFBJson='';autoSave();}return;}var dd=Object.assign({},d);delete dd.locks;if(!Object.keys(dd).length){if(connOrders.length||projOrders.length){lastFBJson='';autoSave();}return;}fbHadData=((dd.orders||[]).length+(dd.projects||[]).length)>0;if(first){var off=safeJSON('r2OfflineStore',null);if(off&&off.pending&&off.base&&dd.updatedAt&&off.base===dd.updatedAt){fbUpdatedAt=dd.updatedAt;lastFBJson='';autoSave(true);return;}}if(!first&&(_autoSaveTimer||_autoSaveInFlight>0)){_deferredFB=dd;applyTrackingFromFB(dd);return;}
+function applyFBData(d,firstSnap){if(!d) return;isSyncingFromFB=true;try{connOrders=d.orders||connOrders;projOrders=d.projects||projOrders;team=d.team||team;if(currentUser){var _cu=team.find(function(t){return String(t.email).toLowerCase()===String(currentUser.email).toLowerCase();});if(_cu) currentUser=_cu;}cols=d.cols||cols;asbuiltList=abNormList(d.asbuiltList);abMergePendingAdds(firstSnap);logs=d.logs||[];if(typeof d.deleteAllowed==='boolean') deleteAllowed=d.deleteAllowed;applyTrackingFromFB(d,true);if(d.settings){var _prevPlaces=customPlaces().slice();appSettings=d.settings;appSettings.places=cleanPlaces(_prevPlaces.concat(cleanPlaces(appSettings.places)));}ensureSettings();appSettings.lang=LANG;if(d.asbuiltCols!==undefined){var _abc=abNormCols(d.asbuiltCols);if(_abc.length) asbuiltCols=_abc;}if(d.colW&&typeof d.colW==='object') colW=d.colW;if(Array.isArray(d.colOrder)) colOrder=d.colOrder;if(Array.isArray(d.flCols)&&d.flCols.length) flCols=d.flCols;if(Array.isArray(d.flRows)){if(JSON.stringify(d.flRows)!==JSON.stringify(flRows)) flSelectedRows.clear();flRows=d.flRows;}if(d.mapDrawingsData!==undefined) mapDrawData=cleanMapDrawData(d.mapDrawingsData);if(d.updatedAt) fbUpdatedAt=d.updatedAt;orders=getListByName(currentList);_orderColorCache=null;saveLocalSoon();applyRowH();if(currentUser){updateDeleteUI();renderBottomNav();applyStageColors();if(typeof chatSubscribeDMs==='function') chatSubscribeDMs();if(pageShown('homePage')||pageShown('teamPage')) render(currentSearch);else{markDirty('homePage');markDirty('teamPage');}renderFL();buildReportUI();renderAsBuilt();renderTracking();if(pageShown('mapPage')) refreshMapIfVisible();else markDirty('mapPage');renderDashboard();if(pageShown('settingsPage')) renderSettings();else markDirty('settingsPage');}}catch(e){}isSyncingFromFB=false;}
+if(fbReady && fbRef){fbRef.on('value',function(snap){var d=snap.val();var first=!fbLoaded;fbLoaded=true;if(!d){if(connOrders.length||projOrders.length||team.length>1){lastFBJson='';autoSave();}return;}var dd=Object.assign({},d);delete dd.locks;delete dd.chat;if(!Object.keys(dd).length){if(connOrders.length||projOrders.length){lastFBJson='';autoSave();}return;}fbHadData=((dd.orders||[]).length+(dd.projects||[]).length)>0;if(first){var off=safeJSON('r2OfflineStore',null);if(off&&off.pending&&off.base&&dd.updatedAt&&off.base===dd.updatedAt){fbUpdatedAt=dd.updatedAt;lastFBJson='';autoSave(true);return;}}if(!first&&(_autoSaveTimer||_autoSaveInFlight>0)){_deferredFB=dd;applyTrackingFromFB(dd);return;}
 var core=fbCoreSig(dd);
 if(!first&&core&&core===_lastCoreJson){if(dd.updatedAt) fbUpdatedAt=dd.updatedAt;applyTrackingFromFB(dd);return;}
 _lastCoreJson=core;lastFBJson='';applyFBData(dd,first);},function(err){console.log(err);});}
 function openForgot(){document.getElementById('forgotModal').style.display='block';document.getElementById('forgotStep2').style.display='none';}
 function sendResetCode(){var email=document.getElementById('forgotEmail').value.trim().toLowerCase();if(!email){alert('اكتب ايميلك');return;}resetEmail=email;resetCode='';document.getElementById('forgotStep2').style.display='none';document.getElementById('forgotMsg').innerText=(typeof LANG!=='undefined'&&LANG==='en')?'For your account safety, PIN changes are done by the manager from the Team page after verifying you own the account.':'لأمان حسابك، تغيير الرقم بيتم عن طريق المدير من صفحة الفريق بعد ما يتأكد إنك صاحب الحساب.';}
 function confirmResetCode(){alert((typeof LANG!=='undefined'&&LANG==='en')?'PIN changes are done by the manager from the Team page':'تغيير الرقم بيتم عن طريق المدير من صفحة الفريق');}
-function afterLogin(u){currentUser=u;logs.unshift({name:u.name,email:u.email,action:'دخل',time:new Date().toLocaleString('ar-EG')});autoSave();document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='block';document.getElementById('currentUserName').innerText=u.name;document.getElementById('userBadge').innerText=u.role;updateDeleteUI();updateBigTitle();renderBottomNav();render('');buildReportUI();renderAsBuilt();renderTracking();renderDashboard();applyStageColors();loadThemeForUser();applyDyn();updateTopH();updateTopBack();startAutoTracking();if(!can('main','open')) goFirst();}
+function afterLogin(u){currentUser=u;logs.unshift({name:u.name,email:u.email,action:'دخل',time:new Date().toLocaleString('ar-EG')});autoSave();document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='block';document.getElementById('currentUserName').innerText=u.name;document.getElementById('userBadge').innerText=u.role;updateDeleteUI();updateBigTitle();renderBottomNav();render('');buildReportUI();renderAsBuilt();renderTracking();renderDashboard();applyStageColors();loadThemeForUser();applyDyn();updateTopH();updateTopBack();startAutoTracking();if(typeof chatInit==='function') chatInit();if(!can('main','open')) goFirst();}
 function doLogin(){var email=document.getElementById('loginEmail').value.trim().toLowerCase();var pin=document.getElementById('loginPin').value.trim();if(email===MANAGER_EMAIL.toLowerCase() && MANAGER_PIN && pin===MANAGER_PIN){afterLogin({name:'المدير - الجمال',email:MANAGER_EMAIL,role:'مدير / Manager',pin:MANAGER_PIN,canDelete:'yes',active:'active'});return;}var u=team.find(function(x){return x.email && x.email.toLowerCase()===email && String(x.pin)===pin;});if(!u){document.getElementById('loginMsg').innerText=(email===MANAGER_EMAIL.toLowerCase()&&!fbLoaded&&!team.some(function(x){return x.email&&x.email.toLowerCase()===email&&x.pin;}))?'استنى الاتصال بـ Firebase يكمّل وبعدين دوس دخول تاني':'ايميل أو PIN غلط';return;}if(u.active==='stopped'&&email!==MANAGER_EMAIL.toLowerCase()){document.getElementById('loginMsg').innerText='حسابك موقوف';return;}afterLogin(u);}
-function doLogout(){stopWatchTracking();_autoTrackOn=false;_autoTrackSuppressed=false;_myTrackPublished=false;_trackStoppedByUser=false;_lastTrackPos=null;trackAutoStatus('');lockReleaseAll();if(currentUser) logs.unshift({name:currentUser.name,email:currentUser.email,action:'قفل',time:new Date().toLocaleString('ar-EG')});autoSave();currentUser=null;renderExportAllUI();document.getElementById('loginScreen').style.display='flex';document.getElementById('mainApp').style.display='none';document.getElementById('loginEmail').value='';document.getElementById('loginPin').value='';}
+function doLogout(){stopWatchTracking();_autoTrackOn=false;_autoTrackSuppressed=false;_myTrackPublished=false;_trackStoppedByUser=false;_lastTrackPos=null;trackAutoStatus('');lockReleaseAll();if(currentUser) logs.unshift({name:currentUser.name,email:currentUser.email,action:'قفل',time:new Date().toLocaleString('ar-EG')});autoSave();currentUser=null;if(typeof chatOnLogout==='function') chatOnLogout();renderExportAllUI();document.getElementById('loginScreen').style.display='flex';document.getElementById('mainApp').style.display='none';document.getElementById('loginEmail').value='';document.getElementById('loginPin').value='';}
 function flipDelete(){deleteAllowed=!deleteAllowed;autoSave();updateDeleteUI();renderSettings();render(currentSearch);}
 function toggleDeletePermission(){if(!isManagerUser()) return alert('المدير بس');flipDelete();}
 function updateDeleteUI(){var btn=document.getElementById('deleteToggleBtn');var st=document.getElementById('deleteStatus');if(!btn) return;if(deleteAllowed){btn.innerText='🔓 مفتوح';btn.style.background='#00C853';if(st) st.innerText='مفتوح';}else{btn.innerText='🔒 مقفول';btn.style.background='#D32F2F';if(st) st.innerText='مقفول';}}
 function deleteRowSafe(no){var idx=orders.findIndex(function(x){return x.no===no;});if(idx>=0) deleteRowSafeIdx(idx);}
 function deleteRowSafeIdx(idx){if(isManagerUser()||isSuper()){deleteOrderAt(idx);return;}if(!can(currentList,'delete')){alert('ماعندكش صلاحية');return;}if(!deleteAllowed){alert('الحذف مقفول');return;}if(currentUser.canDelete!=='yes'&&!myPerms()){alert('معندكش صلاحية');return;}deleteOrderAt(idx);}
-function go(id,el){var _f={flPage:'enableFL',mapPage:'enableMap',trackPage:'enableTracking',asbuiltPage:'enableAsbuilt',reportPage:'enableReport'}[id];if(_f&&appSettings[_f]===false&&!(id==='reportPage'&&isSuper())){id='mainPage';el=null;}var _pk=pageKey(id);if(currentUser&&_pk&&!(_pk==='asbuilt'?abCan('open'):can(_pk,'open'))){alert('ماعندكش صلاحية');return;}if(!_isBack&&_curPage&&_curPage!==id){navStack.push({p:_curPage,l:currentList});if(navStack.length>60) navStack.shift();}if(_curPage!==id) lockReleaseAll();_curPage=id;setTimeout(afterGo,0);['mainPage','homePage','asbuiltPage','addPage','teamPage','reportPage','flPage','mapPage','trackPage','settingsPage'].forEach(function(p){var e=document.getElementById(p);if(e)e.style.display='none';});document.getElementById(id).style.display='block';document.body.classList.toggle('mapFullPage',id==='mapPage'||id==='trackPage');if(typeof hideColMenu==='function') hideColMenu();updateBottomActive();window.scrollTo(0,0);if(id==='mainPage') renderDashboard();if((id==='homePage'||id==='teamPage')&&(_dirtyPages.homePage||_dirtyPages.teamPage)) render(currentSearch);if(id==='addPage'){var ol=document.getElementById('oList');if(ol) ol.value=currentList;syncAddList();fillSelects();var d=document.getElementById('oDate');if(d&&!d.value)d.value=todayStr();}if(id==='reportPage') buildReportUI();if(id==='asbuiltPage') renderAsBuilt(true);if(id==='flPage') renderFL();if(id==='mapPage'){_mapFittedFor=null;renderMap();}if(id==='trackPage'){_trkFitted=false;_trkReload=true;renderTracking();if(isWorkerUser()&&!_autoTrackOn&&!_trackStoppedByUser&&!_autoTrackSuppressed) startAutoTracking();}if(id==='settingsPage') renderSettings();updateUnselectBtn();}
+function go(id,el){var _f={flPage:'enableFL',mapPage:'enableMap',trackPage:'enableTracking',asbuiltPage:'enableAsbuilt',reportPage:'enableReport'}[id];if(_f&&appSettings[_f]===false&&!(id==='reportPage'&&isSuper())){id='mainPage';el=null;}var _pk=pageKey(id);if(currentUser&&_pk&&!(_pk==='asbuilt'?abCan('open'):can(_pk,'open'))){alert('ماعندكش صلاحية');return;}if(!_isBack&&_curPage&&_curPage!==id){navStack.push({p:_curPage,l:currentList});if(navStack.length>60) navStack.shift();}if(_curPage!==id) lockReleaseAll();_curPage=id;setTimeout(afterGo,0);['mainPage','homePage','asbuiltPage','addPage','teamPage','chatPage','reportPage','flPage','mapPage','trackPage','settingsPage'].forEach(function(p){var e=document.getElementById(p);if(e)e.style.display='none';});document.getElementById(id).style.display='block';document.body.classList.toggle('mapFullPage',id==='mapPage'||id==='trackPage');if(typeof hideColMenu==='function') hideColMenu();updateBottomActive();window.scrollTo(0,0);if(id==='mainPage') renderDashboard();if((id==='homePage'||id==='teamPage')&&(_dirtyPages.homePage||_dirtyPages.teamPage)) render(currentSearch);if(id==='addPage'){var ol=document.getElementById('oList');if(ol) ol.value=currentList;syncAddList();fillSelects();var d=document.getElementById('oDate');if(d&&!d.value)d.value=todayStr();}if(id==='reportPage') buildReportUI();if(id==='asbuiltPage') renderAsBuilt(true);if(id==='flPage') renderFL();if(id==='mapPage'){_mapFittedFor=null;renderMap();}if(id==='trackPage'){_trkFitted=false;_trkReload=true;renderTracking();if(isWorkerUser()&&!_autoTrackOn&&!_trackStoppedByUser&&!_autoTrackSuppressed) startAutoTracking();}if(id==='settingsPage') renderSettings();if(id==='chatPage'&&typeof renderChat==='function') renderChat();updateUnselectBtn();}
 function closeModal(){lockReleaseAll();document.querySelectorAll('.modal').forEach(function(m){m.style.display='none';});}
 function isLate(o){if(o.stage===5) return false;if(!o.deadline) return false;var today=todayStr();return o.deadline < today;}
 function filterStage(s){currentFilter=s;document.querySelectorAll('.stat').forEach(function(el){el.classList.remove('active');});if(s>0)document.getElementById('st'+s).classList.add('active');render(currentSearch);}
@@ -6229,6 +6377,301 @@ applyRowH();fillColSelects();
 
 startObs();applyLang(true);updateTopH();applyDyn();
 }catch(err){var b=document.getElementById('errBox');if(b){b.style.display='block';b.innerText='مشكلة: '+err.message;}}
+</script>
+<script>
+/* ===== Chat: team general + private DM, text / voice notes / image / file.
+   Stored under rased_v4/chat (own listener, excluded from the core payload
+   signature like trackingList/locks) so a message never re-renders the app
+   and no whole-list save can wipe it. ===== */
+var _chatData={general:{},dm:{}},_chatThread='general',_chatListening=false,_chatSeen={},_chatMsgById={},_chatSubs={};
+var _chatRec=null,_chatChunks=[],_chatRecStream=null,_chatRecStart=0,_chatRecTimer=null,_chatRecSendFlag=false;
+var _chatAudio=null,_chatPlayingId=null;
+function chatKey(e){return String(e||'').toLowerCase().replace(/[^a-z0-9_-]/g,'_');}
+function chatPair(a,b){var x=[chatKey(a),chatKey(b)].sort();return x[0]+'__'+x[1];}
+function chatPath(t){return t==='general'?'general':'dm/'+chatPair(currentUser.email,t);}
+function chatThreadMsgs(t){
+ var src=t==='general'?_chatData.general:((_chatData.dm||{})[chatPair(currentUser?currentUser.email:'',t)]||{});
+ return Object.keys(src||{}).map(function(k){return src[k];}).filter(function(m){return m&&m.at&&/^[A-Za-z0-9_-]+$/.test(String(m.id||''));}).sort(function(a,b){return a.at-b.at;});
+}
+function chatContacts(){
+ var out=[],seen={};
+ function add(email,name,role){var k=String(email||'').toLowerCase();if(!k||seen[k])return;if(currentUser&&k===String(currentUser.email).toLowerCase())return;seen[k]=1;out.push({email:email,name:name||email,role:role||''});}
+ if(currentUser&&String(currentUser.email).toLowerCase()!==MANAGER_EMAIL.toLowerCase()) add(MANAGER_EMAIL,'المدير - الجمال','مدير / Manager');
+ (team||[]).forEach(function(t){add(t.email,t.name,t.role);});
+ return out;
+}
+function chatNameFor(email){
+ if(String(email||'').toLowerCase()===MANAGER_EMAIL.toLowerCase()) return 'المدير - الجمال';
+ var t=(team||[]).find(function(x){return String(x.email||'').toLowerCase()===String(email||'').toLowerCase();});
+ return t?t.name:email;
+}
+function chatSeenKey(){return 'rased_chat_seen_'+chatKey(currentUser?currentUser.email:'');}
+function chatLoadSeen(){try{_chatSeen=JSON.parse(localStorage.getItem(chatSeenKey())||'{}')||{};}catch(e){_chatSeen={};}}
+function chatMarkSeen(t){
+ var ms=chatThreadMsgs(t),last=ms.length?ms[ms.length-1].at:Date.now();
+ if((_chatSeen[t]||0)<last){_chatSeen[t]=last;try{localStorage.setItem(chatSeenKey(),JSON.stringify(_chatSeen));}catch(e){}}
+}
+function chatUnread(t){
+ if(!currentUser) return 0;
+ var seen=_chatSeen[t]||0,me=String(currentUser.email).toLowerCase();
+ return chatThreadMsgs(t).filter(function(m){return m.at>seen&&String(m.email||'').toLowerCase()!==me;}).length;
+}
+function chatUpdateBadge(){
+ var el=document.querySelector('#bottomNav > div[data-k="chat"]');if(!el) return;
+ var n=0;
+ if(currentUser){n=chatUnread('general');chatContacts().forEach(function(c){n+=chatUnread(c.email);});}
+ if(n>0) el.setAttribute('data-badge',n>99?'99+':String(n));else el.removeAttribute('data-badge');
+}
+function chatStatus(txt){var e=document.getElementById('chatStatus');if(e) e.innerText=txt||'';}
+function chatOnData(){
+ chatRenderThreads();chatUpdateBadge();
+ var pg=document.getElementById('chatPage');
+ if(pg&&pg.style.display==='block'){chatRenderMsgs(false);chatMarkSeen(_chatThread);chatRenderThreads();chatUpdateBadge();}
+}
+function chatSubscribeDMs(){
+ if(!currentUser||!(typeof fbReady!=='undefined'&&fbReady&&fbRef)) return;
+ chatContacts().forEach(function(c){
+  var pair=chatPair(currentUser.email,c.email);
+  if(_chatSubs[pair]) return;_chatSubs[pair]=1;
+  fbRef.child('chat').child('dm').child(pair).on('value',function(snap){
+   _chatData.dm[pair]=snap.val()||{};chatOnData();
+  },function(err){console.log(err);});
+ });
+}
+function chatInit(){
+ if(!currentUser) return;
+ chatLoadSeen();
+ if(!(typeof fbReady!=='undefined'&&fbReady&&fbRef)) {chatUpdateBadge();return;}
+ if(!_chatListening){
+  _chatListening=true;
+  fbRef.child('chat').child('general').on('value',function(snap){
+   _chatData.general=snap.val()||{};chatOnData();
+  },function(err){console.log(err);chatStatus('⚠️ مش قادر يوصل للمحادثة في Firebase - اتأكد من النت وافتح التطبيق من رابطه');});
+ }
+ chatSubscribeDMs();chatUpdateBadge();
+}
+function chatOnLogout(){var el=document.querySelector('#bottomNav > div[data-k="chat"]');if(el) el.removeAttribute('data-badge');if(_chatAudio){try{_chatAudio.pause();}catch(e){}_chatPlayingId=null;}}
+function chatRenderThreads(){
+ var box=document.getElementById('chatThreads');if(!box||!currentUser) return;
+ var h='<button type="button" class="chatChip'+(_chatThread==='general'?' on':'')+'" onclick="chatOpenThread(\'general\')">👥 الفريق كله'+(chatUnread('general')?'<span class="cu">'+chatUnread('general')+'</span>':'')+'</button>';
+ chatContacts().forEach(function(c){
+  var u=chatUnread(c.email);
+  h+='<button type="button" class="chatChip'+(_chatThread===c.email?' on':'')+'" onclick="chatOpenThread(\''+esc(c.email)+'\')">👤 '+esc(c.name)+(u?'<span class="cu">'+u+'</span>':'')+'</button>';
+ });
+ box.innerHTML=h;
+ var head=document.getElementById('chatHead');
+ if(head) head.innerText=_chatThread==='general'?'👥 محادثة عامة - كل الفريق شايف الرسايل دي':'🔒 محادثة خاصة مع '+chatNameFor(_chatThread);
+}
+function chatFmtDur(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+function chatFmtWhen(at){
+ var d=new Date(at),now=new Date();
+ var t=d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
+ if(d.toDateString()===now.toDateString()) return t;
+ return d.toLocaleDateString('ar-EG',{day:'numeric',month:'numeric'})+' - '+t;
+}
+function chatFmtSize(n){if(!n) return '';if(n<1024) return n+' B';if(n<1048576) return Math.round(n/1024)+' KB';return (n/1048576).toFixed(1)+' MB';}
+function chatDataOk(m){
+ var d=String((m&&m.data)||'');
+ if(m.type==='image') return /^data:image\/(jpeg|png|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(d);
+ if(m.type==='voice') return /^data:audio\/[a-z0-9.+-]+(;codecs=[a-z0-9.+-]+)?;base64,[A-Za-z0-9+/=]+$/i.test(d);
+ if(m.type==='file') return /^data:[a-z0-9.+-]+\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+$/i.test(d)&&!/^data:(text\/html|image\/svg\+xml)/i.test(d);
+ return false;
+}
+function chatCanSend(){return !!currentUser&&can('chat','add');}
+function chatCanDelete(m){
+ if(!currentUser) return false;
+ if(isSuper()||isManagerUser()) return true;
+ return String(m.email||'').toLowerCase()===String(currentUser.email).toLowerCase()||can('chat','delete');
+}
+function chatRenderMsgs(scrollBottom){
+ var box=document.getElementById('chatMsgs');if(!box||!currentUser) return;
+ var nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<140;
+ var ms=chatThreadMsgs(_chatThread).slice(-200);
+ _chatMsgById={};
+ if(!ms.length){box.innerHTML='<div class="chatEmpty">مفيش رسايل هنا لسه 💬<br>اكتب أول رسالة، أو دوس 🎤 وابعت رسالة صوتية، أو ارفق صورة 🖼️ أو ملف 📎</div>';return;}
+ var me=String(currentUser.email).toLowerCase();
+ box.innerHTML=ms.map(function(m){
+  _chatMsgById[m.id]=m;
+  var mine=String(m.email||'').toLowerCase()===me;
+  var h='<div class="chatMsg'+(mine?' mine':'')+'">';
+  if(!mine&&_chatThread==='general') h+='<div class="who">'+esc(m.from||chatNameFor(m.email))+'</div>';
+  if((m.type==='voice'||m.type==='image'||m.type==='file')&&!chatDataOk(m)){
+   h+='<div class="txt">⚠️ مرفق غير صالح</div>';
+  }else if(m.type==='voice'){
+   h+='<div class="chatVoice"><button type="button" class="vp" id="vb_'+m.id+'" onclick="chatPlay(\''+m.id+'\')">'+(_chatPlayingId===m.id?'⏸️':'▶️')+'</button>'
+     +'<div class="vbar" onclick="chatSeek(event,\''+m.id+'\')"><div class="vfill" id="vf_'+m.id+'"></div></div>'
+     +'<span class="vtime" id="vt_'+m.id+'">'+chatFmtDur(m.dur)+'</span></div>';
+  }else if(m.type==='image'){
+   h+='<img class="chatImg" src="'+esc(m.data)+'" alt="صورة من '+esc(m.from||'')+'" onclick="chatViewImg(\''+m.id+'\')">';
+   if(m.text) h+='<div class="txt">'+esc(m.text)+'</div>';
+  }else if(m.type==='file'){
+   h+='<a class="chatFile" href="'+esc(m.data)+'" download="'+esc(m.name||'file')+'">📎 <span>'+esc(m.name||'ملف')+(m.size?' <small>('+chatFmtSize(m.size)+')</small>':'')+'</span></a>';
+   if(m.text) h+='<div class="txt">'+esc(m.text)+'</div>';
+  }else{
+   h+='<div class="txt">'+esc(m.text||'')+'</div>';
+  }
+  h+='<div class="when">'+chatFmtWhen(m.at)+(chatCanDelete(m)?' <button type="button" class="del" title="حذف الرسالة" onclick="chatDelete(\''+m.id+'\')">🗑️</button>':'')+'</div></div>';
+  return h;
+ }).join('');
+ if(scrollBottom||nearBottom) box.scrollTop=box.scrollHeight;
+}
+function renderChat(){
+ chatInit();
+ if(_chatThread!=='general'&&!chatContacts().some(function(c){return c.email===_chatThread;})) _chatThread='general';
+ chatRenderThreads();chatRenderMsgs(true);chatMarkSeen(_chatThread);chatRenderThreads();chatUpdateBadge();
+ var comp=document.getElementById('chatComposer');
+ if(comp) comp.style.display=chatCanSend()?'flex':'none';
+ if(!chatCanSend()) chatStatus('🔒 الإرسال مقفول لصلاحياتك - تقدر تقرا الرسايل بس');
+}
+function chatOpenThread(t){_chatThread=t;chatRenderThreads();chatRenderMsgs(true);chatMarkSeen(t);chatRenderThreads();chatUpdateBadge();}
+function chatInputChanged(){
+ var inp=document.getElementById('chatInput'),btn=document.getElementById('chatSendBtn');
+ inp.style.height='auto';inp.style.height=Math.min(96,inp.scrollHeight)+'px';
+ var has=inp.value.trim().length>0;
+ btn.innerText=has?'➤':'🎤';btn.title=has?'إرسال':'رسالة صوتية';
+}
+function chatInputKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();chatSendText();}}
+function chatSendOrMic(){
+ var inp=document.getElementById('chatInput');
+ if(inp.value.trim()) chatSendText();else chatRecStart();
+}
+function chatNewMsg(type){
+ return {id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),type:type,from:currentUser.name,email:currentUser.email,at:Date.now()};
+}
+function chatPush(msg){
+ if(!chatCanSend()){alert('ماعندكش صلاحية تبعت في المحادثة');return Promise.resolve(false);}
+ if(!(typeof fbReady!=='undefined'&&fbReady&&fbRef)){chatStatus('⚠️ مفيش اتصال بـ Firebase - الرسالة ما اتبعتتش، اتأكد من النت وحاول تاني');return Promise.resolve(false);}
+ chatStatus('⏳ جاري الإرسال...');
+ return fbRef.child('chat').child(chatPath(_chatThread)).child(msg.id).set(msg).then(function(){
+  chatStatus('✅ اتبعت');setTimeout(function(){chatStatus('');},2500);return true;
+ }).catch(function(e){console.log(e);chatStatus('⚠️ الرسالة ما اتبعتتش - اتأكد من النت وحاول تاني');return false;});
+}
+function chatSendText(){
+ var inp=document.getElementById('chatInput'),txt=inp.value.trim();
+ if(!txt) return;
+ var msg=chatNewMsg('text');msg.text=txt;
+ inp.value='';chatInputChanged();
+ chatPush(msg).then(function(ok){if(!ok&&!inp.value){inp.value=txt;chatInputChanged();}});
+}
+function chatCaption(){var inp=document.getElementById('chatInput'),t=inp.value.trim();if(t){inp.value='';chatInputChanged();}return t;}
+function chatImageChosen(input){
+ var f=input.files&&input.files[0];input.value='';if(!f) return;
+ chatStatus('⏳ بيجهز الصورة...');
+ var url=URL.createObjectURL(f),img=new Image();
+ img.onload=function(){
+  try{
+   var max=1280,sc=Math.min(1,max/Math.max(img.width,img.height));
+   var cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(img.width*sc));cv.height=Math.max(1,Math.round(img.height*sc));
+   cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+   var msg=chatNewMsg('image');msg.data=cv.toDataURL('image/jpeg',0.75);msg.text=chatCaption();
+   URL.revokeObjectURL(url);chatPush(msg);
+  }catch(e){console.log(e);chatStatus('⚠️ معرفناش نقرا الصورة دي - جرب صورة تانية');}
+ };
+ img.onerror=function(){URL.revokeObjectURL(url);chatStatus('⚠️ معرفناش نقرا الصورة دي - جرب صورة تانية');};
+ img.src=url;
+}
+function chatFileChosen(input){
+ var f=input.files&&input.files[0];input.value='';if(!f) return;
+ if(f.size>2*1024*1024){alert('الملف كبير ('+chatFmtSize(f.size)+') - أقصى حجم للإرفاق 2 MB');return;}
+ if(f.type&&f.type.indexOf('image/')===0){chatStatus('💡 الصور ابعتها من زرار 🖼️ عشان حجمها يصغر وتوصل بسرعة');}
+ var r=new FileReader();
+ r.onload=function(){var msg=chatNewMsg('file');msg.data=r.result;msg.name=f.name;msg.mime=f.type||'';msg.size=f.size;msg.text=chatCaption();chatPush(msg);};
+ r.onerror=function(){chatStatus('⚠️ معرفناش نقرا الملف - جرب تاني');};
+ chatStatus('⏳ بيجهز الملف...');r.readAsDataURL(f);
+}
+function chatViewImg(id){
+ var m=_chatMsgById[id];if(!m||!chatDataOk(m)) return;
+ document.getElementById('chatImgViewImg').src=m.data;
+ document.getElementById('chatImgView').style.display='flex';
+}
+function chatDelete(id){
+ var m=_chatMsgById[id];if(!m||!chatCanDelete(m)) return;
+ if(!confirm('تحذف الرسالة دي؟')) return;
+ fbRef.child('chat').child(chatPath(_chatThread)).child(id).remove().catch(function(e){console.log(e);alert('الحذف ما تمش - اتأكد من النت');});
+}
+/* voice notes, WhatsApp style: tap mic, tap send, duration shown */
+function chatRecUI(on){
+ document.getElementById('chatComposer').style.display=on?'none':(chatCanSend()?'flex':'none');
+ document.getElementById('chatRecBar').style.display=on?'flex':'none';
+ if(on) document.getElementById('chatRecTime').innerText='0:00';
+}
+function chatRecStart(){
+ if(!chatCanSend()){alert('ماعندكش صلاحية تبعت في المحادثة');return;}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){
+  chatStatus('⚠️ المتصفح ده مش بيدعم تسجيل الصوت - افتح التطبيق من رابطه في المتصفح (مش من جوه تطبيق تاني)');return;
+ }
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+  _chatRecStream=stream;_chatChunks=[];_chatRecSendFlag=false;
+  var mime=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'].filter(function(m){try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}})[0];
+  try{_chatRec=new MediaRecorder(stream,mime?{mimeType:mime,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000});}
+  catch(e){_chatRec=new MediaRecorder(stream);}
+  _chatRec.ondataavailable=function(e){if(e.data&&e.data.size) _chatChunks.push(e.data);};
+  _chatRec.onstop=chatRecStopped;
+  _chatRec.start();_chatRecStart=Date.now();chatRecUI(true);chatStatus('');
+  _chatRecTimer=setInterval(function(){
+   var s=(Date.now()-_chatRecStart)/1000;
+   document.getElementById('chatRecTime').innerText=chatFmtDur(s);
+   if(s>=180) chatRecSend();
+  },250);
+ }).catch(function(e){
+  console.log(e);
+  chatStatus('🎤 الميكروفون مقفول - اسمح للتطبيق بالميكروفون من إعدادات المتصفح/الجوال وبعدين دوس 🎤 تاني');
+ });
+}
+function chatRecStop(send){
+ _chatRecSendFlag=send;
+ if(_chatRecTimer){clearInterval(_chatRecTimer);_chatRecTimer=null;}
+ chatRecUI(false);
+ if(_chatRec&&_chatRec.state!=='inactive') _chatRec.stop();
+ else if(_chatRecStream){_chatRecStream.getTracks().forEach(function(t){t.stop();});_chatRecStream=null;}
+}
+function chatRecSend(){chatRecStop(true);}
+function chatRecCancel(){chatRecStop(false);chatStatus('اتلغى التسجيل');setTimeout(function(){chatStatus('');},2000);}
+function chatRecStopped(){
+ var dur=Math.max(1,Math.round((Date.now()-_chatRecStart)/1000));
+ var type=(_chatRec&&_chatRec.mimeType)||'audio/webm';
+ if(_chatRecStream){_chatRecStream.getTracks().forEach(function(t){t.stop();});_chatRecStream=null;}
+ _chatRec=null;
+ if(!_chatRecSendFlag){_chatChunks=[];return;}
+ var blob=new Blob(_chatChunks,{type:type});_chatChunks=[];
+ if(!blob.size){chatStatus('⚠️ التسجيل فاضي - جرب تاني');return;}
+ var r=new FileReader();
+ r.onload=function(){var msg=chatNewMsg('voice');msg.data=r.result;msg.dur=dur;msg.mime=type;chatPush(msg);};
+ r.readAsDataURL(blob);
+}
+function chatPlay(id){
+ var m=_chatMsgById[id];if(!m||!chatDataOk(m)) return;
+ if(!_chatAudio){
+  _chatAudio=new Audio();
+  _chatAudio.ontimeupdate=chatPlayProgress;
+  _chatAudio.onended=function(){chatPlayReset();};
+  _chatAudio.onerror=function(){chatPlayReset();chatStatus('⚠️ الرسالة الصوتية دي مش بتشتغل على الجهاز ده');};
+ }
+ if(_chatPlayingId===id&&!_chatAudio.paused){_chatAudio.pause();var b=document.getElementById('vb_'+id);if(b) b.innerText='▶️';return;}
+ if(_chatPlayingId!==id){chatPlayReset();_chatAudio.src=m.data;_chatPlayingId=id;}
+ var btn=document.getElementById('vb_'+id);if(btn) btn.innerText='⏸️';
+ _chatAudio.play().catch(function(e){console.log(e);chatPlayReset();chatStatus('⚠️ الرسالة الصوتية دي مش بتشتغل على الجهاز ده');});
+}
+function chatPlayProgress(){
+ var id=_chatPlayingId;if(!id||!_chatAudio) return;
+ var m=_chatMsgById[id],dur=(m&&m.dur)||_chatAudio.duration||0,cur=_chatAudio.currentTime||0;
+ var f=document.getElementById('vf_'+id),t=document.getElementById('vt_'+id);
+ if(f&&dur) f.style.width=Math.min(100,cur/dur*100)+'%';
+ if(t) t.innerText=chatFmtDur(cur)+' / '+chatFmtDur(dur);
+}
+function chatPlayReset(){
+ var id=_chatPlayingId;_chatPlayingId=null;
+ if(id){var b=document.getElementById('vb_'+id),f=document.getElementById('vf_'+id),t=document.getElementById('vt_'+id),m=_chatMsgById[id];
+  if(b) b.innerText='▶️';if(f) f.style.width='0';if(t&&m) t.innerText=chatFmtDur(m.dur);}
+}
+function chatSeek(ev,id){
+ var m=_chatMsgById[id];if(!m) return;
+ if(_chatPlayingId!==id){chatPlay(id);return;}
+ var r=ev.currentTarget.getBoundingClientRect();
+ var ratio=(r.right-ev.clientX)/r.width; /* RTL: start is on the right */
+ var dur=m.dur||_chatAudio.duration||0;
+ if(dur&&_chatAudio) _chatAudio.currentTime=Math.max(0,Math.min(1,ratio))*dur;
+}
 </script>
 </body>
 </html>
