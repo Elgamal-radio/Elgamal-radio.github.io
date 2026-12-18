@@ -344,6 +344,8 @@ body.pm-noAdd .pAdd,body.pm-noDelete .pDel,body.pm-noPrint .pPrintBtn,body.pm-no
 body.pm-noEdit .editColBtn,body.pm-noEdit .colWrap{display:none!important}
 tr.lockedRow,tr.lockedRowMgr{opacity:.55}
 tr.lockedRow td{pointer-events:none}
+tr.myLockRow{outline:2px solid #FFB800;outline-offset:-2px}
+.myLockInfo{font-size:11px;color:#7CFF9A;margin-top:4px;white-space:normal;min-width:150px;font-weight:900}
 tr.lockedRow{cursor:not-allowed}
 .lockInfo{font-size:11px;color:#FFB800;margin-top:4px;white-space:normal;min-width:150px}
 [dir="ltr"] th,[dir="ltr"] td{text-align:center}
@@ -4399,16 +4401,16 @@ function lockAcquire(o,force){
  if(!currentUser||!o) return false;
  var key=lockKey(o.no),other=lockedByOther(o.no);
  if(other&&!force) return false;
- var rec=lockRec(o);
+ var already=!!myLocks[key];
  Object.keys(myLocks).forEach(function(k){if(k!==key) lockRelease(k,true);});
- myLocks[key]={no:o.no,list:currentList,note:o.note||''};saveMyLocks();locksData[key]=rec;
+ var rec=lockRec(o);
+ myLocks[key]={no:o.no,list:currentList,note:o.note||'',at:Date.now()};saveMyLocks();locksData[key]=rec;
  if(fbReady&&fbRef){
   var r=fbRef.child('locks').child(key);
-  r.transaction(function(cur){if(!force&&cur&&lockLive(cur)&&String(cur.email||'').toLowerCase()!==String(currentUser.email||'').toLowerCase()) return;return rec;},function(err,committed,snap){
-   if(err) return;
-   if(!committed){delete myLocks[key];saveMyLocks();var l=snap&&snap.val();if(l) locksData[key]=l;else delete locksData[key];var a=document.activeElement;if(a&&a.blur&&a.closest&&a.closest('tr[data-no]')) a.blur();render(currentSearch);applyDyn();lockMsg(l);}
-   else{try{r.onDisconnect().remove();}catch(e){}}
-  },false);
+  try{r.onDisconnect().remove();}catch(e){}
+  r.set(rec).then(function(){applyDyn();}).catch(function(err){
+   if(!already) alert('⚠️ القفل متسجلش على Firebase، اتأكد من النت وحاول تاني');
+  });
  }
  applyDyn();return true;
 }
@@ -4444,8 +4446,8 @@ function lockNoteSave(){
  });
  if(changed){saveMyLocks();autoSave();}
 }
-setInterval(function(){_lockTick++;try{if(fbReady&&fbRef){Object.keys(locksData).forEach(function(k){if(!lockLive(locksData[k])&&!myLocks[k]){try{fbRef.child('locks').child(k).remove();}catch(e){}}});}lockNoteSave();if(_lockTick%2===0) lockRefresh();applyDyn();}catch(e){}},30000);
-window.addEventListener('pagehide',function(){try{lockReleaseAll();}catch(e){}});
+setInterval(function(){_lockTick++;try{if(fbReady&&fbRef){Object.keys(locksData).forEach(function(k){if(!lockLive(locksData[k])&&!myLocks[k]){try{fbRef.child('locks').child(k).remove();}catch(e){}}});Object.keys(myLocks).forEach(function(k){var l=locksData[k];if(!l||String(l.email||'').toLowerCase()!==String(currentUser&&currentUser.email||'').toLowerCase()){if(l&&lockLive(l)){delete myLocks[k];saveMyLocks();}else if(currentUser){var m=myLocks[k];var rec={by:currentUser.name+' - '+currentUser.email,name:currentUser.name,email:currentUser.email,at:Date.now(),list:m.list,no:m.no,lastSavedNote:m.note||''};locksData[k]=rec;try{fbRef.child('locks').child(k).set(rec);}catch(e){}}}});}lockNoteSave();if(_lockTick%4===0) lockRefresh();applyDyn();}catch(e){}},15000);
+/* pagehide intentionally does NOT release: iOS fires it when the app is backgrounded mid-edit; onDisconnect + 10-min expiry cover a real close. */
 document.addEventListener('focusin',function(e){
  var t=e.target;if(!currentUser||!t.closest) return;
  clearTimeout(lockRelT);
@@ -4471,6 +4473,44 @@ document.addEventListener('click',function(e){
  var tr=e.target.closest&&e.target.closest('#bodyRows tr.lockedRow');if(!tr) return;
  var o=orders[parseInt(tr.getAttribute('data-idx'))];if(!o) return;var l=lockedByOther(o.no);if(l) lockMsg(l);
 },true);
+/* ===== row-lock interaction layer (round 2) =====
+   Acquisition must not depend on focusin alone: on phones a tap on a
+   select/button/row padding may not focus an input the same way, and a
+   change event can fire before any guard runs. Capture-phase handlers
+   on the table body acquire/block before inline onchange handlers. */
+var _mgrLockConfirmKey='';
+function lockRowOrder(tr){return tr?orders[parseInt(tr.getAttribute('data-idx'))]:null;}
+function lockInteract(e,blockOnly){
+ if(!currentUser||!e.target||!e.target.closest) return;
+ var tr=e.target.closest('#bodyRows tr[data-no]');if(!tr) return;
+ if(e.target.closest('.filterRow')||e.target.classList.contains('rowCheck')) return;
+ var o=lockRowOrder(tr);if(!o) return;
+ var other=lockedByOther(o.no);
+ if(other){
+  if(isSuper()){
+   var ck=lockKey(o.no)+'|'+other.at;
+   if(_mgrLockConfirmKey===ck) return;
+   if(confirm('الأمر ده مقفول بواسطة '+other.name+'، عايز تكسر القفل وتعدل؟')){_mgrLockConfirmKey=ck;lockAcquire(o,true);}
+   else{e.preventDefault();e.stopPropagation();if(e.target.blur)e.target.blur();}
+  }else{
+   e.preventDefault();e.stopPropagation();
+   if(e.target.blur)e.target.blur();
+   lockMsg(other);applyDyn();
+  }
+  return;
+ }
+ if(!blockOnly&&can(currentList,'edit')&&!myLocks[lockKey(o.no)]) lockAcquire(o,false);
+}
+document.addEventListener('pointerdown',function(e){lockInteract(e,false);},true);
+document.addEventListener('click',function(e){lockInteract(e,false);},true);
+document.addEventListener('change',function(e){
+ if(!currentUser||!e.target||!e.target.closest) return;
+ var tr=e.target.closest('#bodyRows tr[data-no]');if(!tr) return;
+ var o=lockRowOrder(tr);if(!o) return;
+ var other=lockedByOther(o.no);
+ if(other&&!isSuper()){e.preventDefault();e.stopPropagation();lockMsg(other);render(currentSearch);applyDyn();return;}
+ if(!other&&can(currentList,'edit')&&!myLocks[lockKey(o.no)]) lockAcquire(o,false);
+},true);
 function lockInfoText(l){return '🔒 جاري التعديل في حساب آخر - بواسطة: '+(l.name||'')+' | آخر ملاحظة محفوظة: '+(l.lastSavedNote||'—');}
 function applyDyn(){if(_dynQ) return;_dynQ=true;requestAnimationFrame(function(){_dynQ=false;try{applyRowStates();applyPerms();renderLocksAdmin();updateTopBack();renderExportAllUI();}catch(e){}});}
 function setRO(el,ro){
@@ -4482,6 +4522,10 @@ function applyRowStates(){
  if(main){[].forEach.call(main.querySelectorAll('tr[data-no]'),function(tr){
   var o=orders[parseInt(tr.getAttribute('data-idx'))];var l=o?lockedByOther(o.no):null;
   tr.classList.toggle('lockedRow',!!l&&!isSuper());tr.classList.toggle('lockedRowMgr',!!l&&isSuper());
+  var mine=!!(o&&myLocks[lockKey(o.no)]);tr.classList.toggle('myLockRow',mine);
+  var mcell=tr.querySelector(':scope > [data-ci="1"]')||tr.children[1],minfo=tr.querySelector('.myLockInfo');
+  if(mine){if(!minfo&&mcell){minfo=document.createElement('div');minfo.className='myLockInfo';mcell.appendChild(minfo);}if(minfo&&minfo.textContent!=='🔒 انت شغال على الصف ده')minfo.textContent='🔒 انت شغال على الصف ده';}
+  else if(minfo){minfo.remove();}
   var cell=tr.querySelector(':scope > [data-ci="1"]')||tr.children[1],info=tr.querySelector('.lockInfo');
   if(l){if(!info&&cell){info=document.createElement('div');info.className='lockInfo';cell.appendChild(info);}if(info){var tx=lockInfoText(l);var shown=trText(tx);if(info.getAttribute('data-src')!==tx||info.textContent!==shown){info.setAttribute('data-src',tx);info.textContent=shown;}}}
   else if(info){info.remove();}
@@ -4499,7 +4543,7 @@ function renderLocksAdmin(){
  box.innerHTML=ks.length?ks.map(function(k){var l=locksData[k];return '<div class="setRow"><span><b>'+esc(l.no||k)+'</b> - '+esc(l.name||'')+' <small>('+esc(l.list||'')+')</small><br><small>'+esc(l.lastSavedNote||'')+'</small></span><button class="btn2" onclick="adminUnlock(\''+esc(k)+'\')">فك القفل</button></div>';}).join(''):'<small>مفيش أوامر مقفولة</small>';
 }
 function adminUnlock(k){if(!isSuper()) return;delete locksData[k];delete myLocks[k];saveMyLocks();if(fbReady&&fbRef){try{fbRef.child('locks').child(k).remove();}catch(e){}}applyDyn();}
-var _locksListening=false;function startLocksListener(){if(_locksListening||!(fbReady&&fbRef))return;_locksListening=true;try{fbRef.child('locks').on('value',function(s){locksData=s.val()||{};applyDyn();});}catch(e){_locksListening=false;}}function stopLocksListener(){if(fbReady&&fbRef){try{fbRef.child('locks').off();}catch(e){}}_locksListening=false;}
+var _locksListening=false;function startLocksListener(){if(_locksListening||!(fbReady&&fbRef))return;_locksListening=true;try{fbRef.child('locks').on('value',function(s){var v=s.val()||{};Object.keys(myLocks).forEach(function(k){var sv=v[k];if(sv&&lockLive(sv)&&String(sv.email||'').toLowerCase()!==String(currentUser&&currentUser.email||'').toLowerCase()){delete myLocks[k];saveMyLocks();var a=document.activeElement;if(a&&a.blur&&a.closest&&a.closest('tr[data-no]'))a.blur();lockMsg(sv);}else if(!sv&&locksData[k]&&Date.now()-(myLocks[k].at||0)<20000){v[k]=locksData[k];}});locksData=v;applyDyn();});}catch(e){_locksListening=false;}}function stopLocksListener(){if(fbReady&&fbRef){try{fbRef.child('locks').off();}catch(e){}}_locksListening=false;}
 /* ===== navigation / back ===== */
 function goBack(){
  lockReleaseAll();
