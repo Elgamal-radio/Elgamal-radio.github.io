@@ -63,6 +63,10 @@ td.colSelected,th.colSelected{background:#3A2A00 !important;color:#FFB800;border
 .pasteColBtn.on{background:#FF7A00;border-color:#FF7A00;color:#fff}
 .pasteColHint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6}
 .emptyClick{padding:14px;text-align:center;color:var(--muted);font-size:12px;cursor:pointer}
+#offlineBanner{position:fixed;top:calc(var(--topH,68px) + 6px);left:50%;transform:translateX(-50%);z-index:9990;background:#B71C1C;color:#fff;border:2px solid #FFB800;padding:10px 18px;border-radius:24px;font-weight:900;font-size:14px;box-shadow:0 6px 18px #00000088;white-space:nowrap;pointer-events:none;display:none;text-align:center;max-width:94vw}
+#offlineBanner.ok{background:#1B5E20;border-color:#7CFF9A}
+#offlineBanner.pulse{animation:offPulse .45s ease-in-out 2}
+@keyframes offPulse{50%{transform:translateX(-50%) scale(1.07)}}
 #unselectBtn{position:fixed;top:calc(var(--topH,68px) + 6px);left:50%;transform:translateX(-50%);z-index:96;background:#12233F;border:2px solid #FFB800;color:#FFB800;padding:10px 18px;border-radius:24px;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 6px 18px #00000088;min-height:44px;white-space:nowrap}
 .editColBtn{background:#FFB800;border:none;color:#000;padding:.3em .6em;border-radius:8px;font-size:.85em;font-weight:900;cursor:pointer}
 .mapBox{height:460px;border-radius:14px;overflow:hidden;margin:10px 12px;border:2px solid #FF7A00}
@@ -948,6 +952,39 @@ body.mobKb #chatPage #chatWrap{height:max(190px,calc(var(--mobVVH,100dvh) - var(
  #addPage .card,#teamPage .card{display:block}
  .tblHScroll{display:none!important}
 }
+
+/* ===== As Built documentation (light) ===== */
+#asbuiltPage .abDocTools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+#asbuiltPage .abDocTools input{flex:1 1 180px;min-width:0}
+#asbuiltPage .abDocTools select{flex:0 1 190px;min-width:140px}
+#abLockStatus{font-size:12.5px;font-weight:900;border:1.5px solid #FFB800;color:#FFB800;border-radius:10px;padding:7px 10px;margin:6px 0;line-height:1.6}
+.abDocCard{border:1px solid var(--border);background:var(--card);border-radius:14px;padding:12px;margin:8px 0;cursor:pointer}
+.abDocCard.locked{opacity:.55}
+.abDocCard .abDocHead{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.abDocBadge{font-size:12px;font-weight:900;border-radius:999px;padding:3px 10px;background:#FFB800;color:#111}
+.abDocBadge.done{background:#00C853;color:#fff}
+.abDocMeta{color:var(--muted);font-size:13px;line-height:1.9;margin-top:4px}
+.abCheckGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px;margin:8px 0}
+.abCheckGrid label{display:flex;gap:7px;align-items:center;border:1px solid var(--border);border-radius:10px;padding:9px;background:var(--input);margin:0;cursor:pointer}
+.abQtyRow{display:grid;grid-template-columns:1.15fr .85fr 1.15fr .7fr .5fr auto;gap:6px;align-items:center;margin:6px 0}
+.abQtyRow input,.abQtyRow select{min-width:0;margin:0}
+@media(max-width:768px){.abQtyRow{grid-template-columns:1fr 1fr}.abQtyRow .abQtyDel{grid-column:span 2}}
+#abDocFilePreview img{max-width:100%;max-height:320px;border-radius:12px;border:1px solid var(--border)}
+.abDocMsg{font-weight:900;min-height:22px;margin:8px 0}
+
+/* As Built organised like the other lists */
+#abDocListCard .abDocTools{position:sticky;top:0;z-index:5;background:var(--card);padding:8px 0;border-bottom:2px solid #FF7A00}
+.abDocHeadRow,.abDocCard{display:grid;grid-template-columns:1.1fr .9fr 1.2fr 1fr .9fr;gap:6px;align-items:center;text-align:center}
+.abDocHeadRow{font-weight:900;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:9px 6px;margin-top:8px;position:sticky;top:58px;z-index:4}
+.abDocCard{padding:10px 6px}
+.abDocCard .abDocHead{display:contents}
+.abDocCard .abDocMeta{display:contents}
+.abDocCell{overflow-wrap:anywhere;line-height:1.5}
+@media(max-width:768px){.abDocHeadRow{display:none}.abDocCard{grid-template-columns:1fr 1fr;text-align:center}}
+.abDocTabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.abDocTabs button{flex:1 1 130px;padding:11px;border-radius:10px;border:1px solid var(--border);background:var(--input);color:var(--text);font-weight:900;cursor:pointer}
+.abDocTabs button.active{background:#FF7A00;color:#fff;border-color:#FF7A00}
+.abDocSection{border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;background:var(--card2)}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database-compat.js"></script>
@@ -955,11 +992,152 @@ body.mobKb #chatPage #chatWrap{height:max(190px,calc(var(--mobVVH,100dvh) - var(
 </head>
 <body data-theme="dark">
 <div id="errBox" style="display:none;background:#D32F2F;color:#fff;padding:10px;text-align:center;font-size:13px;position:fixed;top:0;left:0;right:0;z-index:99999"></div>
+
+<script>
+/* ===== Offline guard (2026-12-19): while there is no internet, show a
+   persistent banner and BLOCK edits/saves/sends before they happen, so
+   nothing looks edited and then vanishes unsaved. Viewing, searching,
+   navigation, theme/language, export and chat typing stay allowed.
+   Registered early so its capture listeners run before lock/edit handlers;
+   lock release, login and logout are never blocked. ===== */
+var _netFbConnected=null,_netOffline=false,_netFbTimer=null,_netWasOffline=false;
+function netIsOffline(){return _netOffline;}
+function netBannerEl(){
+ var b=document.getElementById('offlineBanner');
+ if(!b){b=document.createElement('div');b.id='offlineBanner';b.setAttribute('role','alert');document.body.appendChild(b);}
+ return b;
+}
+function netLoggedIn(){return typeof currentUser!=='undefined'&&!!currentUser;}
+function netShowBanner(){
+ var b=netBannerEl();
+ if(_netOffline&&netLoggedIn()){
+  b.className='';b.style.display='block';
+  b.textContent='⚠️ مفيش نت — التعديلات مش هتتحفظ';
+ }else if(!_netOffline&&_netWasOffline&&netLoggedIn()){
+  _netWasOffline=false;
+  b.className='ok';b.style.display='block';b.textContent='رجع النت ✅';
+  setTimeout(function(){if(!_netOffline)b.style.display='none';},3000);
+ }else{
+  b.style.display='none';
+ }
+}
+function netSetOffline(off){
+ if(off===_netOffline){netShowBanner();return;}
+ _netOffline=off;
+ if(off)_netWasOffline=true;
+ netShowBanner();
+}
+function netEval(){
+ var navOff=(typeof navigator!=='undefined'&&navigator.onLine===false);
+ if(navOff){if(_netFbTimer){clearTimeout(_netFbTimer);_netFbTimer=null;}netSetOffline(true);return;}
+ if(_netFbConnected===false){
+  /* Firebase unreachable while the device claims online: debounce so a
+     brief reconnect blip does not flash the banner / block edits. */
+  if(!_netOffline&&!_netFbTimer){
+   _netFbTimer=setTimeout(function(){_netFbTimer=null;if(_netFbConnected===false&&navigator.onLine!==false)netSetOffline(true);},3000);
+  }
+  return;
+ }
+ if(_netFbTimer){clearTimeout(_netFbTimer);_netFbTimer=null;}
+ netSetOffline(false);
+}
+function netNotice(){
+ var b=netBannerEl();netShowBanner();
+ b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');
+ try{if(navigator.vibrate)navigator.vibrate(60);}catch(e){}
+ if(typeof showSaveMsg==='function')showSaveMsg('⚠️ مفيش نت — التعديلات مش هتتحفظ، استنى النت يرجع');
+ if(typeof chatStatus==='function'&&document.getElementById('chatPage')&&document.getElementById('chatPage').style.display==='block')
+  chatStatus('⚠️ مفيش نت — الرسالة مش هتتبعت، استنى النت يرجع');
+}
+/* Returns true (and shows the notice) when the action must be blocked. */
+function netOfflineBlocked(){
+ if(!_netOffline||!netLoggedIn())return false;
+ netNotice();return true;
+}
+window.addEventListener('online',netEval);
+window.addEventListener('offline',netEval);
+document.addEventListener('DOMContentLoaded',function(){
+ netEval();
+ try{
+  if(window.firebase&&firebase.database){
+   firebase.database().ref('.info/connected').on('value',function(snap){
+    _netFbConnected=snap.val()===true;netEval();
+   },function(){_netFbConnected=null;netEval();});
+  }
+ }catch(e){}
+ /* banner must appear right after login too */
+ setInterval(function(){if(_netOffline)netShowBanner();},4000);
+});
+var _netAllowIds={searchInput:1,flSearchInput:1,teamSearchInput:1,abDocSearch:1,mapSearchInput:1,mapOrderSearchInput:1,chatInput:1,acctEmail:1,acctPass:1,langSelect:1,exportPassInput:1,yearFilter:1,abDocFilter:1};
+var _netAllowHandler=/^(onSearchInput|runOrderSearch|clear\w*Search|chatInputChanged|setLang|setYearFilter|makeReport|onMapListChosen|onMapOrderChosen|selectColFromList|toggleRowCheck|toggleFLRowCheck|toggleSelectAll|toggleFLSelectAll|syncAddList|abQtySearch|chatSeek)\b/;
+function netFieldAllowed(el){
+ if(!el||!el.tagName)return true;
+ if(el.id&&_netAllowIds[el.id])return true;
+ if(el.type==='search')return true;
+ var ph=el.getAttribute&&el.getAttribute('placeholder');
+ if(ph&&ph.indexOf('بحث')>=0)return true;
+ var oc=(el.getAttribute&&el.getAttribute('onchange'))||'';
+ var oi=(el.getAttribute&&el.getAttribute('oninput'))||'';
+ if(_netAllowHandler.test(oc)||_netAllowHandler.test(oi))return true;
+ return false;
+}
+var _netOrig=new WeakMap();
+document.addEventListener('focusin',function(e){
+ var el=e.target;
+ if(!el||!/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName||''))return;
+ try{_netOrig.set(el,{v:el.value,c:el.checked});}catch(err){}
+ if(!_netOffline||!netLoggedIn()||netFieldAllowed(el))return;
+ /* Inline table/card cells commit on change: stop the edit before typing.
+    Form fields (add/team/settings/As Built draft) may be filled; their
+    save buttons are blocked instead, so typed work is not lost. */
+ if(el.closest&&el.closest('#bodyRows,#flBodyRows,.tableWrap,#ordersList')){
+  el.blur();netNotice();
+ }
+},true);
+function netRevert(el){
+ var o=null;try{o=_netOrig.get(el);}catch(err){}
+ if(o){el.value=o.v;if(el.type==='checkbox'||el.type==='radio')el.checked=o.c;}
+ else if(el.type==='checkbox'||el.type==='radio'){el.checked=!el.checked;}
+}
+['change','input'].forEach(function(ev){
+ document.addEventListener(ev,function(e){
+  if(!_netOffline||!netLoggedIn())return;
+  var el=e.target;
+  if(!el||!/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName||''))return;
+  if(netFieldAllowed(el))return;
+  var oc=(el.getAttribute&&el.getAttribute('onchange'))||'';
+  var oi=(el.getAttribute&&el.getAttribute('oninput'))||'';
+  /* Only block fields that commit a change by themselves (inline edit,
+     settings toggles, file pickers). Plain form fields wait for save. */
+  if(ev==='change'&&!oc)return;
+  if(ev==='input'&&!oi)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  netRevert(el);netNotice();
+ },true);
+});
+var _netMutating=/\b(save\w*|delete\w*|remove\w*|addRow\w*|addOrder|addUser|addColumn|duplicate\w*|toggleSetting|toggleDeletePermission|flipDelete|permSave|permReset\w*|permRow|permAllToggle|chatSend\w*|chatRecStart|chatRecSend|chatDelete|chatForward|chatPickAttach|abDocSave|abDocFileDelete|nextStage|openPaste|paste\w*|cutSelectedInfo|pickExcelFile|pickAttachment|attFileChosen|createWorkerAccount|sendWorkerReset|adminUnlock|lockRemove\w*|undoLast|redoLast|ctxAdd\w*|ctxDuplicate\w*|colMenuAct|menuMove|menuRename|menuReset|rename\w*|toggleMainColHidden|toggleFLColHidden|clearTracking|rotateSelectedBy|resizeSelectedBy|resizeSelectedCol|changeRowH|chooseCableType|setStageColor|setExportPass|clearExportPass|toggleExportManagerIdx|saveAll|hardReset|import\w*|applyPaste|confirmPaste)\b/;
+document.addEventListener('click',function(e){
+ if(!_netOffline||!netLoggedIn())return;
+ var el=e.target&&e.target.closest?e.target.closest('[onclick]'):null;
+ if(!el)return;
+ var oc=el.getAttribute('onclick')||'';
+ var tool=oc.match(/setMapTool\(\s*'([^']+)'/);
+ var drawTool=tool&&['none','select','move'].indexOf(tool[1])<0;
+ var cableTool=/setCableTool\(/.test(oc);
+ if(drawTool||cableTool||_netMutating.test(oc)){
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  netNotice();
+ }
+},true);
+document.addEventListener('submit',function(e){
+ if(_netOffline&&netLoggedIn()){e.preventDefault();e.stopPropagation();netNotice();}
+},true);
+</script>
 <div id="ctxMenu" class="ctxMenu"></div><div id="colMenu" role="menu"></div>
 <button id="unselectBtn" type="button" style="display:none" onclick="unselectCurrent()">✕ إلغاء التحديد</button>
 <div id="sideOverlay" class="sideOverlay" onclick="toggleMenu(false)"></div>
 <div id="sideMenu" class="sideMenu"><div style="display:flex;justify-content:space-between;align-items:center"><b>☰ القايمة</b><button onclick="toggleMenu(false)" style="background:#D32F2F;border:none;color:#fff;padding:6px 10px;border-radius:8px;cursor:pointer">✕</button></div><div id="sideLinks"></div><a onclick="openSettings()">⚙️ الإعدادات</a><div style="margin-top:14px;border-top:2px solid #FF7A00;padding-top:10px"><b>🎨 الثيمات - 16 لون</b><div class="themeSection">🌙 غامق</div><div class="themeRow"><button onclick="setTheme('dark')" style="background:#0A1628;color:#fff">غامق</button><button onclick="setTheme('blueDark')" style="background:#14365F;color:#fff">أزرق غامق</button><button onclick="setTheme('greenDark')" style="background:#14382A;color:#fff">أخضر غامق</button><button onclick="setTheme('orangeDark')" style="background:#2A1E0F;color:#FFB800">برتقالي غامق</button><button onclick="setTheme('purpleDark')" style="background:#2E1A4D;color:#fff">موف غامق</button><button onclick="setTheme('tealDark')" style="background:#0F4A4A;color:#fff">تركوازي غامق</button><button onclick="setTheme('redDark')" style="background:#4D1A1A;color:#fff">أحمر غامق</button><button onclick="setTheme('brownDark')" style="background:#3A2A14;color:#fff">بني غامق</button></div><div class="themeSection">☀️ فاتح</div><div class="themeRow"><button onclick="setTheme('light')" style="background:#fff;color:#000">فاتح</button><button onclick="setTheme('blueLight')" style="background:#DCE8FF;color:#0B1E3A">أزرق فاتح</button><button onclick="setTheme('greenLight')" style="background:#D6EDDE;color:#0A1F16">أخضر فاتح</button><button onclick="setTheme('orangeLight')" style="background:#FFEED6;color:#1A120A">برتقالي فاتح</button><button onclick="setTheme('purpleLight')" style="background:#E6DCFF;color:#1A0A2E">موف فاتح</button><button onclick="setTheme('tealLight')" style="background:#D0EDED;color:#062A2A">تركوازي فاتح</button><button onclick="setTheme('pinkLight')" style="background:#FFE0EC;color:#2A0A1E">وردي فاتح</button><button onclick="setTheme('grayLight')" style="background:#E2E8F0;color:#0F172A">رمادي فاتح</button></div></div></div>
-<div id="loginScreen" class="loginScreen"><div class="loginBox"><div style="font-size:36px;font-weight:900">📡 RASED <span style="color:#FF7A00">GIS</span></div><p style="color:#B8C6D9;margin:8px 0">Login <span style="width:10px;height:10px;border-radius:50%;background:#00C853;display:inline-block"></span> <small style="color:#7CFF9A">متصل</small></p><div style="background:#0A1628;border:1px solid #FF7A00;border-radius:12px;padding:10px;margin:10px 0"><b>Moaz Eljamal</b><br><small style="color:#B8C6D9">Eng. Elgamal - RASED GIS</small></div><div style="font-weight:800;color:#FFB800;margin:14px 0 8px">🔐 دخول بالحساب</div><label style="text-align:right">إيميل الحساب</label><input id="acctEmail" type="email" value="mmeljamal@gmail.com" autocomplete="username" onkeydown="if(event.key==='Enter') doAccountLogin()"><label style="text-align:right">باسورد الحساب</label><input id="acctPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter') doAccountLogin()"><button id="acctBtn" class="btn-green" style="width:100% !important;max-width:none;margin-top:12px;background:#1565C0 !important" onclick="doAccountLogin()">🔐 دخول بالحساب</button><br><button onclick="forgotAccountPass()" style="background:none;border:none;color:#FFB800;cursor:pointer;margin-top:10px;font-weight:700;text-decoration:underline">نسيت باسورد الحساب؟</button><p id="acctMsg" style="color:#FF1744;margin-top:8px"></p><div class="lockVer">نسخة قفل الصف 4</div><button onclick="hardReset()" style="background:none;border:1px solid #555;color:#888;padding:6px 10px;border-radius:8px;cursor:pointer;margin-top:10px;font-size:11px">لو مبيفتحش دوس هنا</button></div></div>
+<div id="loginScreen" class="loginScreen"><div class="loginBox"><div style="font-size:36px;font-weight:900">📡 RASED <span style="color:#FF7A00">GIS</span></div><p style="color:#B8C6D9;margin:8px 0">Login <span style="width:10px;height:10px;border-radius:50%;background:#00C853;display:inline-block"></span> <small style="color:#7CFF9A">متصل</small></p><div style="background:#0A1628;border:1px solid #FF7A00;border-radius:12px;padding:10px;margin:10px 0"><b>Moaz Eljamal</b><br><small style="color:#B8C6D9">Eng. Elgamal - RASED GIS</small></div><div style="font-weight:800;color:#FFB800;margin:14px 0 8px">🔐 دخول بالحساب</div><label style="text-align:right">إيميل الحساب</label><input id="acctEmail" type="email" value="mmeljamal@gmail.com" autocomplete="username" onkeydown="if(event.key==='Enter') doAccountLogin()"><label style="text-align:right">باسورد الحساب</label><input id="acctPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter') doAccountLogin()"><button id="acctBtn" class="btn-green" style="width:100% !important;max-width:none;margin-top:12px;background:#1565C0 !important" onclick="doAccountLogin()">🔐 دخول بالحساب</button><br><button onclick="forgotAccountPass()" style="background:none;border:none;color:#FFB800;cursor:pointer;margin-top:10px;font-weight:700;text-decoration:underline">نسيت باسورد الحساب؟</button><p id="acctMsg" style="color:#FF1744;margin-top:8px"></p><div class="lockVer"></div><button onclick="hardReset()" style="background:none;border:1px solid #555;color:#888;padding:6px 10px;border-radius:8px;cursor:pointer;margin-top:10px;font-size:11px">لو مبيفتحش دوس هنا</button></div></div>
 <div id="mainApp" style="display:none"><div class="top"><button class="menuBtn" title="القايمة / Menu" aria-label="القايمة / Menu" onclick="toggleMenu(true)">☰</button><button class="themeBtn" title="الوضع الليلي / Night mode" aria-label="الوضع الليلي / Night mode" onclick="toggleThemeQuick()">🌙<span class="hdrWide"> / ☀️</span></button><div class="logo"><span class="logoIco">📡</span> RASED <span>GIS</span> <span class="connBadge" title="متصل / Online" style="font-size:11px;background:#00C853;padding:2px 8px;border-radius:10px">🟢 <span class="hdrWide">متصل</span></span></div><div class="creditLine" data-nt="1" dir="rtl" style="font-size:11px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.6;text-align:center;padding:0 10px">تطوير وتصميم: Eng. Moaaz Elgamal - mmeljamal@gmail.com - جميع الحقوق محفوظة © 2026</div><div class="userCenter"><span id="currentUserName"></span><span class="hdrSep"> - </span><button title="خروج / Logout" onclick="doLogout()">خروج</button><span class="hdrSep"> | </span><span id="userBadge">مدير</span><span id="trackPill"></span></div><div class="topRow"><button id="topBack" title="رجوع / Back" aria-label="رجوع / Back" onclick="goBack()" style="display:none">⬅<span class="hdrWide"> رجوع / Back</span></button><button id="langBtn" data-nt="1" title="EN / عربي" aria-label="EN / عربي" onclick="toggleLang()">EN</button></div></div>
 <div id="mainPage"><div class="pageTitle"><h1>🏠 <span>الرئيسية / Dashboard</span></h1><button class="btn noPrint pPrintBtn" title="طباعة" onclick="printDash()">🖨️</button><p style="color:#B8C6D9;font-size:13px;margin-top:4px">لامة كل شغلك - توصيلات + مشاريع - مش تقرير، التقرير للاكسيل بس</p></div>
 <div class="dashTop"><div class="dashCard" onclick="dashOpen('all')"><b id="dashTotal">0</b><span>📦 إجمالي شغلي كله</span><div id="dashTotalPct" style="color:#FFB800;font-weight:900;margin-top:4px"></div></div><div class="dashCard" onclick="dashOpen('late')" style="border-color:#D32F2F"><b id="dashLate" style="color:#FF5252">0</b><span>🔴 المتأخر - عدى الـ Deadline</span><div id="dashLatePct" style="color:#FF8A80;font-weight:900;margin-top:4px"></div></div><div class="dashCard" onclick="dashOpen('done')" style="border-color:#00C853"><b id="dashDone" style="color:#00C853">0</b><span>✅ تم / Done</span><div id="dashDonePct" style="color:#7CFF9A;font-weight:900;margin-top:4px"></div></div></div>
@@ -973,8 +1151,8 @@ body.mobKb #chatPage #chatWrap{height:max(190px,calc(var(--mobVVH,100dvh) - var(
 <div style="text-align:center;margin:6px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button onclick="dashLate=false;filterStage(0)" style="background:var(--input);color:#FFB800;border:1px solid #FF7A00;padding:8px 14px;border-radius:20px;cursor:pointer">عرض الكل</button><button onclick="sortBy('late')" style="background:#D32F2F;color:#fff;border:none;padding:8px 14px;border-radius:20px;cursor:pointer">🔴 المتأخر فوق</button></div><div id="alertBox"></div>
 <div class="stickyBar"><div class="compactBar"><input id="searchInput" placeholder="🔍 بحث برقم الأمر / Code / FL / المكان / رقم التوصيلة" oninput="onSearchInput(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();runOrderSearch();}"><button id="searchBtn" onclick="runOrderSearch()" title="بحث">🔍 بحث</button><button id="clearSearchBtn" onclick="clearAllFilters()" title="مسح البحث والفلترة" aria-label="مسح البحث والفلترة" style="background:#D32F2F">🧹 مسح</button><button id="showAllBtn" onclick="clearAllFilters()" style="background:#00C853">اظهر الكل</button><select id="yearFilter" onchange="setYearFilter(this.value)"><option value="">📅 كل السنين</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option></select></div>
 <div id="searchLockMsg" style="display:none;color:#FFB800;font-size:12px;padding:4px 8px">🔒 البحث مقفول من الإعدادات</div><div class="toolbarRow"><button class="pExport" onclick="exportExcel()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">📊 أكسيل</button><button class="pAdd" onclick="openPaste('orders')" style="background:#00C853;color:#fff">📋 لصق من اكسيل</button><button class="pAdd" onclick="pickExcelFile('orders')" style="background:#1565C0;color:#fff">📥 إضافة ملف إكسيل</button><button onclick="copySelectedInfo()" style="background:var(--input);border:1px solid #FF7A00;color:var(--text)">📋 نسخ المعلومة</button><button onclick="cutSelectedInfo()" style="background:#D32F2F;color:#fff">✂️ قص المعلومة</button><button onclick="pasteSelectedInfo()" style="background:#2196F3;color:#fff">📋 لصق المعلومة</button><div class="colWrap pAdd"><span>عمود</span><input id="newColName" class="smallColInput" placeholder="اسم العمود"><button onclick="addColumn()" style="background:#FF7A00;color:#fff;width:32px;height:32px;padding:0;font-size:18px">+</button></div><button class="pAdd" onclick="addRow()" style="background:#FF7A00;color:#fff">+ اضافه صف</button><button class="pDel" onclick="deleteSelectedRows()" style="background:#D32F2F;color:#fff">🗑️ حذف المحدد</button><button onclick="clearAllSelection()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">✕ إلغاء التحديد</button><button onclick="toggleTableFull('mainTable')" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">⛶ تكبير الشاشة</button><div class="colCtl"><span>عمود</span><select id="colSelect" onchange="selectColFromList('mainTable',this.value)"></select><button onclick="resizeSelectedCol('mainTable',-20)" title="صغّر عرض العمود">−</button><button onclick="resizeSelectedCol('mainTable',20)" title="كبّر عرض العمود">+</button><span>الصف</span><button onclick="changeRowH(-6)" title="صغّر ارتفاع الصف">−</button><button onclick="changeRowH(6)" title="كبّر ارتفاع الصف">+</button></div><button onclick="undoLast()" style="background:#FFB800;color:#000">↩️ تراجع</button><button onclick="redoLast()" style="background:#2196F3;color:#fff">↪️ اعادة</button><button onclick="saveAll()" style="background:#00C853;color:#fff">💾 حفظ</button></div></div>
-<div id="lockStatus">🔒 نسخة قفل الصف 4 — دوس على صف عشان يبان حالة القفل هنا</div><div class="tableWrap"><table id="mainTable"><thead><tr id="headRow"></tr></thead><tbody id="bodyRows"></tbody></table></div><div class="emptyClick" onclick="clearAllSelection()">👆 دوس هنا تشيل التظليل</div><p style="text-align:center;color:#7CFF9A" id="saveMsg"></p><div id="ordersList"></div></div>
-<div id="settingsPage" style="display:none"><div class="pageTitle"><h1>⚙️ <span>الإعدادات</span></h1></div><div id="settingsLocked" style="display:none" class="card"><b>🔒 الإعدادات مقفولة - المدير بس</b></div><div id="settingsBody"><div class="card" id="chatSettingsCard"><b>💬 إعدادات المحادثة</b><div class="setRow"><span style="flex:1">💬 المحادثة للعمال</span><span id="chatEnableState" style="font-size:12px;font-weight:900"></span><button type="button" id="chatEnableToggle" class="toggle" onclick="toggleSetting('enableChat')" aria-label="المحادثة للعمال"></button></div><div class="setRow"><span style="flex:1">🖼️ إرفاق الصور والملفات في المحادثة للعمال</span><span id="chatAttachState" style="font-size:12px;font-weight:900"></span><button type="button" id="chatAttachToggle" class="toggle" onclick="toggleSetting('chatAttach')" aria-label="إرفاق الصور والملفات في المحادثة للعمال"></button></div></div><div class="card" id="teamAccountsCard" style="display:none"><b>🔐 حسابات الفريق</b><p style="font-size:12px;margin:6px 0">اعمل حساب دخول لعامل من هنا. الإيميل لازم يبقى نفس إيميله في تبويب الفريق بالحرف، والباسورد مؤقت تديهوله وهو يغيره من «نسيت باسورد الحساب؟» لو إيميله حقيقي.</p><label>إيميل العامل</label><input id="newAcctEmail" type="email" autocomplete="off"><label>باسورد مؤقت</label><input id="newAcctPass" type="password" autocomplete="new-password"><div class="actions"><button class="btn-green" onclick="createWorkerAccount()">➕ إنشاء حساب عامل</button><button class="btn2" onclick="sendWorkerReset()">📧 إرسال رابط تغيير الباسورد</button></div><p id="acctAdminMsg" style="font-size:13px;min-height:18px"></p><p style="font-size:12px;color:#FFB800">تغيير إيميل عامل = اعمل حساب بالإيميل الجديد هنا وعدّل إيميله في تبويب الفريق. حذف أو إيقاف حساب قديم بيتم من Firebase Console (Authentication → Users)، مش من التطبيق.</p></div><div class="card"><b>🎨 الألوان</b><div id="colorSettings"></div></div><div class="card"><b>⚙️ مفاتيح</b><p style="font-size:12px;margin:6px 0 2px">فتح وقفل القوايم للعمال - انت كمدير تقدر تدخل أي قايمة دايماً</p><div id="toggleSettings"></div></div><div class="card keepOn"><b>🌐 اللغة / Language</b><select id="langSelect" onchange="setLang(this.value)"><option value="ar">عربي</option><option value="en">English</option></select></div><div class="card"><b>🔑 صلاحيات الفريق / Permissions</b><div id="permSettings"></div><div class="actions"><button class="btn2" onclick="permResetAll()">♻️ إعادة تعيين الصلاحيات الافتراضية</button></div></div><div class="card"><b>🔒 الأوامر المقفولة حاليا</b> <span class="lockVer">نسخة قفل الصف 4</span><div id="locksAdmin"></div></div><div class="card"><b>📑 القوايم: الأسماء والترتيب</b><div id="menuSettings"></div></div><div class="card"><b>✏️ أسماء الأعمدة</b><div id="colRenameSettings"></div></div><div class="card keepOn" id="exportCtlCard" style="display:none"><b>📦 تصدير كل الداتا إكسيل - المدير الأساسي بس</b><div id="exportCtlBody"></div></div><div class="card"><b>🔐 الحذف - هنا بس</b><div class="setRow"><span>الحذف للعمال</span><button id="settingsDeleteBtn" class="toggle" onclick="toggleSetting('deleteAllowed')"></button></div><p id="settingsDeleteLabel" style="color:#FFB800;font-size:12px"></p><div class="setRow"><span>قفل / فتح سريع</span><button id="deleteToggleBtn" onclick="toggleDeletePermission()" style="padding:10px 16px;border-radius:10px;font-weight:900;cursor:pointer;border:none">🔒</button></div><span id="deleteStatus" style="font-size:12px;color:#FF8A80"></span></div></div></div>
+<div id="lockStatus">🔒 دوس على صف عشان يبان حالة القفل هنا</div><div class="tableWrap"><table id="mainTable"><thead><tr id="headRow"></tr></thead><tbody id="bodyRows"></tbody></table></div><div class="emptyClick" onclick="clearAllSelection()">👆 دوس هنا تشيل التظليل</div><p style="text-align:center;color:#7CFF9A" id="saveMsg"></p><div id="ordersList"></div></div>
+<div id="settingsPage" style="display:none"><div class="pageTitle"><h1>⚙️ <span>الإعدادات</span></h1></div><div id="settingsLocked" style="display:none" class="card"><b>🔒 الإعدادات مقفولة - المدير بس</b></div><div id="settingsBody"><div class="card" id="chatSettingsCard"><b>💬 إعدادات المحادثة</b><div class="setRow"><span style="flex:1">💬 المحادثة للعمال</span><span id="chatEnableState" style="font-size:12px;font-weight:900"></span><button type="button" id="chatEnableToggle" class="toggle" onclick="toggleSetting('enableChat')" aria-label="المحادثة للعمال"></button></div><div class="setRow"><span style="flex:1">🖼️ إرفاق الصور والملفات في المحادثة للعمال</span><span id="chatAttachState" style="font-size:12px;font-weight:900"></span><button type="button" id="chatAttachToggle" class="toggle" onclick="toggleSetting('chatAttach')" aria-label="إرفاق الصور والملفات في المحادثة للعمال"></button></div></div><div class="card" id="teamAccountsCard" style="display:none"><b>🔐 حسابات الفريق</b><p style="font-size:12px;margin:6px 0">اعمل حساب دخول لعامل من هنا. الإيميل لازم يبقى نفس إيميله في تبويب الفريق بالحرف، والباسورد مؤقت تديهوله وهو يغيره من «نسيت باسورد الحساب؟» لو إيميله حقيقي.</p><label>إيميل العامل</label><input id="newAcctEmail" type="email" autocomplete="off"><label>باسورد مؤقت</label><input id="newAcctPass" type="password" autocomplete="new-password"><div class="actions"><button class="btn-green" onclick="createWorkerAccount()">➕ إنشاء حساب عامل</button><button class="btn2" onclick="sendWorkerReset()">📧 إرسال رابط تغيير الباسورد</button></div><p id="acctAdminMsg" style="font-size:13px;min-height:18px"></p><p style="font-size:12px;color:#FFB800">تغيير إيميل عامل = اعمل حساب بالإيميل الجديد هنا وعدّل إيميله في تبويب الفريق. حذف أو إيقاف حساب قديم بيتم من Firebase Console (Authentication → Users)، مش من التطبيق.</p></div><div class="card"><b>🎨 الألوان</b><div id="colorSettings"></div></div><div class="card"><b>⚙️ مفاتيح</b><p style="font-size:12px;margin:6px 0 2px">فتح وقفل القوايم للعمال - انت كمدير تقدر تدخل أي قايمة دايماً</p><div id="toggleSettings"></div></div><div class="card keepOn"><b>🌐 اللغة / Language</b><select id="langSelect" onchange="setLang(this.value)"><option value="ar">عربي</option><option value="en">English</option></select></div><div class="card"><b>🔑 صلاحيات الفريق / Permissions</b><div id="permSettings"></div><div class="actions"><button class="btn2" onclick="permResetAll()">♻️ إعادة تعيين الصلاحيات الافتراضية</button></div></div><div class="card"><b>🔒 الأوامر المقفولة حاليا</b> <span class="lockVer"></span><div id="locksAdmin"></div></div><div class="card"><b>📑 القوايم: الأسماء والترتيب</b><div id="menuSettings"></div></div><div class="card"><b>✏️ أسماء الأعمدة</b><div id="colRenameSettings"></div></div><div class="card keepOn" id="exportCtlCard" style="display:none"><b>📦 تصدير كل الداتا إكسيل - المدير الأساسي بس</b><div id="exportCtlBody"></div></div><div class="card"><b>🔐 الحذف - هنا بس</b><div class="setRow"><span>الحذف للعمال</span><button id="settingsDeleteBtn" class="toggle" onclick="toggleSetting('deleteAllowed')"></button></div><p id="settingsDeleteLabel" style="color:#FFB800;font-size:12px"></p><div class="setRow"><span>قفل / فتح سريع</span><button id="deleteToggleBtn" onclick="toggleDeletePermission()" style="padding:10px 16px;border-radius:10px;font-weight:900;cursor:pointer;border:none">🔒</button></div><span id="deleteStatus" style="font-size:12px;color:#FF8A80"></span></div></div></div>
 <div id="mapPage" style="display:none"><div class="pageTitle"><h1>📍 <span>خريطة</span></h1></div><div class="card" style="display:flex;gap:8px;flex-wrap:wrap;align-items:start"><div style="flex:1;min-width:150px"><label>اختار القايمة</label><select id="mapListSelect" onchange="onMapListChosen(this.value)"><option value="توصيلات">التوصيلات / Small Works</option><option value="مشاريع">المشاريع</option><option value="الكل" selected>الكل</option></select></div><div style="flex:2;min-width:230px"><label>بحث بأمر العمل</label><div style="display:flex;gap:6px;align-items:center"><input id="mapOrderSearchInput" placeholder="🔍 رقم أمر العمل" autocomplete="off" enterkeyhint="search" aria-label="بحث برقم أمر العمل" style="flex:1;min-width:0;margin:0" oninput="onMapOrderSearchInput(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();runMapOrderSearch(true);}"><button type="button" onclick="runMapOrderSearch(true)" title="بحث" style="background:#FF7A00;border:none;color:#fff;padding:11px 13px;border-radius:10px;font-weight:900;cursor:pointer;white-space:nowrap;min-height:44px">🔍 بحث</button><button type="button" onclick="clearMapOrderSearch()" title="مسح البحث" aria-label="مسح البحث" style="background:#D32F2F;border:none;color:#fff;padding:11px 13px;border-radius:10px;font-weight:900;cursor:pointer;white-space:nowrap;min-height:44px">🧹 مسح</button></div><div id="mapOrderSearchMsg" style="font-size:12.5px;font-weight:700;line-height:1.7;min-height:20px;padding-top:2px;color:#FFB800"></div></div><div style="flex:2;min-width:190px"><label>اختار أمر العمل</label><select id="mapOrderSelect" onchange="onMapOrderChosen()"></select></div></div>
 <div class="mapWrap"><div id="map" class="mapBox"></div>
 <div class="mapCtl mapTopBar">
@@ -1029,11 +1207,15 @@ body.mobKb #chatPage #chatWrap{height:max(190px,calc(var(--mobVVH,100dvh) - var(
 <div class="cableFilterPanel" id="cableFilterPanel"><div class="cableFilterBar"><b>🔎 فلتر الكيبلات:</b><button data-cf="all" class="active" onclick="setCableFilter('all')">الكل</button><button data-cf="MV" onclick="setCableFilter('MV')">MV بس</button><button data-cf="LV" onclick="setCableFilter('LV')">LV بس</button><button data-cf="UG" onclick="setCableFilter('UG')">UG بس</button><button data-cf="OH" onclick="setCableFilter('OH')">OH بس</button><button data-cf="MV UG" onclick="setCableFilter('MV UG')"><i style="border-top:5px solid #D32F2F"></i>MV UG</button><button data-cf="MV OH" onclick="setCableFilter('MV OH')"><i style="border-top:5px dashed #FF7A00"></i>MV OH</button><button data-cf="LV UG" onclick="setCableFilter('LV UG')"><i style="border-top:4px solid #1565C0"></i>LV UG</button><button data-cf="LV OH" onclick="setCableFilter('LV OH')"><i style="border-top:4px dashed #00A651"></i>LV OH</button></div><div class="legend"><span>🟠 مسح</span><span>🔵 PDF</span><span>🟣 تصميم</span><span>🟡 تسليم</span><span>🟢 تم</span><span id="workerLegend">👷 عامل</span></div></div>
 <div id="drawCtxMenu" class="drawCtxMenu"></div>
 </div></div>
-<div id="trackPage" style="display:none"><div class="pageTitle"><h1>🧭 <span>تتبع المساح</span></h1></div><div class="card" style="border:1px solid #00C853"><label>اختار أمر العمل</label><select id="trackOrderSelect"></select><div class="actions"><button class="btn-green" onclick="startTracking()">▶️ بدأت شغل</button><button class="btn-red" onclick="stopTracking()">⏹️ خلصت</button><button class="btn2" onclick="updateMyLocation()">📍 حدد مكاني</button></div><div id="trackAutoStatus" style="color:#FFB800;font-size:13px;font-weight:700;line-height:1.8;padding-top:6px"></div></div><div class="card"><b>عند المدير</b><div class="actions"><button class="btn2" onclick="clearTracking('done')">🧹 مسح المنتهي</button><button class="btn-red" onclick="clearTracking('all')">🗑️ مسح الكل</button></div><div id="trackLockStatus">🔒 نسخة قفل الصف 4 — دوس على سجل تتبع عشان يبان حالة القفل هنا</div><div id="trackList"></div></div><div class="trackMapBar"><button type="button" data-track-base="sat" onclick="setTrackBase('sat')" title="قمر صناعي / Satellite">🛰️ قمر</button><button type="button" data-track-base="streets" onclick="setTrackBase('streets')" title="شوارع / Streets">🛣️ شوارع</button><button type="button" data-track-base="hybrid" onclick="setTrackBase('hybrid')" title="الاتنين مع بعض / Hybrid">🌍 Hybrid</button><button type="button" data-track-base="plan" onclick="setTrackBase('plan')" title="مخططات / Plan">📐 مخططات</button><button type="button" id="trackDeleteBtn" onclick="deleteSelectedTrack()" disabled title="حذف المحدد / Delete selected">🗑️ حذف المحدد</button><span class="trackSelHint" id="trackSelHint">دوس على عامل على خريطة التتبع عشان تحدده، وبعدين حذف أو كليك يمين أو Delete - الرسم بيظهر في قائمة الخرائط بس</span></div><div id="trackMap" class="mapBox"></div><div id="trackCtxMenu" class="drawCtxMenu"></div></div>
-<div id="flPage" style="display:none"><div class="pageTitle"><h1>🔢 <span>FL</span></h1></div><div class="stickyBar"><div class="toolbarRow"><button class="pExport" onclick="exportFLExcel()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">📊 أكسيل</button><button class="pAdd" onclick="openPaste('fl')" style="background:#00C853;color:#fff">📋 لصق من اكسيل</button><button class="pAdd" onclick="pickExcelFile('fl')" style="background:#1565C0;color:#fff">📥 إضافة ملف إكسيل</button><button onclick="copySelectedInfo()" style="background:var(--input);border:1px solid #FF7A00;color:var(--text)">📋 نسخ المعلومة</button><button onclick="cutSelectedInfo()" style="background:#D32F2F;color:#fff">✂️ قص المعلومة</button><button onclick="pasteSelectedInfo()" style="background:#2196F3;color:#fff">📋 لصق المعلومة</button><div class="colWrap pAdd"><span>عمود</span><input id="newFLColName" class="smallColInput" placeholder="اسم العمود"><button onclick="addFLColumn()" style="background:#FF7A00;color:#fff;width:32px;height:32px;padding:0;font-size:18px">+</button></div><button class="pAdd" onclick="addFLRow()" style="background:#FF7A00;color:#fff">+ اضافه صف</button><button class="pDel" onclick="deleteSelectedFLRows()" style="background:#D32F2F;color:#fff">🗑️ حذف المحدد</button><button onclick="clearFLSelection()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">✕ إلغاء التحديد</button><button onclick="toggleTableFull('flTable')" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">⛶ تكبير الشاشة</button><div class="colCtl"><span>عمود</span><select id="flColSelect" onchange="selectColFromList('flTable',this.value)"></select><button onclick="resizeSelectedCol('flTable',-20)" title="صغّر عرض العمود">−</button><button onclick="resizeSelectedCol('flTable',20)" title="كبّر عرض العمود">+</button><span>الصف</span><button onclick="changeRowH(-6)" title="صغّر ارتفاع الصف">−</button><button onclick="changeRowH(6)" title="كبّر ارتفاع الصف">+</button></div><button onclick="undoLast()" style="background:#FFB800;color:#000">↩️ تراجع</button><button onclick="redoLast()" style="background:#2196F3;color:#fff">↪️ اعادة</button><button onclick="saveFL(true)" style="background:#00C853;color:#fff">💾 حفظ</button><span id="flSaveMsg" style="color:#7CFF9A;font-size:12px"></span></div></div><div class="searchCenter"><input id="flSearchInput" placeholder="🔍 بحث في FL" oninput="flSearch=this.value;renderFL()" onkeydown="if(event.key==='Enter'){event.preventDefault();flSearch=this.value;renderFL();}"><button onclick="flSearch=document.getElementById('flSearchInput').value;renderFL()" style="background:#FF7A00;border:none;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer">🔍 بحث</button><button onclick="clearFLSearch()" title="مسح البحث والفلترة" aria-label="مسح البحث والفلترة" style="background:#D32F2F;border:none;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer">🧹 مسح</button><button onclick="clearFLSearch()" style="background:#00C853;border:none;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer">اظهر الكل</button></div><div id="flLockStatus">🔒 نسخة قفل الصف 4 — دوس على صف FL عشان يبان حالة القفل هنا</div><div class="tableWrap"><table id="flTable"><thead><tr id="flHeadRow"></tr></thead><tbody id="flBodyRows"></tbody></table></div></div>
-<div id="asbuiltPage" style="display:none"><div class="pageTitle"><h1>🏗️ <span>As Built</span></h1></div></div>
+<div id="trackPage" style="display:none"><div class="pageTitle"><h1>🧭 <span>تتبع المساح</span></h1></div><div class="card" style="border:1px solid #00C853"><label>اختار أمر العمل</label><select id="trackOrderSelect"></select><div class="actions"><button class="btn-green" onclick="startTracking()">▶️ بدأت شغل</button><button class="btn-red" onclick="stopTracking()">⏹️ خلصت</button><button class="btn2" onclick="updateMyLocation()">📍 حدد مكاني</button></div><div id="trackAutoStatus" style="color:#FFB800;font-size:13px;font-weight:700;line-height:1.8;padding-top:6px"></div></div><div class="card"><b>عند المدير</b><div class="actions"><button class="btn2" onclick="clearTracking('done')">🧹 مسح المنتهي</button><button class="btn-red" onclick="clearTracking('all')">🗑️ مسح الكل</button></div><div id="trackLockStatus">🔒 دوس على سجل تتبع عشان يبان حالة القفل هنا</div><div id="trackList"></div></div><div class="trackMapBar"><button type="button" data-track-base="sat" onclick="setTrackBase('sat')" title="قمر صناعي / Satellite">🛰️ قمر</button><button type="button" data-track-base="streets" onclick="setTrackBase('streets')" title="شوارع / Streets">🛣️ شوارع</button><button type="button" data-track-base="hybrid" onclick="setTrackBase('hybrid')" title="الاتنين مع بعض / Hybrid">🌍 Hybrid</button><button type="button" data-track-base="plan" onclick="setTrackBase('plan')" title="مخططات / Plan">📐 مخططات</button><button type="button" id="trackDeleteBtn" onclick="deleteSelectedTrack()" disabled title="حذف المحدد / Delete selected">🗑️ حذف المحدد</button><span class="trackSelHint" id="trackSelHint">دوس على عامل على خريطة التتبع عشان تحدده، وبعدين حذف أو كليك يمين أو Delete - الرسم بيظهر في قائمة الخرائط بس</span></div><div id="trackMap" class="mapBox"></div><div id="trackCtxMenu" class="drawCtxMenu"></div></div>
+<div id="flPage" style="display:none"><div class="pageTitle"><h1>🔢 <span>FL</span></h1></div><div class="stickyBar"><div class="toolbarRow"><button class="pExport" onclick="exportFLExcel()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">📊 أكسيل</button><button class="pAdd" onclick="openPaste('fl')" style="background:#00C853;color:#fff">📋 لصق من اكسيل</button><button class="pAdd" onclick="pickExcelFile('fl')" style="background:#1565C0;color:#fff">📥 إضافة ملف إكسيل</button><button onclick="copySelectedInfo()" style="background:var(--input);border:1px solid #FF7A00;color:var(--text)">📋 نسخ المعلومة</button><button onclick="cutSelectedInfo()" style="background:#D32F2F;color:#fff">✂️ قص المعلومة</button><button onclick="pasteSelectedInfo()" style="background:#2196F3;color:#fff">📋 لصق المعلومة</button><div class="colWrap pAdd"><span>عمود</span><input id="newFLColName" class="smallColInput" placeholder="اسم العمود"><button onclick="addFLColumn()" style="background:#FF7A00;color:#fff;width:32px;height:32px;padding:0;font-size:18px">+</button></div><button class="pAdd" onclick="addFLRow()" style="background:#FF7A00;color:#fff">+ اضافه صف</button><button class="pDel" onclick="deleteSelectedFLRows()" style="background:#D32F2F;color:#fff">🗑️ حذف المحدد</button><button onclick="clearFLSelection()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">✕ إلغاء التحديد</button><button onclick="toggleTableFull('flTable')" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">⛶ تكبير الشاشة</button><div class="colCtl"><span>عمود</span><select id="flColSelect" onchange="selectColFromList('flTable',this.value)"></select><button onclick="resizeSelectedCol('flTable',-20)" title="صغّر عرض العمود">−</button><button onclick="resizeSelectedCol('flTable',20)" title="كبّر عرض العمود">+</button><span>الصف</span><button onclick="changeRowH(-6)" title="صغّر ارتفاع الصف">−</button><button onclick="changeRowH(6)" title="كبّر ارتفاع الصف">+</button></div><button onclick="undoLast()" style="background:#FFB800;color:#000">↩️ تراجع</button><button onclick="redoLast()" style="background:#2196F3;color:#fff">↪️ اعادة</button><button onclick="saveFL(true)" style="background:#00C853;color:#fff">💾 حفظ</button><span id="flSaveMsg" style="color:#7CFF9A;font-size:12px"></span></div></div><div class="searchCenter"><input id="flSearchInput" placeholder="🔍 بحث في FL" oninput="flSearch=this.value;renderFL()" onkeydown="if(event.key==='Enter'){event.preventDefault();flSearch=this.value;renderFL();}"><button onclick="flSearch=document.getElementById('flSearchInput').value;renderFL()" style="background:#FF7A00;border:none;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer">🔍 بحث</button><button onclick="clearFLSearch()" title="مسح البحث والفلترة" aria-label="مسح البحث والفلترة" style="background:#D32F2F;border:none;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer">🧹 مسح</button><button onclick="clearFLSearch()" style="background:#00C853;border:none;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer">اظهر الكل</button></div><div id="flLockStatus">🔒 دوس على صف FL عشان يبان حالة القفل هنا</div><div class="tableWrap"><table id="flTable"><thead><tr id="flHeadRow"></tr></thead><tbody id="flBodyRows"></tbody></table></div></div>
+<div id="asbuiltPage" style="display:none"><div class="pageTitle"><h1>🏗️ <span>As Built</span></h1></div>
+<div class="card" id="abDocListCard"><div style="font-weight:900">أوامر التسليم والتم المستنية توثيق As Built</div>
+<div class="abDocTools"><input id="abDocSearch" placeholder="🔍 بحث برقم الأمر / المكان / العامل" oninput="abDocSearch=this.value;renderAsBuilt(true)"><select id="abDocFilter" onchange="abDocFilter=this.value;renderAsBuilt(true)"><option value="all">الكل</option><option value="waiting">مستني توثيق</option><option value="done">موثق ✅</option></select><button type="button" class="btn2" onclick="renderAsBuilt(true)">🔍 بحث</button><button type="button" class="btn2" onclick="abDocSearch='';document.getElementById('abDocSearch').value='';renderAsBuilt(true)">🧹 مسح</button><button type="button" class="btn-green" onclick="abDocSearch='';abDocFilter='all';document.getElementById('abDocSearch').value='';document.getElementById('abDocFilter').value='all';renderAsBuilt(true)">اظهر الكل</button></div>
+<div id="abLockStatus">🔒 دوس على أمر عشان يبان حالة القفل هنا</div><div id="abDocCount" class="abCount"></div><div id="abDocList"></div></div>
+<div class="card" id="abDocEditor" style="display:none"></div></div>
 <div id="addPage" style="display:none"><div class="pageTitle"><h1>➕ <span>جديد</span></h1></div><div class="card"><label>ده توصيلات ولا مشاريع؟</label><select id="oList" onchange="syncAddList()"><option value="توصيلات">🏠 التوصيلات</option><option value="مشاريع">📁 المشاريع</option></select><div class="nextSerialBox">م: <span id="nextSerial">-</span> - في <span class="addListLabel">توصيلات</span></div><label>رقم الأمر *</label><input id="oNo" onblur="dupCheckAdd(this,'no')"><label>Code *</label><input id="oCode" onblur="dupCheckAdd(this,'code')"><label>FL</label><div style="display:flex;gap:6px"><select id="oFL" aria-label="FL" style="flex:1;min-width:0;margin:0"></select><button type="button" class="flBtn" onclick="openFL(document.getElementById('oFL').value)">🔢 FL</button></div><label>المكان</label><div style="display:flex;gap:6px;align-items:center"><select id="oPlace" aria-label="المكان / Location" style="flex:1;min-width:0;margin:0"></select><button type="button" class="flBtn pAdd" style="white-space:nowrap" title="إضافة مكان جديد" onclick="openAddPlace()">+ إضافة مكان جديد</button></div><label>📍 Lat / Lng</label><div style="display:flex;gap:6px"><input id="oLat" style="flex:1"><input id="oLng" style="flex:1"><button type="button" class="flBtn" onclick="go('mapPage')">📍 خريطة</button></div><label>تاريخ الأمر</label><input type="date" id="oDate"><label>آخر موعد</label><input type="date" id="oDeadline"><label>المسح بواسطة</label><select id="oSurveyBy"></select><label>PDF بواسطة</label><select id="oPdfBy"></select><label>التصميم بواسطة</label><select id="oDesignBy"></select><label>التسليم بواسطة</label><select id="oDeliveryBy"></select><label>ملاحظات</label><textarea id="oNote" rows="3"></textarea><div class="saveRow"><button class="btn-green" onclick="addOrder()">💾 حفظ</button></div></div></div>
-<div id="teamPage" style="display:none"><div class="pageTitle"><h1>👥 <span>الفريق</span></h1></div><div class="card"><label>الاسم</label><input id="uName"><label>الإيميل</label><input id="uEmail" type="email"><label>الموبايل</label><input id="uPhone"><label>الوظيفة</label><select id="uRole"><option value="مساح">مساح</option><option value="مساح PDF">مساح PDF</option><option value="مصمم Arc Pro">مصمم Arc Pro</option><option value="مشرف تسليم">مشرف تسليم</option><option value="كهربائي">كهربائي</option><option value="مدير">مدير</option></select><label>يقدر يحذف؟</label><select id="uCanDelete"><option value="no">لا</option><option value="yes">أيوه</option></select><label>الحالة</label><select id="uActive"><option value="active">شغال</option><option value="stopped">موقوف</option></select><div class="saveRow"><button class="btn-green" onclick="addUser()">💾 حفظ</button></div></div><input id="teamSearchInput" placeholder="🔍 بحث في الفريق" oninput="teamSearch=this.value;render(currentSearch)" style="margin:8px 0"><div id="teamLockStatus">🔒 نسخة قفل الصف 4 — دوس على عامل عشان يبان حالة القفل هنا</div><div id="teamList"></div></div>
+<div id="teamPage" style="display:none"><div class="pageTitle"><h1>👥 <span>الفريق</span></h1></div><div class="card"><label>الاسم</label><input id="uName"><label>الإيميل</label><input id="uEmail" type="email"><label>الموبايل</label><input id="uPhone"><label>الوظيفة</label><select id="uRole"><option value="مساح">مساح</option><option value="مساح PDF">مساح PDF</option><option value="مصمم Arc Pro">مصمم Arc Pro</option><option value="مشرف تسليم">مشرف تسليم</option><option value="كهربائي">كهربائي</option><option value="مدير">مدير</option></select><label>يقدر يحذف؟</label><select id="uCanDelete"><option value="no">لا</option><option value="yes">أيوه</option></select><label>الحالة</label><select id="uActive"><option value="active">شغال</option><option value="stopped">موقوف</option></select><div class="saveRow"><button class="btn-green" onclick="addUser()">💾 حفظ</button></div></div><input id="teamSearchInput" placeholder="🔍 بحث في الفريق" oninput="teamSearch=this.value;render(currentSearch)" style="margin:8px 0"><div id="teamLockStatus">🔒 دوس على عامل عشان يبان حالة القفل هنا</div><div id="teamList"></div></div>
 <div id="reportPage" style="display:none"><div class="pageTitle"><h1>📄 <span>تقرير - اكسيل</span></h1></div><div class="card"><b>سجل الدخول</b><div id="logList"></div></div><div class="card"><div class="repRange"><div><label>From / من تاريخ</label><input type="date" id="fromDate" onchange="makeReport()"></div><div><label>To / إلى تاريخ</label><input type="date" id="toDate" onchange="makeReport()"></div></div><div class="actions"><button class="btn-green pExport" onclick="exportReport()">📊 Export Excel</button><button class="btn-green exportAllBtn" style="display:none" onclick="exportAllData()">📦 تصدير كل الداتا إكسيل</button><button class="btn pPrintBtn" onclick="window.print()">🖨️ Print</button><button class="btn2" onclick="document.getElementById('fromDate').value='';document.getElementById('toDate').value='';makeReport()">مسح الفلتر</button></div><div id="repPrint" dir="ltr"></div></div></div>
 
 <style>
@@ -4338,7 +4520,7 @@ window.confirm=function(m){return _cf.call(window,trText(String(m)));};
 /*N15-BEGIN*/
 var navStack=[],_curPage='mainPage',_isBack=false;
 var locksData={},myLocks={},LOCK_MS=10*60*1000,lockRelT=null,_lockTick=0,_dynQ=false,_lastLockMsg=0,_lockDiag={listener:'لسه مبدأش',last:'مفيش محاولة قفل لسه',err:'',handlers:false};
-function lockStatus(msg,ok){_lockDiag.last=msg;['lockStatus','flLockStatus','teamLockStatus','trackLockStatus'].forEach(function(id){var el=document.getElementById(id);if(el){el.textContent=msg;el.style.color=ok?'#7CFF9A':'#FFB800';el.style.borderColor=ok?'#00C853':'#FFB800';}});if(typeof renderLocksAdmin==='function')renderLocksAdmin();}
+function lockStatus(msg,ok){_lockDiag.last=msg;['lockStatus','flLockStatus','teamLockStatus','trackLockStatus','abLockStatus'].forEach(function(id){var el=document.getElementById(id);if(el){el.textContent=msg;el.style.color=ok?'#7CFF9A':'#FFB800';el.style.borderColor=ok?'#00C853':'#FFB800';}});if(typeof renderLocksAdmin==='function')renderLocksAdmin();}
 function lockErrText(e){return 'فشل: '+((e&&(e.code||e.message))||e||'سبب مش معروف');}
 try{myLocks=JSON.parse(localStorage.getItem('rased_mylocks_v1')||'{}')||{};}catch(e){myLocks={};}
 var MENU_KEYS=['main','توصيلات','مشاريع','map','track','fl','asbuilt','add','team','chat','report'];
@@ -4581,7 +4763,7 @@ document.addEventListener('change',function(e){
  if(!other&&can(currentList,'edit')&&!myLocks[lockKey(o.no)]) lockAcquire(o,false);
 },true);
 function lockInfoText(l){return '🔒 جاري التعديل في حساب آخر - بواسطة: '+(l.name||'')+' | آخر ملاحظة محفوظة: '+(l.lastSavedNote||'—');}
-function applyDyn(){if(_dynQ) return;_dynQ=true;requestAnimationFrame(function(){_dynQ=false;try{applyRowStates();applyPerms();renderLocksAdmin();updateTopBack();renderExportAllUI();}catch(e){}});}
+function applyDyn(){if(_dynQ) return;_dynQ=true;requestAnimationFrame(function(){_dynQ=false;try{applyRowStates();if(typeof abApplyLockUI==='function')abApplyLockUI();applyPerms();renderLocksAdmin();updateTopBack();renderExportAllUI();}catch(e){}});}
 function setRO(el,ro){
  if(el.tagName==='SELECT'||el.type==='date'||el.type==='checkbox'){el.disabled=ro;}else{el.readOnly=ro;}
 }
@@ -4635,7 +4817,7 @@ function applyRowStates(){
 ['bodyRows','flBodyRows','asbuiltList'].forEach(function(id){var el=document.getElementById(id);if(el&&window.MutationObserver){new MutationObserver(function(){applyDyn();}).observe(el,{childList:true});}});
 function renderLocksAdmin(){
  var box=document.getElementById('locksAdmin');if(!box) return;
- var diag='<div style="font-size:12px;line-height:1.9;margin:6px 0">نسخة قفل الصف 4<br>حالة سماع الأقفال: '+esc(_lockDiag.listener)+'<br>معالجات اللمس: '+(_lockDiag.handlers?'شغالة':'مش متسجلة')+'<br>آخر حالة: '+esc(_lockDiag.last)+(_lockDiag.err?'<br>آخر خطأ: '+esc(_lockDiag.err):'')+'<br>داخل بـ: '+esc((currentUser&&currentUser.email)||'—')+'</div>';
+ var diag='<div style="font-size:12px;line-height:1.9;margin:6px 0">حالة سماع الأقفال: '+esc(_lockDiag.listener)+'<br>معالجات اللمس: '+(_lockDiag.handlers?'شغالة':'مش متسجلة')+'<br>آخر حالة: '+esc(_lockDiag.last)+(_lockDiag.err?'<br>آخر خطأ: '+esc(_lockDiag.err):'')+'<br>داخل بـ: '+esc((currentUser&&currentUser.email)||'—')+'</div>';
  if(!isSuper()){box.innerHTML=diag+'<small>المدير بس يقدر يفك قفل</small>';return;}
  var ks=Object.keys(locksData).filter(function(k){return lockLive(locksData[k]);});
  box.innerHTML=diag+(ks.length?ks.map(function(k){var l=locksData[k];return '<div class="setRow"><span><b>'+esc(l.no||k)+'</b> - '+esc(l.name||'')+' <small>('+esc(l.list||'')+')</small><br><small>'+esc(l.lastSavedNote||'')+'</small></span><button class="btn2" onclick="adminUnlock(\''+esc(k)+'\')">فك القفل</button></div>';}).join(''):'<small>مفيش أوامر مقفولة</small>');
@@ -5154,12 +5336,12 @@ function saveLocalSoon(){
  if(_saveLocalTimer) return;
  _saveLocalTimer=setTimeout(function(){_saveLocalTimer=null;saveLocal();},700);
 }
-function saveLocal(){if(_saveLocalTimer){clearTimeout(_saveLocalTimer);_saveLocalTimer=null;}syncList();try{localStorage.setItem('rased_orders_v4',JSON.stringify(connOrders));localStorage.setItem('rased_projects_v5',JSON.stringify(projOrders));localStorage.setItem('rased_team_v4',JSON.stringify(stripTeamPins(team)));localStorage.setItem('rased_cols_v4',JSON.stringify(cols));localStorage.setItem('rased_asbuilt_v4',JSON.stringify(asbuiltList));localStorage.setItem('rased_logs_v4',JSON.stringify(logs));localStorage.setItem('rased_delete_allowed',deleteAllowed?'yes':'no');localStorage.setItem('rased_tracking_v7',JSON.stringify(trackingList));localStorage.setItem('rased_settings_v8',JSON.stringify(appSettings));localStorage.setItem('rased_asbuiltCols_v1',JSON.stringify(asbuiltCols));localStorage.setItem('rased_colw_v1',JSON.stringify(colW));localStorage.setItem('rased_colorder_v1',JSON.stringify(colOrder));localStorage.setItem('rased_flCols_v5',JSON.stringify(flCols));localStorage.setItem('rased_flRows_v5',JSON.stringify(flRows));localStorage.setItem('rased_mapDraw_v1',JSON.stringify(mapDrawData));}catch(e){}}
+function saveLocal(){if(_saveLocalTimer){clearTimeout(_saveLocalTimer);_saveLocalTimer=null;}syncList();try{localStorage.setItem('rased_orders_v4',JSON.stringify(connOrders));localStorage.setItem('rased_projects_v5',JSON.stringify(projOrders));localStorage.setItem('rased_team_v4',JSON.stringify(stripTeamPins(team)));localStorage.setItem('rased_cols_v4',JSON.stringify(cols));localStorage.setItem('rased_asbuilt_v4',JSON.stringify(asbuiltList));try{localStorage.setItem('rased_asbuiltDocs_v1',JSON.stringify(asbuiltDocs||{}));}catch(e){}localStorage.setItem('rased_logs_v4',JSON.stringify(logs));localStorage.setItem('rased_delete_allowed',deleteAllowed?'yes':'no');localStorage.setItem('rased_tracking_v7',JSON.stringify(trackingList));localStorage.setItem('rased_settings_v8',JSON.stringify(appSettings));localStorage.setItem('rased_asbuiltCols_v1',JSON.stringify(asbuiltCols));localStorage.setItem('rased_colw_v1',JSON.stringify(colW));localStorage.setItem('rased_colorder_v1',JSON.stringify(colOrder));localStorage.setItem('rased_flCols_v5',JSON.stringify(flCols));localStorage.setItem('rased_flRows_v5',JSON.stringify(flRows));localStorage.setItem('rased_mapDraw_v1',JSON.stringify(mapDrawData));}catch(e){}}
 /* trackingList is deliberately NOT in the whole-app payload: it is written
    only by the tracking publish functions, so no device's save can erase
    live workers with a stale copy. fbRef.update() leaves it untouched. */
 function stripTeamPins(list){return (Array.isArray(list)?list:[]).map(function(t){var c=Object.assign({},t);delete c.pin;return c;});}
-function fbPayload(){asbuiltList=abNormList(asbuiltList);ensureAbPlaceCol(asbuiltCols);var p={orders:connOrders,projects:projOrders,team:stripTeamPins(team),cols:cols,asbuiltList:asbuiltList,logs:logs,deleteAllowed:deleteAllowed,updatedAt:Date.now(),settings:appSettings,asbuiltCols:asbuiltCols,colW:colW,colOrder:colOrder,flCols:flCols,flRows:flRows,mapDrawingsData:mapDrawData};
+function fbPayload(){asbuiltList=abNormList(asbuiltList);ensureAbPlaceCol(asbuiltCols);var p={orders:connOrders,projects:projOrders,team:stripTeamPins(team),cols:cols,asbuiltList:asbuiltList,asbuiltDocs:(typeof asbuiltDocs!=='undefined'?asbuiltDocs:{}),logs:logs,deleteAllowed:deleteAllowed,updatedAt:Date.now(),settings:appSettings,asbuiltCols:asbuiltCols,colW:colW,colOrder:colOrder,flCols:flCols,flRows:flRows,mapDrawingsData:mapDrawData};
  if(currentUser&&!isManagerUser()){delete p.settings;var pl=customPlaces();if(pl.length) p['settings/places']=pl;if(typeof appSettings.rowH==='number') p['settings/rowH']=appSettings.rowH;if(appSettings.flRowH&&typeof appSettings.flRowH==='object'&&Object.keys(appSettings.flRowH).length) p['settings/flRowH']=appSettings.flRowH;if(appSettings.hiddenCols&&typeof appSettings.hiddenCols==='object'&&Object.keys(appSettings.hiddenCols).length) p['settings/hiddenCols']=appSettings.hiddenCols;if(appSettings.menuNames&&typeof appSettings.menuNames==='object'&&Object.keys(appSettings.menuNames).length) p['settings/menuNames']=appSettings.menuNames;if(Array.isArray(appSettings.menuOrder)&&appSettings.menuOrder.length) p['settings/menuOrder']=appSettings.menuOrder;}
  return p;}
 /* Core signature of the app data, ignoring updatedAt / trackingList / locks
@@ -5253,7 +5435,7 @@ function applyTrackingFromFB(d,quiet){
  if(!quiet){saveLocalSoon();renderTracking();refreshMapIfVisible();}
 }
 
-function applyFBData(d,firstSnap){if(!d) return;isSyncingFromFB=true;try{connOrders=d.orders||connOrders;projOrders=d.projects||projOrders;team=d.team?stripTeamPins(d.team):team;if(currentUser){var _cu=team.find(function(t){return String(t.email).toLowerCase()===String(currentUser.email).toLowerCase();});if(_cu) currentUser=_cu;}cols=d.cols||cols;asbuiltList=abNormList(d.asbuiltList);abMergePendingAdds(firstSnap);logs=d.logs||[];if(typeof d.deleteAllowed==='boolean') deleteAllowed=d.deleteAllowed;applyTrackingFromFB(d,true);if(d.settings){var _prevSet=appSettings||{};var _prevPlaces=customPlaces().slice();appSettings=d.settings;SWITCH_KEYS.forEach(function(k){if(typeof appSettings[k]!=='boolean'&&typeof _prevSet[k]==='boolean') appSettings[k]=_prevSet[k];});appSettings.places=cleanPlaces(_prevPlaces.concat(cleanPlaces(appSettings.places)));}ensureSettings();appSettings.lang=LANG;if(d.asbuiltCols!==undefined){var _abc=abNormCols(d.asbuiltCols);if(_abc.length) asbuiltCols=_abc;}if(d.colW&&typeof d.colW==='object') colW=d.colW;if(Array.isArray(d.colOrder)) colOrder=d.colOrder;if(Array.isArray(d.flCols)&&d.flCols.length) flCols=d.flCols;if(Array.isArray(d.flRows)){if(JSON.stringify(d.flRows)!==JSON.stringify(flRows)) flSelectedRows.clear();flRows=d.flRows;}if(d.mapDrawingsData!==undefined) mapDrawData=cleanMapDrawData(d.mapDrawingsData);if(d.updatedAt) fbUpdatedAt=d.updatedAt;orders=getListByName(currentList);_orderColorCache=null;saveLocalSoon();applyRowH();if(currentUser){updateDeleteUI();renderBottomNav();applyStageColors();if(typeof chatSubscribeDMs==='function') chatSubscribeDMs();if(typeof chatApplyControls==='function') chatApplyControls();if(pageShown('homePage')||pageShown('teamPage')) render(currentSearch);else{markDirty('homePage');markDirty('teamPage');}renderFL();buildReportUI();renderAsBuilt();renderTracking();if(pageShown('mapPage')) refreshMapIfVisible();else markDirty('mapPage');renderDashboard();if(pageShown('settingsPage')) renderSettings();else markDirty('settingsPage');}}catch(e){}isSyncingFromFB=false;}
+function applyFBData(d,firstSnap){if(!d) return;isSyncingFromFB=true;try{connOrders=d.orders||connOrders;projOrders=d.projects||projOrders;team=d.team?stripTeamPins(d.team):team;if(currentUser){var _cu=team.find(function(t){return String(t.email).toLowerCase()===String(currentUser.email).toLowerCase();});if(_cu) currentUser=_cu;}cols=d.cols||cols;asbuiltList=abNormList(d.asbuiltList);if(d.asbuiltDocs&&typeof d.asbuiltDocs==='object'&&!Array.isArray(d.asbuiltDocs))asbuiltDocs=d.asbuiltDocs;abMergePendingAdds(firstSnap);logs=d.logs||[];if(typeof d.deleteAllowed==='boolean') deleteAllowed=d.deleteAllowed;applyTrackingFromFB(d,true);if(d.settings){var _prevSet=appSettings||{};var _prevPlaces=customPlaces().slice();appSettings=d.settings;SWITCH_KEYS.forEach(function(k){if(typeof appSettings[k]!=='boolean'&&typeof _prevSet[k]==='boolean') appSettings[k]=_prevSet[k];});appSettings.places=cleanPlaces(_prevPlaces.concat(cleanPlaces(appSettings.places)));}ensureSettings();appSettings.lang=LANG;if(d.asbuiltCols!==undefined){var _abc=abNormCols(d.asbuiltCols);if(_abc.length) asbuiltCols=_abc;}if(d.colW&&typeof d.colW==='object') colW=d.colW;if(Array.isArray(d.colOrder)) colOrder=d.colOrder;if(Array.isArray(d.flCols)&&d.flCols.length) flCols=d.flCols;if(Array.isArray(d.flRows)){if(JSON.stringify(d.flRows)!==JSON.stringify(flRows)) flSelectedRows.clear();flRows=d.flRows;}if(d.mapDrawingsData!==undefined) mapDrawData=cleanMapDrawData(d.mapDrawingsData);if(d.updatedAt) fbUpdatedAt=d.updatedAt;orders=getListByName(currentList);_orderColorCache=null;saveLocalSoon();applyRowH();if(currentUser){updateDeleteUI();renderBottomNav();applyStageColors();if(typeof chatSubscribeDMs==='function') chatSubscribeDMs();if(typeof chatApplyControls==='function') chatApplyControls();if(pageShown('homePage')||pageShown('teamPage')) render(currentSearch);else{markDirty('homePage');markDirty('teamPage');}renderFL();buildReportUI();renderAsBuilt();renderTracking();if(pageShown('mapPage')) refreshMapIfVisible();else markDirty('mapPage');renderDashboard();if(pageShown('settingsPage')) renderSettings();else markDirty('settingsPage');}}catch(e){}isSyncingFromFB=false;}
 var _fbListening=false,_fbFirstResolve=null,_fbFirstReject=null;
 function startFBDataListener(){if(_fbListening) return startFBDataListener._p;_fbListening=true;var _fbFirstPromise=new Promise(function(res,rej){_fbFirstResolve=res;_fbFirstReject=rej;});startFBDataListener._p=_fbFirstPromise;if(!(fbReady&&fbRef)){_fbFirstReject(new Error('firebase-not-ready'));return _fbFirstPromise;}fbRef.on('value',function(snap){var d=snap.val();var first=!fbLoaded;fbLoaded=true;if(first&&_fbFirstResolve){var _r=_fbFirstResolve;_fbFirstResolve=null;_fbFirstReject=null;setTimeout(_r,0);}if(!d){if(connOrders.length||projOrders.length||team.length>1){lastFBJson='';autoSave();}return;}var dd=Object.assign({},d);delete dd.locks;delete dd.chat;if(!Object.keys(dd).length){if(connOrders.length||projOrders.length){lastFBJson='';autoSave();}return;}fbHadData=((dd.orders||[]).length+(dd.projects||[]).length)>0;if(first){var off=safeJSON('r2OfflineStore',null);if(off&&off.pending&&off.base&&dd.updatedAt&&off.base===dd.updatedAt){fbUpdatedAt=dd.updatedAt;lastFBJson='';autoSave(true);return;}}if(!first&&(_autoSaveTimer||_autoSaveInFlight>0)){_deferredFB=dd;applyTrackingFromFB(dd);return;}
 var core=fbCoreSig(dd);
@@ -6961,9 +7143,37 @@ function chatFmtSize(n){if(!n) return '';if(n<1024) return n+' B';if(n<1048576) 
 function chatDataOk(m){
  var d=String((m&&m.data)||'');
  if(m.type==='image') return /^data:image\/(jpeg|png|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(d);
- if(m.type==='voice') return /^data:audio\/[a-z0-9.+-]+(;codecs=[a-z0-9.+-]+)?;base64,[A-Za-z0-9+/=]+$/i.test(d);
+ if(m.type==='voice'){
+  /* Phones report e.g. audio/mp4; codecs="mp4a.40.2" (space/quotes/dots)
+     or audio/ogg; codecs=opus - the old strict pattern rejected those
+     recordings as «مرفق غير صالح». Accept any audio/* parameters, and
+     octet-stream data when the stored mime says it is audio. */
+  if(/^data:audio\/[a-z0-9.+-]+(;[^;,]+)*;base64,[A-Za-z0-9+/=]+$/i.test(d)) return true;
+  return /^data:application\/octet-stream;base64,[A-Za-z0-9+/=]+$/i.test(d)&&/^audio\//i.test(String(m.mime||''));
+ }
  if(m.type==='file') return /^data:[a-z0-9.+-]+\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+$/i.test(d)&&!/^data:(text\/html|image\/svg\+xml)/i.test(d);
  return false;
+}
+function chatVoiceBaseMime(m){
+ var d=String((m&&m.data)||'');
+ var mm=d.match(/^data:([^;,]+)/i);
+ var t=(mm?mm[1]:String((m&&m.mime)||'')).toLowerCase();
+ if(t==='application/octet-stream') t=String((m&&m.mime)||'audio/mp4').toLowerCase().split(';')[0];
+ return t;
+}
+function chatVoiceSrc(m){
+ /* Normalise the data-URL header to the bare container type so players
+    are not confused by codec parameters / octet-stream labels. */
+ var d=String((m&&m.data)||''),i=d.indexOf(',');
+ if(i<0) return d;
+ return 'data:'+chatVoiceBaseMime(m)+';base64'+d.slice(i);
+}
+var _chatAudioProbe=null;
+function chatVoicePlayable(m){
+ try{
+  if(!_chatAudioProbe) _chatAudioProbe=document.createElement('audio');
+  return !!_chatAudioProbe.canPlayType(chatVoiceBaseMime(m));
+ }catch(e){return true;}
 }
 function chatIsManager(){return !!(currentUser&&(isSuper()||isManagerUser()));}
 function chatEnabled(){return !(typeof appSettings!=='undefined'&&appSettings&&appSettings.enableChat===false);}
@@ -7014,7 +7224,9 @@ function chatRenderMsgs(scrollBottom){
   var h='<div class="chatMsg'+(mine?' mine':'')+'">';
   if(!mine&&_chatThread==='general') h+='<div class="who">'+esc(m.from||chatNameFor(m.email))+'</div>';
   if(m.forwardedBy&&m.forwardedBy!==m.from) h+='<div class="fwd">↪️ معاد إرسالها من الخاص بواسطة '+esc(m.forwardedBy)+'</div>';
-  if((m.type==='voice'||m.type==='image'||m.type==='file')&&!chatDataOk(m)){
+  if(m.type==='voice'&&(!chatDataOk(m)||!chatVoicePlayable(m))){
+   h+='<div class="txt">⚠️ الرسالة الصوتية دي صيغتها مش مدعومة على الجهاز ده'+(m.dur?' ('+chatFmtDur(m.dur)+')':'')+' - جرب تسمعها من جهاز تاني</div>';
+  }else if((m.type==='image'||m.type==='file')&&!chatDataOk(m)){
    h+='<div class="txt">⚠️ مرفق غير صالح</div>';
   }else if(m.type==='voice'){
    h+='<div class="chatVoice"><button type="button" class="vp" id="vb_'+m.id+'" onclick="chatPlay(\''+m.id+'\')">'+(_chatPlayingId===m.id?'⏸️':'▶️')+'</button>'
@@ -7060,6 +7272,7 @@ function chatNewMsg(type){
  return {id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),type:type,from:currentUser.name,email:currentUser.email,at:Date.now()};
 }
 function chatPush(msg,target,okMsg){
+ if(typeof netOfflineBlocked==='function'&&netOfflineBlocked())return Promise.resolve(false);
  if(!chatCanSend()){alert(!chatEnabled()&&!chatIsManager()?'🔒 المحادثة مقفولة من المدير':'ماعندكش صلاحية تبعت في المحادثة');return Promise.resolve(false);}
  if((msg.type==='image'||msg.type==='file')&&!chatCanAttach()){chatStatus('🔒 إرفاق الصور والملفات مقفول من المدير');return Promise.resolve(false);}
  if(!(typeof fbReady!=='undefined'&&fbReady&&fbRef)){chatStatus('⚠️ مفيش اتصال بـ Firebase - الرسالة ما اتبعتتش، اتأكد من النت وحاول تاني');return Promise.resolve(false);}
@@ -7109,6 +7322,7 @@ function chatViewImg(id){
  document.getElementById('chatImgView').style.display='flex';
 }
 function chatForward(id){
+ if(typeof netOfflineBlocked==='function'&&netOfflineBlocked())return;
  var m=_chatMsgById[id];if(!m||!chatCanForward(m)) return;
  if(!chatCanSend()){alert(!chatEnabled()&&!chatIsManager()?'🔒 المحادثة مقفولة من المدير':'ماعندكش صلاحية تبعت في المحادثة');return;}
  if((m.type==='image'||m.type==='file')&&!chatCanAttach()){chatStatus('🔒 إرفاق الصور والملفات مقفول من المدير - الرسالة دي ما اتبعتتش للعام');return;}
@@ -7119,11 +7333,13 @@ function chatForward(id){
  if(m.data) msg.data=m.data;
  if(m.dur) msg.dur=m.dur;
  if(m.mime) msg.mime=m.mime;
+ if(m.ext) msg.ext=m.ext;
  if(m.name) msg.name=m.name;
  if(m.size) msg.size=m.size;
  chatPush(msg,'general','✅ اتبعتت للجروب العام');
 }
 function chatDelete(id){
+ if(typeof netOfflineBlocked==='function'&&netOfflineBlocked())return;
  var m=_chatMsgById[id];if(!m||!chatCanDelete(m)) return;
  if(!confirm('تحذف الرسالة دي؟')) return;
  fbRef.child('chat').child(chatPath(_chatThread)).child(id).remove().catch(function(e){console.log(e);alert('الحذف ما تمش - اتأكد من النت');});
@@ -7134,19 +7350,35 @@ function chatRecUI(on){
  document.getElementById('chatRecBar').style.display=on?'flex':'none';
  if(on) document.getElementById('chatRecTime').innerText='0:00';
 }
+var _chatRecMime='';
+function chatPickRecMime(){
+ /* Prefer MP4/AAC: it records on iPhone Safari and plays everywhere.
+    WebM/Opus (Android/laptop Chrome) does not play on iOS Safari. */
+ var cands=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/aac','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus','audio/ogg','audio/mpeg'];
+ for(var i=0;i<cands.length;i++){
+  try{if(MediaRecorder.isTypeSupported(cands[i])) return cands[i];}catch(e){}
+ }
+ return '';
+}
 function chatRecStart(){
+ if(typeof netOfflineBlocked==='function'&&netOfflineBlocked())return;
  if(!chatCanSend()){alert(!chatEnabled()&&!chatIsManager()?'🔒 المحادثة مقفولة من المدير':'ماعندكش صلاحية تبعت في المحادثة');return;}
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){
-  chatStatus('⚠️ المتصفح ده مش بيدعم تسجيل الصوت - افتح التطبيق من رابطه في المتصفح (مش من جوه تطبيق تاني)');return;
+  chatStatus('⚠️ المتصفح ده مش بيدعم تسجيل الصوت - افتح التطبيق من رابطه في Safari أو Chrome (مش من جوه تطبيق تاني) وحدّث المتصفح');return;
  }
  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
   _chatRecStream=stream;_chatChunks=[];_chatRecSendFlag=false;
-  var mime=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'].filter(function(m){try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}})[0];
-  try{_chatRec=new MediaRecorder(stream,mime?{mimeType:mime,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000});}
-  catch(e){_chatRec=new MediaRecorder(stream);}
+  _chatRecMime=chatPickRecMime();
+  try{_chatRec=new MediaRecorder(stream,_chatRecMime?{mimeType:_chatRecMime,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000});}
+  catch(e1){
+   try{_chatRec=new MediaRecorder(stream,_chatRecMime?{mimeType:_chatRecMime}:undefined);}
+   catch(e2){_chatRec=new MediaRecorder(stream);}
+  }
   _chatRec.ondataavailable=function(e){if(e.data&&e.data.size) _chatChunks.push(e.data);};
+  _chatRec.onerror=function(e){console.log(e);chatRecStop(false);chatStatus('⚠️ التسجيل وقف - جرب تاني');};
   _chatRec.onstop=chatRecStopped;
-  _chatRec.start();_chatRecStart=Date.now();chatRecUI(true);chatStatus('');
+  try{_chatRec.start(250);}catch(e){_chatRec.start();}
+  _chatRecStart=Date.now();chatRecUI(true);chatStatus('');
   _chatRecTimer=setInterval(function(){
    var s=(Date.now()-_chatRecStart)/1000;
    document.getElementById('chatRecTime').innerText=chatFmtDur(s);
@@ -7154,28 +7386,46 @@ function chatRecStart(){
   },250);
  }).catch(function(e){
   console.log(e);
-  chatStatus('🎤 الميكروفون مقفول - اسمح للتطبيق بالميكروفون من إعدادات المتصفح/الجوال وبعدين دوس 🎤 تاني');
+  var n=(e&&e.name)||'';
+  if(n==='NotAllowedError'||n==='SecurityError')
+   chatStatus('🎤 الميكروفون مقفول - اسمح بالميكروفون للموقع ده من إعدادات المتصفح (في الآيفون: الإعدادات ← Safari ← الميكروفون ← سماح)، وافتح التطبيق من رابطه في المتصفح مش من جوه تطبيق تاني، وبعدين دوس 🎤 تاني');
+  else if(n==='NotFoundError'||n==='OverconstrainedError')
+   chatStatus('🎤 مفيش ميكروفون متاح على الجهاز ده');
+  else if(n==='NotReadableError'||n==='AbortError')
+   chatStatus('🎤 الميكروفون مشغول في تطبيق تاني - اقفله وجرب تاني');
+  else
+   chatStatus('🎤 التسجيل ما اشتغلش ('+(n||'خطأ')+') - جرب تاني أو افتح التطبيق من رابطه في المتصفح');
  });
 }
 function chatRecStop(send){
  _chatRecSendFlag=send;
  if(_chatRecTimer){clearInterval(_chatRecTimer);_chatRecTimer=null;}
  chatRecUI(false);
- if(_chatRec&&_chatRec.state!=='inactive') _chatRec.stop();
+ if(_chatRec&&_chatRec.state!=='inactive'){try{if(_chatRec.requestData)_chatRec.requestData();}catch(e){}_chatRec.stop();}
  else if(_chatRecStream){_chatRecStream.getTracks().forEach(function(t){t.stop();});_chatRecStream=null;}
 }
 function chatRecSend(){chatRecStop(true);}
 function chatRecCancel(){chatRecStop(false);chatStatus('اتلغى التسجيل');setTimeout(function(){chatStatus('');},2000);}
 function chatRecStopped(){
  var dur=Math.max(1,Math.round((Date.now()-_chatRecStart)/1000));
- var type=(_chatRec&&_chatRec.mimeType)||'audio/webm';
+ var rawType=(_chatRec&&_chatRec.mimeType)||(_chatChunks[0]&&_chatChunks[0].type)||_chatRecMime||'audio/webm';
+ /* Store the bare container type only (no codec parameters): a clean
+    data URL that every device validates and plays the same way. */
+ var type=String(rawType).split(';')[0].trim().toLowerCase()||'audio/webm';
  if(_chatRecStream){_chatRecStream.getTracks().forEach(function(t){t.stop();});_chatRecStream=null;}
  _chatRec=null;
  if(!_chatRecSendFlag){_chatChunks=[];return;}
  var blob=new Blob(_chatChunks,{type:type});_chatChunks=[];
  if(!blob.size){chatStatus('⚠️ التسجيل فاضي - جرب تاني');return;}
+ if(blob.size>2*1024*1024){chatStatus('⚠️ التسجيل كبير ('+chatFmtSize(blob.size)+') - أقصى حجم 2 MB، سجل رسالة أقصر');return;}
+ var ext=type.indexOf('mp4')>=0||type.indexOf('aac')>=0?'m4a':type.indexOf('ogg')>=0?'ogg':type.indexOf('mpeg')>=0?'mp3':'webm';
  var r=new FileReader();
- r.onload=function(){var msg=chatNewMsg('voice');msg.data=r.result;msg.dur=dur;msg.mime=type;chatPush(msg);};
+ r.onload=function(){
+  var msg=chatNewMsg('voice');msg.data=r.result;msg.dur=dur;msg.mime=type;msg.ext=ext;msg.size=blob.size;
+  if(!chatDataOk(msg)){chatStatus('⚠️ التسجيل ما اتجهزش للإرسال - جرب تسجل تاني');return;}
+  chatPush(msg);
+ };
+ r.onerror=function(){chatStatus('⚠️ التسجيل ما اتجهزش للإرسال - جرب تسجل تاني');};
  r.readAsDataURL(blob);
 }
 function chatPlay(id){
@@ -7184,12 +7434,12 @@ function chatPlay(id){
   _chatAudio=new Audio();
   _chatAudio.ontimeupdate=chatPlayProgress;
   _chatAudio.onended=function(){chatPlayReset();};
-  _chatAudio.onerror=function(){chatPlayReset();chatStatus('⚠️ الرسالة الصوتية دي مش بتشتغل على الجهاز ده');};
+  _chatAudio.onerror=function(){chatPlayReset();chatStatus('⚠️ الرسالة الصوتية دي صيغتها مش مدعومة على الجهاز ده - جرب تسمعها من جهاز تاني');};
  }
  if(_chatPlayingId===id&&!_chatAudio.paused){_chatAudio.pause();var b=document.getElementById('vb_'+id);if(b) b.innerText='▶️';return;}
- if(_chatPlayingId!==id){chatPlayReset();_chatAudio.src=m.data;_chatPlayingId=id;}
+ if(_chatPlayingId!==id){chatPlayReset();_chatAudio.src=chatVoiceSrc(m);_chatPlayingId=id;}
  var btn=document.getElementById('vb_'+id);if(btn) btn.innerText='⏸️';
- _chatAudio.play().catch(function(e){console.log(e);chatPlayReset();chatStatus('⚠️ الرسالة الصوتية دي مش بتشتغل على الجهاز ده');});
+ _chatAudio.play().catch(function(e){console.log(e);chatPlayReset();chatStatus('⚠️ الرسالة الصوتية دي صيغتها مش مدعومة على الجهاز ده - جرب تسمعها من جهاز تاني');});
 }
 function chatPlayProgress(){
  var id=_chatPlayingId;if(!id||!_chatAudio) return;
@@ -7211,6 +7461,292 @@ function chatSeek(ev,id){
  var dur=m.dur||_chatAudio.duration||0;
  if(dur&&_chatAudio) _chatAudio.currentTime=Math.max(0,Math.min(1,ratio))*dur;
 }
+
+/* ===== As Built documentation (2026-12-19) =====
+   Light by design: only orders at تسليم/تم, only filled quantity rows,
+   one compressed drawing file per order, new key asbuiltDocs.
+   Existing asbuiltList is never read for editing here and never overwritten. */
+var asbuiltDocs=safeJSON('rased_asbuiltDocs_v1',{});
+if(!asbuiltDocs||typeof asbuiltDocs!=='object'||Array.isArray(asbuiltDocs))asbuiltDocs={};
+var abDocSearch='',abDocFilter='all',_abDocOpenKey='',_abDocDraft=null,_abDocFile=null;
+var ASBUILT_CATALOG={
+ lvUg:{label:'كوابل أرضية ضغط منخفض LV',unit:'متر',sizes:['4x16','4x25','4x35','4x50','4x70','4x95','4x120','4x150','4x185','4x240','4x300','1x185','1x300','1x500','1x800']},
+ mvUg:{label:'كوابل أرضية ضغط عالي MV',unit:'متر',sizes:['3x70','3x95','3x120','3x150','3x185','3x240','3x300','3x400','3x500','1x240','1x300','1x400','1x500','1x630','1x800']},
+ ohMv:{label:'موصلات هوائية ضغط عالي ACSR/AW',unit:'متر',sizes:['ACSR 35','ACSR 50','ACSR 70','ACSR 95','ACSR 120','ACSR 150','ACSR 185','ACSR 240','ACSR 300','AAC 70','AAC 120','AAC 185','AAC 240','AAC 300']},
+ ohLv:{label:'كوابل/موصلات هوائية ضغط منخفض',unit:'متر',sizes:['Quadruplex 4x16','Quadruplex 4x25','Quadruplex 4x35','Quadruplex 4x50','Quadruplex 4x70','Quadruplex 4x95','Quadruplex 4x120','ACSR 35','ACSR 50','ACSR 70','ACSR 95']},
+ trOh:{label:'محولات هوائية (على عمود)',unit:'عدد',sizes:['50 kVA','100 kVA','200 kVA','300 kVA']},
+ trGnd:{label:'محولات أرضية (Pad/Ground)',unit:'عدد',sizes:['300 kVA','500 kVA','750 kVA','1000 kVA','1500 kVA','2000 kVA']},
+ poleMv:{label:'أعمدة ضغط عالي MV',unit:'عدد',sizes:['حديد مثمن 10م','حديد مثمن 11م','حديد مثمن 12م','حديد مثمن 13م','حديد مثمن 14م','حديد مثمن 15م','حديد مثمن 16م','خرساني 11م','خرساني 12م','خرساني 13م','خرساني 14م','خرساني 15م','خشبي 11م','خشبي 12م','خشبي 13م','خشبي 14م','خشبي 15م','FRP 12م','FRP 14م']},
+ poleLv:{label:'أعمدة ضغط منخفض LV',unit:'عدد',sizes:['حديد مثمن 8م','حديد مثمن 9م','حديد مثمن 10م','حديد مثمن 11م','خرساني 8م','خرساني 9م','خرساني 10م','خرساني 11م','خشبي 8م','خشبي 9م','خشبي 10م','خشبي 11م']},
+ joint:{label:'جوينت',unit:'عدد',sizes:['جوينت MV 3x70-3x120','جوينت MV 3x150-3x240','جوينت MV 3x300-3x500','جوينت LV 4x16-4x70','جوينت LV 4x95-4x185','جوينت LV 4x240-4x300','جوينت انتقالي MV','جوينت انتقالي LV']},
+ term:{label:'نهايات Terminations',unit:'عدد',sizes:['نهاية MV داخلية','نهاية MV خارجية','نهاية LV داخلية','نهاية LV خارجية','Elbow MV','Tee MV']},
+ mini:{label:'ميني بيلر Mini Pillar',unit:'عدد',sizes:['ميني بيلر 4 مخارج','ميني بيلر 6 مخارج','ميني بيلر 8 مخارج','لوحة توزيع LV']},
+ rmu:{label:'RMU',unit:'عدد',sizes:['RMU 13.8kV 3-Way 630A','RMU 13.8kV 4-Way 630A','RMU 33kV 3-Way 630A','RMU 33kV 4-Way 630A','RMU عدادات 400A','RMU عدادات 630A']},
+ meter:{label:'عدادات',unit:'عدد',sizes:['عداد أحادي','عداد ثلاثي','عداد ذكي أحادي','عداد ذكي ثلاثي','CT Meter']},
+ earth:{label:'تأريض',unit:'عدد',sizes:['قضيب تأريض','حفرة تأريض','سلك تأريض نحاس','شبكة تأريض']},
+ other:{label:'أخرى',unit:'عدد',sizes:['أخرى']}
+};
+var ASBUILT_CHECKS=['حفر وردم','تمديد كيبل أرضي','شد موصلات هوائية','تركيب عمود','تركيب محول','تركيب ميني بيلر','تركيب RMU','عمل جوينت','تركيب نهايات','تركيب عداد','تأريض','اختبار كيبل','اختبار تأريض','توصيل وتشغيل','إعادة رصف/أسفلت','تنظيف الموقع','تسليم للجهة'];
+function abDocKey(list,no){return String(list||'')+'|'+String(no==null?'':no);}
+function abDocLockKey(list,no){return 'asbuilt~'+lockKey(list+'~'+no);}
+function abDocWorker(o){return String((o&&(o.survey||o.delivery||o.design||o.pdf))||'').trim();}
+function abDocOrders(){
+ var out=[];
+ [['توصيلات',connOrders],['مشاريع',projOrders]].forEach(function(pair){
+  (pair[1]||[]).forEach(function(o){if(o&&(o.stage===4||o.stage===5))out.push({list:pair[0],o:o,key:abDocKey(pair[0],o.no)});});
+ });
+ return out;
+}
+function abDocIsDone(key){var d=asbuiltDocs[key];return !!(d&&d.status==='done');}
+function abDocFiltered(){
+ var q=normNS(abDocSearch||'');
+ return abDocOrders().filter(function(x){
+  if(abDocFilter==='waiting'&&abDocIsDone(x.key))return false;
+  if(abDocFilter==='done'&&!abDocIsDone(x.key))return false;
+  if(!q)return true;
+  var hay=normNS([x.o.no,x.o.code,x.o.fl,x.o.place,x.list,abDocWorker(x.o),stageNames[x.o.stage-1]].join(' '));
+  return hay.indexOf(q)>=0;
+ });
+}
+function abHaversineM(a,b){
+ var R=6371000,dLat=(b[0]-a[0])*Math.PI/180,dLng=(b[1]-a[1])*Math.PI/180;
+ var h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLng/2)*Math.sin(dLng/2);
+ return 2*R*Math.asin(Math.min(1,Math.sqrt(h)));
+}
+function abDrawingQuantities(list,o){
+ var rows=[],cableLen={},counts={},trCap={};
+ (mapDrawData||[]).forEach(function(it){
+  if(!it||String(it.orderNo||'')!==String(o.no))return;
+  if(it.orderList&&String(it.orderList)!==String(list))return;
+  if(it.kind==='cable'&&Array.isArray(it.points)){
+   var len=0;for(var i=1;i<it.points.length;i++)len+=abHaversineM(it.points[i-1],it.points[i]);
+   var t=it.cableType||'كيبل من الرسمة';cableLen[t]=(cableLen[t]||0)+len;
+  }else if(it.kind==='tr'){
+   var cap=String(it.capacity||'').trim();var m=cap.match(/(\d+(?:\.\d+)?)/);var sz=m?(m[1]+' kVA'):'من الرسمة - حدد القدرة';
+   trCap[sz]=(trCap[sz]||0)+1;
+  }else if(['pole','mini','rmu','meter'].indexOf(it.kind)>=0){counts[it.kind]=(counts[it.kind]||0)+1;}
+ });
+ Object.keys(cableLen).forEach(function(t){
+  var cat=(t.indexOf('MV')===0)?(t.indexOf('OH')>=0?'ohMv':'mvUg'):((t.indexOf('OH')>=0)?'ohLv':'lvUg');
+  rows.push({cat:cat,size:t+' (من الرسمة)',qty:Math.round(cableLen[t]),unit:'متر'});
+ });
+ Object.keys(trCap).forEach(function(sz){rows.push({cat:'trGnd',size:sz,qty:trCap[sz],unit:'عدد'});});
+ if(counts.pole)rows.push({cat:'poleMv',size:'من الرسمة - حدد النوع والارتفاع',qty:counts.pole,unit:'عدد'});
+ if(counts.mini)rows.push({cat:'mini',size:'من الرسمة - حدد المخارج',qty:counts.mini,unit:'عدد'});
+ if(counts.rmu)rows.push({cat:'rmu',size:'من الرسمة - حدد النوع',qty:counts.rmu,unit:'عدد'});
+ if(counts.meter)rows.push({cat:'meter',size:'من الرسمة - حدد النوع',qty:counts.meter,unit:'عدد'});
+ return rows;
+}
+function abCleanQtyRows(rows){
+ return (rows||[]).map(function(r){
+  if(!r)return null;var cat=ASBUILT_CATALOG[r.cat]?r.cat:'other';
+  var qty=Number(r.qty);if(!isFinite(qty)||qty<=0)return null;
+  var size=String(r.size||'').trim().slice(0,120);if(!size)size='أخرى';
+  return {cat:cat,size:size,qty:Math.round(qty*100)/100,unit:String(r.unit||ASBUILT_CATALOG[cat].unit).slice(0,20)};
+ }).filter(function(r){return r;});
+}
+function abFileTooBig(bytes,cap){return Number(bytes||0)>Number(cap||0);}
+function renderAsBuilt(force){
+ if(!pageShown('asbuiltPage')){markDirty('asbuiltPage');return;}
+ _dirtyPages.asbuiltPage=false;
+ var box=document.getElementById('abDocList');if(!box)return;
+ if(currentUser&&!abCan('view')&&!abCan('open')){
+  box.innerHTML='<div class="card" style="text-align:center;font-weight:900">🔒 ماعندكش صلاحية لقائمة As Built</div>';return;
+ }
+ var all=abDocOrders(),list=abDocFiltered();
+ var cnt=document.getElementById('abDocCount');
+ if(cnt)cnt.textContent='المعروض: '+list.length+' من '+all.length+' أمر (تسليم/تم) — الموثق: '+all.filter(function(x){return abDocIsDone(x.key);}).length;
+ if(!list.length){box.innerHTML='<div class="card" style="text-align:center">مفيش أوامر في المرحلة دي دلوقتي</div>';return;}
+ box.innerHTML='<div class="abDocHeadRow"><span>رقم الأمر</span><span>القايمة / المرحلة</span><span>المكان</span><span>العامل/المساح</span><span>الحالة</span></div>'+list.map(function(x){
+  var d=asbuiltDocs[x.key]||{},done=abDocIsDone(x.key);
+  var lk=lockedByOtherKey(abDocLockKey(x.list,x.o.no));
+  var mine=!!myLocks[abDocLockKey(x.list,x.o.no)];
+  return '<div class="abDocCard'+(lk?' locked':'')+'" data-abdoc-key="'+esc(x.key)+'" onclick="abDocOpen(\''+esc(x.list)+'\',\''+esc(String(x.o.no)).replace(/'/g,"\\'")+'\')">'
+   +'<span class="abDocCell"><b>أمر '+esc(x.o.no)+'</b>'+(mine?'<br><b>🔒 انت شغال على الصف ده</b>':'')+(lk?'<br><b>🔒 القفل مع '+esc(lk.name||lk.email||'')+'</b>':'')+'</span>'
+   +'<span class="abDocCell">'+esc(x.list)+'<br>'+esc(stageNames[x.o.stage-1]||'')+'</span>'
+   +'<span class="abDocCell">'+esc(x.o.place||'-')+'</span>'
+   +'<span class="abDocCell">'+esc(abDocWorker(x.o)||'-')+(d.by?'<br><small>آخر توثيق: '+esc(d.by)+'</small>':'')+'</span>'
+   +'<span class="abDocCell"><span class="abDocBadge'+(done?' done':'')+'">'+(done?'موثق ✅':'مستني توثيق')+'</span></span></div>';
+ }).join('');
+}
+function abDocFind(list,no){
+ var arr=getListByName(list)||[];
+ var o=arr.find(function(x){return String(x.no)===String(no);});
+ return o?{list:list,o:o,key:abDocKey(list,o.no)}:null;
+}
+function abQtyRowHTML(r,idx,ro){
+ var cats=Object.keys(ASBUILT_CATALOG).map(function(k){
+  return '<option value="'+k+'"'+(r.cat===k?' selected':'')+'>'+esc(ASBUILT_CATALOG[k].label)+'</option>';
+ }).join('');
+ var sizes=(ASBUILT_CATALOG[r.cat]?ASBUILT_CATALOG[r.cat].sizes:[]).slice();
+ if(r.size&&sizes.indexOf(r.size)<0)sizes.unshift(r.size);
+ var sizeOpts=sizes.map(function(sz){return '<option value="'+esc(sz)+'"'+(r.size===sz?' selected':'')+'>'+esc(sz)+'</option>';}).join('')
+  +'<option value="أخرى">أخرى (اكتبها في الملاحظة)</option>';
+ return '<div class="abQtyRow" data-abqty="'+idx+'">'
+  +'<select data-f="cat" onchange="abQtyCatChange(this)"'+(ro?' disabled':'')+'>'+cats+'</select>'
+  +'<input data-f="sizeSearch" placeholder="🔍 بحث في '+esc(ASBUILT_CATALOG[r.cat].label)+'" oninput="abSizeSearch(this)"'+(ro?' readonly':'')+'>'
+  +'<select data-f="size"'+(ro?' disabled':'')+'>'+sizeOpts+'</select>'
+  +'<input data-f="qty" type="number" min="0" step="any" inputmode="decimal" value="'+esc(r.qty)+'" placeholder="الكمية"'+(ro?' readonly':'')+'>'
+  +'<input data-f="unit" value="'+esc(r.unit||'')+'" placeholder="الوحدة"'+(ro?' readonly':'')+'>'
+  +(ro?'':'<button type="button" class="btn2 abQtyDel" onclick="abQtyRemove(this)">🗑️</button>')
+  +'</div>';
+}
+function abDocOpen(list,no){
+ var x=abDocFind(list,no);if(!x)return;
+ var canEdit=abCan('edit')||abCan('add');
+ if(canEdit&&!guardLockKey(abDocLockKey(list,no),'As Built أمر '+no,'As Built','asbuilt',null))return;
+ _abDocOpenKey=x.key;
+ var saved=asbuiltDocs[x.key]||{};
+ var qty=(saved.qty&&saved.qty.length)?saved.qty.slice():abDrawingQuantities(list,x.o);
+ _abDocDraft={list:list,no:String(x.o.no),checks:(saved.checks||[]).slice(),qty:qty,note:saved.note||'',status:saved.status||'waiting'};
+ _abDocFile=saved.file||null;
+ var ro=!canEdit;
+ var ed=document.getElementById('abDocEditor');if(!ed)return;
+ var checks=ASBUILT_CHECKS.map(function(c){
+  return '<label><input type="checkbox" data-abcheck="'+esc(c)+'"'+(_abDocDraft.checks.indexOf(c)>=0?' checked':'')+(ro?' disabled':'')+'> '+esc(c)+'</label>';
+ }).join('');
+ ed.innerHTML='<div class="abDocHead" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>🏗️ توثيق أمر '+esc(x.o.no)+'</b>'
+  +'<button type="button" class="btn2" onclick="abDocClose()">↩️ رجوع للقايمة</button></div>'
+  +'<div class="abDocMeta">'+esc(list)+' — '+esc(stageNames[x.o.stage-1]||'')+'<br>المكان: '+esc(x.o.place||'-')+'<br>الكود: '+esc(x.o.code||'-')+' — FL: '+esc(x.o.fl||'-')+'<br>العامل/المساح: '+esc(abDocWorker(x.o)||'-')+'</div>'
+  +'<div class="abDocTabs"><button type="button" class="active" data-abtab="done" onclick="abDocTab(\'done\',this)">✅ اللي تم في الموقع</button><button type="button" data-abtab="qty" onclick="abDocTab(\'qty\',this)">📏 الكميات</button><button type="button" data-abtab="file" onclick="abDocTab(\'file\',this)">📄 ملف الرسم والملاحظة</button></div>'
+  +'<div class="abDocSection" data-absection="done"><h3>اللي تم في الموقع</h3><div class="abCheckGrid">'+checks+'</div></div>'
+  +'<div class="abDocSection" data-absection="qty" style="display:none"><h3>الكميات المنفذة</h3><div id="abQtyRows">'+_abDocDraft.qty.map(function(r,i){return abQtyRowHTML(r,i,ro);}).join('')+'</div>'
+  +(ro?'':'<button type="button" class="btn2" onclick="abQtyAdd()">➕ إضافة كمية</button>')+'</div>'
+  +'<div class="abDocSection" data-absection="file" style="display:none"><h3>ملف الرسم</h3><div id="abDocFilePreview">'+abFilePreviewHTML(_abDocFile)+'</div>'
+  +(ro?'':'<input type="file" id="abDocFileInput" accept="image/*,application/pdf" onchange="abDocFileChosen(this)">'
+    +'<label>أو رابط ملف الرسم</label><input id="abDocFileLink" placeholder="https://..." value="'+esc((_abDocFile&&_abDocFile.kind==='link')?_abDocFile.url:'')+'">'
+    +(_abDocFile?'<button type="button" class="btn2" onclick="abDocFileDelete()">🗑️ حذف الملف</button>':''))
+  +'<label>ملاحظة</label><textarea id="abDocNote" rows="3"'+(ro?' readonly':'')+'>'+esc(_abDocDraft.note)+'</textarea>'
+  +'</div><label>الحالة</label><select id="abDocStatus"'+(ro?' disabled':'')+'><option value="waiting"'+(_abDocDraft.status!=='done'?' selected':'')+'>مستني توثيق</option><option value="done"'+(_abDocDraft.status==='done'?' selected':'')+'>موثق ✅</option></select>'
+  +'<div class="abDocMsg" id="abDocMsg"></div>'
+  +(ro?'<div class="abDocMeta">🔒 عرض بس — ماعندكش صلاحية تعديل As Built</div>':'<button type="button" class="btn-green" onclick="abDocSave()">💾 حفظ التوثيق</button>');
+ ed.style.display='block';
+ ed.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function abDocTab(name,btn){
+ document.querySelectorAll('#abDocEditor [data-absection]').forEach(function(el){el.style.display=el.getAttribute('data-absection')===name?'block':'none';});
+ document.querySelectorAll('#abDocEditor [data-abtab]').forEach(function(el){el.classList.toggle('active',el===btn);});
+}
+function abDocClose(){
+ if(_abDocDraft)lockRelease(abDocLockKey(_abDocDraft.list,_abDocDraft.no),true);
+ _abDocOpenKey='';_abDocDraft=null;_abDocFile=null;
+ var ed=document.getElementById('abDocEditor');if(ed){ed.style.display='none';ed.innerHTML='';}
+ renderAsBuilt(true);
+}
+function abQtyCollect(){
+ var rows=[];
+ document.querySelectorAll('#abQtyRows .abQtyRow').forEach(function(el){
+  function v(f){var n=el.querySelector('[data-f="'+f+'"]');return n?n.value:'';}
+  rows.push({cat:v('cat'),size:v('size'),qty:v('qty'),unit:v('unit')});
+ });
+ return abCleanQtyRows(rows);
+}
+function abQtyAdd(){
+ if(!_abDocDraft)return;
+ var box=document.getElementById('abQtyRows');if(!box)return;
+ var r={cat:'lvUg',size:ASBUILT_CATALOG.lvUg.sizes[4],qty:'',unit:'متر'};
+ box.insertAdjacentHTML('beforeend',abQtyRowHTML(r,box.children.length,false));
+}
+function abQtyRemove(btn){var row=btn.closest('.abQtyRow');if(row)row.remove();}
+function abQtyCatChange(sel){
+ var row=sel.closest('.abQtyRow');if(!row)return;
+ var cat=sel.value,sizeSel=row.querySelector('[data-f="size"]'),unit=row.querySelector('[data-f="unit"]');
+ if(sizeSel)sizeSel.innerHTML=ASBUILT_CATALOG[cat].sizes.map(function(sz){return '<option value="'+esc(sz)+'">'+esc(sz)+'</option>';}).join('')+'<option value="أخرى">أخرى (اكتبها في الملاحظة)</option>';
+ if(unit)unit.value=ASBUILT_CATALOG[cat].unit;
+ var srch=row.querySelector('[data-f="sizeSearch"]');
+ if(srch){srch.value='';srch.placeholder='🔍 بحث في '+ASBUILT_CATALOG[cat].label;}
+}
+function abNormSearch(v){
+ return String(v==null?'':v).toLowerCase()
+  .replace(/[٠-٩]/g,function(d){return String(d.charCodeAt(0)-1632);})
+  .replace(/[۰-۹]/g,function(d){return String(d.charCodeAt(0)-1776);})
+  .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+  .replace(/[\s\-_/x×*]/g,'');
+}
+function abSizeMatches(size,q){
+ var ns=abNormSearch(size);
+ var chunks=String(q==null?'':q).split(/[^0-9A-Za-z\u0600-\u06FF]+/).map(abNormSearch).filter(function(x){return x;});
+ if(!chunks.length)return true;
+ return chunks.every(function(c){
+  if(ns.indexOf(c)>=0)return true;
+  var i=0;for(var j=0;j<ns.length&&i<c.length;j++){if(ns[j]===c[i])i++;}
+  return i===c.length;
+ });
+}
+function abSizeSearch(input){
+ var row=input.closest('.abQtyRow');if(!row)return;
+ var catEl=row.querySelector('[data-f="cat"]'),sizeSel=row.querySelector('[data-f="size"]');
+ if(!catEl||!sizeSel)return;
+ var cat=catEl.value,cur=sizeSel.value,q=input.value;
+ var sizes=(ASBUILT_CATALOG[cat]?ASBUILT_CATALOG[cat].sizes:[]).filter(function(sz){return abSizeMatches(sz,q);});
+ if(cur&&sizes.indexOf(cur)<0&&abSizeMatches(cur,q))sizes.unshift(cur);
+ sizeSel.innerHTML=(sizes.length?sizes.map(function(sz){return '<option value="'+esc(sz)+'">'+esc(sz)+'</option>';}).join(''):'<option value="أخرى">مفيش مقاس مطابق — أخرى</option>')
+  +'<option value="أخرى">أخرى (اكتبها في الملاحظة)</option>';
+ if(sizes.length)sizeSel.value=sizes.indexOf(cur)>=0?cur:sizes[0];
+}
+function abFilePreviewHTML(f){
+ if(!f)return '<div class="abDocMeta">مفيش ملف رسم مرفق</div>';
+ if(f.kind==='image'&&f.data)return '<img alt="رسم As Built" src="'+f.data+'"><div class="abDocMeta">'+esc(f.name||'صورة الرسم')+'</div>';
+ if(f.kind==='pdf'&&f.data)return '<a href="'+f.data+'" download="'+esc(f.name||'asbuilt.pdf')+'" target="_blank" rel="noopener">📄 فتح/تنزيل PDF الرسم</a>';
+ if(f.kind==='link'&&f.url)return '<a href="'+esc(f.url)+'" target="_blank" rel="noopener">🔗 فتح رابط ملف الرسم</a>';
+ return '<div class="abDocMeta">مفيش ملف رسم مرفق</div>';
+}
+function abDocMsg(t,ok){var m=document.getElementById('abDocMsg');if(m){m.textContent=t||'';m.style.color=ok?'#2ECC71':'#FF5252';}}
+function abDocFileChosen(input){
+ var f=input.files&&input.files[0];if(!f)return;
+ if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){
+  if(abFileTooBig(f.size,1500000)){abDocMsg('⚠️ PDF أكبر من 1.5MB — ارفعه على درايف وحط رابطه بدل ما يتقل التطبيق');input.value='';return;}
+  var r=new FileReader();r.onload=function(){_abDocFile={kind:'pdf',name:f.name,data:String(r.result)};document.getElementById('abDocFilePreview').innerHTML=abFilePreviewHTML(_abDocFile);abDocMsg('اتجهز PDF — دوس حفظ التوثيق',true);};
+  r.readAsDataURL(f);return;
+ }
+ if(f.type.indexOf('image/')!==0){abDocMsg('⚠️ اختار صورة أو PDF بس');input.value='';return;}
+ var url=URL.createObjectURL(f),img=new Image();
+ img.onload=function(){
+  var max=1280,scale=Math.min(1,max/Math.max(img.width,img.height));
+  var cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(img.width*scale));cv.height=Math.max(1,Math.round(img.height*scale));
+  cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);
+  var data=cv.toDataURL('image/jpeg',0.7);
+  if(abFileTooBig(data.length,900000)){data=cv.toDataURL('image/jpeg',0.5);}
+  if(abFileTooBig(data.length,900000)){abDocMsg('⚠️ الصورة لسه كبيرة بعد الضغط — حط رابطها بدل الحفظ جوّه التطبيق');return;}
+  _abDocFile={kind:'image',name:f.name,data:data};
+  document.getElementById('abDocFilePreview').innerHTML=abFilePreviewHTML(_abDocFile);
+  abDocMsg('اتضغطت الصورة واتجهزت — دوس حفظ التوثيق',true);
+ };
+ img.onerror=function(){URL.revokeObjectURL(url);abDocMsg('⚠️ الصورة مفتحتش، جرب صورة تانية');};
+ img.src=url;
+}
+function abDocFileDelete(){_abDocFile=null;var p=document.getElementById('abDocFilePreview');if(p)p.innerHTML=abFilePreviewHTML(null);abDocMsg('هيتحذف الملف لما تدوس حفظ التوثيق',true);}
+function abDocSave(){
+ if(typeof netOfflineBlocked==='function'&&netOfflineBlocked())return;
+ if(!_abDocDraft)return;
+ if(!(abCan('edit')||abCan('add'))){alert('ماعندكش صلاحية');return;}
+ if(!guardLockKey(abDocLockKey(_abDocDraft.list,_abDocDraft.no),'As Built أمر '+_abDocDraft.no,'As Built','asbuilt',null))return;
+ var checks=[];document.querySelectorAll('[data-abcheck]:checked').forEach(function(el){checks.push(el.getAttribute('data-abcheck'));});
+ var linkEl=document.getElementById('abDocFileLink'),link=linkEl?linkEl.value.trim():'';
+ var file=_abDocFile;
+ if(link){if(!/^https?:\/\//i.test(link)){abDocMsg('⚠️ رابط الملف لازم يبدأ بـ https://');return;}file={kind:'link',url:link};}
+ var rec={status:document.getElementById('abDocStatus').value,checks:checks,qty:abQtyCollect(),
+  note:document.getElementById('abDocNote').value.trim().slice(0,1000),
+  by:currentUser?currentUser.name:'',email:currentUser?currentUser.email:'',
+  at:new Date().toLocaleString('ar-EG')};
+ if(file)rec.file=file;
+ asbuiltDocs[_abDocOpenKey]=rec;
+ abDocMsg('⏳ جاري الحفظ...',true);
+ autoSave(true).then(function(ok){
+  abDocMsg(ok?'✅ تم حفظ التوثيق':'📴 اتحفظ على الجهاز وهيتزامن لما النت يرجع',!!ok);
+  renderAsBuilt(true);
+ });
+}
+function abApplyLockUI(){
+ if(!pageShown('asbuiltPage'))return;
+ var box=document.getElementById('abDocList');if(!box)return;
+ box.querySelectorAll('.abDocCard').forEach(function(card){
+  var key=card.getAttribute('data-abdoc-key')||'',parts=key.split('|');
+  var lk=lockedByOtherKey(abDocLockKey(parts[0],parts.slice(1).join('|')));
+  card.classList.toggle('locked',!!lk);
+ });
+}
+
 </script>
 </body>
 </html>
