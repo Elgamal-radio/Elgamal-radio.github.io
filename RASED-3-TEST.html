@@ -63,10 +63,20 @@ td.colSelected,th.colSelected{background:#3A2A00 !important;color:#FFB800;border
 .pasteColBtn.on{background:#FF7A00;border-color:#FF7A00;color:#fff}
 .pasteColHint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6}
 .emptyClick{padding:14px;text-align:center;color:var(--muted);font-size:12px;cursor:pointer}
-#offlineBanner{position:fixed;top:calc(var(--topH,68px) + 6px);left:50%;transform:translateX(-50%);z-index:9990;background:#B71C1C;color:#fff;border:2px solid #FFB800;padding:10px 18px;border-radius:24px;font-weight:900;font-size:14px;box-shadow:0 6px 18px #00000088;white-space:nowrap;pointer-events:none;display:none;text-align:center;max-width:94vw}
+#offlineBanner{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:2147483000;background:#B71C1C;color:#fff;border:2px solid #FFB800;padding:10px 18px;border-radius:24px;font-weight:900;font-size:14px;box-shadow:0 6px 18px #00000088;white-space:normal;pointer-events:none;display:none;text-align:center;max-width:94vw;width:max-content}
 #offlineBanner.ok{background:#1B5E20;border-color:#7CFF9A}
 #offlineBanner.pulse{animation:offPulse .45s ease-in-out 2}
 @keyframes offPulse{50%{transform:translateX(-50%) scale(1.07)}}
+#netToast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);transform:translateX(-50%);z-index:2147483001;background:#B71C1C;color:#fff;border:2px solid #FFB800;padding:14px 20px;border-radius:16px;font-weight:900;font-size:16px;box-shadow:0 10px 30px #000000aa;display:none;text-align:center;max-width:92vw;pointer-events:none;line-height:1.6}
+/* map fullscreen (2026-12-19): drawing map + tools fill the screen */
+#mapFullCloseBtn{display:none}
+body.mapFs{overflow:hidden}
+body.mapFs .top,body.mapFs .bottom{display:none!important}
+body.mapFs .mapWrap{position:fixed;inset:0;margin:0;z-index:12000;background:#000}
+body.mapFs .mapWrap .mapBox{height:100dvh!important;width:100vw;border:none;border-radius:0;margin:0}
+body.mapFs #mapFullCloseBtn{display:block;position:absolute;z-index:1000;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:50%;transform:translateX(-50%);background:#D32F2F;color:#fff;border:2px solid #FFB800;border-radius:24px;padding:12px 22px;font-weight:900;font-size:15px;cursor:pointer;min-height:48px;box-shadow:0 6px 18px #000000aa;white-space:nowrap}
+body.mapFs .mapHintBar{bottom:70px}
+@media(max-height:520px){body.mapFs .mapHintBar{display:none}}
 #unselectBtn{position:fixed;top:calc(var(--topH,68px) + 6px);left:50%;transform:translateX(-50%);z-index:96;background:#12233F;border:2px solid #FFB800;color:#FFB800;padding:10px 18px;border-radius:24px;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 6px 18px #00000088;min-height:44px;white-space:nowrap}
 .editColBtn{background:#FFB800;border:none;color:#000;padding:.3em .6em;border-radius:8px;font-size:.85em;font-weight:900;cursor:pointer}
 .mapBox{height:460px;border-radius:14px;overflow:hidden;margin:10px 12px;border:2px solid #FF7A00}
@@ -1000,7 +1010,7 @@ body.mobKb #chatPage #chatWrap{height:max(190px,calc(var(--mobVVH,100dvh) - var(
    navigation, theme/language, export and chat typing stay allowed.
    Registered early so its capture listeners run before lock/edit handlers;
    lock release, login and logout are never blocked. ===== */
-var _netFbConnected=null,_netOffline=false,_netFbTimer=null,_netWasOffline=false;
+var _netFbConnected=null,_netOffline=false,_netFbTimer=null,_netWasOffline=false,_netReachFails=0,_netProbing=false,_netToastTimer=null;
 function netIsOffline(){return _netOffline;}
 function netBannerEl(){
  var b=document.getElementById('offlineBanner');
@@ -1010,10 +1020,10 @@ function netBannerEl(){
 function netLoggedIn(){return typeof currentUser!=='undefined'&&!!currentUser;}
 function netShowBanner(){
  var b=netBannerEl();
- if(_netOffline&&netLoggedIn()){
+ if(_netOffline){
   b.className='';b.style.display='block';
   b.textContent='⚠️ مفيش نت — التعديلات مش هتتحفظ';
- }else if(!_netOffline&&_netWasOffline&&netLoggedIn()){
+ }else if(!_netOffline&&_netWasOffline){
   _netWasOffline=false;
   b.className='ok';b.style.display='block';b.textContent='رجع النت ✅';
   setTimeout(function(){if(!_netOffline)b.style.display='none';},3000);
@@ -1029,7 +1039,7 @@ function netSetOffline(off){
 }
 function netEval(){
  var navOff=(typeof navigator!=='undefined'&&navigator.onLine===false);
- if(navOff){if(_netFbTimer){clearTimeout(_netFbTimer);_netFbTimer=null;}netSetOffline(true);return;}
+ if(navOff||_netReachFails>=2){if(_netFbTimer){clearTimeout(_netFbTimer);_netFbTimer=null;}netSetOffline(true);return;}
  if(_netFbConnected===false){
   /* Firebase unreachable while the device claims online: debounce so a
      brief reconnect blip does not flash the banner / block edits. */
@@ -1041,8 +1051,16 @@ function netEval(){
  if(_netFbTimer){clearTimeout(_netFbTimer);_netFbTimer=null;}
  netSetOffline(false);
 }
+function netToast(){
+ var t=document.getElementById('netToast');
+ if(!t){t=document.createElement('div');t.id='netToast';t.setAttribute('role','alert');document.body.appendChild(t);}
+ t.textContent='⚠️ مفيش نت — التعديلات مش هتتحفظ، استنى النت يرجع';
+ t.style.display='block';
+ if(_netToastTimer)clearTimeout(_netToastTimer);
+ _netToastTimer=setTimeout(function(){t.style.display='none';},3500);
+}
 function netNotice(){
- var b=netBannerEl();netShowBanner();
+ var b=netBannerEl();netShowBanner();netToast();
  b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');
  try{if(navigator.vibrate)navigator.vibrate(60);}catch(e){}
  if(typeof showSaveMsg==='function')showSaveMsg('⚠️ مفيش نت — التعديلات مش هتتحفظ، استنى النت يرجع');
@@ -1054,10 +1072,37 @@ function netOfflineBlocked(){
  if(!_netOffline||!netLoggedIn())return false;
  netNotice();return true;
 }
-window.addEventListener('online',netEval);
-window.addEventListener('offline',netEval);
+/* iOS Safari often keeps navigator.onLine=true and may not fire 'offline'
+   in airplane mode, so also probe reachability of our own origin. A 404
+   still proves the network answered; only a failed/timed-out fetch counts. */
+function netProbe(){
+ if(_netProbing||typeof fetch!=='function')return;
+ if(typeof document!=='undefined'&&document.visibilityState==='hidden')return;
+ if(!/^https?:$/.test(location.protocol))return;
+ _netProbing=true;
+ var done=false;
+ var finish=function(ok){
+  if(done)return;done=true;_netProbing=false;
+  if(ok){_netReachFails=0;}else{_netReachFails++;}
+  netEval();
+  if(!ok&&_netReachFails<2)setTimeout(netProbe,1500);
+ };
+ var ctl=null,timer=null;
+ try{
+  if(typeof AbortController!=='undefined'){ctl=new AbortController();timer=setTimeout(function(){try{ctl.abort();}catch(e){}},4000);}
+  fetch(location.origin+'/favicon.ico?netcheck='+Date.now(),{method:'GET',cache:'no-store',signal:ctl?ctl.signal:undefined})
+   .then(function(){if(timer)clearTimeout(timer);finish(true);})
+   .catch(function(){if(timer)clearTimeout(timer);finish(false);});
+ }catch(e){finish(false);}
+}
+window.addEventListener('online',function(){_netReachFails=0;netEval();netProbe();});
+window.addEventListener('offline',function(){netEval();netProbe();});
+window.addEventListener('pageshow',netProbe);
+window.addEventListener('focus',netProbe);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')netProbe();});
 document.addEventListener('DOMContentLoaded',function(){
- netEval();
+ netEval();netProbe();
+ setInterval(netProbe,5000);
  try{
   if(window.firebase&&firebase.database){
    firebase.database().ref('.info/connected').on('value',function(snap){
@@ -1163,7 +1208,8 @@ document.addEventListener('submit',function(e){
 <button type="button" id="mapUndoBtn" onclick="mapUndo()" title="تراجع / Undo">↩️<small>Undo</small></button>
 <button type="button" id="mapRedoBtn" onclick="mapRedo()" title="رجوع / Redo">↪️<small>Redo</small></button>
 </div>
-<div class="mapCtl mapCtlTop"><button type="button" id="mapSearchBtn" onclick="toggleMapSearch()" title="بحث / Search">🔍<small>بحث</small></button><button type="button" id="locateBtn" onclick="locateMe()" title="موقعي / My location">◎<small>موقعي</small></button></div>
+<div class="mapCtl mapCtlTop"><button type="button" id="mapSearchBtn" onclick="toggleMapSearch()" title="بحث / Search">🔍<small>بحث</small></button><button type="button" id="locateBtn" onclick="locateMe()" title="موقعي / My location">◎<small>موقعي</small></button><button type="button" id="mapFullBtn" onclick="toggleMapFull()" title="تكبير الخريطة على الشاشة كلها / Fullscreen map">⛶<small>تكبير الخريطة</small></button></div>
+<button type="button" id="mapFullCloseBtn" onclick="toggleMapFull(false)">✕ إغلاق التكبير</button>
 <div class="mapSearchBox" id="mapSearchBox"><div class="row"><input id="mapSearchInput" placeholder="🔍 إحداثيات أو اسم مكان / مستشفى / حي" onkeydown="if(event.key==='Enter'){event.preventDefault();searchMap();}"><button type="button" class="go" onclick="searchMap()">بحث</button><button type="button" class="searchClose" onclick="toggleMapSearch(false)" title="إغلاق البحث / Close search" aria-label="إغلاق البحث">✕</button></div><div id="mapSearchMsg"></div><div id="mapSearchResults"></div></div>
 <div class="mapCtl mapRail" id="mapToolsBox">
 <button type="button" id="toolPin" data-tool="pin" onclick="setMapTool('pin')" title="دبوس / Pin">📍<small>دبوس</small></button>
@@ -4179,6 +4225,46 @@ function clearTracking(mode){if(!isManagerUser()) return alert('المدير ب�
    opening the tab invalidateSize() runs after 100ms and 500ms with the
    base layer reloaded - the same basemap as the normal map. */
 var _trackBaseLayer=null,_trackBaseType='',_trkReload=false;
+/* ===== Map fullscreen (2026-12-19) =====
+   CSS fixed overlay always (iOS Safari has no element fullscreen), plus
+   the Fullscreen API where available (desktop/Android). Drawing state is
+   untouched: no re-render, only invalidateSize on enter/exit/rotate. */
+var _mapFsOn=false,_mapFsScrollY=0,_mapFsApi=false;
+function mapFsInvalidate(){
+ setTimeout(function(){if(typeof mapObj!=='undefined'&&mapObj)mapObj.invalidateSize();},60);
+ setTimeout(function(){if(typeof mapObj!=='undefined'&&mapObj)mapObj.invalidateSize();},350);
+}
+function toggleMapFull(force){
+ var on=(typeof force==='boolean')?force:!_mapFsOn;
+ if(on===_mapFsOn)return;
+ var wrap=document.querySelector('.mapWrap');
+ _mapFsOn=on;
+ if(on){
+  _mapFsScrollY=window.scrollY||window.pageYOffset||0;
+  document.body.classList.add('mapFs');
+  _mapFsApi=false;
+  try{
+   if(wrap&&wrap.requestFullscreen){
+    var pr=wrap.requestFullscreen();
+    _mapFsApi=true;
+    if(pr&&pr.catch)pr.catch(function(){_mapFsApi=false;});
+   }
+  }catch(e){_mapFsApi=false;}
+ }else{
+  document.body.classList.remove('mapFs');
+  try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();}catch(e){}
+  _mapFsApi=false;
+  window.scrollTo(0,_mapFsScrollY);
+  if(typeof refitVisibleMaps==='function')setTimeout(refitVisibleMaps,60);
+ }
+ mapFsInvalidate();
+}
+document.addEventListener('fullscreenchange',function(){
+ /* Esc / system exit while we asked for API fullscreen: restore layout */
+ if(_mapFsOn&&_mapFsApi&&!document.fullscreenElement)toggleMapFull(false);
+ mapFsInvalidate();
+});
+window.addEventListener('orientationchange',function(){if(_mapFsOn)mapFsInvalidate();});
 function fitMapBoxHeight(el,pageId){
  if(!el) return;
  var page=document.getElementById(pageId);
@@ -4194,6 +4280,7 @@ function fitMapBoxHeight(el,pageId){
  if(Math.abs(el.offsetHeight-h)>2) el.style.height=h+'px';
 }
 function refitVisibleMaps(){
+ if(document.body.classList.contains('mapFs')){if(typeof mapObj!=='undefined'&&mapObj)mapObj.invalidateSize();return;}
  var mp=document.getElementById('mapPage');
  if(mp&&mp.style.display!=='none'){fitMapBoxHeight(document.getElementById('map'),'mapPage');if(mapObj) mapObj.invalidateSize();}
  var tp=document.getElementById('trackPage');
