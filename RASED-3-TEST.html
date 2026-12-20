@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>RASED GIS - الرئيسية</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0A1628">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RASED">
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet-rotate@0.2.8/dist/leaflet-rotate.js"></script>
@@ -165,7 +174,7 @@ body.mapFs .mapHintBar{bottom:70px}
 #cableTypeFlyout{top:150px}
 .mapHintBar{position:absolute;z-index:890;bottom:66px;left:50%;transform:translateX(-50%);max-width:min(620px,calc(100% - 180px));background:rgba(10,22,40,.88);color:#FFB800;border:1px solid #FF7A0088;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:700;text-align:center;pointer-events:none;line-height:1.6}
 .mapHintBar:empty{display:none}
-#cableFloatBar{position:absolute;z-index:945;bottom:112px;left:50%;transform:translateX(-50%);display:none;gap:8px}
+#cableFloatBar{position:absolute;z-index:945;bottom:112px;left:50%;transform:translateX(-50%);display:none;gap:8px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 16px)}
 #cableFloatBar button{border:none;border-radius:12px;padding:12px 18px;font-weight:900;cursor:pointer;min-height:48px;box-shadow:0 4px 14px #00000088}
 .drawCtxMenu button:disabled{opacity:.4;cursor:not-allowed}
 .drawCtxMenu button:disabled:hover{background:transparent}
@@ -1233,7 +1242,7 @@ document.addEventListener('submit',function(e){
 <button type="button" data-cable-type="LV UG" onclick="setCableTool('LV UG')"><span style="border-top:4px solid #1565C0;display:inline-block;width:24px;vertical-align:middle"></span> LV UG</button>
 <button type="button" data-cable-type="LV OH" onclick="setCableTool('LV OH')"><span style="border-top:4px dashed #00A651;display:inline-block;width:24px;vertical-align:middle"></span> LV OH</button>
 </div></div>
-<div id="cableFloatBar"><button type="button" id="cableFinishBtn" onclick="finishCable()" style="background:#00C853;color:#fff">✅ إنهاء الكيبل</button><button type="button" id="cableCancelBtn" onclick="cancelCable()" style="background:#12233F;color:#fff;border:1px solid #FF7A00">✖ إلغاء</button></div>
+<div id="cableFloatBar"><span id="cablePtCount" style="align-self:center;background:rgba(18,35,63,.94);color:#FFB800;border:1px solid #FF7A00;border-radius:12px;padding:12px 10px;font-weight:900;white-space:nowrap">نقط: 0</span><button type="button" id="cableUndoPtBtn" onclick="undoCablePoint()" style="background:#FFB800;color:#111">↩️ تراجع عن آخر نقطة</button><button type="button" id="cableFinishBtn" onclick="finishCable()" style="background:#00C853;color:#fff">✅ إنهاء الكيبل</button><button type="button" id="cableCancelBtn" onclick="cancelCable()" style="background:#12233F;color:#fff;border:1px solid #FF7A00">✖ إلغاء</button></div>
 <div id="selFloatBar"><span class="selCount" id="selCountTxt"></span><button type="button" class="selDel" onclick="deleteSelectedDraw()">🗑️ حذف المحدد</button><button type="button" class="selClear" onclick="clearDrawSelection()">✕ إلغاء التحديد</button></div>
 <div id="rotFloatBar" dir="ltr"><span class="rotTitle rotCtl" id="rotTitleTxt">🔄 روتيشن / Rotation</span><button type="button" class="rotCtl" onclick="rotateSelectedBy(-15)" title="تدوير شمال 15 درجة / Rotate left 15°">↺15°</button><button type="button" class="rotCtl" onclick="rotateSelectedBy(-1)" title="تدوير شمال درجة واحدة / Rotate left 1°">↺1°</button><input type="range" class="rotCtl" id="rotRange" min="-180" max="180" step="1" value="0" aria-label="زاوية تدوير المعدة / Equipment rotation angle" oninput="setSelectedRotation(this.value,false)" onchange="setSelectedRotation(this.value,true)"><span class="rotDeg rotCtl"><input type="number" id="rotDegInput" min="-180" max="180" step="1" value="0" aria-label="الزاوية بالدرجة / Angle in degrees" onchange="setSelectedRotation(this.value,true)" onkeydown="if(event.key==='Enter'){event.preventDefault();setSelectedRotation(this.value,true);this.blur();}">°</span><button type="button" class="rotCtl" onclick="rotateSelectedBy(1)" title="تدوير يمين درجة واحدة / Rotate right 1°">↻1°</button><button type="button" class="rotCtl" onclick="rotateSelectedBy(15)" title="تدوير يمين 15 درجة / Rotate right 15°">↻15°</button><button type="button" class="rotReset rotCtl" onclick="resetSelectedRotation()" title="رجّعها مستقيمة - صفر درجة / Straighten back to 0°">⟲ 0° مستقيمة</button><div id="sizeRow"><span class="sizeTitle" id="sizeTitleTxt">📐 حجم الأيقونة</span><button type="button" onclick="resizeSelectedBy(-10)" title="صغّر الأيقونة / Make the icon smaller">− صغّر</button><input type="range" id="sizeRange" min="40" max="250" step="5" value="100" aria-label="حجم أيقونة المعدة / Equipment icon size" oninput="setSelectedIconSize(this.value,false)" onchange="setSelectedIconSize(this.value,true)"><span class="sizePct"><input type="number" id="sizePctInput" min="40" max="250" step="5" value="100" aria-label="حجم الأيقونة بالنسبة المئوية / Icon size percent" onchange="setSelectedIconSize(this.value,true)" onkeydown="if(event.key==='Enter'){event.preventDefault();setSelectedIconSize(this.value,true);this.blur();}">%</span><button type="button" onclick="resizeSelectedBy(10)" title="كبّر الأيقونة / Make the icon bigger">+ كبّر</button><button type="button" class="rotReset" onclick="resetSelectedIconSize()" title="رجّع الحجم الطبيعي 100% / Back to normal size 100%">⟲ 100%</button></div></div>
 <div class="mapCtl mapTypeCtl">
@@ -1253,15 +1262,15 @@ document.addEventListener('submit',function(e){
 <div class="cableFilterPanel" id="cableFilterPanel"><div class="cableFilterBar"><b>🔎 فلتر الكيبلات:</b><button data-cf="all" class="active" onclick="setCableFilter('all')">الكل</button><button data-cf="MV" onclick="setCableFilter('MV')">MV بس</button><button data-cf="LV" onclick="setCableFilter('LV')">LV بس</button><button data-cf="UG" onclick="setCableFilter('UG')">UG بس</button><button data-cf="OH" onclick="setCableFilter('OH')">OH بس</button><button data-cf="MV UG" onclick="setCableFilter('MV UG')"><i style="border-top:5px solid #D32F2F"></i>MV UG</button><button data-cf="MV OH" onclick="setCableFilter('MV OH')"><i style="border-top:5px dashed #FF7A00"></i>MV OH</button><button data-cf="LV UG" onclick="setCableFilter('LV UG')"><i style="border-top:4px solid #1565C0"></i>LV UG</button><button data-cf="LV OH" onclick="setCableFilter('LV OH')"><i style="border-top:4px dashed #00A651"></i>LV OH</button></div><div class="legend"><span>🟠 مسح</span><span>🔵 PDF</span><span>🟣 تصميم</span><span>🟡 تسليم</span><span>🟢 تم</span><span id="workerLegend">👷 عامل</span></div></div>
 <div id="drawCtxMenu" class="drawCtxMenu"></div>
 </div></div>
-<div id="trackPage" style="display:none"><div class="pageTitle"><h1>🧭 <span>تتبع المساح</span></h1></div><div class="card" style="border:1px solid #00C853"><label>اختار أمر العمل</label><select id="trackOrderSelect"></select><div class="actions"><button class="btn-green" onclick="startTracking()">▶️ بدأت شغل</button><button class="btn-red" onclick="stopTracking()">⏹️ خلصت</button><button class="btn2" onclick="updateMyLocation()">📍 حدد مكاني</button></div><div id="trackAutoStatus" style="color:#FFB800;font-size:13px;font-weight:700;line-height:1.8;padding-top:6px"></div></div><div class="card"><b>عند المدير</b><div class="actions"><button class="btn2" onclick="clearTracking('done')">🧹 مسح المنتهي</button><button class="btn-red" onclick="clearTracking('all')">🗑️ مسح الكل</button></div><div id="trackLockStatus">🔒 دوس على سجل تتبع عشان يبان حالة القفل هنا</div><div id="trackList"></div></div><div class="trackMapBar"><button type="button" data-track-base="sat" onclick="setTrackBase('sat')" title="قمر صناعي / Satellite">🛰️ قمر</button><button type="button" data-track-base="streets" onclick="setTrackBase('streets')" title="شوارع / Streets">🛣️ شوارع</button><button type="button" data-track-base="hybrid" onclick="setTrackBase('hybrid')" title="الاتنين مع بعض / Hybrid">🌍 Hybrid</button><button type="button" data-track-base="plan" onclick="setTrackBase('plan')" title="مخططات / Plan">📐 مخططات</button><button type="button" id="trackDeleteBtn" onclick="deleteSelectedTrack()" disabled title="حذف المحدد / Delete selected">🗑️ حذف المحدد</button><span class="trackSelHint" id="trackSelHint">دوس على عامل على خريطة التتبع عشان تحدده، وبعدين حذف أو كليك يمين أو Delete - الرسم بيظهر في قائمة الخرائط بس</span></div><div id="trackMap" class="mapBox"></div><div id="trackCtxMenu" class="drawCtxMenu"></div></div>
+<div id="trackPage" style="display:none"><div class="pageTitle"><h1>🧭 <span>تتبع المساح</span></h1></div><div class="card" style="border:1px solid #00C853"><label>اختار أمر العمل</label><select id="trackOrderSelect"></select><div class="actions"><button class="btn-green" onclick="startTracking()">▶️ بدأت شغل</button><button class="btn-red" onclick="stopTracking()">⏹️ خلصت</button><button class="btn2" onclick="updateMyLocation()">📍 حدد مكاني</button></div><div id="trackAutoStatus" style="color:#FFB800;font-size:13px;font-weight:700;line-height:1.8;padding-top:6px"></div></div><div class="card"><b>عند المدير</b><div class="actions"><button class="btn2" onclick="openPaste('track')">📋 لصق من اكسيل</button><button class="btn2" onclick="clearTracking('done')">🧹 مسح المنتهي</button><button class="btn-red" onclick="clearTracking('all')">🗑️ مسح الكل</button></div><div id="trackLockStatus">🔒 دوس على سجل تتبع عشان يبان حالة القفل هنا</div><div id="trackList"></div></div><div class="trackMapBar"><button type="button" data-track-base="sat" onclick="setTrackBase('sat')" title="قمر صناعي / Satellite">🛰️ قمر</button><button type="button" data-track-base="streets" onclick="setTrackBase('streets')" title="شوارع / Streets">🛣️ شوارع</button><button type="button" data-track-base="hybrid" onclick="setTrackBase('hybrid')" title="الاتنين مع بعض / Hybrid">🌍 Hybrid</button><button type="button" data-track-base="plan" onclick="setTrackBase('plan')" title="مخططات / Plan">📐 مخططات</button><button type="button" id="trackDeleteBtn" onclick="deleteSelectedTrack()" disabled title="حذف المحدد / Delete selected">🗑️ حذف المحدد</button><span class="trackSelHint" id="trackSelHint">دوس على عامل على خريطة التتبع عشان تحدده، وبعدين حذف أو كليك يمين أو Delete - الرسم بيظهر في قائمة الخرائط بس</span></div><div id="trackMap" class="mapBox"></div><div id="trackCtxMenu" class="drawCtxMenu"></div></div>
 <div id="flPage" style="display:none"><div class="pageTitle"><h1>🔢 <span>FL</span></h1></div><div class="stickyBar"><div class="toolbarRow"><button class="pExport" onclick="exportFLExcel()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">📊 أكسيل</button><button class="pAdd" onclick="openPaste('fl')" style="background:#00C853;color:#fff">📋 لصق من اكسيل</button><button class="pAdd" onclick="pickExcelFile('fl')" style="background:#1565C0;color:#fff">📥 إضافة ملف إكسيل</button><button onclick="copySelectedInfo()" style="background:var(--input);border:1px solid #FF7A00;color:var(--text)">📋 نسخ المعلومة</button><button onclick="cutSelectedInfo()" style="background:#D32F2F;color:#fff">✂️ قص المعلومة</button><button onclick="pasteSelectedInfo()" style="background:#2196F3;color:#fff">📋 لصق المعلومة</button><div class="colWrap pAdd"><span>عمود</span><input id="newFLColName" class="smallColInput" placeholder="اسم العمود"><button onclick="addFLColumn()" style="background:#FF7A00;color:#fff;width:32px;height:32px;padding:0;font-size:18px">+</button></div><button class="pAdd" onclick="addFLRow()" style="background:#FF7A00;color:#fff">+ اضافه صف</button><button class="pDel" onclick="deleteSelectedFLRows()" style="background:#D32F2F;color:#fff">🗑️ حذف المحدد</button><button onclick="clearFLSelection()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">✕ إلغاء التحديد</button><button onclick="toggleTableFull('flTable')" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">⛶ تكبير الشاشة</button><div class="colCtl"><span>عمود</span><select id="flColSelect" onchange="selectColFromList('flTable',this.value)"></select><button onclick="resizeSelectedCol('flTable',-20)" title="صغّر عرض العمود">−</button><button onclick="resizeSelectedCol('flTable',20)" title="كبّر عرض العمود">+</button><span>الصف</span><button onclick="changeRowH(-6)" title="صغّر ارتفاع الصف">−</button><button onclick="changeRowH(6)" title="كبّر ارتفاع الصف">+</button></div><button onclick="undoLast()" style="background:#FFB800;color:#000">↩️ تراجع</button><button onclick="redoLast()" style="background:#2196F3;color:#fff">↪️ اعادة</button><button onclick="saveFL(true)" style="background:#00C853;color:#fff">💾 حفظ</button><span id="flSaveMsg" style="color:#7CFF9A;font-size:12px"></span></div></div><div class="searchCenter"><input id="flSearchInput" placeholder="🔍 بحث في FL" oninput="flSearch=this.value;renderFL()" onkeydown="if(event.key==='Enter'){event.preventDefault();flSearch=this.value;renderFL();}"><button onclick="flSearch=document.getElementById('flSearchInput').value;renderFL()" style="background:#FF7A00;border:none;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer">🔍 بحث</button><button onclick="clearFLSearch()" title="مسح البحث والفلترة" aria-label="مسح البحث والفلترة" style="background:#D32F2F;border:none;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer">🧹 مسح</button><button onclick="clearFLSearch()" style="background:#00C853;border:none;color:#fff;padding:9px 14px;border-radius:10px;font-weight:900;cursor:pointer">اظهر الكل</button></div><div id="flLockStatus">🔒 دوس على صف FL عشان يبان حالة القفل هنا</div><div class="tableWrap"><table id="flTable"><thead><tr id="flHeadRow"></tr></thead><tbody id="flBodyRows"></tbody></table></div></div>
 <div id="asbuiltPage" style="display:none"><div class="pageTitle"><h1>🏗️ <span>As Built</span></h1></div>
 <div class="card" id="abDocListCard"><div style="font-weight:900">أوامر التسليم والتم المستنية توثيق As Built</div>
-<div class="abDocTools"><input id="abDocSearch" placeholder="🔍 بحث برقم الأمر / المكان / العامل" oninput="abDocSearch=this.value;renderAsBuilt(true)"><select id="abDocFilter" onchange="abDocFilter=this.value;renderAsBuilt(true)"><option value="all">الكل</option><option value="waiting">مستني توثيق</option><option value="done">موثق ✅</option></select><button type="button" class="btn2" onclick="renderAsBuilt(true)">🔍 بحث</button><button type="button" class="btn2" onclick="abDocSearch='';document.getElementById('abDocSearch').value='';renderAsBuilt(true)">🧹 مسح</button><button type="button" class="btn-green" onclick="abDocSearch='';abDocFilter='all';document.getElementById('abDocSearch').value='';document.getElementById('abDocFilter').value='all';renderAsBuilt(true)">اظهر الكل</button></div>
+<div class="abDocTools"><input id="abDocSearch" placeholder="🔍 بحث برقم الأمر / المكان / العامل" oninput="abDocSearch=this.value;renderAsBuilt(true)"><select id="abDocFilter" onchange="abDocFilter=this.value;renderAsBuilt(true)"><option value="all">الكل</option><option value="waiting">مستني توثيق</option><option value="done">موثق ✅</option></select><button type="button" class="btn2" onclick="renderAsBuilt(true)">🔍 بحث</button><button type="button" class="btn2" onclick="abDocSearch='';document.getElementById('abDocSearch').value='';renderAsBuilt(true)">🧹 مسح</button><button type="button" class="btn-green" onclick="abDocSearch='';abDocFilter='all';document.getElementById('abDocSearch').value='';document.getElementById('abDocFilter').value='all';renderAsBuilt(true)">اظهر الكل</button><button type="button" class="btn2 pExport" onclick="exportAsBuiltDocsExcel()">📊 أكسيل</button></div>
 <div id="abLockStatus">🔒 دوس على أمر عشان يبان حالة القفل هنا</div><div id="abDocCount" class="abCount"></div><div id="abDocList"></div></div>
 <div class="card" id="abDocEditor" style="display:none"></div></div>
 <div id="addPage" style="display:none"><div class="pageTitle"><h1>➕ <span>جديد</span></h1></div><div class="card"><label>ده توصيلات ولا مشاريع؟</label><select id="oList" onchange="syncAddList()"><option value="توصيلات">🏠 التوصيلات</option><option value="مشاريع">📁 المشاريع</option></select><div class="nextSerialBox">م: <span id="nextSerial">-</span> - في <span class="addListLabel">توصيلات</span></div><label>رقم الأمر *</label><input id="oNo" onblur="dupCheckAdd(this,'no')"><label>Code *</label><input id="oCode" onblur="dupCheckAdd(this,'code')"><label>FL</label><div style="display:flex;gap:6px"><select id="oFL" aria-label="FL" style="flex:1;min-width:0;margin:0"></select><button type="button" class="flBtn" onclick="openFL(document.getElementById('oFL').value)">🔢 FL</button></div><label>المكان</label><div style="display:flex;gap:6px;align-items:center"><select id="oPlace" aria-label="المكان / Location" style="flex:1;min-width:0;margin:0"></select><button type="button" class="flBtn pAdd" style="white-space:nowrap" title="إضافة مكان جديد" onclick="openAddPlace()">+ إضافة مكان جديد</button></div><label>📍 Lat / Lng</label><div style="display:flex;gap:6px"><input id="oLat" style="flex:1"><input id="oLng" style="flex:1"><button type="button" class="flBtn" onclick="go('mapPage')">📍 خريطة</button></div><label>تاريخ الأمر</label><input type="date" id="oDate"><label>آخر موعد</label><input type="date" id="oDeadline"><label>المسح بواسطة</label><select id="oSurveyBy"></select><label>PDF بواسطة</label><select id="oPdfBy"></select><label>التصميم بواسطة</label><select id="oDesignBy"></select><label>التسليم بواسطة</label><select id="oDeliveryBy"></select><label>ملاحظات</label><textarea id="oNote" rows="3"></textarea><div class="saveRow"><button class="btn-green" onclick="addOrder()">💾 حفظ</button></div></div></div>
-<div id="teamPage" style="display:none"><div class="pageTitle"><h1>👥 <span>الفريق</span></h1></div><div class="card"><label>الاسم</label><input id="uName"><label>الإيميل</label><input id="uEmail" type="email"><label>الموبايل</label><input id="uPhone"><label>الوظيفة</label><select id="uRole"><option value="مساح">مساح</option><option value="مساح PDF">مساح PDF</option><option value="مصمم Arc Pro">مصمم Arc Pro</option><option value="مشرف تسليم">مشرف تسليم</option><option value="كهربائي">كهربائي</option><option value="مدير">مدير</option></select><label>يقدر يحذف؟</label><select id="uCanDelete"><option value="no">لا</option><option value="yes">أيوه</option></select><label>الحالة</label><select id="uActive"><option value="active">شغال</option><option value="stopped">موقوف</option></select><div class="saveRow"><button class="btn-green" onclick="addUser()">💾 حفظ</button></div></div><input id="teamSearchInput" placeholder="🔍 بحث في الفريق" oninput="teamSearch=this.value;render(currentSearch)" style="margin:8px 0"><div id="teamLockStatus">🔒 دوس على عامل عشان يبان حالة القفل هنا</div><div id="teamList"></div></div>
+<div id="teamPage" style="display:none"><div class="pageTitle"><h1>👥 <span>الفريق</span></h1></div><div class="card"><label>الاسم</label><input id="uName"><label>الإيميل</label><input id="uEmail" type="email"><label>الموبايل</label><input id="uPhone"><label>الوظيفة</label><select id="uRole"><option value="مساح">مساح</option><option value="مساح PDF">مساح PDF</option><option value="مصمم Arc Pro">مصمم Arc Pro</option><option value="مشرف تسليم">مشرف تسليم</option><option value="كهربائي">كهربائي</option><option value="مدير">مدير</option></select><label>يقدر يحذف؟</label><select id="uCanDelete"><option value="no">لا</option><option value="yes">أيوه</option></select><label>الحالة</label><select id="uActive"><option value="active">شغال</option><option value="stopped">موقوف</option></select><div class="saveRow"><button class="btn-green" onclick="addUser()">💾 حفظ</button><button class="btn2" onclick="openPaste('team')">📋 لصق من اكسيل</button></div></div><input id="teamSearchInput" placeholder="🔍 بحث في الفريق" oninput="teamSearch=this.value;render(currentSearch)" style="margin:8px 0"><div id="teamLockStatus">🔒 دوس على عامل عشان يبان حالة القفل هنا</div><div id="teamList"></div></div>
 <div id="reportPage" style="display:none"><div class="pageTitle"><h1>📄 <span>تقرير - اكسيل</span></h1></div><div class="card"><b>سجل الدخول</b><div id="logList"></div></div><div class="card"><div class="repRange"><div><label>From / من تاريخ</label><input type="date" id="fromDate" onchange="makeReport()"></div><div><label>To / إلى تاريخ</label><input type="date" id="toDate" onchange="makeReport()"></div></div><div class="actions"><button class="btn-green pExport" onclick="exportReport()">📊 Export Excel</button><button class="btn-green exportAllBtn" style="display:none" onclick="exportAllData()">📦 تصدير كل الداتا إكسيل</button><button class="btn pPrintBtn" onclick="window.print()">🖨️ Print</button><button class="btn2" onclick="document.getElementById('fromDate').value='';document.getElementById('toDate').value='';makeReport()">مسح الفلتر</button></div><div id="repPrint" dir="ltr"></div></div></div>
 
 <style>
@@ -1338,6 +1347,27 @@ function xlDateVal(s){var p=s.slice(0,10).split('-');return new Date(+p[0],+p[1]
 function xlLongNum(s){return /^\d{7,}$/.test(s)||/^0\d+$/.test(s);}
 function downloadCSV(name,rows){var csv=rows.map(function(r){return (r||[]).map(function(c){var s=String(c==null?'':c);if(xlLongNum(s.trim()))s='="'+s.trim()+'"';return '"'+s.replace(/"/g,'""')+'"';}).join(',');}).join('\n');var blob=new Blob(['\uFEFF'+csv],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();}
 function xlEnsureLib(cb){if(window.ExcelJS)return cb(true);var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';s.onload=function(){cb(!!window.ExcelJS);};s.onerror=function(){cb(false);};document.head.appendChild(s);}
+
+/* Export filename = the list's own name (as renamed by the manager) +
+   date + time, so the newest export is obvious in the downloads folder:
+   التوصيلات-2026-12-20-1204.xlsx */
+function xlSafeFilePart(v){
+ return String(v==null?'':v)
+  .replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,' ')
+  .replace(/[\\/:*?"<>|]/g,'-')
+  .replace(/\s+/g,' ').trim().replace(/^-+|-+$/g,'').slice(0,60)||'RASED';
+}
+function xlExportListName(key){
+ var custom=(typeof appSettings!=='undefined'&&appSettings&&appSettings.menuNames)?appSettings.menuNames[key]:'';
+ if(custom) return xlSafeFilePart(custom);
+ var d={'توصيلات':'التوصيلات','مشاريع':'المشاريع',fl:'FL',report:'التقرير',asbuilt:'As Built',team:'الفريق',track:'التتبع',all:'كل الداتا',main:'الرئيسية'};
+ return d[key]||xlSafeFilePart(key||'RASED');
+}
+function xlExportName(key,ext,when){
+ var d=when instanceof Date?when:new Date();
+ function z(n){return (n<10?'0':'')+n;}
+ return xlExportListName(key)+'-'+d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+(ext||'.xlsx');
+}
 function downloadXLSX(name,sheetName,rows,opts){opts=opts||{};xlEnsureLib(function(ok){if(!ok){downloadCSV(name.replace(/\.xlsx$/i,'.csv'),rows);return;}try{xlBuild(name,sheetName,rows,opts);}catch(e){if(window.console)console.error('Excel export failed',e);downloadCSV(name.replace(/\.xlsx$/i,'.csv'),rows);}});}
 function xlBuild(name,sheetName,rows,opts){var wb=new ExcelJS.Workbook();wb.creator='RASED GIS';xlAddSheet(wb,sheetName,rows,opts);xlSaveWB(wb,name);}
 function xlSaveWB(wb,name){wb.xlsx.writeBuffer().then(function(buf){
@@ -2079,7 +2109,7 @@ function exportAsBuiltExcel(){
  var rows=[['م'].concat(vis.map(function(c){return c.l;}))];
  asbuiltList.forEach(function(a,i){rows.push([i+1].concat(vis.map(function(c){return abExportVal(a,c.k);})));});
  var tc=[];vis.forEach(function(c,j){if(['no','code','fl','conn'].indexOf(c.k)>=0)tc.push(j+1);});
- downloadXLSX('asbuilt.xlsx','As Built',rows,{headerRows:[0],textCols:tc,autoFilter:true});
+ downloadXLSX(xlExportName('asbuilt'),'As Built',rows,{headerRows:[0],textCols:tc,autoFilter:true});
 }
 function abPlaceMatch(a){
  if(!abPlaceFilter) return true;
@@ -2779,16 +2809,53 @@ function moveCoincidentPins(oldLL,newLL){
   }
  });
 }
+var _cableHover=null,_cableHoverPt=null,_mapPanSuppressUntil=0,_cableLastTapAt=0;
 function snapToDrawPoint(latlng){
  if(!mapObj||!window.L) return latlng;
- var pt=mapObj.latLngToContainerPoint(latlng),best=null,bestD=26;
+ var pt=mapObj.latLngToContainerPoint(latlng),best=null,bestD=46;
  mapDrawData.forEach(function(item){
-  if(item.kind==='cable'||!drawVisibleOnMap(item)) return;
+  if(!drawVisibleOnMap(item)) return;
+  if(item.kind==='cable'){
+   if(!cableVisible(item)) return;
+   (item.points||[]).forEach(function(v){
+    var q=mapObj.latLngToContainerPoint(v);
+    var d=Math.hypot(pt.x-q.x,pt.y-q.y);
+    if(d<bestD){bestD=d;best={lat:v[0],lng:v[1],_snapped:'نقطة كيبل',_snapDist:d};}
+   });
+   return;
+  }
   var q=mapObj.latLngToContainerPoint([item.lat,item.lng]);
   var d=Math.hypot(pt.x-q.x,pt.y-q.y);
-  if(d<bestD){bestD=d;best={lat:item.lat,lng:item.lng};}
+  if(d<bestD){bestD=d;best={lat:item.lat,lng:item.lng,_snapped:drawKindLabel(item.kind)+(item.no?' '+item.no:''),_snapDist:d};}
  });
  return best||latlng;
+}
+function cablePxDist(a,b){
+ if(!mapObj||!window.L) return 999;
+ var pa=mapObj.latLngToContainerPoint(a),pb=mapObj.latLngToContainerPoint(b);
+ return Math.hypot(pa.x-pb.x,pa.y-pb.y);
+}
+/* live preview segment from the last cable point to the finger/cursor,
+   snapping onto equipment as it passes over it */
+function cableHoverMove(latlng){
+ _cableHoverPt=latlng;
+ if(currentMapTool!=='cable'||!cablePoints.length||!mapObj||!window.L){
+  if(_cableHover){try{mapObj.removeLayer(_cableHover);}catch(e){}_cableHover=null;}
+  return;
+ }
+ var snapped=snapToDrawPoint(latlng);
+ var pts=[cablePoints[cablePoints.length-1],[snapped.lat,snapped.lng]];
+ if(_cableHover) _cableHover.setLatLngs(pts);
+ else _cableHover=L.polyline(pts,{color:snapped._snapped?'#00C853':'#FFB800',weight:3,dashArray:'2 7',opacity:0.95,interactive:false}).addTo(mapObj);
+ _cableHover.setStyle({color:snapped._snapped?'#00C853':'#FFB800'});
+}
+function undoCablePoint(){
+ if(!cablePoints.length) return;
+ cablePoints.pop();
+ for(var i=mapActs.length-1;i>=0;i--){if(mapActs[i].t==='cable'){mapActs.splice(i,1);break;}}
+ updateCablePreview();
+ if(_cableHoverPt) cableHoverMove(_cableHoverPt);
+ setDrawHint(mapEn()?('Cable points: '+cablePoints.length+' - tap the next point, or Finish cable'):('نقط الكيبل: '+cablePoints.length+' - دوس النقطة اللي بعدها، أو «إنهاء الكيبل»'));
 }
 /* Drawing tools win over layer popups: while a drawing tool is active, a press
    on a pin / any equipment (meter/RMU/mini/pole/TR) / a cable is a drawing
@@ -3627,12 +3694,17 @@ function deleteTR(){
 }
 /* ----- cable drawing with a mandatory type ----- */
 function updateCablePreview(){
+ var _cnt=document.getElementById('cablePtCount');
+ if(_cnt) _cnt.textContent=(mapEn()?'Points: ':'نقط: ')+cablePoints.length;
+ var _ub=document.getElementById('cableUndoPtBtn');if(_ub) _ub.disabled=!cablePoints.length;
+ var _fb=document.getElementById('cableFinishBtn');if(_fb) _fb.disabled=cablePoints.length<2;
  if(!mapObj||!window.L) return;
+ if(_cableHover){try{mapObj.removeLayer(_cableHover);}catch(e){}_cableHover=null;}
  if(_cablePreview){mapObj.removeLayer(_cablePreview);_cablePreview=null;}
  _cablePreviewPts.forEach(function(m){mapObj.removeLayer(m);});_cablePreviewPts=[];
  if(cablePoints.length>=2) _cablePreview=L.polyline(cablePoints.slice(),{color:'#FFB800',weight:4,dashArray:'4 6',opacity:0.9}).addTo(mapObj);
  cablePoints.forEach(function(p,idx){
-  var pm=L.marker(p,{draggable:true,icon:L.divIcon({className:'',html:'<div class="vertexHandle" style="border-color:#FFB800"></div>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:970});
+  var pm=L.marker(p,{draggable:true,icon:L.divIcon({className:'',html:'<div class="vertexHandle" style="border-color:'+(idx===0?'#00C853':'#FF7A00')+';width:22px;height:22px;line-height:20px;font-size:12px;font-weight:900;color:#111">'+(idx+1)+'</div>',iconSize:[26,26],iconAnchor:[13,13]}),zIndexOffset:970});
   pm.on('drag',function(){var ll=pm.getLatLng();cablePoints[idx]=[ll.lat,ll.lng];if(_cablePreview) _cablePreview.setLatLngs(cablePoints);});
   pm.on('dragend',function(){var ll=pm.getLatLng();cablePoints[idx]=[ll.lat,ll.lng];updateCablePreview();});
   pm.on('click',function(){drawPressOnLayer({lat:cablePoints[idx][0],lng:cablePoints[idx][1]});});
@@ -3644,6 +3716,9 @@ function updateCablePreview(){
 }
 function clearCableDraft(){
  cablePoints=[];
+ if(_cableHover&&mapObj){try{mapObj.removeLayer(_cableHover);}catch(e){}}
+ _cableHover=null;_cableHoverPt=null;
+ var _cnt2=document.getElementById('cablePtCount');if(_cnt2) _cnt2.textContent=(mapEn()?'Points: 0':'نقط: 0');
  if(_cablePreview&&mapObj){try{mapObj.removeLayer(_cablePreview);}catch(e){}}
  _cablePreview=null;
  _cablePreviewPts.forEach(function(m){if(mapObj){try{mapObj.removeLayer(m);}catch(e){}}});_cablePreviewPts=[];
@@ -3653,7 +3728,7 @@ function clearCableDraft(){
 function finishCable(){
  while(cablePoints.length>=2){
   var a=cablePoints[cablePoints.length-1],b=cablePoints[cablePoints.length-2];
-  if(Math.abs(a[0]-b[0])<1e-9&&Math.abs(a[1]-b[1])<1e-9) cablePoints.pop();else break;
+  if(cablePxDist(a,b)<10) cablePoints.pop();else break;
  }
  if(cablePoints.length<2){alert(mapEn()?'Tap at least two points on the map first':'دوس نقطتين على الأقل على الخريطة الأول');updateCablePreview();return;}
  updateCablePreview();
@@ -3727,7 +3802,21 @@ function handleMapClick(latlng){try{
   return;
  }
  if(currentMapTool==='tr'){placeTR(latlng);return;}
- if(currentMapTool==='cable'){var snapped=snapToDrawPoint(latlng);var _lastPt=cablePoints[cablePoints.length-1];if(_lastPt&&Math.abs(_lastPt[0]-snapped.lat)<1e-9&&Math.abs(_lastPt[1]-snapped.lng)<1e-9) return;cablePoints.push([snapped.lat,snapped.lng]);updateCablePreview();mapActs.push({t:'cable',pt:[snapped.lat,snapped.lng]});mapRedoActs=[];return;}
+ if(currentMapTool==='cable'){
+  if(Date.now()<_mapPanSuppressUntil) return;
+  var snapped=snapToDrawPoint(latlng);
+  var _lastPt=cablePoints[cablePoints.length-1];
+  if(_lastPt&&cablePxDist(_lastPt,[snapped.lat,snapped.lng])<14){
+   setDrawHint(mapEn()?'That point is already there - tap further away, or Finish cable':'النقطة دي موجودة أصلًا - دوس أبعد شوية، أو «إنهاء الكيبل»');
+   return;
+  }
+  _cableLastTapAt=Date.now();
+  cablePoints.push([snapped.lat,snapped.lng]);
+  updateCablePreview();
+  mapActs.push({t:'cable',pt:[snapped.lat,snapped.lng]});mapRedoActs=[];
+  if(snapped._snapped) setDrawHint(mapEn()?('✅ Connected to '+snapped._snapped+' - points: '+cablePoints.length+' - tap the next point or Finish cable'):('✅ اتوصلت على '+snapped._snapped+' - نقط الكيبل: '+cablePoints.length+' - دوس النقطة اللي بعدها أو «إنهاء الكيبل»'));
+  return;
+ }
  /* pin / point / pole / RMU / mini / meter: saved drawing, linked to the chosen work order */
  var kind=DRAW_POINT_KINDS[currentMapTool]?currentMapTool:'pin';
  var item={id:drawId(),kind:kind,lat:latlng.lat,lng:latlng.lng,by:currentUser?currentUser.name:'',time:new Date().toISOString()};
@@ -5051,7 +5140,16 @@ function getSelectedInfo(el){if(!el) return "";if(el.setSelectionRange && el.sel
 function copySelectedInfo(){var el=ctxTarget||lastFocusedInput||document.activeElement;if(!el||!el.value) return;clipboardInfo=getSelectedInfo(el);try{navigator.clipboard.writeText(clipboardInfo);}catch(e){}hideCtx();}
 function cutSelectedInfo(){var el=ctxTarget||lastFocusedInput||document.activeElement;if(!el||!el.value) return;clipboardInfo=getSelectedInfo(el);try{navigator.clipboard.writeText(clipboardInfo);}catch(e){}if(el.setSelectionRange && el.selectionStart!==el.selectionEnd){var s=el.selectionStart,en=el.selectionEnd;el.value=el.value.slice(0,s)+el.value.slice(en);}else{el.value="";}el.dispatchEvent(new Event('change',{bubbles:true}));hideCtx();}
 function pasteSelectedInfo(){var el=ctxTarget||lastFocusedInput||document.activeElement;if(!el) return;if(clipboardInfo){var s=el.selectionStart||0,en=el.selectionEnd||0;el.value=el.value.slice(0,s)+clipboardInfo+el.value.slice(en);el.dispatchEvent(new Event('change',{bubbles:true}));hideCtx();return;}if(navigator.clipboard){navigator.clipboard.readText().then(function(t){if(t){el.value=t;el.dispatchEvent(new Event('change',{bubbles:true}));}});}hideCtx();}
-function openPaste(target){if(target==='asbuilt'&&!abCan('add')){alert('ماعندكش صلاحية');return;}pasteTarget=target;pasteColChoice=-1;document.getElementById('pasteText').value='';renderPasteCols();document.getElementById('pasteModal').style.display='block';hideCtx();}
+function openPaste(target){
+ if(target==='asbuilt'&&!abCan('add')){alert('ماعندكش صلاحية');return;}
+ if(target==='abqty'&&!(abCan('edit')||abCan('add'))){alert('ماعندكش صلاحية');return;}
+ if(target==='abqty'&&!_abDocDraft){alert('افتح أمر As Built الأول وبعدين الصق الكميات');return;}
+ if(target==='team'&&!isManagerUser()){alert('المدير بس');return;}
+ if(target==='track'&&!isManagerUser()&&!can('track','add')){alert('ماعندكش صلاحية');return;}
+ if(target==='fl'&&!can('fl','add')){alert('ماعندكش صلاحية');return;}
+ if(target==='orders'&&!can(currentList,'add')){alert('ماعندكش صلاحية');return;}
+ pasteTarget=target;pasteColChoice=-1;document.getElementById('pasteText').value='';renderPasteCols();document.getElementById('pasteModal').style.display='block';hideCtx();
+}
 function hideCtx(){var m=document.getElementById('ctxMenu');if(m) m.style.display='none';}
 document.addEventListener('keydown',function(e){
 var active=document.activeElement;var isInput=active && (active.tagName==='INPUT'||active.tagName==='TEXTAREA');
@@ -5240,7 +5338,7 @@ function deleteFLCol(i){
  saveFL(true);renderFL();renderColRenameSettings();
 }
 function openFL(fl){go('flPage');if(fl){flSearch=fl;var inp=document.getElementById('flSearchInput');if(inp) inp.value=fl;}else{flSearch='';var inp2=document.getElementById('flSearchInput');if(inp2) inp2.value='';}renderFL();}
-function exportFLExcel(){var vis=flCols.map(function(c,i){return i;}).filter(function(i){return !isColHidden('fl',i);});var rows=[['م'].concat(vis.map(function(i){return flCols[i];}))];flRows.forEach(function(r,i){rows.push([i+1].concat(vis.map(function(ci){return r[ci];})));});downloadXLSX('FL.xlsx','FL',rows,{headerRows:[0],textCols:vis.indexOf(0)>=0?[vis.indexOf(0)+1]:[],autoFilter:true});}
+function exportFLExcel(){var vis=flCols.map(function(c,i){return i;}).filter(function(i){return !isColHidden('fl',i);});var rows=[['م'].concat(vis.map(function(i){return flCols[i];}))];flRows.forEach(function(r,i){rows.push([i+1].concat(vis.map(function(ci){return r[ci];})));});downloadXLSX(xlExportName('fl'),'FL',rows,{headerRows:[0],textCols:vis.indexOf(0)>=0?[vis.indexOf(0)+1]:[],autoFilter:true});}
 function setMapTool(tool,preset){
  if(currentMapTool==='cable'&&tool!=='cable') clearCableDraft();
  currentMapTool=tool;
@@ -5259,7 +5357,7 @@ function setMapTool(tool,preset){
   point:en?'Tap the map to drop a point':'دوس على الخريطة تحط نقطة',
   addpoint:en?'Tap a cable to select it, then tap on its line (or the + handles) to add a point':'دوس على كيبل عشان يتحدد، وبعدين دوس على خطه (أو علامات +) لإضافة نقطة',
   pole:en?'Tap to place a pole':'دوس تحط عامود',
-  cable:en?('Tap the cable points'+(cablePresetType?' ('+cablePresetType+')':'')+' - you can start right on a pin or equipment - then tap "Finish cable" or double-click'):('دوس نقط الكيبل'+(cablePresetType?' ('+cablePresetType+')':'')+' - وتقدر تبدأ من فوق دبوس أو أي معدة - وبعدين دوس «إنهاء الكيبل» أو دبل كليك'),
+  cable:en?('Tap the cable points'+(cablePresetType?' ('+cablePresetType+')':'')+' - you can start right on a pin or equipment - then tap "Finish cable" or double-click'):('دوس نقط الكيبل'+(cablePresetType?' ('+cablePresetType+')':'')+' - دوس على المعدة نفسها والكيبل هيتوصل عليها بالظبط - «تراجع عن آخر نقطة» لو غلطت، و«إنهاء الكيبل» لما تخلص. تحريك الخريطة بصابعين مش هينزل نقط'),
   rmu:en?'Tap to place an RMU':'دوس تحط RMU',
   mini:en?'Tap to place a mini pillar':'دوس تحط ميني بيلر',
   meter:en?'Tap to place a meter':'دوس تحط عداد',
@@ -5372,7 +5470,7 @@ var ms=document.getElementById('mapListSelect');if(ms) ms.value=mapList;
 var sel=document.getElementById('mapOrderSelect');
 if(sel){var cur=sel.value;var _selSig=(typeof LANG!=='undefined'?LANG:'')+'|'+list.map(function(o){return o._list+'|'+o.no+'|'+(o.place||'');}).join('\n');if(_selSig!==_mapOrderSelSig){_mapOrderSelSig=_selSig;sel.innerHTML=list.map(function(o){return '<option value="'+esc(o.no)+'|'+o._list+'">'+esc(o.no)+' - '+esc(placeLabel(o))+'</option>';}).join('');}var activeInfo=_mapActiveOrderKey?findOrderByKey(_mapActiveOrderKey):null;var want=activeInfo?(activeInfo.no+'|'+activeInfo.list):cur;if(want&&[].some.call(sel.options,function(op){return op.value===want;})) sel.value=want;}
 if(!window.L){var hint=document.getElementById('mapToolHint');if(hint) hint.innerText=mapEn()?'⏳ Loading the map...':'⏳ الخريطة بتحمّل...';ensureLeaflet(function(){renderMap();});return;}
-if(!mapObj){mapObj=L.map('map',{rotate:true,touchRotate:true,rotateControl:false,bearing:0}).setView([18.30,42.55],9);mapLayers.streets=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});mapLayers.sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'});mapLayers.hybrid=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'}),L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap © CARTO'})]);mapLayers.plan=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap © CARTO'});(mapLayers[mapBaseType]||mapLayers.streets).addTo(mapObj);mapObj.on('click',function(e){handleMapClick(e.latlng);});mapObj.on('dblclick',function(e){if(Date.now()-_rectJustAt<450) return;if(currentMapTool==='cable'){drawDblPressOnLayer();return;}if(currentMapTool==='none'||currentMapTool==='select'||currentMapTool==='move'){_placeInfoDblAt=Date.now();showPlaceInfo(e.latlng);}});mapObj.on('contextmenu',function(e){if(e.originalEvent){e.originalEvent.preventDefault();}if(Date.now()-_ctxShownAt<350) return;showMapCtx(e.latlng,e.originalEvent?e.originalEvent.clientX:0,e.originalEvent?e.originalEvent.clientY:0,null,-1);});mapObj.on('movestart zoomstart',function(){hideDrawCtx();if(Date.now()-_placeInfoDblAt>900&&Date.now()-_drawPopupAt>900){hidePlaceInfo();try{mapObj.closePopup();}catch(e){}}var _cf3=document.getElementById('cableTypeFlyout');if(_cf3) _cf3.style.display='none';var _mp3=document.getElementById('mapMorePanel');if(_mp3) _mp3.style.display='none';var _fp3=document.getElementById('cableFilterPanel');if(_fp3) _fp3.style.display='none';var _fb3=document.getElementById('cableFilterBtn');if(_fb3){_fb3.classList.remove('active');_fb3.setAttribute('aria-expanded','false');}});mapObj.on('rotate',function(){updateNorthNeedle();});updateNorthNeedle();applyMapCursor();if(currentMapTool==='cable'&&mapObj.doubleClickZoom) mapObj.doubleClickZoom.disable();}
+if(!mapObj){mapObj=L.map('map',{rotate:true,touchRotate:true,rotateControl:false,bearing:0}).setView([18.30,42.55],9);mapLayers.streets=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});mapLayers.sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'});mapLayers.hybrid=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'}),L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap © CARTO'})]);mapLayers.plan=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap © CARTO'});(mapLayers[mapBaseType]||mapLayers.streets).addTo(mapObj);mapObj.on('click',function(e){handleMapClick(e.latlng);});mapObj.on('mousemove',function(e){cableHoverMove(e.latlng);});mapObj.on('mouseout',function(){cableHoverMove(null);});(function(){var c=mapObj.getContainer(),down=null,multi=false;c.addEventListener('pointerdown',function(e){if(down&&e.pointerId!==down.id)multi=true;else down={id:e.pointerId,x:e.clientX,y:e.clientY};},true);c.addEventListener('pointermove',function(e){if(down&&e.pointerId===down.id&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>12)_mapPanSuppressUntil=Date.now()+400;},true);function up(e){if(multi)_mapPanSuppressUntil=Date.now()+400;if(down&&e.pointerId===down.id)down=null;multi=false;}c.addEventListener('pointerup',up,true);c.addEventListener('pointercancel',up,true);})();mapObj.on('dblclick',function(e){if(Date.now()-_rectJustAt<450) return;if(currentMapTool==='cable'){drawDblPressOnLayer();return;}if(currentMapTool==='none'||currentMapTool==='select'||currentMapTool==='move'){_placeInfoDblAt=Date.now();showPlaceInfo(e.latlng);}});mapObj.on('contextmenu',function(e){if(e.originalEvent){e.originalEvent.preventDefault();}if(Date.now()-_ctxShownAt<350) return;showMapCtx(e.latlng,e.originalEvent?e.originalEvent.clientX:0,e.originalEvent?e.originalEvent.clientY:0,null,-1);});mapObj.on('movestart zoomstart',function(){hideDrawCtx();if(Date.now()-_placeInfoDblAt>900&&Date.now()-_drawPopupAt>900){hidePlaceInfo();try{mapObj.closePopup();}catch(e){}}var _cf3=document.getElementById('cableTypeFlyout');if(_cf3) _cf3.style.display='none';var _mp3=document.getElementById('mapMorePanel');if(_mp3) _mp3.style.display='none';var _fp3=document.getElementById('cableFilterPanel');if(_fp3) _fp3.style.display='none';var _fb3=document.getElementById('cableFilterBtn');if(_fb3){_fb3.classList.remove('active');_fb3.setAttribute('aria-expanded','false');}});mapObj.on('rotate',function(){updateNorthNeedle();});updateNorthNeedle();applyMapCursor();if(currentMapTool==='cable'&&mapObj.doubleClickZoom) mapObj.doubleClickZoom.disable();}
 fitMapBoxHeight(document.getElementById('map'),'mapPage');
 initRectSelect();
 var pts=[];
@@ -5837,7 +5935,7 @@ function deleteThisCol(){
  autoSave(true);closeModal();render(currentSearch);renderColRenameSettings();
 }
 function saveAll(){lockReleaseAll();autoSave(true);}
-function exportExcel(){if(!can(currentList,'export')){alert('ماعندكش صلاحية');return;}var vis=cols.map(function(c,i){return i;}).filter(function(i){return !isColHidden('main',i);});var rows=[vis.map(function(i){return cols[i];})];orders.forEach(function(o,i){var full=[i+1,o.no,o.code,orderHasFL(o)?(o.fl||'✅'):'',o.conn,o.place,o.date,o.deadline,o.survey,o.pdf,o.design,stageNames[o.stage-1],attLabel(o),o.note].concat(o.ex||[]);rows.push(vis.map(function(ci){return full[ci];}));});downloadXLSX('rased.xlsx',currentList||'أوامر العمل',rows,{headerRows:[0],textCols:[1,2,3,4].filter(function(ci){return vis.indexOf(ci)>=0;}).map(function(ci){return vis.indexOf(ci);}),autoFilter:true});}
+function exportExcel(){if(!can(currentList,'export')){alert('ماعندكش صلاحية');return;}var vis=cols.map(function(c,i){return i;}).filter(function(i){return !isColHidden('main',i);});var rows=[vis.map(function(i){return cols[i];})];orders.forEach(function(o,i){var full=[i+1,o.no,o.code,orderHasFL(o)?(o.fl||'✅'):'',o.conn,o.place,o.date,o.deadline,o.survey,o.pdf,o.design,stageNames[o.stage-1],attLabel(o),o.note].concat(o.ex||[]);rows.push(vis.map(function(ci){return full[ci];}));});downloadXLSX(xlExportName(currentList),currentList||'أوامر العمل',rows,{headerRows:[0],textCols:[1,2,3,4].filter(function(ci){return vis.indexOf(ci)>=0;}).map(function(ci){return vis.indexOf(ci);}),autoFilter:true});}
 var STEPS=[{s:2,key:'survey',label:'Survey finished'},{s:3,key:'pdf',label:'PDF uploaded'},{s:4,key:'design',label:'Designed'},{s:5,key:'delivery',label:'Delivered'}];
 function parseStageLog(h){if(typeof h!=='string'||h.indexOf('STAGE|')!==0) return null;var p=h.split('|');return {s:parseInt(p[1]),d:p[2],by:p.slice(3).join('|')};}
 function stepKey(st){return STEPS.filter(function(x){return x.s===st;})[0];}
@@ -5849,7 +5947,7 @@ function repCards(d){return [['Orders entered',d.entered.length],['Survey finish
 function repTable(head,rows){return '<div class="repTbl"><table><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr></thead><tbody>'+(rows.length?rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join(''):'<tr><td colspan="'+head.length+'">لا يوجد / None</td></tr>')+'</tbody></table></div>';}
 function repRows(d){return {who:Object.keys(d.who).map(function(n){return [n,d.who[n][2],d.who[n][3],d.who[n][4],d.who[n][5]];}),ent:d.entered.map(function(o){return [o.no,o.survey||'—',o.date,stageNames[o.stage-1]];}),act:d.ev.map(function(e){return [e.o.no,e.by||'—',e.label,e.d];})};}
 function makeReport(){var d=reportData(),rw=repRows(d);document.getElementById('repPrint').innerHTML='<h2 style="text-align:center;margin:12px 0 4px">RASED GIS - Work Orders Report</h2><p style="text-align:center;color:var(--muted);font-size:13px">From: '+esc(d.f||'—')+' &nbsp;&nbsp; To: '+esc(d.t||'—')+'</p><div class="repCards">'+repCards(d).map(function(c){return '<div><b>'+c[1]+'</b>'+c[0]+'</div>';}).join('')+'</div><b>Who finished what</b>'+repTable(['Name','Survey','PDF','Design','Delivery'],rw.who)+'<b>Orders entered</b>'+repTable(['Order No','Surveyor','Received','Stage'],rw.ent)+'<b>Activity details</b>'+repTable(['Order No','By','Step','Date'],rw.act);}
-function exportReport(){var d=reportData(),rw=repRows(d);var rows=[['RASED GIS - Work Orders Report'],['From',d.f||'','To',d.t||''],[]];rows.push(repCards(d).map(function(c){return c[0];}));rows.push(repCards(d).map(function(c){return c[1];}));rows.push([]);var secWho=rows.length;rows.push(['Who finished what']);var headWho=rows.length;rows.push(['Name','Survey','PDF','Design','Delivery']);rows=rows.concat(rw.who);rows.push([]);var secEnt=rows.length;rows.push(['Orders entered']);var headEnt=rows.length;rows.push(['Order No','Surveyor','Received','Stage']);var entStart=rows.length;rows=rows.concat(rw.ent);var entEnd=rows.length-1;rows.push([]);var secAct=rows.length;rows.push(['Activity details']);var headAct=rows.length;rows.push(['Order No','By','Step','Date']);var actStart=rows.length;rows=rows.concat(rw.act);var actEnd=rows.length-1;downloadXLSX('rased_report.xlsx','Report',rows,{titleRows:[0],sectionRows:[secWho,secEnt,secAct],headerRows:[3,headWho,headEnt,headAct],boldRows:[1,4],freeze:1,isTextCell:function(r,c){return (r>=entStart&&r<=entEnd&&c===0)||(r>=actStart&&r<=actEnd&&c===0);}});}
+function exportReport(){var d=reportData(),rw=repRows(d);var rows=[['RASED GIS - Work Orders Report'],['From',d.f||'','To',d.t||''],[]];rows.push(repCards(d).map(function(c){return c[0];}));rows.push(repCards(d).map(function(c){return c[1];}));rows.push([]);var secWho=rows.length;rows.push(['Who finished what']);var headWho=rows.length;rows.push(['Name','Survey','PDF','Design','Delivery']);rows=rows.concat(rw.who);rows.push([]);var secEnt=rows.length;rows.push(['Orders entered']);var headEnt=rows.length;rows.push(['Order No','Surveyor','Received','Stage']);var entStart=rows.length;rows=rows.concat(rw.ent);var entEnd=rows.length-1;rows.push([]);var secAct=rows.length;rows.push(['Activity details']);var headAct=rows.length;rows.push(['Order No','By','Step','Date']);var actStart=rows.length;rows=rows.concat(rw.act);var actEnd=rows.length-1;downloadXLSX(xlExportName('report'),'Report',rows,{titleRows:[0],sectionRows:[secWho,secEnt,secAct],headerRows:[3,headWho,headEnt,headAct],boldRows:[1,4],freeze:1,isTextCell:function(r,c){return (r>=entStart&&r<=entEnd&&c===0)||(r>=actStart&&r<=actEnd&&c===0);}});}
 function buildReportUI(){if(!pageShown('reportPage')){markDirty('reportPage');return;}_dirtyPages.reportPage=false;document.getElementById('logList').innerHTML=logs.slice(0,20).map(function(l){return '<div style="border-bottom:1px solid var(--border);padding:6px 0"><b>'+esc(l.name)+'</b> - '+esc(l.action)+'<br><small>'+esc(l.time)+'</small></div>';}).join('')||'مفيش سجل';makeReport();}
 
 /* ===== RASED-3 additions on the RASED-2 base ===== */
@@ -6453,11 +6551,24 @@ function deleteAttachment(idx,kind){var o=orders[idx];if(!o) return;if(!can(curr
    exactly as they are, plus normal paste (table order, as before).
    Choosing a column puts each pasted line into that column only, one new
    row per line, the rest of the row empty/default. */
-function pasteColNames(){if(pasteTarget==='fl') return flCols;if(pasteTarget==='asbuilt') return asbuiltCols.map(function(c){return c.l;});return cols;}
+var TEAM_PASTE_COLS=['الاسم','الإيميل','الموبايل','الوظيفة','يقدر يحذف؟','الحالة'];
+var TRACK_PASTE_COLS=['الاسم','الإيميل','أمر العمل','الحالة','البداية','النهاية','خط العرض','خط الطول'];
+var ABQTY_PASTE_COLS=['الفئة','المقاس','الكمية','الوحدة'];
+function pasteColNames(){
+ if(pasteTarget==='fl') return flCols;
+ if(pasteTarget==='asbuilt') return asbuiltCols.map(function(c){return c.l;});
+ if(pasteTarget==='team') return TEAM_PASTE_COLS;
+ if(pasteTarget==='track') return TRACK_PASTE_COLS;
+ if(pasteTarget==='abqty') return ABQTY_PASTE_COLS;
+ return cols;
+}
 function renderPasteCols(){
  var box=document.getElementById('pasteColList');if(!box) return;
  var h='<button type="button" class="pasteColBtn'+(pasteColChoice<0?' on':'')+'" onclick="setPasteCol(-1)">لصق عادي بدون اختيار عمود</button>';
- h+=pasteColNames().map(function(c,i){return '<button type="button" class="pasteColBtn'+(pasteColChoice===i?' on':'')+'" onclick="setPasteCol('+i+')">'+esc(c)+'</button>';}).join('');
+ h+=pasteColNames().map(function(c,i){
+  if((pasteTarget==='orders'||pasteTarget==='asbuilt')&&i===0) return '';
+  return '<button type="button" class="pasteColBtn'+(pasteColChoice===i?' on':'')+'" onclick="setPasteCol('+i+')">'+esc(c)+'</button>';
+ }).join('');
  box.innerHTML=h;
 }
 function setPasteCol(i){pasteColChoice=i;renderPasteCols();}
@@ -6489,6 +6600,7 @@ function setOrderColValue(o,ci,v){
 }
 /* paste from Excel: unlimited rows, one work order per pasted row */
 function doPaste(txt,target,colChoice){
+ if(typeof netOfflineBlocked==='function'&&netOfflineBlocked()) return false;
  txt=String(txt||'');
  if(!txt.trim()) return false;
  /* Excel puts tabs between cells and a new line per row; a cell that itself
@@ -6542,6 +6654,80 @@ function doPaste(txt,target,colChoice){
   var pAb=autoSave(true);
   renderAsBuilt(true);
   if(pAb&&pAb.then) pAb.then(function(ok){if(ok) showSaveMsg('✅ تم الحفظ — اتضاف '+newAb.length+' صف في As Built');});
+  return true;
+ }
+
+ if(target==='team'){
+  if(!isManagerUser()){alert('المدير بس');return false;}
+  var teamRows=rows.map(function(cells){
+   var v=['','','','','',''];
+   if(colChoice!==undefined&&colChoice!==null&&colChoice>=0) v[colChoice]=(cells[0]||'').trim();
+   else cells.forEach(function(c,i){if(i<6)v[i]=(c||'').trim();});
+   return v;
+  }).filter(function(v){return v.some(function(x){return x;});});
+  if(!teamRows.length) return false;
+  var teamDup=[],teamSeen={};
+  team.forEach(function(u){if(u.email)teamSeen[String(u.email).toLowerCase()]=1;});
+  var newTeam=teamRows.map(function(v){
+   var em=(v[1]||'').toLowerCase();
+   if(em&&teamSeen[em]) teamDup.push(em);
+   if(em)teamSeen[em]=1;
+   var role=v[3]||'مساح';
+   return {name:v[0]||em||'عامل',email:em,phone:v[2]||'',role:role,
+    canDelete:/^(yes|أيوه|ايوه|نعم|true|1)$/i.test(v[4]||'')?'yes':'no',
+    active:/^(stopped|موقوف|واقف)$/i.test(v[5]||'')?'stopped':'active',
+    perms:permDefaultFor(role,em)};
+  });
+  if(teamDup.length&&!confirm('الإيميلات دي موجودة في الفريق قبل كده:\n'+teamDup.join('\n')+'\n\nموافق تضيفهم تاني؟\nإلغاء = تخطي المكرر وإضافة الباقي بس')){
+   var _seen2={};team.forEach(function(u){if(u.email)_seen2[String(u.email).toLowerCase()]=1;});
+   newTeam=newTeam.filter(function(u){if(u.email&&_seen2[u.email])return false;if(u.email)_seen2[u.email]=1;return true;});
+  }
+  if(!newTeam.length) return false;
+  pushUndo();team=newTeam.concat(team);autoSave(true);render(currentSearch);return true;
+ }
+ if(target==='track'){
+  if(!isManagerUser()&&!can('track','add')){alert('ماعندكش صلاحية');return false;}
+  var trackRows=rows.map(function(cells){
+   var v=['','','','','','','',''];
+   if(colChoice!==undefined&&colChoice!==null&&colChoice>=0) v[colChoice]=(cells[0]||'').trim();
+   else cells.forEach(function(c,i){if(i<8)v[i]=(c||'').trim();});
+   return v;
+  }).filter(function(v){return v[0]||v[1]||v[2];});
+  if(!trackRows.length) return false;
+  var newTrack=trackRows.map(function(v){
+   var st=/^(خلص|done|finished|منتهي)$/i.test(v[3]||'')?'خلص':'شغال';
+   function _dt(x){if(!x)return '';var d=new Date(x);return isNaN(d)?'':d.toISOString();}
+   return {name:v[0]||'',email:(v[1]||'').toLowerCase(),order:v[2]||'',status:st,
+    start:_dt(v[4])||new Date().toISOString(),end:_dt(v[5]),
+    lat:v[6]===''?null:Number(v[6]),lng:v[7]===''?null:Number(v[7]),
+    updated:new Date().toISOString()};
+  });
+  trackingList=normTrackList(newTrack.concat(trackingList||[]));
+  publishTrackingList();renderTracking();return true;
+ }
+ if(target==='abqty'){
+  if(!(abCan('edit')||abCan('add'))){alert('ماعندكش صلاحية');return false;}
+  if(!_abDocDraft){alert('افتح أمر As Built الأول وبعدين الصق الكميات');return false;}
+  if(!guardLockKey(abDocLockKey(_abDocDraft.list,_abDocDraft.no),'As Built أمر '+_abDocDraft.no,'As Built','asbuilt',null)) return false;
+  function _abCatOf(v){
+   v=String(v||'').trim();if(!v) return 'lvUg';
+   if(ASBUILT_CATALOG[v]) return v;
+   var keys=Object.keys(ASBUILT_CATALOG);
+   for(var i=0;i<keys.length;i++){if(ASBUILT_CATALOG[keys[i]].label===v||abNormSearch(ASBUILT_CATALOG[keys[i]].label)===abNormSearch(v)) return keys[i];}
+   return 'other';
+  }
+  var qtyRows=rows.map(function(cells){
+   var v=['','','',''];
+   if(colChoice!==undefined&&colChoice!==null&&colChoice>=0) v[colChoice]=(cells[0]||'').trim();
+   else cells.forEach(function(c,i){if(i<4)v[i]=(c||'').trim();});
+   var cat=_abCatOf(v[0]);
+   return {cat:cat,size:v[1]||'أخرى',qty:v[2]===''?1:Number(String(v[2]).replace(',','.')),unit:v[3]||ASBUILT_CATALOG[cat].unit};
+  }).filter(function(r){return r.size||r.qty;});
+  qtyRows=abCleanQtyRows(qtyRows);
+  if(!qtyRows.length) return false;
+  var qbox=document.getElementById('abQtyRows');if(!qbox) return false;
+  qtyRows.forEach(function(r){qbox.insertAdjacentHTML('beforeend',abQtyRowHTML(r,qbox.children.length,false));});
+  abDocMsg('اتلصق '+qtyRows.length+' صف كميات — راجعهم ودوس حفظ التوثيق',true);
   return true;
  }
  if(!can(currentList,'add')){alert('ماعندكش صلاحية');return false;}
@@ -6869,8 +7055,19 @@ function excelFileChosen(inp){
  else{var rd=new FileReader();rd.onload=function(){done(rd.result);};rd.onerror=function(){done(null);};rd.readAsArrayBuffer(f);}
 }
 document.addEventListener('paste',function(e){var t=e.target;if(!t||!t.closest) return;var txt='';try{txt=(e.clipboardData||window.clipboardData).getData('text');}catch(err){}if(!txt||txt.indexOf('\n')<0) return;
- var target=null;if(t.closest('#bodyRows')) target='orders';else if(t.closest('#flBodyRows')) target='fl';else if(t.closest('#abTable')) target='asbuilt';
- if(!target) return;if(target==='asbuilt'&&!abCan('add')) return;e.preventDefault();pasteTarget=target;pasteColChoice=-1;document.getElementById('pasteText').value=txt;renderPasteCols();document.getElementById('pasteModal').style.display='block';});
+ var target=null,col=-1;
+ if(t.closest('#bodyRows')){target='orders';var td=t.closest('td');if(td&&td.parentNode)col=[].indexOf.call(td.parentNode.children,td);}
+ else if(t.closest('#flBodyRows')){target='fl';var td2=t.closest('td');if(td2&&td2.parentNode)col=[].indexOf.call(td2.parentNode.children,td2)-1;}
+ else if(t.closest('#abTable')){target='asbuilt';var td3=t.closest('td');if(td3&&td3.parentNode)col=[].indexOf.call(td3.parentNode.children,td3);}
+ else if(t.closest('#abQtyRows')) target='abqty';
+ else if(t.closest('#teamList')||t.closest('#teamPage .card')) target='team';
+ else if(t.closest('#trackList')) target='track';
+ if(!target) return;
+ if(target==='asbuilt'&&!abCan('add')) return;
+ if(target==='team'&&!isManagerUser()) return;
+ e.preventDefault();pasteTarget=target;
+ pasteColChoice=(col>0||(target==='fl'&&col>=0))?col:-1;
+ document.getElementById('pasteText').value=txt;renderPasteCols();document.getElementById('pasteModal').style.display='block';});
 /* column select / resize / row height / fullscreen (all tables) */
 var selectedColByTable={};
 function fillColSelects(){function set(id,labels,off){var sel=document.getElementById(id);if(!sel) return;var cur=sel.value;sel.innerHTML=labels.map(function(c,i){return '<option value="'+(i+(off||0))+'">'+esc(c)+'</option>';}).join('');if(cur!==''&&labels[parseInt(cur)-(off||0)]!==undefined) sel.value=cur;}
@@ -7006,7 +7203,7 @@ function renameFLColSetting(i){if(!isManagerUser()&&!isSuper()){alert('المد�
 function renameAbColSetting(j){if(!isManagerUser()&&!isSuper()){alert('المدير بس');return;}ensureAbPlaceCol(asbuiltCols);if(!asbuiltCols[j]) return;var v=document.getElementById('abColName_'+j).value.trim();if(!v) return;pushUndo();asbuiltCols[j].l=v;autoSave(true);renderAsBuilt(true);renderColRenameSettings();}
 Object.assign(EN_DICT,{'+ إضافة مكان جديد':'+ Add new place','إضافة مكان جديد':'Add new place','➕ إضافة مكان جديد':'➕ Add new place','اسم المكان بالعربي':'Place name in Arabic','اسم المكان بالإنجليزي':'Place name in English','اظهر الكل':'Show all','🔍 بحث':'🔍 Search','بحث':'Search','🗑️ حذف المحدد':'🗑️ Delete selected','⛶ تكبير الشاشة':'⛶ Full screen','عمود':'Column','الصف':'Row','لا توجد نتائج':'No results','رقم أمر العمل ده متكرر قبل كده، هل توافق عليه؟':'This work order number already exists. Do you approve it?','✅ تم الحفظ':'✅ Saved','أسماء الأعمدة':'Column names','التقارير':'Reports','ده توصيلات ولا مشاريع؟':'Connections or projects?','إلغاء / إغلاق':'Cancel / Close','مفيش FL للأمر ده':'No FL for this order','اختار صفوف بعلامة صح ✅ الأول وبعدين دوس حذف':'Select rows with ✅ first, then press Delete','ماعندكش صلاحية الحذف':'You do not have delete permission','✕ إغلاق التكبير':'✕ Close full screen','أعمدة FL':'FL columns','أعمدة As Built':'As Built columns','👁️ إظهار':'👁️ Show','🙈 إخفاء':'🙈 Hide','🗑️ حذف':'🗑️ Delete','لازم عمود واحد على الأقل يفضل ظاهر':'At least one column must stay visible','وهيتمسح كمان من قائمة As Built':'It will also be deleted from As Built'});
 EN_PAT.push([/^هل أنت متأكد من حذف (\d+) صف؟$/,'Are you sure you want to delete $1 rows?'],[/^في (\d+) صف رقم أمر العمل بتاعه متكرر قبل كده، هل توافق عليه؟$/,'$1 rows have a duplicate work order number. Do you approve?']);
-Object.assign(EN_DICT,{'لصق عادي بدون اختيار عمود':'Normal paste (no column chosen)','اختار عمود اللصق:':'Choose the paste column:','لصق عادي = البيانات تنزل بترتيب أعمدة الجدول زي ما هي. اختيار عمود = كل سطر يبقى صف جديد والقيمة تنزل في العمود ده بس.':'Normal paste = data lands in table column order as-is. Choosing a column = each line becomes a new row and the value lands in that column only.','هيتم حذف كل الصفوف المحددة، متأكد؟':'All selected rows will be deleted. Are you sure?','حذف الصفوف المحددة':'Delete selected rows','نعم':'Yes'});
+Object.assign(EN_DICT,{'تراجع عن آخر نقطة':'Undo last point','لصق كميات من اكسيل':'Paste quantities from Excel','لصق عادي بدون اختيار عمود':'Normal paste (no column chosen)','اختار عمود اللصق:':'Choose the paste column:','لصق عادي = البيانات تنزل بترتيب أعمدة الجدول زي ما هي. اختيار عمود = كل سطر يبقى صف جديد والقيمة تنزل في العمود ده بس.':'Normal paste = data lands in table column order as-is. Choosing a column = each line becomes a new row and the value lands in that column only.','هيتم حذف كل الصفوف المحددة، متأكد؟':'All selected rows will be deleted. Are you sure?','حذف الصفوف المحددة':'Delete selected rows','نعم':'Yes'});
 EN_PAT.push([/^⚠️ هتمسح (\d+) صف محدد من FL؟\nإلغاء = مش هيتمسح حاجة\.$/,'⚠️ Delete $1 selected FL rows?\nCancel = nothing will be deleted.'],[/^عدد الصفوف المحددة: (\d+)$/,'Selected rows: $1'],[/^في تكرار في أوامر العمل دي:\n([\s\S]*)\n\nموافق تضيفهم كلهم؟\nإلغاء = تخطي المكرر وإضافة الباقي بس$/,'These work orders are duplicates:\n$1\n\nAdd them all?\nCancel = skip the duplicates and add the rest only']);
 Object.assign(EN_DICT,{'📥 إضافة ملف إكسيل':'📥 Add Excel file','إضافة ملف إكسيل':'Add Excel file','اختار ملف إكسيل (.xlsx أو .xls أو .csv)':'Choose an Excel file (.xlsx, .xls or .csv)','مقدرتش أقرا الملف - جرّب تاني':'Could not read the file - try again','مقدرتش أقرا الملف ده - اتأكد إنه ملف إكسيل سليم وجرّب تاني':'Could not read this file - make sure it is a valid Excel file and try again','الملف فاضي أو مفيهوش صفوف بيانات':'The file is empty or has no data rows','متضافش أي صف من الملف - اتأكد إن الملف بنفس ترتيب أعمدة الجدول وإن الصفوف فيها رقم أمر أو كود':'No rows were added from the file - make sure the file follows the table column order and rows have an order number or code'});
 /* ===== Export ALL data: one Excel file, one sheet per table (manager only) =====
@@ -7100,7 +7297,7 @@ function doExportAll(){
   var dataRows=sheets.filter(function(s){return s.name!=='الفريق';}).reduce(function(n,s){return n+Math.max(0,s.rows.length-1);},0);
   if(!dataRows){alert('مفيش داتا');return;}
   if(fromDevice)alert('📴 مفيش اتصال بـ Firebase دلوقتي - التصدير ده من داتا الجهاز الحالي بس، وممكن متكونش أحدث نسخة');
-  downloadAllXLSX('RASED-all-data-'+todayStr()+'.xlsx',sheets);
+  downloadAllXLSX(xlExportName('all'),sheets);
  }
  if(fbReady&&fbRef&&navigator.onLine){
   var timer=setTimeout(function(){finish(expLocalData(),true);},15000);
@@ -7656,6 +7853,17 @@ function renderAsBuilt(force){
    +'<span class="abDocCell"><span class="abDocBadge'+(done?' done':'')+'">'+(done?'موثق ✅':'مستني توثيق')+'</span></span></div>';
  }).join('');
 }
+
+function exportAsBuiltDocsExcel(){
+ if(!abCan('export')){alert('ماعندكش صلاحية');return;}
+ var rows=[['م','رقم الأمر','القايمة','المرحلة','المكان','العامل/المساح','الحالة','اللي تم في الموقع','الكميات','ملاحظة','آخر توثيق بواسطة','وقت التوثيق']];
+ abDocOrders().forEach(function(x,i){
+  var d=asbuiltDocs[x.key]||{};
+  var qty=(d.qty||[]).map(function(q){var c=ASBUILT_CATALOG[q.cat];return (c?c.label:q.cat)+' '+(q.size||'')+': '+q.qty+' '+(q.unit||'');}).join(' | ');
+  rows.push([i+1,x.o.no,x.list,stageNames[x.o.stage-1]||'',x.o.place||'',abDocWorker(x.o)||'',abDocIsDone(x.key)?'موثق ✅':'مستني توثيق',(d.checks||[]).join(' | '),qty,d.note||'',d.by||'',d.at||'']);
+ });
+ downloadXLSX(xlExportName('asbuilt'),'As Built',rows,{headerRows:[0],textCols:[1],autoFilter:true});
+}
 function abDocFind(list,no){
  var arr=getListByName(list)||[];
  var o=arr.find(function(x){return String(x.no)===String(no);});
@@ -7698,7 +7906,7 @@ function abDocOpen(list,no){
   +'<div class="abDocTabs"><button type="button" class="active" data-abtab="done" onclick="abDocTab(\'done\',this)">✅ اللي تم في الموقع</button><button type="button" data-abtab="qty" onclick="abDocTab(\'qty\',this)">📏 الكميات</button><button type="button" data-abtab="file" onclick="abDocTab(\'file\',this)">📄 ملف الرسم والملاحظة</button></div>'
   +'<div class="abDocSection" data-absection="done"><h3>اللي تم في الموقع</h3><div class="abCheckGrid">'+checks+'</div></div>'
   +'<div class="abDocSection" data-absection="qty" style="display:none"><h3>الكميات المنفذة</h3><div id="abQtyRows">'+_abDocDraft.qty.map(function(r,i){return abQtyRowHTML(r,i,ro);}).join('')+'</div>'
-  +(ro?'':'<button type="button" class="btn2" onclick="abQtyAdd()">➕ إضافة كمية</button>')+'</div>'
+  +(ro?'':'<button type="button" class="btn2" onclick="abQtyAdd()">➕ إضافة كمية</button> <button type="button" class="btn2" onclick="openPaste(\'abqty\')">📋 لصق كميات من اكسيل</button>')+'</div>'
   +'<div class="abDocSection" data-absection="file" style="display:none"><h3>ملف الرسم</h3><div id="abDocFilePreview">'+abFilePreviewHTML(_abDocFile)+'</div>'
   +(ro?'':'<input type="file" id="abDocFileInput" accept="image/*,application/pdf" onchange="abDocFileChosen(this)">'
     +'<label>أو رابط ملف الرسم</label><input id="abDocFileLink" placeholder="https://..." value="'+esc((_abDocFile&&_abDocFile.kind==='link')?_abDocFile.url:'')+'">'
