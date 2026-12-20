@@ -78,13 +78,21 @@ td.colSelected,th.colSelected{background:#3A2A00 !important;color:#FFB800;border
 @keyframes offPulse{50%{transform:translateX(-50%) scale(1.07)}}
 #netToast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);transform:translateX(-50%);z-index:2147483001;background:#B71C1C;color:#fff;border:2px solid #FFB800;padding:14px 20px;border-radius:16px;font-weight:900;font-size:16px;box-shadow:0 10px 30px #000000aa;display:none;text-align:center;max-width:92vw;pointer-events:none;line-height:1.6}
 /* map fullscreen (2026-12-19): drawing map + tools fill the screen */
-#mapFullCloseBtn{display:none}
 body.mapFs{overflow:hidden}
 body.mapFs .top,body.mapFs .bottom{display:none!important}
 body.mapFs .mapWrap{position:fixed;inset:0;margin:0;z-index:12000;background:#000}
+body.mapFs .mapCtlTop{z-index:1300;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 10px)}
+/* phone/tablet touch: compact panel but finger-sized controls */
+@media(pointer:coarse){
+ #rotFloatBar button{min-height:40px;padding:6px 8px}
+ #rotFloatBar #rotCloseBtn{width:38px;height:38px;min-height:38px;font-size:16px}
+ #rotFloatBar .rotDeg input,#sizeRow .sizePct input{min-height:40px}
+ #rotFloatBar input[type=range],#sizeRow input[type=range]{height:32px}
+ body.mapFs #mapFullBtn{min-width:52px;min-height:52px}
+}
+@media(max-width:640px){#rotFloatBar{max-width:calc(100vw - 16px)}#rotFloatBar #rotCloseBtn{width:38px;height:38px;min-height:38px}}
+@media(min-width:641px) and (max-width:1180px){#rotFloatBar{width:min(560px,calc(100% - 150px))}}
 body.mapFs .mapWrap .mapBox{height:100dvh!important;width:100vw;border:none;border-radius:0;margin:0}
-body.mapFs #mapFullCloseBtn{display:block;position:absolute;z-index:1000;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:50%;transform:translateX(-50%);background:#D32F2F;color:#fff;border:2px solid #FFB800;border-radius:24px;padding:12px 22px;font-weight:900;font-size:15px;cursor:pointer;min-height:48px;box-shadow:0 6px 18px #000000aa;white-space:nowrap}
-body.mapFs .mapHintBar{bottom:70px}
 @media(max-height:520px){body.mapFs .mapHintBar{display:none}}
 #unselectBtn{position:fixed;top:calc(var(--topH,68px) + 6px);left:50%;transform:translateX(-50%);z-index:96;background:#12233F;border:2px solid #FFB800;color:#FFB800;padding:10px 18px;border-radius:24px;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 6px 18px #00000088;min-height:44px;white-space:nowrap}
 .editColBtn{background:#FFB800;border:none;color:#000;padding:.3em .6em;border-radius:8px;font-size:.85em;font-weight:900;cursor:pointer}
@@ -192,20 +200,21 @@ body.mapFs .mapHintBar{bottom:70px}
    tilted meter/RMU/mini/pole/TR/pin can be straightened; the bar shows
    only while exactly one rotatable drawing is selected */
 .drawRot{display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:center center}
-#rotFloatBar{position:absolute;z-index:946;bottom:112px;left:50%;transform:translateX(-50%);display:none;flex-wrap:wrap;gap:6px;align-items:center;background:rgba(10,22,40,.95);border:2px solid #FF7A00;border-radius:16px;padding:8px 10px;box-shadow:0 4px 14px #00000088;width:min(720px,calc(100% - 170px))}
-#rotFloatBar .rotTitle{color:#FFB800;font-weight:900;font-size:13px;white-space:nowrap}
-#rotFloatBar button{border:1px solid #FF7A00;background:#12233F;color:#fff;border-radius:12px;padding:10px 11px;font-weight:900;cursor:pointer;min-height:46px;white-space:nowrap;font-size:14px}
+#rotFloatBar{position:absolute;z-index:946;bottom:104px;left:50%;transform:translateX(-50%);display:none;flex-wrap:wrap;gap:4px;align-items:center;background:rgba(10,22,40,.94);border:1.5px solid #FF7A00;border-radius:12px;padding:5px 7px;box-shadow:0 4px 14px #00000088;width:min(540px,calc(100% - 170px))}
+#rotFloatBar #rotCloseBtn{background:#D32F2F;border-color:#D32F2F;color:#fff;border-radius:50%;width:30px;height:30px;min-height:30px;padding:0;font-size:15px;line-height:1;flex:none}
+#rotFloatBar .rotTitle{color:#FFB800;font-weight:900;font-size:11.5px;white-space:nowrap}
+#rotFloatBar button{border:1px solid #FF7A00;background:#12233F;color:#fff;border-radius:9px;padding:5px 7px;font-weight:900;cursor:pointer;min-height:34px;white-space:nowrap;font-size:12.5px}
 #rotFloatBar button:active{background:#FF7A00}
 #rotFloatBar .rotReset{background:#00C853;border-color:#00C853}
-#rotFloatBar input[type=range]{flex:1;min-width:80px;accent-color:#FF7A00;height:34px;margin:0}
+#rotFloatBar input[type=range]{flex:1;min-width:60px;accent-color:#FF7A00;height:24px;margin:0}
 #rotFloatBar .rotDeg{display:flex;align-items:center;gap:2px;color:#fff;font-weight:900;white-space:nowrap}
-#rotFloatBar .rotDeg input{width:58px;min-height:44px;margin:0;padding:6px 4px;text-align:center;font-weight:900;font-size:15px;border-radius:10px}
-#sizeRow{flex-basis:100%;display:flex;gap:6px;align-items:center;border-top:1px solid #FF7A0055;padding-top:8px}
-#sizeRow .sizeTitle{color:#FFB800;font-weight:900;font-size:13px;white-space:nowrap}
-#sizeRow input[type=range]{flex:1;min-width:70px;accent-color:#FF7A00;height:34px;margin:0}
+#rotFloatBar .rotDeg input{width:48px;min-height:34px;margin:0;padding:3px;text-align:center;font-weight:900;font-size:13px;border-radius:8px}
+#sizeRow{flex-basis:100%;display:flex;gap:4px;align-items:center;border-top:1px solid #FF7A0055;padding-top:5px}
+#sizeRow .sizeTitle{color:#FFB800;font-weight:900;font-size:11.5px;white-space:nowrap}
+#sizeRow input[type=range]{flex:1;min-width:55px;accent-color:#FF7A00;height:24px;margin:0}
 #sizeRow .sizePct{display:flex;align-items:center;gap:2px;color:#fff;font-weight:900;white-space:nowrap}
-#sizeRow .sizePct input{width:58px;min-height:44px;margin:0;padding:6px 4px;text-align:center;font-weight:900;font-size:15px;border-radius:10px}
-@media(max-width:640px){#rotFloatBar{bottom:108px;width:calc(100% - 16px);flex-wrap:wrap;justify-content:center;gap:5px;padding:7px 8px}#rotFloatBar button{padding:8px 7px;font-size:13px;min-height:44px}#rotFloatBar .rotTitle,#sizeRow .sizeTitle{display:none}#rotFloatBar .rotDeg input,#sizeRow .sizePct input{width:48px}#rotRange{order:5;flex-basis:100%}#sizeRow{order:6;flex-wrap:wrap;justify-content:center}#sizeRange{order:5;flex-basis:100%}}
+#sizeRow .sizePct input{width:48px;min-height:34px;margin:0;padding:3px;text-align:center;font-weight:900;font-size:13px;border-radius:8px}
+@media(max-width:640px){#rotFloatBar{bottom:100px;width:calc(100% - 16px);flex-wrap:wrap;justify-content:center;gap:4px;padding:5px 6px}#rotFloatBar button{padding:5px 6px;font-size:12px;min-height:36px}#rotFloatBar .rotTitle,#sizeRow .sizeTitle{display:none}#rotFloatBar .rotDeg input,#sizeRow .sizePct input{width:48px}#rotRange{order:5;flex-basis:100%}#sizeRow{order:6;flex-wrap:wrap;justify-content:center}#sizeRange{order:5;flex-basis:100%}}
 .placeInfo b{color:#FF7A00}
 .placeInfo .coords{direction:ltr;unicode-bidi:embed;font-weight:900}
 
@@ -836,7 +845,7 @@ body.mobKb #chatPage #chatWrap{height:max(190px,calc(var(--mobVVH,100dvh) - var(
  .mapSearchBox{right:116px;width:min(340px,calc(100% - 128px))}
  .mapHintBar{max-width:min(560px,calc(100% - 430px))}
  #selFloatBar,#cableFloatBar{max-width:calc(100% - 260px)}
- #rotFloatBar{width:min(720px,calc(100% - 260px))}
+ #rotFloatBar{width:min(540px,calc(100% - 260px))}
  .mobHandle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:40px;padding:7px 10px;background:var(--card2);border:none;border-bottom:2px solid #FF7A00;color:#FFB800;font-size:14px;font-weight:900;cursor:pointer;position:sticky;top:0;z-index:6}
  body.mobCollapsed .stickyBar{max-height:none;overflow:visible;padding:0}
  body.mobCollapsed .stickyBar>*:not(.mobHandle){display:none!important}
@@ -1218,7 +1227,6 @@ document.addEventListener('submit',function(e){
 <button type="button" id="mapRedoBtn" onclick="mapRedo()" title="رجوع / Redo">↪️<small>Redo</small></button>
 </div>
 <div class="mapCtl mapCtlTop"><button type="button" id="mapSearchBtn" onclick="toggleMapSearch()" title="بحث / Search">🔍<small>بحث</small></button><button type="button" id="locateBtn" onclick="locateMe()" title="موقعي / My location">◎<small>موقعي</small></button><button type="button" id="mapFullBtn" onclick="toggleMapFull()" title="تكبير الخريطة على الشاشة كلها / Fullscreen map">⛶<small>تكبير الخريطة</small></button></div>
-<button type="button" id="mapFullCloseBtn" onclick="toggleMapFull(false)">✕ إغلاق التكبير</button>
 <div class="mapSearchBox" id="mapSearchBox"><div class="row"><input id="mapSearchInput" placeholder="🔍 إحداثيات أو اسم مكان / مستشفى / حي" onkeydown="if(event.key==='Enter'){event.preventDefault();searchMap();}"><button type="button" class="go" onclick="searchMap()">بحث</button><button type="button" class="searchClose" onclick="toggleMapSearch(false)" title="إغلاق البحث / Close search" aria-label="إغلاق البحث">✕</button></div><div id="mapSearchMsg"></div><div id="mapSearchResults"></div></div>
 <div class="mapCtl mapRail" id="mapToolsBox">
 <button type="button" id="toolPin" data-tool="pin" onclick="setMapTool('pin')" title="دبوس / Pin">📍<small>دبوس</small></button>
@@ -1244,7 +1252,7 @@ document.addEventListener('submit',function(e){
 </div></div>
 <div id="cableFloatBar"><span id="cablePtCount" style="align-self:center;background:rgba(18,35,63,.94);color:#FFB800;border:1px solid #FF7A00;border-radius:12px;padding:12px 10px;font-weight:900;white-space:nowrap">نقط: 0</span><button type="button" id="cableUndoPtBtn" onclick="undoCablePoint()" style="background:#FFB800;color:#111">↩️ تراجع عن آخر نقطة</button><button type="button" id="cableFinishBtn" onclick="finishCable()" style="background:#00C853;color:#fff">✅ إنهاء الكيبل</button><button type="button" id="cableCancelBtn" onclick="cancelCable()" style="background:#12233F;color:#fff;border:1px solid #FF7A00">✖ إلغاء</button></div>
 <div id="selFloatBar"><span class="selCount" id="selCountTxt"></span><button type="button" class="selDel" onclick="deleteSelectedDraw()">🗑️ حذف المحدد</button><button type="button" class="selClear" onclick="clearDrawSelection()">✕ إلغاء التحديد</button></div>
-<div id="rotFloatBar" dir="ltr"><span class="rotTitle rotCtl" id="rotTitleTxt">🔄 روتيشن / Rotation</span><button type="button" class="rotCtl" onclick="rotateSelectedBy(-15)" title="تدوير شمال 15 درجة / Rotate left 15°">↺15°</button><button type="button" class="rotCtl" onclick="rotateSelectedBy(-1)" title="تدوير شمال درجة واحدة / Rotate left 1°">↺1°</button><input type="range" class="rotCtl" id="rotRange" min="-180" max="180" step="1" value="0" aria-label="زاوية تدوير المعدة / Equipment rotation angle" oninput="setSelectedRotation(this.value,false)" onchange="setSelectedRotation(this.value,true)"><span class="rotDeg rotCtl"><input type="number" id="rotDegInput" min="-180" max="180" step="1" value="0" aria-label="الزاوية بالدرجة / Angle in degrees" onchange="setSelectedRotation(this.value,true)" onkeydown="if(event.key==='Enter'){event.preventDefault();setSelectedRotation(this.value,true);this.blur();}">°</span><button type="button" class="rotCtl" onclick="rotateSelectedBy(1)" title="تدوير يمين درجة واحدة / Rotate right 1°">↻1°</button><button type="button" class="rotCtl" onclick="rotateSelectedBy(15)" title="تدوير يمين 15 درجة / Rotate right 15°">↻15°</button><button type="button" class="rotReset rotCtl" onclick="resetSelectedRotation()" title="رجّعها مستقيمة - صفر درجة / Straighten back to 0°">⟲ 0° مستقيمة</button><div id="sizeRow"><span class="sizeTitle" id="sizeTitleTxt">📐 حجم الأيقونة</span><button type="button" onclick="resizeSelectedBy(-10)" title="صغّر الأيقونة / Make the icon smaller">− صغّر</button><input type="range" id="sizeRange" min="40" max="250" step="5" value="100" aria-label="حجم أيقونة المعدة / Equipment icon size" oninput="setSelectedIconSize(this.value,false)" onchange="setSelectedIconSize(this.value,true)"><span class="sizePct"><input type="number" id="sizePctInput" min="40" max="250" step="5" value="100" aria-label="حجم الأيقونة بالنسبة المئوية / Icon size percent" onchange="setSelectedIconSize(this.value,true)" onkeydown="if(event.key==='Enter'){event.preventDefault();setSelectedIconSize(this.value,true);this.blur();}">%</span><button type="button" onclick="resizeSelectedBy(10)" title="كبّر الأيقونة / Make the icon bigger">+ كبّر</button><button type="button" class="rotReset" onclick="resetSelectedIconSize()" title="رجّع الحجم الطبيعي 100% / Back to normal size 100%">⟲ 100%</button></div></div>
+<div id="rotFloatBar" dir="ltr"><button type="button" id="rotCloseBtn" onclick="closeRotPanel()" title="اقفل الشريط / Close this bar" aria-label="اقفل شريط الروتيشن وحجم الأيقونة">✕</button><span class="rotTitle rotCtl" id="rotTitleTxt">🔄 روتيشن / Rotation</span><button type="button" class="rotCtl" onclick="rotateSelectedBy(-15)" title="تدوير شمال 15 درجة / Rotate left 15°">↺15°</button><button type="button" class="rotCtl" onclick="rotateSelectedBy(-1)" title="تدوير شمال درجة واحدة / Rotate left 1°">↺1°</button><input type="range" class="rotCtl" id="rotRange" min="-180" max="180" step="1" value="0" aria-label="زاوية تدوير المعدة / Equipment rotation angle" oninput="setSelectedRotation(this.value,false)" onchange="setSelectedRotation(this.value,true)"><span class="rotDeg rotCtl"><input type="number" id="rotDegInput" min="-180" max="180" step="1" value="0" aria-label="الزاوية بالدرجة / Angle in degrees" onchange="setSelectedRotation(this.value,true)" onkeydown="if(event.key==='Enter'){event.preventDefault();setSelectedRotation(this.value,true);this.blur();}">°</span><button type="button" class="rotCtl" onclick="rotateSelectedBy(1)" title="تدوير يمين درجة واحدة / Rotate right 1°">↻1°</button><button type="button" class="rotCtl" onclick="rotateSelectedBy(15)" title="تدوير يمين 15 درجة / Rotate right 15°">↻15°</button><button type="button" class="rotReset rotCtl" onclick="resetSelectedRotation()" title="رجّعها مستقيمة - صفر درجة / Straighten back to 0°">⟲ 0° مستقيمة</button><div id="sizeRow"><span class="sizeTitle" id="sizeTitleTxt">📐 حجم الأيقونة</span><button type="button" onclick="resizeSelectedBy(-10)" title="صغّر الأيقونة / Make the icon smaller">− صغّر</button><input type="range" id="sizeRange" min="40" max="250" step="5" value="100" aria-label="حجم أيقونة المعدة / Equipment icon size" oninput="setSelectedIconSize(this.value,false)" onchange="setSelectedIconSize(this.value,true)"><span class="sizePct"><input type="number" id="sizePctInput" min="40" max="250" step="5" value="100" aria-label="حجم الأيقونة بالنسبة المئوية / Icon size percent" onchange="setSelectedIconSize(this.value,true)" onkeydown="if(event.key==='Enter'){event.preventDefault();setSelectedIconSize(this.value,true);this.blur();}">%</span><button type="button" onclick="resizeSelectedBy(10)" title="كبّر الأيقونة / Make the icon bigger">+ كبّر</button><button type="button" class="rotReset" onclick="resetSelectedIconSize()" title="رجّع الحجم الطبيعي 100% / Back to normal size 100%">⟲ 100%</button></div></div>
 <div class="mapCtl mapTypeCtl">
 <button type="button" data-base="sat" onclick="setMapBase('sat')" title="قمر صناعي / Satellite">🛰️<small>قمر</small></button>
 <button type="button" data-base="streets" class="active" onclick="setMapBase('streets')" title="شوارع / Streets">🛣️<small>شوارع</small></button>
@@ -1337,7 +1345,7 @@ document.addEventListener('submit',function(e){
 <div class="modal" id="permModal"><div class="in" style="max-height:92vh;overflow:auto;max-width:900px"><h3 id="permTitle"></h3><div id="permBody"></div></div></div>
 <div class="modal" id="exportPassModal"><div class="in"><h3>📦 تصدير كل الداتا إكسيل</h3><label>كلمة سر التصدير</label><input type="password" id="exportPassInput" autocomplete="current-password" placeholder="كلمة السر" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmExportPass();}"><p id="exportPassMsg" style="color:#FF8A80;font-size:13px;min-height:18px"></p><div class="actions"><button class="btn-green" onclick="confirmExportPass()">📦 تصدير</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="attModal"><div class="in" style="max-width:760px"><h3 id="attTitle"></h3><div id="attContent"></div><div class="actions"><button class="btn2" onclick="closeModal()">إغلاق</button></div></div></div><input type="file" id="attFileInput" accept="image/*,.pdf,application/pdf" style="display:none" onchange="attFileChosen(this)"><input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" style="display:none" onchange="excelFileChosen(this)"><div class="bottom" id="bottomNav"></div></div>
 <script>
-window.onerror=function(m){var b=document.getElementById('errBox');if(b){b.style.display='block';b.innerText='خطأ: '+m;}};
+window.onerror=function(m,src,line){var msg=String(m||'');if(/^Script error\.?$/.test(msg.trim())&&!src&&!line){if(window.console)console.warn('cross-origin script error (no details)',m);return true;}if(/ResizeObserver loop/.test(msg))return true;var b=document.getElementById('errBox');if(b){b.style.display='block';b.innerText='خطأ: '+msg;}};
 function todayStr(){return new Date().toISOString().slice(0,10);}
 function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 /* ===== Excel export: formatted .xlsx that opens organized, no manual resizing ===== */
@@ -2378,6 +2386,8 @@ function openDrawPopup(id){
  _drawPopupAt=Date.now();
  L.popup({maxWidth:320}).setLatLng(ll).setContent(drawPopupHTML(item)).openOn(mapObj);
 }
+var _rotPanelClosedFor=null;
+function closeRotPanel(){_rotPanelClosedFor=selectedDrawId||'closed';var b=document.getElementById('rotFloatBar');if(b)b.style.display='none';}
 function updateDrawToolUI(){
  var btn=document.getElementById('deleteSelectedBtn');
  var _selN=drawSelCount();
@@ -2389,7 +2399,8 @@ function updateDrawToolUI(){
   var _ritem=(_selN===1&&selectedDrawId)?findDrawItem(selectedDrawId):null;
   var _showRot=!!(_ritem&&isRotatableDraw(_ritem)&&currentMapTool!=='cable');
   var _showSize=!!(_ritem&&isSizeableDraw(_ritem)&&currentMapTool!=='cable');
-  _rb.style.display=(_showRot||_showSize)?'flex':'none';
+  if(_rotPanelClosedFor&&_rotPanelClosedFor!==selectedDrawId) _rotPanelClosedFor=null;
+  _rb.style.display=((_showRot||_showSize)&&!_rotPanelClosedFor)?'flex':'none';
   _rb.querySelectorAll('.rotCtl').forEach(function(el){el.style.display=_showRot?'':'none';});
   if(_showRot){
    var _deg=normDrawRot(_ritem.rotation);
@@ -2534,12 +2545,14 @@ function resetSelectedIconSize(){
  applyDrawIconSize(it,100,true);
 }
 function focusSizeBar(id){
+ _rotPanelClosedFor=null;
  if(mapObj&&window.L){try{mapObj.closePopup();}catch(e){}}
  if(currentMapTool==='cable') setMapTool('select');
  selectDraw(id,true);
  setDrawHint(mapEn()?'📐 Use the Icon size row below: − smaller / + bigger, the slider, or type the percent - ⟲ 100% is the normal size':'📐 استخدم صف حجم الأيقونة تحت: − صغّر / + كبّر، أو السلايدر، أو اكتب النسبة - و⟲ 100% هو الحجم الطبيعي');
 }
 function focusRotationBar(id){
+ _rotPanelClosedFor=null;
  if(mapObj&&window.L){try{mapObj.closePopup();}catch(e){}}
  if(currentMapTool==='cable') setMapTool('select');
  selectDraw(id,true);
@@ -4048,11 +4061,12 @@ function workerPopupHTML(t){
  h+='<br>'+(en?'Last update: ':'آخر تحديث: ')+esc(fmtT(t.updated||t.start));
  return h;
 }
-/* Tracking points/names belong to the tracking list. On the drawing map
-   only a manager may see them; any worker sees the drawings only,
-   with no tracking shown. The tracking page (forTrack) and
-   the workers' silent location broadcast are untouched. */
-function workersOnDrawMap(){return !!(currentUser&&((currentUser.role&&String(currentUser.role).indexOf('مدير')>=0)||String(currentUser.email||'').toLowerCase()===MANAGER_EMAIL.toLowerCase()));}
+/* Tracking points/names belong ONLY to the tracking list and its map
+   (user agreement 2026-12-20): nobody - manager or worker - sees
+   tracking on the drawing map, and workers never see it at all there.
+   The tracking page (forTrack) and the workers' silent location
+   broadcast to the manager are untouched. */
+function workersOnDrawMap(){return false;}
 function addWorkerMarkers(map,forTrack){
  var out=[];
  if(!forTrack){
@@ -4346,6 +4360,7 @@ function toggleMapFull(force){
   window.scrollTo(0,_mapFsScrollY);
   if(typeof refitVisibleMaps==='function')setTimeout(refitVisibleMaps,60);
  }
+ var _fb=document.getElementById('mapFullBtn');if(_fb){_fb.innerHTML=on?'⛶<small>تصغير الشاشة</small>':'⛶<small>تكبير الخريطة</small>';_fb.setAttribute('aria-pressed',on?'true':'false');_fb.title=on?'تصغير الشاشة / Exit fullscreen':'تكبير الخريطة على الشاشة كلها / Fullscreen map';}
  mapFsInvalidate();
 }
 document.addEventListener('fullscreenchange',function(){
