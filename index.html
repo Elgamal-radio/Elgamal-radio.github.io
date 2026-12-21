@@ -8941,8 +8941,13 @@ function xfApply(list){
  var parent=rows.length?rows[0].parentNode:null;
  if(parent){
   var shownSet=new Set(shown);
-  rows.forEach(function(r){r.style.display=shownSet.has(r)?'':'none';});
-  ordered.forEach(function(r){parent.appendChild(r);});
+  rows.forEach(function(r){var d=shownSet.has(r)?'':'none';if(r.style.display!==d)r.style.display=d;});
+  /* append only when the visible order actually changes: re-appending a
+     row moves it in the DOM, which blurs a focused cell input and wipes
+     the text highlight inside it */
+  var cur=[].slice.call(parent.children).filter(function(r){return shownSet.has(r);});
+  var same=cur.length===ordered.length&&cur.every(function(r,i){return r===ordered[i];});
+  if(!same)ordered.forEach(function(r){parent.appendChild(r);});
  }
  /* main list cards mirror the table */
  if(list.key.indexOf('main:')===0){
@@ -8952,8 +8957,11 @@ function xfApply(list){
   if(host){
    var visIdx={};
    ordered.forEach(function(r){visIdx[r.getAttribute('data-idx')]=1;});
-   cards.forEach(function(c){c.style.display=visIdx[c.getAttribute('data-idx')]?'':'none';});
-   ordered.forEach(function(r){var c=byIdx[r.getAttribute('data-idx')];if(c)host.appendChild(c);});
+   cards.forEach(function(c){var d=visIdx[c.getAttribute('data-idx')]?'':'none';if(c.style.display!==d)c.style.display=d;});
+   var wantCards=ordered.map(function(r){return byIdx[r.getAttribute('data-idx')];}).filter(Boolean);
+   var curCards=[].slice.call(host.children).filter(function(c){return visIdx[c.getAttribute('data-idx')];});
+   var sameCards=curCards.length===wantCards.length&&curCards.every(function(c,i){return c===wantCards[i];});
+   if(!sameCards)wantCards.forEach(function(c){host.appendChild(c);});
   }
  }
  _xfApplying=false;
@@ -8982,9 +8990,10 @@ function xfBar(list,shown,rendered){
  if(total===null||total===undefined||total<rendered) total=rendered;
  var st=xfState(list.key),on=xfActive(st),sel=xfSelected(list);
  bar.classList.add('xfShow');
- bar.innerHTML='<span class="xfCount">🧾 '+xfT('الصفوف','Rows')+': '+shown+' '+xfT('من','of')+' '+total+'</span>'+
+ var _bh='<span class="xfCount">🧾 '+xfT('الصفوف','Rows')+': '+shown+' '+xfT('من','of')+' '+total+'</span>'+
   (sel?'<span>✅ '+xfT('محدد','Selected')+': '+sel+'</span>':'')+
   (on?'<button type="button" onclick="xfClearAll(\''+xfEsc(list.key)+'\')">'+xfT('✕ مسح كل الفلاتر','✕ Clear all filters')+'</button>':'');
+ if(bar._xfHtml!==_bh){bar._xfHtml=_bh;bar.innerHTML=_bh;}
  /* small total under the select-all checkbox, where one exists */
  if(list.kind==='table'){
   var cb=list.tbl.querySelector('thead input.selectAllCheck');
@@ -9171,7 +9180,7 @@ function xfQueue(){
 if(window.MutationObserver){
  new MutationObserver(function(ms){
   var rel=ms.some(function(m){
-   return !(m.target.closest&&m.target.closest('#xfPanel,.tblHeadClone,.xfBar,.xfCardBar'));
+   return !(m.target.closest&&m.target.closest('#xfPanel,.tblHeadClone,.xfBar,.xfCardBar,#cpBar,#ctxMenu'));
   });
   if(rel) xfQueue();
  }).observe(document.body,{childList:true,subtree:true});
@@ -9279,16 +9288,19 @@ function cpRange(){
  if(!CP)return null;
  return {r1:Math.min(CP.r1,CP.r2),r2:Math.max(CP.r1,CP.r2),c1:Math.min(CP.c1,CP.c2),c2:Math.max(CP.c1,CP.c2)};
 }
+function cpBarSet(bar,html){
+ if(bar._cpHtml!==html){bar._cpHtml=html;bar.innerHTML=html;}
+}
 function cpPaint(){
  document.querySelectorAll('td.cpSel,td.cpAnchor').forEach(function(td){td.classList.remove('cpSel','cpAnchor');});
  document.querySelectorAll('.cpCardSel').forEach(function(el){el.classList.remove('cpCardSel');});
  var bar=cpBar();
  if(CP_CARD&&CP_CARD.el&&document.contains(CP_CARD.el)){
   CP_CARD.el.classList.add('cpCardSel');
-  bar.innerHTML='<span class="cpInfo">'+cpT('صف محدد','Row selected')+'</span>'+
+  cpBarSet(bar,'<span class="cpInfo">'+cpT('صف محدد','Row selected')+'</span>'+
    '<button type="button" onclick="copyRowCP()">📋 '+cpT('نسخ الصف','Copy row')+'</button>'+
    '<button type="button" class="cpAlt" onclick="pasteRowNewCP()">📋 '+cpT('لصق كصف جديد','Paste as new row')+'</button>'+
-   '<button type="button" class="cpGhost" onclick="clearSelCP()">✕</button>';
+   '<button type="button" class="cpGhost" onclick="clearSelCP()">✕</button>');
   bar.style.display='flex';return;
  }
  if(!CP){bar.style.display='none';return;}
@@ -9303,12 +9315,12 @@ function cpPaint(){
  var a=rows[CP.r1]&&rows[CP.r1].children[CP.c1];
  if(a)a.classList.add('cpAnchor');
  var n=(g.r2-g.r1+1)*(g.c2-g.c1+1);
- bar.innerHTML='<span class="cpInfo">'+n+' '+cpT('خلية','cell(s)')+'</span>'+
+ cpBarSet(bar,'<span class="cpInfo">'+n+' '+cpT('خلية','cell(s)')+'</span>'+
   '<button type="button" onclick="copyCellsCP()">📋 '+cpT('نسخ','Copy')+'</button>'+
   '<button type="button" onclick="copyRowCP()">📋 '+cpT('نسخ الصف','Copy row')+'</button>'+
   '<button type="button" class="cpAlt" onclick="pasteCellsCP()">📋 '+cpT('لصق','Paste')+'</button>'+
   '<button type="button" class="cpAlt" onclick="pasteRowNewCP()">➕ '+cpT('لصق كصف جديد','Paste as new row')+'</button>'+
-  '<button type="button" class="cpGhost" onclick="clearSelCP()">✕</button>';
+  '<button type="button" class="cpGhost" onclick="clearSelCP()">✕</button>');
  bar.style.display='flex';
 }
 function cpPaintSoon(){
@@ -9882,5 +9894,102 @@ window.cpToTSV=cpToTSV;
 })();
 </script>
 
+
+<script>
+/* ===== text-selection persistence across rerenders =====
+   A rerender (Firebase echo, another worker's save, lock refresh)
+   rebuilds table rows, which used to wipe a text highlight inside a
+   cell after about a second. Capture the highlight by cell identity +
+   offsets before the rerender and restore it on the rebuilt cell, so
+   the user can take their time and still copy exactly what they marked.
+   Cell-range selection (cpSel) already repaints itself the same way. */
+(function(){
+function cellId(el){
+ var td=el.closest?el.closest('td'):null;
+ var card=el.closest?el.closest('[data-idx],[data-teamidx],[data-trackidx],[data-abdoc-key]'):null;
+ var host=td||card; if(!host) return null;
+ var tbl=host.closest?host.closest('table'):null;
+ var tr=td?td.closest('tr'):null;
+ return {tbl:tbl?tbl.id:'',
+  row:tr?(tr.getAttribute('data-no')||tr.getAttribute('data-flidx')||tr.getAttribute('data-idx')||''):
+        (card.getAttribute('data-idx')||card.getAttribute('data-teamidx')||card.getAttribute('data-trackidx')||card.getAttribute('data-abdoc-key')||''),
+  ci:td?[].indexOf.call(tr.children,td):-1,
+  card:!!card&&!td};
+}
+function findCell(id){
+ if(!id) return null;
+ var scope=id.tbl?document.getElementById(id.tbl):document;
+ if(!scope) return null;
+ var rows=scope.querySelectorAll('tr[data-no],tr[data-flidx],tr[data-idx],[data-teamidx],[data-trackidx],[data-abdoc-key]');
+ for(var i=0;i<rows.length;i++){
+  var r=rows[i];
+  var key=r.getAttribute('data-no')||r.getAttribute('data-flidx')||r.getAttribute('data-idx')||
+          r.getAttribute('data-teamidx')||r.getAttribute('data-trackidx')||r.getAttribute('data-abdoc-key')||'';
+  if(String(key)!==String(id.row)) continue;
+  if(id.ci>=0&&r.children[id.ci]) return r.children[id.ci];
+  if(id.ci<0) return r;
+ }
+ return null;
+}
+function capture(){
+ var ae=document.activeElement;
+ if(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA')&&ae.selectionStart!==undefined&&ae.selectionStart!==ae.selectionEnd){
+  var id=cellId(ae); if(!id) return null;
+  return {kind:'input',id:id,start:ae.selectionStart,end:ae.selectionEnd,dir:ae.selectionDirection||'none'};
+ }
+ try{
+  var sel=window.getSelection();
+  if(sel&&sel.rangeCount&&!sel.isCollapsed){
+   var range=sel.getRangeAt(0);
+   var node=range.startContainer;
+   var el=node.nodeType===1?node:node.parentElement;
+   if(!el||!el.closest||!el.closest('td,.card,.abDocCard')) return null;
+   var host=el.closest('td')||el.closest('.card,.abDocCard');
+   var pre=document.createRange();pre.selectNodeContents(host);pre.setEnd(range.startContainer,range.startOffset);
+   var start=pre.toString().length;
+   return {kind:'range',id:cellId(host),start:start,end:start+range.toString().length};
+  }
+ }catch(e){}
+ return null;
+}
+function restore(cap){
+ if(!cap) return;
+ var host=findCell(cap.id); if(!host) return;
+ if(cap.kind==='input'){
+  var inp=host.querySelector('input:not([type=checkbox]),textarea')||(host.tagName==='INPUT'||host.tagName==='TEXTAREA'?host:null);
+  if(!inp) return;
+  try{inp.focus({preventScroll:true});}catch(e){try{inp.focus();}catch(e2){}}
+  try{inp.setSelectionRange(Math.min(cap.start,inp.value.length),Math.min(cap.end,inp.value.length),cap.dir);}catch(e){}
+  return;
+ }
+ /* plain-text highlight: walk text nodes to the saved offsets */
+ try{
+  var walker=document.createTreeWalker(host,NodeFilter.SHOW_TEXT),nodes=[],total=0,n;
+  while((n=walker.nextNode())){nodes.push({n:n,from:total,to:total+n.nodeValue.length});total+=n.nodeValue.length;}
+  function at(off){
+   for(var i=0;i<nodes.length;i++) if(off<=nodes[i].to) return {n:nodes[i].n,o:Math.max(0,off-nodes[i].from)};
+   var last=nodes[nodes.length-1];return last?{n:last.n,o:last.n.nodeValue.length}:null;
+  }
+  var a=at(cap.start),b=at(cap.end); if(!a||!b) return;
+  var range=document.createRange();range.setStart(a.n,a.o);range.setEnd(b.n,b.o);
+  var sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+ }catch(e){}
+}
+['render','renderFL','renderAsBuilt','renderTracking','buildReportUI','renderDashboard','renderSettings'].forEach(function(name){
+ var orig=window[name];
+ if(typeof orig!=='function'||orig._selGuard) return;
+ var wrapped=function(){
+  var cap=capture();
+  var out=orig.apply(this,arguments);
+  if(cap){restore(cap);setTimeout(function(){restore(cap);},80);}
+  return out;
+ };
+ wrapped._selGuard=true;
+ window[name]=wrapped;
+});
+window._selGuardCapture=capture;
+window._selGuardRestore=restore;
+})();
+</script>
 </body>
 </html>
