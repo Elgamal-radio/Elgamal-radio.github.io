@@ -9183,5 +9183,671 @@ window.xfRefresh=xfRefresh;
 })();
 </script>
 
+<style>
+/* ===== copy / paste rows & cells (Excel-like, every list) ===== */
+td.cpSel{background:rgba(255,122,0,.38)!important;outline:2px solid #FF7A00;outline-offset:-2px}
+td.cpAnchor{outline:3px solid #FFB800;outline-offset:-3px}
+.cpCardSel{outline:3px solid #FF7A00!important;outline-offset:-3px;background:rgba(255,122,0,.18)!important}
+#cpBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 78px);z-index:2147482000;display:none;gap:6px;flex-wrap:wrap;justify-content:center;background:#12233F;border:2px solid #FF7A00;border-radius:16px;padding:8px;box-shadow:0 10px 30px #000000aa;max-width:96vw}
+#cpBar button{min-height:48px;padding:10px 14px;border:none;border-radius:12px;background:#FF7A00;color:#fff;font-weight:900;font-size:14px;cursor:pointer}
+#cpBar button.cpAlt{background:#1565C0}
+#cpBar button.cpGhost{background:#37474F}
+#cpBar .cpInfo{color:#FFB800;font-weight:900;align-self:center;padding:0 4px;font-size:13px}
+@media print{#cpBar{display:none!important}td.cpSel{outline:none}}
+</style>
+<script>
+/* ===== Copy/paste rows & cells in every list (Excel-like) =====
+   Selection lives on the rendered cells; writing goes straight to the
+   underlying records (orders / flRows / asbuiltList) in ONE save, after
+   the same permission + row-lock + offline guards as typing. The old
+   paste-into-a-chosen-column modal is untouched (its toolbar button,
+   and Ctrl+V with no cell selection, still open it). */
+(function(){
+var CP=null;            /* {tblId, r1,c1,r2,c2} visible-row indexes */
+var CP_CARD=null;       /* {kind:'team'|'track'|'order', idx, el} */
+var CP_CLIP=null;       /* {tsv, kind:'cells'|'row', list, obj} internal fallback */
+var _cpDrag=false,_cpLongT=null,_cpPaintQ=false;
+function cpEn(){return (typeof LANG!=='undefined'&&LANG==='en');}
+function cpT(ar,en){return cpEn()?en:ar;}
+function cpEsc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function cpMsg(m){try{showSaveMsg(m);}catch(e){} }
+function cpAlert(m){alert(m);}
+/* ---------- table geometry ---------- */
+function cpRows(tbl){
+ if(!tbl) return [];
+ return [].slice.call(tbl.querySelectorAll('tbody > tr')).filter(function(tr){
+  return !tr.classList.contains('filterRow')&&!tr.querySelector('.noResults')&&tr.children.length>1&&tr.style.display!=='none';
+ });
+}
+function cpTblOf(td){return td?td.closest('table'):null;}
+function cpPos(td){
+ var tbl=cpTblOf(td);if(!tbl)return null;
+ var tr=td.closest('tr');if(!tr||tr.classList.contains('filterRow'))return null;
+ var rows=cpRows(tbl),r=rows.indexOf(tr);if(r<0)return null;
+ var c=[].indexOf.call(tr.children,td);if(c<0)return null;
+ return {tbl:tbl,tblId:tbl.id||'',r:r,c:c,tr:tr,td:td};
+}
+function cpCellVal(td){
+ if(!td)return '';
+ var inp=td.querySelector('input:not([type=checkbox]),select,textarea');
+ if(inp){
+  if(inp.tagName==='SELECT'){
+   /* stage select: copy the stage name, not the number */
+   var o=inp.options[inp.selectedIndex];
+   var oc=inp.getAttribute('onchange')||'';
+   if(oc.indexOf("'stage'")>=0&&o)return o.textContent.trim();
+   return inp.value;
+  }
+  return inp.value;
+ }
+ var t=(td.innerText||td.textContent||'').trim();
+ return t.split('\n').filter(function(x){return x.indexOf('🔒')<0&&x.indexOf('انت شغال')<0;}).join(' ').trim();
+}
+function cpIsSerial(tbl,c,td){
+ if(c===0&&(tbl.id==='mainTable'||tbl.id==='flTable'||tbl.id==='abTable'))return true;
+ return !!(td&&td.classList&&td.classList.contains('serial'));
+}
+function cpIsDeleteCol(tbl,c,tr){
+ if((tbl.id==='mainTable'||tbl.id==='flTable'||tbl.id==='abTable')&&tr&&c===tr.children.length-1)return true;
+ return false;
+}
+function cpEditableCell(tbl,c,td,tr){
+ if(cpIsSerial(tbl,c,td)||cpIsDeleteCol(tbl,c,tr))return false;
+ if(tbl.id==='mainTable'&&(c===3||c===12))return false; /* FL check + attachment: generated */
+ if(tbl.id!=='mainTable'&&tbl.id!=='flTable'&&tbl.id!=='abTable')return false; /* report etc: copy only */
+ var inp=td?td.querySelector('input:not([type=checkbox]),select,textarea'):null;
+ if(!inp)return false;
+ if(inp.disabled||inp.readOnly)return false;
+ return true;
+}
+/* ---------- selection paint + touch bar ---------- */
+function cpBar(){
+ var b=document.getElementById('cpBar');
+ if(!b){b=document.createElement('div');b.id='cpBar';document.body.appendChild(b);}
+ return b;
+}
+function cpRange(){
+ if(!CP)return null;
+ return {r1:Math.min(CP.r1,CP.r2),r2:Math.max(CP.r1,CP.r2),c1:Math.min(CP.c1,CP.c2),c2:Math.max(CP.c1,CP.c2)};
+}
+function cpPaint(){
+ document.querySelectorAll('td.cpSel,td.cpAnchor').forEach(function(td){td.classList.remove('cpSel','cpAnchor');});
+ document.querySelectorAll('.cpCardSel').forEach(function(el){el.classList.remove('cpCardSel');});
+ var bar=cpBar();
+ if(CP_CARD&&CP_CARD.el&&document.contains(CP_CARD.el)){
+  CP_CARD.el.classList.add('cpCardSel');
+  bar.innerHTML='<span class="cpInfo">'+cpT('صف محدد','Row selected')+'</span>'+
+   '<button type="button" onclick="copyRowCP()">📋 '+cpT('نسخ الصف','Copy row')+'</button>'+
+   '<button type="button" class="cpAlt" onclick="pasteRowNewCP()">📋 '+cpT('لصق كصف جديد','Paste as new row')+'</button>'+
+   '<button type="button" class="cpGhost" onclick="clearSelCP()">✕</button>';
+  bar.style.display='flex';return;
+ }
+ if(!CP){bar.style.display='none';return;}
+ var tbl=document.getElementById(CP.tblId);
+ if(!tbl){bar.style.display='none';return;}
+ var rows=cpRows(tbl),g=cpRange();
+ for(var r=g.r1;r<=g.r2&&r<rows.length;r++){
+  for(var c=g.c1;c<=g.c2;c++){
+   var td=rows[r].children[c];if(td)td.classList.add('cpSel');
+  }
+ }
+ var a=rows[CP.r1]&&rows[CP.r1].children[CP.c1];
+ if(a)a.classList.add('cpAnchor');
+ var n=(g.r2-g.r1+1)*(g.c2-g.c1+1);
+ bar.innerHTML='<span class="cpInfo">'+n+' '+cpT('خلية','cell(s)')+'</span>'+
+  '<button type="button" onclick="copyCellsCP()">📋 '+cpT('نسخ','Copy')+'</button>'+
+  '<button type="button" onclick="copyRowCP()">📋 '+cpT('نسخ الصف','Copy row')+'</button>'+
+  '<button type="button" class="cpAlt" onclick="pasteCellsCP()">📋 '+cpT('لصق','Paste')+'</button>'+
+  '<button type="button" class="cpAlt" onclick="pasteRowNewCP()">➕ '+cpT('لصق كصف جديد','Paste as new row')+'</button>'+
+  '<button type="button" class="cpGhost" onclick="clearSelCP()">✕</button>';
+ bar.style.display='flex';
+}
+function cpPaintSoon(){
+ if(_cpPaintQ)return;_cpPaintQ=true;
+ setTimeout(function(){_cpPaintQ=false;cpPaint();},70);
+}
+window.clearSelCP=function(){CP=null;CP_CARD=null;cpPaint();};
+function cpSelect(pos,extend){
+ if(!pos)return;
+ CP_CARD=null;
+ if(extend&&CP&&CP.tblId===pos.tblId){CP.r2=pos.r;CP.c2=pos.c;}
+ else CP={tblId:pos.tblId,r1:pos.r,c1:pos.c,r2:pos.r,c2:pos.c};
+ cpPaint();
+}
+/* ---------- TSV ---------- */
+function cpToTSV(grid){
+ return grid.map(function(r){return r.map(function(c){
+  var s=String(c==null?'':c);
+  return /[\t\n\r"]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+ }).join('\t');}).join('\n');
+}
+function cpParseTSV(txt){
+ txt=String(txt||'').replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+ if(txt.charAt(txt.length-1)==='\n')txt=txt.slice(0,-1);
+ var delim=txt.indexOf('\t')>=0?'\t':null;
+ if(!delim)return txt.split('\n').map(function(l){return [l];});
+ var rows=[],row=[],cell='',inQ=false;
+ for(var i=0;i<txt.length;i++){var ch=txt[i];
+  if(inQ){
+   if(ch==='"'){if(txt[i+1]==='"'){cell+='"';i++;}else inQ=false;}
+   else cell+=ch;
+  }else if(ch==='"'&&cell===''){inQ=true;}
+  else if(ch===delim){row.push(cell);cell='';}
+  else if(ch==='\n'){row.push(cell);cell='';rows.push(row);row=[];}
+  else cell+=ch;
+ }
+ row.push(cell);rows.push(row);
+ return rows;
+}
+function cpWriteClip(tsv,kind,list,obj){
+ CP_CLIP={tsv:tsv,kind:kind||'cells',list:list||'',obj:obj||null,at:Date.now()};
+ try{clipboardInfo=tsv;}catch(e){}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(tsv).catch(function(){});
+ }
+}
+function cpReadClip(cb){
+ if(navigator.clipboard&&navigator.clipboard.readText){
+  navigator.clipboard.readText().then(function(t){
+   if(t&&t.trim())cb(t);
+   else if(CP_CLIP)cb(CP_CLIP.tsv);
+   else cb('');
+  }).catch(function(){cb(CP_CLIP?CP_CLIP.tsv:'');});
+ }else cb(CP_CLIP?CP_CLIP.tsv:'');
+}
+/* ---------- copy ---------- */
+function cpSelGrid(){
+ if(!CP)return null;
+ var tbl=document.getElementById(CP.tblId);if(!tbl)return null;
+ var rows=cpRows(tbl),g=cpRange(),grid=[];
+ for(var r=g.r1;r<=g.r2&&r<rows.length;r++){
+  var line=[];
+  for(var c=g.c1;c<=g.c2;c++)line.push(cpCellVal(rows[r].children[c]));
+  grid.push(line);
+ }
+ return grid;
+}
+window.copyCellsCP=function(){
+ var grid=cpSelGrid();
+ if(!grid||!grid.length){cpAlert(cpT('حدد خلية الأول','Select a cell first'));return false;}
+ var tsv=cpToTSV(grid);
+ cpWriteClip(tsv,'cells',CP.tblId,null);
+ cpMsg('📋 '+cpT('اتنسخ','Copied')+': '+grid.length+'×'+(grid[0]?grid[0].length:0));
+ return true;
+};
+function cpRowValues(tbl,tr){
+ var vals=[];
+ for(var c=0;c<tr.children.length;c++){
+  if(cpIsSerial(tbl,c,tr.children[c])||cpIsDeleteCol(tbl,c,tr))continue;
+  if(tbl.id==='mainTable'&&c===3){vals.push('');continue;}
+  if(tbl.id==='mainTable'&&c===12){vals.push('');continue;}
+  vals.push(cpCellVal(tr.children[c]));
+ }
+ return vals;
+}
+function cpCardValues(){
+ if(!CP_CARD)return null;
+ var i=CP_CARD.idx;
+ try{
+  if(CP_CARD.kind==='team'){var t=team[i];if(!t)return null;
+   return {vals:[t.name||'',t.email||'',t.phone||'',t.role||'',t.canDelete==='yes'?'yes':'no',t.active==='stopped'?'stopped':'active'],obj:JSON.parse(JSON.stringify(t))};}
+  if(CP_CARD.kind==='track'){var k=trackingList[i];if(!k)return null;
+   return {vals:[k.name||'',k.email||'',k.order||'',k.status||'',k.start||'',k.end||'',k.lat==null?'':k.lat,k.lng==null?'':k.lng],obj:JSON.parse(JSON.stringify(k))};}
+  if(CP_CARD.kind==='order'){var o=orders[i];if(!o)return null;
+   return {vals:null,obj:JSON.parse(JSON.stringify(o))};}
+  if(CP_CARD.kind==='abdoc'){
+   var parts=String(i).split('|'),lst=parts[0],no=parts.slice(1).join('|');
+   var arr=getListByName(lst)||[],oo=arr.find(function(x){return String(x.no)===no;});
+   if(!oo)return null;
+   var dd=(typeof asbuiltDocs!=='undefined'&&asbuiltDocs[abDocKey(lst,no)])||{};
+   return {vals:[oo.no,lst,stageNames[oo.stage-1]||'',oo.place||'',abDocWorker(oo)||'',dd.status==='done'?'موثق':'مستني توثيق'],
+           obj:{_abList:lst,order:JSON.parse(JSON.stringify(oo))}};
+  }
+ }catch(e){}
+ return null;
+}
+window.copyRowCP=function(){
+ if(CP_CARD){
+  var cv=cpCardValues();
+  if(!cv){cpAlert(cpT('حدد صف الأول','Select a row first'));return false;}
+  var tsv=cv.vals?cpToTSV([cv.vals]):'';
+  cpWriteClip(tsv,'row',CP_CARD.kind,cv.obj);
+  cpMsg('📋 '+cpT('اتنسخ الصف','Row copied'));
+  return true;
+ }
+ if(!CP){cpAlert(cpT('حدد خلية أو صف الأول','Select a cell or row first'));return false;}
+ var tbl=document.getElementById(CP.tblId),rows=cpRows(tbl),g=cpRange();
+ var grid=[],obj=null;
+ for(var r=g.r1;r<=g.r2&&r<rows.length;r++)grid.push(cpRowValues(tbl,rows[r]));
+ if(g.r1===g.r2){
+  var tr=rows[g.r1];
+  try{
+   if(tbl.id==='mainTable')obj=JSON.parse(JSON.stringify(orders[+tr.getAttribute('data-idx')]));
+   else if(tbl.id==='flTable')obj=flRows[+tr.getAttribute('data-flidx')].slice();
+   else if(tbl.id==='abTable')obj=JSON.parse(JSON.stringify(asbuiltList[+tr.getAttribute('data-idx')]));
+  }catch(e){obj=null;}
+ }
+ cpWriteClip(cpToTSV(grid),'row',tbl.id,obj);
+ cpMsg('📋 '+cpT('اتنسخ الصف','Row copied'));
+ return true;
+};
+/* ---------- guards ---------- */
+function cpOffline(){return (typeof netOfflineBlocked==='function'&&netOfflineBlocked());}
+function cpPermEdit(tblId){
+ if(tblId==='mainTable')return can(currentList,'edit');
+ if(tblId==='flTable')return can('fl','edit');
+ if(tblId==='abTable')return abCan('edit');
+ return false;
+}
+function cpPermAdd(tblId){
+ if(tblId==='mainTable')return can(currentList,'add');
+ if(tblId==='flTable')return can('fl','add');
+ if(tblId==='abTable')return abCan('add');
+ return false;
+}
+/* ---------- paste grid into a table ---------- */
+function cpPasteGrid(txt){
+ if(!CP)return false;
+ var tbl=document.getElementById(CP.tblId);
+ if(!tbl)return false;
+ if(tbl.id!=='mainTable'&&tbl.id!=='flTable'&&tbl.id!=='abTable'){
+  cpAlert(cpT('القايمة دي للعرض والنسخ بس، اللصق مش متاح فيها','This list is view/copy only; paste is not available here'));
+  return false;
+ }
+ if(cpOffline())return false;
+ if(!cpPermEdit(tbl.id)){cpAlert(cpT('ماعندكش صلاحية تعديل على القايمة دي','You do not have edit permission for this list'));return false;}
+ var grid=cpParseTSV(txt);
+ if(!grid.length||!grid.some(function(r){return r.some(function(c){return String(c).trim();});})){
+  cpAlert(cpT('مفيش حاجة في الحافظة تتلصق','Nothing to paste'));return false;
+ }
+ var rows=cpRows(tbl),g=cpRange();
+ var startR=g.r1,startC=g.c1;
+ /* a single copied value fills the whole selected range, like Excel */
+ if(grid.length===1&&grid[0].length===1&&(g.r2>g.r1||g.c2>g.c1)){
+  var v=grid[0][0],filled=[];
+  for(var fr=0;fr<=g.r2-g.r1;fr++){var fl=[];for(var fc=0;fc<=g.c2-g.c1;fc++)fl.push(v);filled.push(fl);}
+  grid=filled;
+ }
+ var needRows=startR+grid.length-rows.length;
+ if(needRows>0&&!cpPermAdd(tbl.id)){
+  cpAlert(cpT('اللصق محتاج صفوف جديدة وماعندكش صلاحية إضافة','Paste needs new rows and you do not have add permission'));
+  return false;
+ }
+ /* lock pre-check on every existing record the paste would touch */
+ var i,r,c,tr,idx;
+ var _locked=[];
+ if(tbl.id==='mainTable'){
+  for(r=0;r<grid.length&&startR+r<rows.length;r++){
+   var o=orders[+rows[startR+r].getAttribute('data-idx')];
+   if(o&&lockedByOther(o.no))_locked.push(lockedByOther(o.no));
+  }
+ }else if(tbl.id==='flTable'){
+  for(r=0;r<grid.length&&startR+r<rows.length;r++){
+   idx=+rows[startR+r].getAttribute('data-flidx');
+   if(lockedByOtherKey(flLockKey(idx)))_locked.push(lockedByOtherKey(flLockKey(idx)));
+  }
+  if(needRows>0&&!flStructuralGuard())return false;
+ }
+ if(_locked.length){
+  if(!isSuper()){lockMsg(_locked[0]);return false;}
+  if(!confirm(cpT('في صفوف مقفولة بواسطة ','Some rows are locked by ')+(_locked[0].name||'')+cpT('، عايز تكسر القفل وتلصق؟',' — break the lock and paste?')))return false;
+ }
+ pushUndo();
+ var skipped=0,written=0,newIdxs=[];
+ if(tbl.id==='mainTable'){
+  var targets=[];
+  for(r=0;r<grid.length;r++){
+   if(startR+r<rows.length)targets.push(orders[+rows[startR+r].getAttribute('data-idx')]);
+   else{var no=blankOrder(['لصق']);orders.push(no);targets.push(no);newIdxs.push(orders.length-1);}
+  }
+  /* acquire locks (manager break-lock confirm lives in guardOrderEdit) */
+  for(i=0;i<targets.length;i++){if(targets[i])lockAcquire(targets[i],true);}
+  grid.forEach(function(line,ri){
+   var o=targets[ri];if(!o)return;
+   line.forEach(function(val,ci){
+    var col=startC+ci;
+    if(col===0||col===3||col===12||col>=cols.length){skipped++;return;}
+    setOrderColValue(o,col,String(val).trim());written++;
+   });
+  });
+  syncList();autoSave(true);render(currentSearch);
+ }else if(tbl.id==='flTable'){
+  var ftargets=[];
+  for(r=0;r<grid.length;r++){
+   if(startR+r<rows.length)ftargets.push(+rows[startR+r].getAttribute('data-flidx'));
+   else{flRows.push(flCols.map(function(){return '';}));ftargets.push(flRows.length-1);newIdxs.push(flRows.length-1);}
+  }
+  for(i=0;i<ftargets.length;i++){lockAcquireKey(flLockKey(ftargets[i]),flLockLabel(ftargets[i]),'FL','fl',ftargets[i],'',true);}
+  grid.forEach(function(line,ri){
+   var fi=ftargets[ri];
+   if(!Array.isArray(flRows[fi]))flRows[fi]=[];
+   line.forEach(function(val,ci){
+    var col=startC+ci-1; /* cell 0 is the serial */
+    if(col<0||col>=flCols.length){skipped++;return;}
+    flRows[fi][col]=String(val).trim();written++;
+   });
+  });
+  saveFL(true);renderFL();
+  flDupWarnRows(ftargets);
+ }else if(tbl.id==='abTable'){
+  asbuiltList=abNormList(asbuiltList);
+  var atargets=[];
+  for(r=0;r<grid.length;r++){
+   if(startR+r<rows.length)atargets.push(+rows[startR+r].getAttribute('data-idx'));
+   else{asbuiltList.push(abBlankRow());atargets.push(asbuiltList.length-1);newIdxs.push(asbuiltList.length-1);}
+  }
+  /* column keys from the rendered header cells of the anchor row */
+  var anchorTr=rows[startR]||rows[0];
+  var colKeys=[];
+  if(anchorTr)[].forEach.call(anchorTr.children,function(td){
+   var inp=td.querySelector('[data-ab-k]');
+   colKeys.push(inp?inp.getAttribute('data-ab-k'):null);
+  });
+  grid.forEach(function(line,ri){
+   var a=asbuiltList[atargets[ri]];if(!a)return;
+   line.forEach(function(val,ci){
+    var col=startC+ci,key=colKeys[col];
+    if(!key){skipped++;return;}
+    a[key]=abTransformVal(key,String(val).trim());written++;
+   });
+  });
+  autoSave(true);renderAsBuilt(true);
+ }
+ cpMsg('📋 '+cpT('اتلصق','Pasted')+' '+written+' '+cpT('خلية','cell(s)')+
+  (newIdxs.length?' + '+newIdxs.length+' '+cpT('صف جديد','new row(s)'):'')+
+  (skipped?' — '+cpT('اتخطى','skipped')+' '+skipped+' '+cpT('(سيريال/عمود ثابت/بره الجدول)','(serial/fixed/outside table)'):''));
+ cpPaintSoon();
+ return true;
+}
+window.pasteCellsCP=function(){
+ if(CP_CARD){return window.pasteRowNewCP();}
+ if(!CP){cpAlert(cpT('حدد الخلية اللي هتلصق فيها الأول','Select the destination cell first'));return false;}
+ cpReadClip(function(t){
+  if(!t){cpAlert(cpT('مفيش حاجة في الحافظة — انسخ الأول','Clipboard is empty — copy first'));return;}
+  cpPasteGrid(t);
+ });
+ return true;
+};
+/* ---------- paste as new row(s) ---------- */
+window.pasteRowNewCP=function(){
+ if(cpOffline())return false;
+ /* team / tracking cards: reuse the existing paste path (permissions +
+    duplicate-email confirmation already live there) */
+ if(CP_CARD&&(CP_CARD.kind==='team'||CP_CARD.kind==='track')){
+  var target=CP_CARD.kind;
+  cpReadClip(function(t){
+   if(!t){cpAlert(cpT('مفيش حاجة في الحافظة — انسخ الصف الأول','Clipboard is empty — copy the row first'));return;}
+   if(doPaste(t,target,-1))cpMsg('📋 '+cpT('اتلصق كصف جديد','Pasted as a new row'));
+  });
+  return true;
+ }
+ if(CP_CARD&&CP_CARD.kind==='abdoc'){
+  if(!can(currentList,'add')&&!abCan('add')){cpAlert(cpT('ماعندكش صلاحية إضافة','You do not have add permission'));return false;}
+  var finishAb=function(txt){
+   pushUndo();
+   var o,lst='توصيلات';
+   if(CP_CLIP&&CP_CLIP.kind==='row'&&CP_CLIP.obj&&CP_CLIP.obj.order){
+    o=JSON.parse(JSON.stringify(CP_CLIP.obj.order));lst=CP_CLIP.obj._abList||lst;
+   }else{
+    var grid=txt?cpParseTSV(txt):[];
+    if(!grid.length){cpAlert(cpT('مفيش حاجة في الحافظة — انسخ الصف الأول','Clipboard is empty — copy the row first'));return;}
+    o=blankOrder(['لصق']);o.no=String(grid[0][0]||'').trim();o.place=String(grid[0][3]||grid[0][2]||'').trim();o.stage=4;
+    if(grid[0][1]&&(grid[0][1].indexOf('مشاريع')>=0))lst='مشاريع';
+   }
+   var arr=getListByName(lst);
+   var warn=o.no&&arr.some(function(x){return normNS(x.no)===normNS(o.no);});
+   o.history=(o.history||[]).concat(['لصق كصف جديد As Built']);
+   arr.push(o);syncList();autoSave(true);renderAsBuilt(true);
+   cpMsg('📋 '+cpT('اتلصق كصف جديد في','Pasted as a new row in')+' '+lst);
+   if(warn)setTimeout(function(){alert(cpT('⚠️ رقم الأمر '+o.no+' موجود قبل كده — اتلصق زي ما هو، غيّره لو مش قصدك تكرار','⚠️ Order no '+o.no+' already exists — pasted as-is'));},80);
+  };
+  if(CP_CLIP&&CP_CLIP.kind==='row'&&CP_CLIP.obj)finishAb(CP_CLIP.tsv);
+  else cpReadClip(finishAb);
+  return true;
+ }
+ var tblId=CP_CARD&&CP_CARD.kind==='order'?'mainTable':(CP?CP.tblId:null);
+ if(!tblId){cpAlert(cpT('حدد صف الأول','Select a row first'));return false;}
+ if(tblId!=='mainTable'&&tblId!=='flTable'&&tblId!=='abTable'){
+  cpAlert(cpT('القايمة دي للعرض والنسخ بس','This list is view/copy only'));return false;
+ }
+ if(!cpPermAdd(tblId)){cpAlert(cpT('ماعندكش صلاحية إضافة على القايمة دي','You do not have add permission for this list'));return false;}
+ var finish=function(txt){
+  var grid=txt?cpParseTSV(txt):[];
+  var hasObj=CP_CLIP&&CP_CLIP.kind==='row'&&CP_CLIP.obj&&
+   (CP_CLIP.list===tblId||(tblId==='mainTable'&&CP_CLIP.list==='order'));
+  if(!hasObj&&!grid.length){cpAlert(cpT('مفيش حاجة في الحافظة — انسخ الصف الأول','Clipboard is empty — copy the row first'));return;}
+  if(tblId==='flTable'&&!flStructuralGuard())return;
+  pushUndo();
+  var added=0,warn='';
+  if(tblId==='mainTable'){
+   var srcRows=hasObj?[CP_CLIP.obj]:grid;
+   srcRows.forEach(function(src){
+    var o;
+    if(hasObj){o=JSON.parse(JSON.stringify(src));}
+    else{
+     o=blankOrder(['لصق']);
+     src.forEach(function(val,ci){setOrderColValue(o,ci+1,String(val).trim());});
+    }
+    o.history=(o.history||[]).concat(['لصق كصف جديد']);
+    /* order number kept as copied (user choice) — warn, never silently change */
+    if(o.no&&orders.some(function(x){return normNS(x.no)===normNS(o.no);}))
+     warn=cpT('⚠️ رقم الأمر '+o.no+' موجود قبل كده — اتلصق زي ما هو، غيّره لو مش قصدك تكرار',
+              '⚠️ Order no '+o.no+' already exists — pasted as-is, change it if the duplicate is not intended');
+    orders.push(o);added++;
+   });
+   syncList();autoSave(true);render(currentSearch);
+  }else if(tblId==='flTable'){
+   var pos=null;
+   var rows=cpRows(document.getElementById('flTable'));
+   var afterIdx=(CP&&rows[CP.r1])?+rows[CP.r1].getAttribute('data-flidx'):flRows.length-1;
+   var srcFl=hasObj?[CP_CLIP.obj]:grid;
+   var insertAt=afterIdx+1,newFlIdxs=[];
+   srcFl.forEach(function(src,k){
+    var row=flCols.map(function(_,ci){return String(src[ci]==null?'':src[ci]);});
+    flRows.splice(insertAt+k,0,row);newFlIdxs.push(insertAt+k);added++;
+   });
+   flRowHShift(insertAt,added);
+   saveFL(true);renderFL();
+   flDupWarnRows(newFlIdxs);
+  }else if(tblId==='abTable'){
+   asbuiltList=abNormList(asbuiltList);
+   if(hasObj){
+    var a=JSON.parse(JSON.stringify(CP_CLIP.obj));
+    if(a.no&&asbuiltList.some(function(x){return normNS(abVal(x,'no'))===normNS(a.no);}))
+     warn=cpT('⚠️ رقم الأمر '+a.no+' موجود في As Built قبل كده — اتلصق زي ما هو',
+              '⚠️ Order no '+a.no+' already exists in As Built — pasted as-is');
+    asbuiltList.push(a);added++;
+   }else{
+    grid.forEach(function(line){
+     var row=abBlankRow();
+     asbuiltCols.forEach(function(c,ci){if(ci>0)row[c.k]=abTransformVal(c.k,String(line[ci-1]||'').trim());});
+     asbuiltList.push(row);added++;
+    });
+   }
+   autoSave(true);renderAsBuilt(true);
+  }
+  cpMsg('📋 '+cpT('اتلصق','Pasted')+' '+added+' '+cpT('صف جديد','new row(s)'));
+  if(warn)setTimeout(function(){alert(warn);},80);
+  cpPaintSoon();
+ };
+ if(CP_CLIP&&CP_CLIP.kind==='row'&&CP_CLIP.obj)finish(CP_CLIP.tsv);
+ else cpReadClip(finish);
+ return true;
+};
+/* ---------- mouse / touch selection ---------- */
+document.addEventListener('pointerdown',function(e){
+ var td=e.target.closest?e.target.closest('td'):null;
+ var card=e.target.closest?e.target.closest('#teamList [data-teamidx],#trackList [data-trackidx],#ordersList .card[data-idx],#abDocList .abDocCard'):null;
+ if(card&&!e.target.closest('button')){
+  var kind=card.classList.contains('abDocCard')?'abdoc':(card.hasAttribute('data-teamidx')?'team':(card.hasAttribute('data-trackidx')?'track':'order'));
+  var idx=kind==='abdoc'?card.getAttribute('data-abdoc-key'):+(card.getAttribute('data-teamidx')||card.getAttribute('data-trackidx')||card.getAttribute('data-idx'));
+  CP=null;CP_CARD={kind:kind,idx:idx,el:card};cpPaint();
+  return;
+ }
+ if(!td)return;
+ var pos=cpPos(td);if(!pos)return;
+ if(e.target.closest('button,.rowCheck,.colRes,.flRowRes'))return;
+ _cpDrag=true;
+ cpSelect(pos,e.shiftKey);
+ if(e.shiftKey)e.preventDefault();
+ /* long-press on touch: select + bar (no keyboard / right-click needed) */
+ clearTimeout(_cpLongT);
+ if(e.pointerType==='touch'){
+  _cpLongT=setTimeout(function(){cpSelect(pos,false);if(navigator.vibrate)navigator.vibrate(30);},550);
+ }
+},true);
+document.addEventListener('pointerover',function(e){
+ if(!_cpDrag||!(e.buttons&1))return;
+ var td=e.target.closest?e.target.closest('td'):null;
+ if(!td)return;
+ var pos=cpPos(td);
+ if(pos&&CP&&pos.tblId===CP.tblId&&(pos.r!==CP.r2||pos.c!==CP.c2)){
+  CP.r2=pos.r;CP.c2=pos.c;cpPaint();
+  if(window.getSelection)window.getSelection().removeAllRanges();
+ }
+},true);
+document.addEventListener('pointerup',function(){_cpDrag=false;clearTimeout(_cpLongT);},true);
+document.addEventListener('pointercancel',function(){_cpDrag=false;clearTimeout(_cpLongT);},true);
+/* keep selection in sync when focus moves (arrows / tap into a cell) */
+document.addEventListener('focusin',function(e){
+ var td=e.target.closest?e.target.closest('td'):null;
+ if(!td||_cpDrag)return;
+ var pos=cpPos(td);if(!pos)return;
+ if(!CP||CP.tblId!==pos.tblId||CP.r1!==pos.r||CP.c1!==pos.c){
+  if(!(CP&&CP.tblId===pos.tblId&&pos.r>=Math.min(CP.r1,CP.r2)&&pos.r<=Math.max(CP.r1,CP.r2)&&pos.c>=Math.min(CP.c1,CP.c2)&&pos.c<=Math.max(CP.c1,CP.c2)))
+   cpSelect(pos,false);
+ }
+});
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown',function(e){
+ var key=(e.key||'').toLowerCase();
+ var mod=e.ctrlKey||e.metaKey;
+ var ae=document.activeElement;
+ var inText=ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA')&&ae.type!=='checkbox';
+ var partialText=inText&&ae.selectionStart!==undefined&&ae.selectionStart!==ae.selectionEnd;
+ if(mod&&key==='c'&&(CP||CP_CARD)){
+  var g=cpRange();
+  var multi=CP_CARD||(g&&(g.r2>g.r1||g.c2>g.c1));
+  if(multi||!partialText){
+   if(CP_CARD&&!CP){e.preventDefault();window.copyRowCP();}
+   else if(CP){e.preventDefault();window.copyCellsCP();}
+  }
+  return;
+ }
+ if(mod&&key==='v'&&CP){
+  var internal=CP_CLIP&&(Date.now()-CP_CLIP.at<10*60*1000);
+  if(internal||!inText){
+   e.preventDefault();e.stopPropagation();
+   window.pasteCellsCP();
+  }
+  /* else: native paste event below decides (grid vs old modal) */
+  return;
+ }
+ if(mod&&key==='a'&&CP&&!inText){
+  e.preventDefault();
+  var tbl=document.getElementById(CP.tblId),rows=cpRows(tbl);
+  if(rows.length){CP.r1=0;CP.r2=rows.length-1;CP.c1=0;CP.c2=rows[0].children.length-1;cpPaint();}
+  return;
+ }
+ if(CP&&['arrowup','arrowdown','arrowleft','arrowright'].indexOf(key)>=0){
+  var tbl2=document.getElementById(CP.tblId);if(!tbl2)return;
+  var rows2=cpRows(tbl2);if(!rows2.length)return;
+  var rtl=document.documentElement.dir!=='ltr';
+  var dr=key==='arrowdown'?1:key==='arrowup'?-1:0;
+  var dc=key==='arrowright'?(rtl?-1:1):key==='arrowleft'?(rtl?1:-1):0;
+  if(e.shiftKey){
+   e.preventDefault();e.stopPropagation();
+   CP.r2=Math.max(0,Math.min(rows2.length-1,CP.r2+dr));
+   CP.c2=Math.max(0,Math.min(rows2[0].children.length-1,CP.c2+dc));
+   cpPaint();return;
+  }
+  if(!inText&&ae.tagName!=='SELECT'){
+   e.preventDefault();
+   var nr=Math.max(0,Math.min(rows2.length-1,CP.r1+dr));
+   var nc=Math.max(0,Math.min(rows2[0].children.length-1,CP.c1+dc));
+   CP={tblId:CP.tblId,r1:nr,c1:nc,r2:nr,c2:nc};cpPaint();
+   var td=rows2[nr]&&rows2[nr].children[nc];
+   var inp=td?td.querySelector('input:not([type=checkbox]),select,textarea'):null;
+   if(inp&&!inp.disabled&&!inp.readOnly)inp.focus();
+  }
+  /* in a text input the existing navCell arrows move focus, and the
+     focusin sync above moves the selection with it */
+ }
+},true);
+/* native paste: grid data into the selected cell(s); with no selection
+   the old paste-into-a-column modal keeps working exactly as before */
+document.addEventListener('paste',function(e){
+ if(!CP)return;
+ var t=e.target;
+ if(!t||!t.closest||!t.closest('table'))return;
+ var txt='';try{txt=(e.clipboardData||window.clipboardData).getData('text');}catch(err){}
+ if(!txt)return;
+ var isGrid=txt.indexOf('\t')>=0||txt.indexOf('\n')>=0;
+ var internal=CP_CLIP&&txt===CP_CLIP.tsv;
+ if(!isGrid&&!internal)return; /* single word into a cell: native typing paste */
+ e.preventDefault();e.stopPropagation();
+ cpPasteGrid(txt);
+},true);
+/* ---------- right-click menu: same items, on cells/rows/cards ---------- */
+document.addEventListener('contextmenu',function(e){
+ var td=e.target.closest?e.target.closest('td'):null;
+ var card=e.target.closest?e.target.closest('#teamList [data-teamidx],#trackList [data-trackidx],#ordersList .card[data-idx],#abDocList .abDocCard'):null;
+ var menu=document.getElementById('ctxMenu');
+ if(!menu)return;
+ if(card&&!td){
+  var kind=card.classList.contains('abDocCard')?'abdoc':(card.hasAttribute('data-teamidx')?'team':(card.hasAttribute('data-trackidx')?'track':'order'));
+  var idx=kind==='abdoc'?card.getAttribute('data-abdoc-key'):+(card.getAttribute('data-teamidx')||card.getAttribute('data-trackidx')||card.getAttribute('data-idx'));
+  CP=null;CP_CARD={kind:kind,idx:idx,el:card};cpPaint();
+  e.preventDefault();e.stopPropagation();
+  menu.innerHTML='<div class="title">⚡ RASED - '+cpT('كليك يمين','Right click')+'</div>'+
+   '<button onclick="copyRowCP();hideCtx()">📋 '+cpT('نسخ الصف','Copy row')+' <small>Ctrl + C</small></button>'+
+   '<button onclick="pasteRowNewCP();hideCtx()">📋 '+cpT('لصق كصف جديد','Paste as new row')+'</button>';
+  menu.style.display='block';
+  menu.style.left=Math.max(5,Math.min(e.clientX,window.innerWidth-300))+'px';
+  menu.style.top=Math.max(5,Math.min(e.clientY,window.innerHeight-300))+'px';
+  return;
+ }
+ if(!td)return;
+ var pos=cpPos(td);if(!pos)return;
+ var g=cpRange();
+ var inside=CP&&CP.tblId===pos.tblId&&pos.r>=g.r1&&pos.r<=g.r2&&pos.c>=g.c1&&pos.c<=g.c2;
+ if(!inside)cpSelect(pos,false);
+ /* the older contextmenu handler may already have built its menu for
+    main/FL; prepend the copy/paste items, keep everything else */
+ setTimeout(function(){
+  var items=
+   '<button onclick="copyCellsCP();hideCtx()">📋 '+cpT('نسخ الخلية','Copy cell')+' <small>Ctrl + C</small></button>'+
+   '<button onclick="copyRowCP();hideCtx()">📋 '+cpT('نسخ الصف','Copy row')+'</button>'+
+   '<button onclick="pasteCellsCP();hideCtx()">📋 '+cpT('لصق','Paste')+' <small>Ctrl + V</small></button>'+
+   '<button onclick="pasteRowNewCP();hideCtx()">➕ '+cpT('لصق كصف جديد','Paste as new row')+'</button>'+
+   '<div class="sep"></div>';
+  if(menu.style.display==='block'&&menu.innerHTML.indexOf('copyCellsCP')<0){
+   var title=menu.querySelector('.title');
+   if(title)title.insertAdjacentHTML('afterend',items);
+   else menu.innerHTML=items+menu.innerHTML;
+  }else if(menu.style.display!=='block'){
+   /* As Built / report / no-edit-permission: our own menu */
+   e.preventDefault&&e.preventDefault();
+   menu.innerHTML='<div class="title">⚡ RASED - '+cpT('كليك يمين','Right click')+'</div>'+items;
+   menu.style.display='block';
+   menu.style.left=Math.max(5,Math.min(e.clientX,window.innerWidth-300))+'px';
+   menu.style.top=Math.max(5,Math.min(e.clientY,window.innerHeight-420))+'px';
+  }
+ },0);
+},true);
+/* repaint selection after renders rebuild the rows */
+if(window.MutationObserver){
+ new MutationObserver(function(ms){
+  var rel=ms.some(function(m){return !(m.target.closest&&m.target.closest('#cpBar,#ctxMenu'));});
+  if(rel&&(CP||CP_CARD))cpPaintSoon();
+ }).observe(document.body,{childList:true,subtree:true});
+}
+window.cpState=function(){return {sel:CP,card:CP_CARD?{kind:CP_CARD.kind,idx:CP_CARD.idx}:null,clip:CP_CLIP?CP_CLIP.tsv:null};};
+window.cpPasteGrid=cpPasteGrid;
+window.cpParseTSV=cpParseTSV;
+window.cpToTSV=cpToTSV;
+})();
+</script>
+
 </body>
 </html>
