@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>RASED GIS - الرئيسية</title>
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0A1628">
@@ -236,6 +236,7 @@ body.mapFs .mapWrap .mapBox{height:100dvh!important;width:100vw;border:none;bord
 #drawCtxMenu .ctxGrid{display:grid;grid-template-columns:repeat(4,54px);gap:6px}
 #drawCtxMenu .ctxGrid button{width:54px;height:52px;min-height:52px;padding:3px 2px;border:1px solid #FF7A00;border-radius:12px;background:rgba(18,35,63,.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:18px;line-height:1.15;text-align:center;cursor:pointer;font-weight:900}
 #drawCtxMenu .ctxGrid button small{font-size:9px;font-weight:900;line-height:1.25}
+#drawCtxMenu .ctxGrid .eqBtnIco,#drawCtxMenu .ctxGrid .eqBtnIco svg{width:28px;height:28px}
 #drawCtxMenu .ctxGrid button:hover,#drawCtxMenu .ctxGrid button.active{background:#FF7A00}
 #drawCtxMenu .ctxGrid button:disabled{opacity:.38;cursor:not-allowed}
 #drawCtxMenu .ctxGrid button:disabled:hover{background:rgba(18,35,63,.94)}
@@ -250,6 +251,16 @@ body.mapFs .mapWrap .mapBox{height:100dvh!important;width:100vw;border:none;bord
 .eq-mini{background:#00BCD4;color:#062A30;border-radius:6px 6px 12px 12px;font-size:12px}
 .eq-pole{background:#8D6E63;color:#fff;border-radius:20px 20px 6px 6px;font-size:16px}
 .drawPinWrap.drawSel .eqPin{outline:4px solid #FF00A8;outline-offset:2px}
+/* equipment tool buttons show the same real-shape symbol placed on the drawing */
+.eqBtnIco{display:flex;align-items:center;justify-content:center;width:30px;height:30px;pointer-events:none}
+.eqBtnIco svg{width:30px;height:30px;display:block;filter:drop-shadow(0 1px 2px #0009)}
+.mapRail button{min-height:56px}
+.eqPin svg{width:30px;height:30px;display:block}
+.trPin{flex-direction:column;gap:0}
+.trPin svg{width:34px;height:26px;display:block}
+.trPin .trTxt{font-size:11px;line-height:1;font-weight:900}
+@media(max-width:640px){.mapRail button{min-height:52px}.eqBtnIco,.eqBtnIco svg{width:27px;height:27px}}
+
 @media(max-width:640px){.mapWrap .mapBox{height:min(76vh,600px);min-height:520px}.mapTopBar{left:8px;gap:4px}.mapTopBar button{min-width:38px;min-height:44px;padding:3px 2px;font-size:16px}.mapTopBar button small{font-size:8px}.mapCtlTop{right:8px;gap:4px}.mapRail{top:62px;right:8px;gap:4px}.mapRail button{width:50px;min-height:44px}.mapSearchBox{top:62px;right:8px}}
 @keyframes mapSpin{to{transform:rotate(360deg)}}
 .spinning{animation:mapSpin 1s linear infinite}
@@ -1201,7 +1212,7 @@ document.addEventListener('submit',function(e){
 <div id="sideOverlay" class="sideOverlay" onclick="toggleMenu(false)"></div>
 <div id="sideMenu" class="sideMenu"><div style="display:flex;justify-content:space-between;align-items:center"><b>☰ القايمة</b><button onclick="toggleMenu(false)" style="background:#D32F2F;border:none;color:#fff;padding:6px 10px;border-radius:8px;cursor:pointer">✕</button></div><div id="sideLinks"></div><a onclick="openSettings()">⚙️ الإعدادات</a><div style="margin-top:14px;border-top:2px solid #FF7A00;padding-top:10px"><b>🎨 الثيمات - 16 لون</b><div class="themeSection">🌙 غامق</div><div class="themeRow"><button onclick="setTheme('dark')" style="background:#0A1628;color:#fff">غامق</button><button onclick="setTheme('blueDark')" style="background:#14365F;color:#fff">أزرق غامق</button><button onclick="setTheme('greenDark')" style="background:#14382A;color:#fff">أخضر غامق</button><button onclick="setTheme('orangeDark')" style="background:#2A1E0F;color:#FFB800">برتقالي غامق</button><button onclick="setTheme('purpleDark')" style="background:#2E1A4D;color:#fff">موف غامق</button><button onclick="setTheme('tealDark')" style="background:#0F4A4A;color:#fff">تركوازي غامق</button><button onclick="setTheme('redDark')" style="background:#4D1A1A;color:#fff">أحمر غامق</button><button onclick="setTheme('brownDark')" style="background:#3A2A14;color:#fff">بني غامق</button></div><div class="themeSection">☀️ فاتح</div><div class="themeRow"><button onclick="setTheme('light')" style="background:#fff;color:#000">فاتح</button><button onclick="setTheme('blueLight')" style="background:#DCE8FF;color:#0B1E3A">أزرق فاتح</button><button onclick="setTheme('greenLight')" style="background:#D6EDDE;color:#0A1F16">أخضر فاتح</button><button onclick="setTheme('orangeLight')" style="background:#FFEED6;color:#1A120A">برتقالي فاتح</button><button onclick="setTheme('purpleLight')" style="background:#E6DCFF;color:#1A0A2E">موف فاتح</button><button onclick="setTheme('tealLight')" style="background:#D0EDED;color:#062A2A">تركوازي فاتح</button><button onclick="setTheme('pinkLight')" style="background:#FFE0EC;color:#2A0A1E">وردي فاتح</button><button onclick="setTheme('grayLight')" style="background:#E2E8F0;color:#0F172A">رمادي فاتح</button></div></div></div>
 <div id="loginScreen" class="loginScreen"><div class="loginBox"><div style="font-size:36px;font-weight:900">📡 RASED <span style="color:#FF7A00">GIS</span></div><p style="color:#B8C6D9;margin:8px 0">Login <span style="width:10px;height:10px;border-radius:50%;background:#00C853;display:inline-block"></span> <small style="color:#7CFF9A">متصل</small></p><div style="background:#0A1628;border:1px solid #FF7A00;border-radius:12px;padding:10px;margin:10px 0"><b>Moaz Eljamal</b><br><small style="color:#B8C6D9">Eng. Elgamal - RASED GIS</small></div><div style="font-weight:800;color:#FFB800;margin:14px 0 8px">🔐 دخول بالحساب</div><label style="text-align:right">إيميل الحساب</label><input id="acctEmail" type="email" value="mmeljamal@gmail.com" autocomplete="username" onkeydown="if(event.key==='Enter') doAccountLogin()"><label style="text-align:right">باسورد الحساب</label><input id="acctPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter') doAccountLogin()"><button id="acctBtn" class="btn-green" style="width:100% !important;max-width:none;margin-top:12px;background:#1565C0 !important" onclick="doAccountLogin()">🔐 دخول بالحساب</button><br><button onclick="forgotAccountPass()" style="background:none;border:none;color:#FFB800;cursor:pointer;margin-top:10px;font-weight:700;text-decoration:underline">نسيت باسورد الحساب؟</button><p id="acctMsg" style="color:#FF1744;margin-top:8px"></p><div class="lockVer"></div><button onclick="hardReset()" style="background:none;border:1px solid #555;color:#888;padding:6px 10px;border-radius:8px;cursor:pointer;margin-top:10px;font-size:11px">لو مبيفتحش دوس هنا</button></div></div>
-<div id="mainApp" style="display:none"><div class="top"><button class="menuBtn" title="القايمة / Menu" aria-label="القايمة / Menu" onclick="toggleMenu(true)">☰</button><button class="themeBtn" title="الوضع الليلي / Night mode" aria-label="الوضع الليلي / Night mode" onclick="toggleThemeQuick()">🌙<span class="hdrWide"> / ☀️</span></button><div class="logo"><span class="logoIco">📡</span> RASED <span>GIS</span> <span class="connBadge" title="متصل / Online" style="font-size:11px;background:#00C853;padding:2px 8px;border-radius:10px">🟢 <span class="hdrWide">متصل</span></span></div><div class="creditLine" data-nt="1" dir="rtl" style="font-size:11px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.6;text-align:center;padding:0 10px">تطوير وتصميم: Eng. Moaaz Elgamal - mmeljamal@gmail.com - جميع الحقوق محفوظة © 2026</div><div class="userCenter"><span id="currentUserName"></span><span class="hdrSep"> - </span><button title="خروج / Logout" onclick="doLogout()">خروج</button><span class="hdrSep"> | </span><span id="userBadge">مدير</span><span id="trackPill"></span></div><div class="topRow"><button id="topBack" title="رجوع / Back" aria-label="رجوع / Back" onclick="goBack()" style="display:none">⬅<span class="hdrWide"> رجوع / Back</span></button><button id="langBtn" data-nt="1" title="EN / عربي" aria-label="EN / عربي" onclick="toggleLang()">EN</button></div></div>
+<div id="mainApp" style="display:none"><div class="top"><button class="menuBtn" title="القايمة / Menu" aria-label="القايمة / Menu" onclick="toggleMenu(true)">☰</button><button class="themeBtn" title="الوضع الليلي / Night mode" aria-label="الوضع الليلي / Night mode" onclick="toggleThemeQuick()">🌙<span class="hdrWide"> / ☀️</span></button><div class="logo"><span class="logoIco">📡</span> RASED <span>GIS</span> <span class="connBadge" title="متصل / Online" style="font-size:11px;background:#00C853;padding:2px 8px;border-radius:10px">🟢 <span class="hdrWide">متصل</span></span></div><div class="creditLine" dir="rtl" style="font-size:11px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.6;text-align:center;padding:0 10px">تطوير وتصميم: Eng. Moaaz Elgamal - mmeljamal@gmail.com - جميع الحقوق محفوظة © 2026</div><div class="userCenter"><span id="currentUserName"></span><span class="hdrSep"> - </span><button title="خروج / Logout" onclick="doLogout()">خروج</button><span class="hdrSep"> | </span><span id="userBadge">مدير</span><span id="trackPill"></span></div><div class="topRow"><button id="topBack" title="رجوع / Back" aria-label="رجوع / Back" onclick="goBack()" style="display:none">⬅<span class="hdrWide"> رجوع / Back</span></button><button id="langBtn" data-nt="1" title="EN / عربي" aria-label="EN / عربي" onclick="toggleLang()">EN</button></div></div>
 <div id="mainPage"><div class="pageTitle"><h1>🏠 <span>الرئيسية / Dashboard</span></h1><button class="btn noPrint pPrintBtn" title="طباعة" onclick="printDash()">🖨️</button><p style="color:#B8C6D9;font-size:13px;margin-top:4px">لامة كل شغلك - توصيلات + مشاريع - مش تقرير، التقرير للاكسيل بس</p></div>
 <div class="dashTop"><div class="dashCard" onclick="dashOpen('all')"><b id="dashTotal">0</b><span>📦 إجمالي شغلي كله</span><div id="dashTotalPct" style="color:#FFB800;font-weight:900;margin-top:4px"></div></div><div class="dashCard" onclick="dashOpen('late')" style="border-color:#D32F2F"><b id="dashLate" style="color:#FF5252">0</b><span>🔴 المتأخر - عدى الـ Deadline</span><div id="dashLatePct" style="color:#FF8A80;font-weight:900;margin-top:4px"></div></div><div class="dashCard" onclick="dashOpen('done')" style="border-color:#00C853"><b id="dashDone" style="color:#00C853">0</b><span>✅ تم / Done</span><div id="dashDonePct" style="color:#7CFF9A;font-weight:900;margin-top:4px"></div></div></div>
 <div class="card"><b>📊 الدايرة البيانية - النسب % - كل شغلك</b><div class="pieWrap"><div><div id="pieChart" class="pie" onclick="pieClick(event)"><div class="pieCenter"><b id="pieCenterTotal" style="font-size:22px">0</b><span style="font-size:11px;color:#B8C6D9">أمر / Order</span><span id="pieCenterDone" style="font-size:11px;color:#00C853;font-weight:900"></span></div></div></div><div style="flex:1;min-width:220px" id="pieLegend"></div></div><div id="dashBars" style="margin-top:10px"></div></div>
@@ -1230,12 +1241,12 @@ document.addEventListener('submit',function(e){
 <div class="mapSearchBox" id="mapSearchBox"><div class="row"><input id="mapSearchInput" placeholder="🔍 إحداثيات أو اسم مكان / مستشفى / حي" onkeydown="if(event.key==='Enter'){event.preventDefault();searchMap();}"><button type="button" class="go" onclick="searchMap()">بحث</button><button type="button" class="searchClose" onclick="toggleMapSearch(false)" title="إغلاق البحث / Close search" aria-label="إغلاق البحث">✕</button></div><div id="mapSearchMsg"></div><div id="mapSearchResults"></div></div>
 <div class="mapCtl mapRail" id="mapToolsBox">
 <button type="button" id="toolPin" data-tool="pin" onclick="setMapTool('pin')" title="دبوس / Pin">📍<small>دبوس</small></button>
-<button type="button" id="toolMeter" data-tool="meter" onclick="setMapTool('meter')" title="عداد / Meter">🔌<small>عداد</small></button>
-<button type="button" id="toolRMU" data-tool="rmu" onclick="setMapTool('rmu')" title="RMU">🔲<small>RMU</small></button>
-<button type="button" id="toolMini" data-tool="mini" onclick="setMapTool('mini')" title="ميني بيلر / Mini Pillar">📦<small>ميني بيلر</small></button>
-<button type="button" id="toolPole" data-tool="pole" onclick="setMapTool('pole')" title="عامود / Pole">🗼<small>عامود</small></button>
-<button type="button" id="toolTr" data-tool="tr" onclick="setMapTool('tr')" title="TR / محول">⚡<small>TR</small></button>
-<button type="button" id="toolCable" data-tool="cable" onclick="setMapTool('cable')" title="رسم خط / كيبل - Cable">〰️<small>كيبل</small></button>
+<button type="button" id="toolMeter" data-tool="meter" onclick="setMapTool('meter')" title="عداد / Meter"><span class="eqBtnIco" data-eq="meter"></span><small>عداد</small></button>
+<button type="button" id="toolRMU" data-tool="rmu" onclick="setMapTool('rmu')" title="RMU"><span class="eqBtnIco" data-eq="rmu"></span><small>RMU</small></button>
+<button type="button" id="toolMini" data-tool="mini" onclick="setMapTool('mini')" title="ميني بيلر / Mini Pillar"><span class="eqBtnIco" data-eq="mini"></span><small>ميني بيلر</small></button>
+<button type="button" id="toolPole" data-tool="pole" onclick="setMapTool('pole')" title="عامود / Pole"><span class="eqBtnIco" data-eq="pole"></span><small>عامود</small></button>
+<button type="button" id="toolTr" data-tool="tr" onclick="setMapTool('tr')" title="TR / محول"><span class="eqBtnIco" data-eq="tr"></span><small>TR</small></button>
+<button type="button" id="toolCable" data-tool="cable" onclick="setMapTool('cable')" title="رسم خط / كيبل - Cable"><span class="eqBtnIco" data-eq="cable"></span><small>كيبل</small></button>
 <button type="button" id="mapMoreBtn" onclick="toggleMapMore()" title="أدوات تانية / More tools">⋯<small>المزيد</small></button>
 </div>
 <div class="mapFlyout" id="mapMorePanel"><div class="ttl">أدوات تانية / More tools</div><div class="grid">
@@ -1367,10 +1378,15 @@ function xlSafeFilePart(v){
 }
 function xlExportListName(key){
  var custom=(typeof appSettings!=='undefined'&&appSettings&&appSettings.menuNames)?appSettings.menuNames[key]:'';
- if(custom) return xlSafeFilePart(custom);
- var d={'توصيلات':'التوصيلات','مشاريع':'المشاريع',fl:'FL',report:'التقرير',asbuilt:'As Built',team:'الفريق',track:'التتبع',all:'كل الداتا',main:'الرئيسية'};
- return d[key]||xlSafeFilePart(key||'RASED');
+ var en=(typeof LANG!=='undefined'&&LANG==='en');
+ if(custom) return xlSafeFilePart(en&&typeof trText==='function'?trText(custom):custom);
+ var d=en?{'توصيلات':'Connections','مشاريع':'Projects',fl:'FL',report:'Report',asbuilt:'As Built',team:'Team',track:'Tracking',all:'All Data',main:'Home'}
+          :{'توصيلات':'التوصيلات','مشاريع':'المشاريع',fl:'FL',report:'التقرير',asbuilt:'As Built',team:'الفريق',track:'التتبع',all:'كل الداتا',main:'الرئيسية'};
+ return d[key]||xlSafeFilePart(en&&typeof trText==='function'?trText(key||'RASED'):(key||'RASED'));
 }
+function xlHdr(v){return (typeof LANG!=='undefined'&&LANG==='en'&&typeof colLabel==='function')?colLabel(v):v;}
+function xlStage(v){return (typeof LANG!=='undefined'&&LANG==='en'&&typeof SN!=='undefined'&&SN[v])?SN[v]:v;}
+function xlUi(v){return (typeof LANG!=='undefined'&&LANG==='en'&&typeof trText==='function')?trText(String(v==null?'':v)):v;}
 function xlExportName(key,ext,when){
  var d=when instanceof Date?when:new Date();
  function z(n){return (n<10?'0':'')+n;}
@@ -2114,7 +2130,7 @@ function exportAsBuiltExcel(){
  abCommitFocused();
  asbuiltList=abNormList(asbuiltList);ensureAbPlaceCol(asbuiltCols);
  var vis=abVisibleCols().map(function(x){return x.c;});
- var rows=[['م'].concat(vis.map(function(c){return c.l;}))];
+ var rows=[[xlHdr('م')].concat(vis.map(function(c){return xlHdr(c.l);}))];
  asbuiltList.forEach(function(a,i){rows.push([i+1].concat(vis.map(function(c){return abExportVal(a,c.k);})));});
  var tc=[];vis.forEach(function(c,j){if(['no','code','fl','conn'].indexOf(c.k)>=0)tc.push(j+1);});
  downloadXLSX(xlExportName('asbuilt'),'As Built',rows,{headerRows:[0],textCols:tc,autoFilter:true});
@@ -2936,14 +2952,15 @@ function showMapCtx(latlng,clientX,clientY,drawId,vertexIdx){
  function tile(act,icon,label,opts){return '<button type="button" onclick="drawCtxAction(\''+act+'\')"'+(opts||'')+' title="'+label+'">'+icon+'<small>'+label+'</small></button>';}
  var h='<div class="title">'+(item?esc(drawKindLabel(item.kind))+(item.orderNo?' - '+esc(item.orderNo):'')+(item.cableType?' - '+esc(item.cableType):''):(en?'Map':'الخريطة')+(_ctxLatLng?' · '+_ctxLatLng.lat.toFixed(5)+', '+_ctxLatLng.lng.toFixed(5):''))+'</div>';
  h+='<div class="ctxHead">'+(en?'✏️ Drawing tools':'✏️ أدوات الرسم')+'</div><div class="ctxGrid">';
- h+=tile('addpin','📍',en?'Pin':'دبوس');
- h+=tile('addmeter','🔌',en?'Meter':'عداد');
- h+=tile('addrmu','🔲','RMU');
- h+=tile('addmini','📦',en?'Mini pillar':'ميني بيلر');
- h+=tile('addpole','🗼',en?'Pole':'عامود');
- h+=tile('addtr','⚡','TR');
- h+=tile('addcable','〰️',en?'Cable':'كيبل');
- h+=tile('toolpoint','●',en?'Point':'نقطة');
+ function eqTile(act,kind,label){return tile(act,'<span class="eqBtnIco">'+eqSymbolSVG(kind)+'</span>',label,currentMapTool===kind?' class="active"':'');}
+ h+=tile('addpin','📍',en?'Pin':'دبوس',currentMapTool==='pin'?' class="active"':'');
+ h+=eqTile('addmeter','meter',en?'Meter':'عداد');
+ h+=eqTile('addrmu','rmu','RMU');
+ h+=eqTile('addmini','mini',en?'Mini pillar':'ميني بيلر');
+ h+=eqTile('addpole','pole',en?'Pole':'عامود');
+ h+=eqTile('addtr','tr','TR');
+ h+=eqTile('addcable','cable',en?'Cable':'كيبل');
+ h+=tile('toolpoint','●',en?'Point':'نقطة',currentMapTool==='point'?' class="active"':'');
  h+='</div>';
  h+='<div class="ctxHead">'+(en?'🔄 Edit drawing':'🔄 أدوات تعديل الرسم')+'</div><div class="ctxGrid">';
  h+=tile('rotate','🔄',(en?'Rotation':'روتيشن')+(item&&isRotatableDraw(item)?' '+normDrawRot(item.rotation)+'°':''),rotDis);
@@ -2994,18 +3011,16 @@ function placeKindAt(kind,ll){
 function drawCtxAction(act){
  var id=_ctxDrawId,vertex=_ctxVertex,ll=_ctxLatLng;
  hideDrawCtx();
- if(act==='addmeter'){placeKindAt('meter',ll);return;}
- if(act==='addrmu'){placeKindAt('rmu',ll);return;}
- if(act==='addmini'){placeKindAt('mini',ll);return;}
- if(act==='addpole'){placeKindAt('pole',ll);return;}
- if(act==='addpin'){placePinAt(ll);return;}
- if(act==='addtr'){if(ll) placeTR(ll);return;}
- if(act==='addcable'||act==='drawhere'){setMapTool('cable');if(ll) handleMapClick(ll);return;}
+ var _eqAct={addmeter:'meter',addrmu:'rmu',addmini:'mini',addpole:'pole'};
+ if(_eqAct[act]){var _k=_eqAct[act];if(ll)placeKindAt(_k,ll);setMapTool(_k);return;}
+ if(act==='addpin'){if(ll)placePinAt(ll);setMapTool('pin');return;}
+ if(act==='addtr'){if(ll)placeTR(ll);setMapTool('tr');return;}
+ if(act==='addcable'||act==='drawhere'){setMapTool('cable');if(ll)handleMapClick(ll);return;}
  if(act==='undo'){mapUndo();return;}
  if(act==='redo'){mapRedo();return;}
  if(act==='select'){setMapTool('select');if(id) selectDraw(id);return;}
  if(act==='copy'){if(id) copyDrawItem(id);else if(ll) copyCoords(ll.lat,ll.lng);return;}
- if(act==='toolpoint'){if(ll) placeKindAt('point',ll);else setMapTool('point');return;}
+ if(act==='toolpoint'){if(ll)placeKindAt('point',ll);setMapTool('point');return;}
  if(act==='toolnone'){setMapTool('none');return;}
  if(act==='unselect'){clearDrawSelection();return;}
  if(act==='save'){saveMapDrawings();return;}
@@ -3255,12 +3270,12 @@ function fitToOrderDrawings(info){
  var tiny=pts.length===1||(Math.abs(bounds.getNorth()-bounds.getSouth())<0.0002&&Math.abs(bounds.getEast()-bounds.getWest())<0.0002);
  if(tiny){
   var c=bounds.getCenter();
-  if(mapObj.flyTo) mapObj.flyTo(c,18,{duration:0.8});
-  else mapObj.setView(c,18);
+  if(mapObj.flyTo) mapObj.flyTo(c,20,{duration:0.8});
+  else mapObj.setView(c,20);
  }else if(mapObj.flyToBounds){
-  mapObj.flyToBounds(bounds,{padding:[60,70],maxZoom:18,duration:0.8});
+  mapObj.flyToBounds(bounds,{padding:[60,70],maxZoom:20,duration:0.8});
  }else{
-  mapObj.fitBounds(bounds,{padding:[60,70],maxZoom:18});
+  mapObj.fitBounds(bounds,{padding:[60,70],maxZoom:20});
  }
  return true;
 }
@@ -3443,13 +3458,26 @@ function cableMidPoint(points){
  }
  return points[points.length-1];
 }
+
+/* Real-shape equipment symbols: the SAME svg is shown on the tool button
+   and on the equipment placed on the drawing, so they always match. */
+function eqSymbolSVG(kind){
+ var sw='stroke="#111" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
+ if(kind==='meter') return '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#00C853" '+sw+'/><circle cx="20" cy="20" r="10.5" fill="#fff" '+sw+'/><path d="M13 15l2 2M20 11v3M27 15l-2 2" stroke="#111" stroke-width="1.6" stroke-linecap="round"/><path d="M20 20L25 14" stroke="#D32F2F" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="20" r="2" fill="#111"/><path d="M14 31h12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
+ if(kind==='rmu') return '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="7" width="28" height="27" rx="3" fill="#7C4DFF" '+sw+'/><path d="M20 7v27M6 15h28" stroke="#111" stroke-width="1.6"/><rect x="10" y="10" width="6" height="3" fill="#fff"/><rect x="24" y="10" width="6" height="3" fill="#fff"/><path d="M11 27l3-6 3 6M23 27l3-6 3 6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="17" cy="20" r="1.4" fill="#FFC400"/><circle cx="23" cy="20" r="1.4" fill="#FFC400"/></svg>';
+ if(kind==='mini') return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 6h18l2 28H9z" fill="#00BCD4" '+sw+'/><path d="M10 13h20" stroke="#111" stroke-width="1.6"/><rect x="15" y="17" width="10" height="12" rx="1.5" fill="#E0F7FA" '+sw+'/><path d="M17 21h6M17 24h6M17 27h6" stroke="#062A30" stroke-width="1.5" stroke-linecap="round"/><circle cx="20" cy="9.5" r="1.6" fill="#FFC400" stroke="#111"/></svg>';
+ if(kind==='pole') return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M18.5 36l1-24h1l1 24z" fill="#8D6E63" '+sw+'/><path d="M6 11h28" stroke="#5D4037" stroke-width="3.4" stroke-linecap="round"/><path d="M9 17h22" stroke="#5D4037" stroke-width="2.6" stroke-linecap="round"/><circle cx="9" cy="8" r="2.4" fill="#fff" '+sw+'/><circle cx="20" cy="8" r="2.4" fill="#fff" '+sw+'/><circle cx="31" cy="8" r="2.4" fill="#fff" '+sw+'/><path d="M4 36h32" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg>';
+ if(kind==='tr') return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 12V6M20 12V4M28 12V6" stroke="#111" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="5" r="2.2" fill="#fff" '+sw+'/><circle cx="20" cy="3.6" r="2.2" fill="#fff" '+sw+'/><circle cx="28" cy="5" r="2.2" fill="#fff" '+sw+'/><rect x="7" y="12" width="26" height="20" rx="3" fill="#FFC400" '+sw+'/><path d="M12 16v12M17 16v12M23 16v12M28 16v12" stroke="#B28700" stroke-width="2.2" stroke-linecap="round"/><path d="M10 35h20" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></svg>';
+ if(kind==='cable') return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 28C12 12 20 34 27 18l9-8" fill="none" stroke="#D32F2F" stroke-width="3.4" stroke-linecap="round"/><circle cx="4" cy="28" r="3" fill="#fff" '+sw+'/><circle cx="36" cy="10" r="3" fill="#fff" '+sw+'/></svg>';
+ return '';
+}
 function trIcon(item,selOverride){
  var num=item.no?'<div class="trPinNo">'+esc(item.no)+'</div>':'';
  var sel=(typeof selOverride==='boolean'?selOverride:isDrawSelected(item.id))?' drawSel':'';
  var ring=(showAllOrders||highlightedOrderKey===itemOrderKey(item))&&itemOrderKey(item)?' orderRing':'';
  var oc=orderColorForKey(itemOrderKey(item));
  var _s=drawIconScale(item),_box=Math.round(48*_s);
- return L.divIcon({className:'',html:'<div class="drawPinWrap'+sel+ring+'" style="--oc:'+oc+';width:'+_box+'px;height:'+_box+'px"><div class="drawRot" style="transform:rotate('+normDrawRot(item.rotation)+'deg) scale('+_s+')"><div class="trPin">TR</div>'+num+'</div></div>',iconSize:[_box,_box],iconAnchor:[_box/2,_box/2]});
+ return L.divIcon({className:'',html:'<div class="drawPinWrap'+sel+ring+'" style="--oc:'+oc+';width:'+_box+'px;height:'+_box+'px"><div class="drawRot" style="transform:rotate('+normDrawRot(item.rotation)+'deg) scale('+_s+')"><div class="trPin">'+eqSymbolSVG('tr')+'<span class="trTxt">TR</span></div>'+num+'</div></div>',iconSize:[_box,_box],iconAnchor:[_box/2,_box/2]});
 }
 var EQ_SYMBOLS={meter:['eq-meter','M','عداد'],rmu:['eq-rmu','RMU','RMU'],mini:['eq-mini','MP','ميني بيلر'],pole:['eq-pole','╥','عامود']};
 function drawPointIcon(item,selOverride){
@@ -3461,7 +3489,7 @@ function drawPointIcon(item,selOverride){
  if(eq){
   var sub=item.no?esc(item.no):eq[2];
   var _s2=drawIconScale(item),_box2=Math.round(48*_s2);
-  return L.divIcon({className:'',html:'<div class="drawPinWrap'+sel+ring+'" style="--oc:'+oc+';width:'+_box2+'px;height:'+_box2+'px"><div class="drawRot" style="transform:rotate('+normDrawRot(item.rotation)+'deg) scale('+_s2+')"><div class="eqPin '+eq[0]+'">'+eq[1]+'<small>'+sub+'</small></div></div></div>',iconSize:[_box2,_box2],iconAnchor:[_box2/2,_box2/2]});
+  return L.divIcon({className:'',html:'<div class="drawPinWrap'+sel+ring+'" style="--oc:'+oc+';width:'+_box2+'px;height:'+_box2+'px"><div class="drawRot" style="transform:rotate('+normDrawRot(item.rotation)+'deg) scale('+_s2+')"><div class="eqPin '+eq[0]+'">'+eqSymbolSVG(item.kind)+'<small>'+sub+'</small></div></div></div>',iconSize:[_box2,_box2],iconAnchor:[_box2/2,_box2/2]});
  }
  var glyph=DRAW_POINT_KINDS[item.kind]||'📍';
  var _s3=drawIconScale(item),_box3=Math.round(36*_s3);
@@ -3910,7 +3938,7 @@ function locateMe(){
  attempt(true,false);
 }
 /* ===== 14: tracking ===== */
-function fmtT(t){if(!t) return '—';try{return new Date(t).toLocaleString('ar-EG');}catch(e){return t;}}
+function fmtT(t){if(!t) return '—';try{return new Date(t).toLocaleString((typeof LANG!=='undefined'&&LANG==='en')?'en-GB':'ar-EG');}catch(e){return t;}}
 function toLocalInput(t){if(!t) return '';var d=new Date(t);if(isNaN(d)) return '';function p(n){return ('0'+n).slice(-2);}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes());}
 function canEditTrack(t){return isManagerUser()||(currentUser&&t.email===currentUser.email);}
 /* Firebase can hand trackingList back as an object ({0:..,1:..}) instead of
@@ -4169,7 +4197,7 @@ function publishMyTrack(){
  try{
   fbRef.child('trackingList').child(myTrackKey()).set(rec).then(function(){
    _myTrackPublished=true;
-   if(_autoTrackOn&&!_autoTrackSuppressed) trackAutoStatus(mapEn()?'✅ Your location is visible to the manager - last update ':'✅ موقعك ظاهر للمدير - آخر تحديث '+new Date().toLocaleTimeString('ar-EG'));
+   if(_autoTrackOn&&!_autoTrackSuppressed) trackAutoStatus(mapEn()?'✅ Your location is visible to the manager - last update '+new Date().toLocaleTimeString('en-GB'):'✅ موقعك ظاهر للمدير - آخر تحديث '+new Date().toLocaleTimeString('ar-EG'));
   }).catch(function(e){
    console.log(e);
    trackAutoStatus(mapEn()?'📴 Could not publish your location - check the connection; it retries automatically':'📴 مقدرتش أنشر موقعك - اتأكد من النت، وهنحاول تاني لوحدنا');
@@ -4392,10 +4420,10 @@ function refitVisibleMaps(){
 }
 window.addEventListener('resize',function(){refitVisibleMaps();});
 function makeBaseLayer(type){
- if(type==='sat') return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'});
- if(type==='hybrid') return L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'}),L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap © CARTO'})]);
- if(type==='plan') return L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap © CARTO'});
- return L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
+ if(type==='sat') return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:22,maxNativeZoom:19,attribution:'Esri World Imagery'});
+ if(type==='hybrid') return L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:22,maxNativeZoom:19,attribution:'Esri World Imagery'}),L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',{maxZoom:22,maxNativeZoom:20,attribution:'© OpenStreetMap © CARTO'})]);
+ if(type==='plan') return L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:22,maxNativeZoom:20,attribution:'© OpenStreetMap © CARTO'});
+ return L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:22,maxNativeZoom:19,attribution:'© OpenStreetMap'});
 }
 function redrawBaseLayer(l){
  if(!l) return;
@@ -4471,7 +4499,7 @@ function refreshTrackMap(){
       reads options.rotate, so L.map('trackMap') with no options throws
       and the tracking map never gets built (blank box, no tiles). The
       normal map passes options, which is why only tracking was blank. */
-   trackMapObj=L.map('trackMap',{}).setView([18.30,42.55],10);
+   trackMapObj=L.map('trackMap',{maxZoom:22}).setView([18.30,42.55],10);
    trackMapObj.on('contextmenu',function(e){
     if(e.originalEvent) e.originalEvent.preventDefault();
     hideTrackCtx();
@@ -4603,6 +4631,8 @@ var EN_DICT={
 'الرئيسية / Dashboard - لامة كل شغلك':'Home / Dashboard - all your work in one place','RASED GIS - الرئيسية':'RASED GIS - Home','في':'in',
 'ارفاق PDF':'Attach PDF','فتح':'Open','تغيير':'Change','تم الحذف':'Deleted','اتمسح الملف':'File removed','جاري الرفع...':'Uploading...','اتحفظ الـ PDF':'PDF saved','اتحفظ الـ PDF على الجهاز ده بس':'PDF saved on this device only','الملف ده متخزن على جهاز تاني':'This file is stored on another device','الملف مش PDF':'This is not a PDF file','الملف كبير (أكتر من 25 ميجا)':'File is too large (over 25 MB)','فشل حفظ الملف':'Could not save the file','الأمر مش موجود':'Order not found','اكتب الـ FL':'Enter the FL','عدّل الـ FL':'Edit the FL','عمود أساسي - مينفعش يتحذف عشان الترتيب ميتلخبطش':'Core column - it cannot be deleted so the order never gets mixed up','تعديل FL':'Edit FL','حفظ':'Save','أمر جديد':'New order'
 };
+Object.assign(EN_DICT,{"،":",","؟":"?","ا":"A","ه":"H","و":"W","ي":"Y","صف":"Row","م:":"m:","من":"from",">تم":">Done","بقى":"now","خطأ":"Error","خلص":"Finished","رسم":"Drawing","سجل":"Record","عدد":"Count","عرض":"View","على":"on","قمر":"Satellite","كود":"Code","متر":"meter","ملف":"File","نعم":"Yes","وصف":"Description","% تم":"% done","- في":"- in","أبها":"Abha","أخرى":"Other","الصف":"Row","انسخ":"Copy","بيشة":"Bisha","تمسح":"Delete","حديد":"Steel","خطأ:":"Error:","رجوع":"Back","سجل؟":"Record?","شمال":"Left","صورة":"Image","عامل":"Worker","عربي":"Arabic","فشل:":"Failed:","لقيت":"Found","مرفق":"Attachment","مفيش":"None","نقط:":"Points:","نقطة":"Point","يشوف":"can see","🟢 تم":"🟢 Done","- أمر":"- Order","LV بس":"LV only","MV بس":"MV only","OH بس":"OH only","UG بس":"UG only","أمر -":"Order -","إرسال":"Send","إعادة":"Redo","اتلصق":"Pasted","اكسيل":"Excel","الفئة":"Category","اللغة":"Language","تأريض":"Earthing","تحديد":"Select","تحريك":"Move","تدوير":"Rotate","تسلسل":"Sequence","تمسح؟":"Delete?","توصيل":"Connection","جوينت":"Joint","حذف (":"Delete (","خصائص":"Properties","شغالة":"Working","شوارع":"Streets","صف FL":"FL row","طباعة":"Print","فلتر:":"Filter:","متحدد":"Selected","محايل":"Muhayil","مشروع":"Project","موقعي":"My location","✅ أمر":"✅ Order","✕ مسح":"✕ Clear","💾 حفظ":"💾 Save","📋 نسخ":"📋 Copy","🔍 بحث":"🔍 Search","🟠 مسح":"🟠 Clear","🧹 مسح":"🧹 Clear","+ كبّر":"+ Zoom in","أمر...":"Order...","اختيار":"Selection","اسبليت":"Split","البلد:":"Country:","التتبع":"Tracking","القدرة":"Capacity","الكمية":"Quantity","الكود:":"Code:","المزيد":"More","المساح":"Surveyor","المسح:":"Survey:","المقاس":"Size","الملف:":"File:","النماص":"Al-Namas","الوحدة":"Unit","خصائص:":"Properties:","دايماً":"Always","رسم) -":"Drawing) -","روتيشن":"Rotation","سيريال":"Serial","شغال ✅":"Working ✅","عدادات":"Meters","متحدد:":"Selected:","محادثة":"Chat","مخططات":"Plans","مشكلة:":"Problem:","ملاحظة":"Note","موثق ✅":"Documented ✅","نقط: 0":"Points: 0","− صغّر":"− Zoom out","● نقطة":"● Point","➕ جديد":"➕ New","🌙 غامق":"🌙 Dark","👷 عامل":"👷 Worker","📋 انسخ":"📋 Copy","🗑️ حذف":"🗑️ Delete","🛰️ قمر":"🛰️ Satellite","🧭 تتبع":"🧭 Tracking","% متأخر":"% late",">موثق ✅":">Documented ✅","FRP 12م":"FRP 12m","FRP 14م":"FRP 14m","افتح FL":"Open FL","الأوامر":"Orders","البداية":"Start","التاريخ":"Date","التصميم":"Design","التقرير":"Report","القدرة:":"Capacity:","القوائم":"Lists","الكميات":"Quantities","المرحلة":"Stage","المكان:":"Location:","النهاية":"End","خشبي 8م":"Wooden 8m","خشبي 9م":"Wooden 9m","روتيشن:":"Rotation:","صف جديد":"New row","على أمر":"on order","لا يوجد":"None","محول TR":"Transformer TR","مفتوح ✅":"Open ✅","مفتوح ✓":"Open ✓","مقفول ✕":"Locked ✕","مقفول 🔒":"Locked 🔒","⏹️ خلصت":"⏹️ Done","☀️ فاتح":"☀️ Light","✅ اتبعت":"✅ Sent","✅ اتحدد":"✅ Selected","✅ اتحرك":"✅ Moved","✅ تطبيق":"✅ Apply","✋ تحريك":"✋ Move","✖ إلغاء":"✖ Cancel","💾 إضافة":"💾 Add","📊 أكسيل":"📊 Excel","📍 خريطة":"📍 Map","📦 تصدير":"📦 Export","🔍 البحث":"🔍 Search","🔒 مقفول":"🔒 Locked","🔓 مفتوح":"🔓 Open","🙈 إخفاء":"🙈 Hide","🟡 تسليم":"🟡 Handover","🟣 تصميم":"🟣 Design",")\">💾 حفظ":")\">💾 Save","+ مشاريع":"+ Projects","آخر خطأ:":"Last error:","أعمدة FL":"FL columns","افتح PDF":"Open PDF","التاريخ:":"Date:","التصميم:":"Design:","التقارير":"Reports","التوصيلة":"Connection","القائمة:":"List:","المجاردة":"Al-Majardah","المرحلة:":"Stage:","المعروض:":"Shown:","بيتصل...":"Connecting...","تم الحفظ":"Saved","حذف نقطة":"Delete point","حفر وردم":"Excavation and backfill","خشبي 10م":"Wooden 10m","خشبي 11م":"Wooden 11m","خشبي 12م":"Wooden 12m","خشبي 13م":"Wooden 13m","خشبي 14م":"Wooden 14m","خشبي 15م":"Wooden 15m","خط الطول":"Longitude","خط العرض":"Latitude","داخل بـ:":"Logged in as:","روتيشن (":"Rotation (","سهم عادي":"Normal arrow","شمال 15°":"Left 15°","فك القفل":"Unlock","فلترة...":"Filtering...","لقيت أمر":"Found an order","متعينة 🔒":"Assigned 🔒","مسح الكل":"Clear all","ملاحظات:":"Notes:","وقف بخطأ":"Stopped with an error","يمين 15°":"Right 15°","يوجد PDF":"PDF available","↩️ تراجع":"↩️ Undo","↪️ اعادة":"↪️ Redo","↪️ للعام":"↪️ To general","⚠️ هتمسح":"⚠️ You will delete","✅ روتيشن":"✅ Rotation","✏️ تعديل":"✏️ Edit","➕ ٥ صفوف":"➕ ٥ rows","👁️ إظهار":"👁️ Show","👥 الفريق":"👥 Team","💬 محادثة":"💬 Chat","📍 موقعك:":"📍 Your location:","📐 مخططات":"📐 Plans","📴 روتيشن":"📴 Rotation","🔍 بحث في":"🔍 Search in","🗑️ اتمسح":"🗑️ Deleted","🛣️ شوارع":"🛣️ Streets","% خلصان ✅":"% finished ✅","(مستقيمة)":"(straight)",")\">🗑️ حذف":")\">🗑️ Delete","EN / عربي":"EN / Arabic","TR / محول":"TR / Transformer","tabمشاريع":"tabProjects","آخر تحديث":"Last update","آخر حالة:":"Last status:","آخر موعد:":"Last date:","أحد رفيدة":"Ahad Rufaydah","أمر العمل":"Work order","أمر شبه «":"Order like «","إرفاق ملف":"Attach file","اظهر الكل":"Show all","تركيب RMU":"Install RMU","حدد مكاني":"Locate me","حذف الرسم":"Delete drawing","حذف الملف":"Delete file","حفظ الرسم":"Save drawing","خرساني 8م":"Concrete 8m","خرساني 9م":"Concrete 9m","خميس مشيط":"Khamis Mushait","رجال ألمع":"Rijal Almaa","عامل تاني":"Another worker","عمل جوينت":"Make a joint","قمر صناعي":"Satellite","كل الداتا":"All data","كلمة السر":"Password","لسه مبدأش":"Not started yet","مسح البحث":"Clear search","مش متسجلة":"Not recorded","مش متعينة":"Not assigned","مفيش داتا":"No data","ملف الرسم":"Drawing file","ميني بيلر":"Mini pillar","نقطة كيبل":"Cable point","يوجد صورة":"Image available","— اختار —":"— Select —","☰ القايمة":"☰ Menu","⚙️ مفاتيح":"⚙️ Switches","⚡ محول TR":"⚡ Transformer TR","➕ صف جديد":"➕ New row","➡️ التالي":"➡️ Next","🎨 الألوان":"🎨 Colors","👁️ تفاصيل":"👁️ Details","📍 الخريطة":"📍 Map","📏 الكميات":"📏 Quantities","')\">🗑️ حذف":"')\">🗑️ Delete","+ اضافه صف":"+ Add row",">— اختار —":">— Select —","Code / كود":"Code / Code","pdf بواسطة":"pdf by","tabتوصيلات":"tabConnections","، السعودية":", Saudi Arabia","آخر تحديث:":"Last update:","آخر توثيق:":"Last documentation:","أمر العمل:":"Work order:","إرفاق صورة":"Attach image","إضافة نقطة":"Add point","إلغاء الكل":"Cancel all","الإحداثيات":"Coordinates","تحديد الكل":"Select all","تركيب عداد":"Install meter","تركيب عمود":"Install pole","تركيب محول":"Install transformer","تمسح الصف؟":"Delete the row?","حذف العمود":"Delete column","حفرة تأريض":"Earthing pit","خرساني 10م":"Concrete 10m","خرساني 11م":"Concrete 11m","خرساني 12م":"Concrete 12m","خرساني 13م":"Concrete 13m","خرساني 14م":"Concrete 14m","خرساني 15م":"Concrete 15m","دبوس / Pin":"Pin / Pin","رايح لأمر:":"Going to order:","رجع النت ✅":"Internet is back ✅","رسم واتحفظ":"Drawn and saved","رقم الأمر:":"Order no.:","رقم المحول":"Transformer no.","سراة عبيدة":"Sarat Abidah","شبكة تأريض":"Earthing grid","صورة الرسم":"Drawing image","صورة مرفقة":"Attached image","عداد أحادي":"Single-phase meter","عداد ثلاثي":"Three-phase meter","قضيب تأريض":"Earthing rod","م / Serial":"No. / Serial","متأكد تمسح":"Are you sure you want to delete","محايل عسير":"Muhayil Asir","مسح المؤقت":"Clear temporary","نوع الكيبل":"Cable type","يضيف / Add":"Adds / Add","يقدر يصدّر":"Can export","⏳ جاري حفظ":"⏳ Saving","▶ البداية:":"▶ Start:","✅ تم الحفظ":"✅ Saved","➕ أمر جديد":"➕ New order","➕ صف إدخال":"➕ Entry row","🏠 الرئيسية":"🏠 Home","📁 المشاريع":"📁 Projects","📄 التقارير":"📄 Reports","📍 اللوكيشن":"📍 Location","🔑 صلاحيات:":"🔑 Permissions:","🔒 القفل مع":"🔒 Locked by","(من الرسمة)":"(from the drawing)","أمر / Order":"Order / Order","أوامر العمل":"Work orders","إغلاق البحث":"Close search","اختبار كيبل":"Cable test","اخفي العمود":"Hide column","اظهر العمود":"Show column","افتح الصورة":"Open image","الإحداثيات:":"Coordinates:","الرسم مفتوح":"Drawing open","الرسم مقفول":"Drawing locked","المشاريع بس":"Projects only","باسورد مؤقت":"Temporary password","بننشر موقعك":"Publishing your location","تسليم للجهة":"Handover to authority","تمسح الملف؟":"Delete the file?","تمسح عمود «":"Delete column «","تمسح كل الـ":"Delete all the","حذف الرسالة":"Delete message","خصائص الرسم":"Drawing properties","رجوع / Back":"Back / Back","رجوع / Redo":"Back / Redo","رسالة صوتية":"Voice message","رقم الأمر *":"Order No. *","رقم المحول:":"Transformer No.:","متكرر في صف":"Repeated in row","مستني توثيق":"Awaiting documentation","مسح المنتهي":"Clear finished","نتيجة البحث":"Search result","نقط الكيبل:":"Cable points:","نوع الكيبل:":"Cable type:","واقف (خروج)":"Idle (exit)","وقت التوثيق":"Documentation time","يدخل / Open":"Enters / Open","يشوف / View":"Views / View","يعدل / Edit":"Edits / Edit","▶️ بدأت شغل":"▶️ Started work","⚡ دخول سريع":"⚡ Quick entry","✅ تم / Done":"✅ Done / Done","🏠 التوصيلات":"🏠 Connections","📅 كل السنين":"📅 All years","📍 حدد مكاني":"📍 Set my location","🔍 بحث في FL":"🔍 Search FL","🔑 الصلاحيات":"🔑 Permissions","🗑️ مسح الكل":"🗑️ Clear all","🧹 مسح البحث":"🧹 Clear search","')\">فك القفل":"')\">Unlock","')\">↪️ للعام":"')\">↪️ To general","As Built أمر":"As Built order","| ⏹ النهاية:":"| ⏹ End:","أضف دبوس هنا":"Add pin here","أمر (توصيلات":"Order (Connections","إخفاء العمود":"Hide column","إيميل الحساب":"Account email","إيميل العامل":"Worker email","اتحرك واتحفظ":"Moved and saved","اختار المكان":"Choose place","اختبار تأريض":"Earthing test","اسم المشروع:":"Project name:","التوصيلات بس":"Connections only","الملف كبير (":"File is large (","بحث / Search":"Search / Search","بدون أمر عمل":"No work order","تراجع / Undo":"Undo / Undo","تركيب نهايات":"Install terminations","تصغير الشاشة":"Minimize screen","تصغير المعدة":"Shrink equipment","تطليع الشريط":"Raise bar","تكبير المعدة":"Enlarge equipment","تمسح الصورة؟":"Delete the photo?","تمسح العمود؟":"Delete the column?","تنزيل الشريط":"Lower bar","تنظيف الموقع":"Site cleanup","توصيل وتشغيل":"Connect and energize","حجم الأيقونة":"Icon size","حديد مثمن 8م":"Octagonal steel 8m","حديد مثمن 9م":"Octagonal steel 9m","سبب مش معروف":"Unknown reason","ظهران الجنوب":"Dhahran Al Janub","عامود / Pole":"Pole / Pole","عداد / Meter":"Meter / Meter","عرض الخريطة:":"Map view:","فلتر الكوابل":"Cable filter","كل الصلاحيات":"All permissions","مثال: TR-101":"Example: TR-101","مسح الاختيار":"Clear selection","مقفول بواسطة":"Locked by","يطبع / Print":"Prints / Print","⚙️ الإعدادات":"⚙️ Settings","✅ اتعمل حساب":"✅ Account created","✅ اتفك القفل":"✅ Unlocked","✅ اتوصلت على":"✅ Connected to","✅ حجم أيقونة":"✅ Icon size","✕ شيل الفلتر":"✕ Remove filter","➕ إضافة كمية":"➕ Add quantity","➕ إضافة نقطة":"➕ Add point","⟲ 0° مستقيمة":"⟲ 0° Straight","⬇️ تنزيل PDF":"⬇️ Download PDF","🏗️ توثيق أمر":"🏗️ Document order","💾 حفظ وإضافة":"💾 Save and add","📄 ملف / File":"📄 File / File","📴 حجم أيقونة":"📴 Icon size","🗑️ حذف الملف":"🗑️ Delete file","% من شغلك كله":"% of all your work",")\">📍 اللوكيشن":")\">📍 Location","- الدقة حوالي":"- Accuracy approx.","- نقط الكيبل:":"- Cable points:","أبها - المنسك":"Abha - Al-Mansak","أسماء الأعمدة":"Column names","أمر - المتأخر":"Order - overdue","إلغاء / إغلاق":"Cancel / Close","إلغاء التحديد":"Cancel selection","إلغاء التسجيل":"Cancel recording","اتلغى التحديد":"Selection cancelled","اتلغى التسجيل":"Recording cancelled","اتمسحت النقطة":"Point deleted","استبدال الملف":"Replace file","اسم عمود جديد":"New column name","اكتب رسالة...":"Write a message...","الحذف مفتوح ✅":"Delete enabled ✅","الحذف مقفول 🔒":"Delete locked 🔒","العامل/المساح":"Worker/Surveyor","باسورد الحساب":"Account password","بحث في الفريق":"Search team","تعديل / خصائص":"Edit / Properties","تعديل العمود:":"Edit column:","تكبير الخريطة":"Zoom map","تمسح الـ PDF؟":"Delete the PDF?","حجم الأيقونة:":"Icon size:","حديد مثمن 10م":"Octagonal steel 10m","حديد مثمن 11م":"Octagonal steel 11m","حديد مثمن 12م":"Octagonal steel 12m","حديد مثمن 13م":"Octagonal steel 13m","حديد مثمن 14م":"Octagonal steel 14m","حديد مثمن 15م":"Octagonal steel 15m","حديد مثمن 16م":"Octagonal steel 16m","حذف النقطة دي":"Delete this point","خروج / Logout":"Logout / Logout","رسم المحددين؟":"Draw selected?","رقم التوصيلة:":"Connection No.:","فلتر الكيبلات":"Cable filter","فيلا - مستعجل":"Villa - urgent","كلمة السر غلط":"Wrong password","لا توجد نتائج":"No results","لوحة توزيع LV":"LV distribution board","متحدد العامل:":"Worker selected:","متصل / Online":"Connected / Online","مثال: 500 kVA":"Example: 500 kVA","مخططات / Plan":"Plans / Plan","موجود قبل كده":"Already exists","يبحث / Search":"Searches / Search","يحذف / Delete":"Deletes / Delete","⬅ رجوع / Back":"⬅ Back / Back","💾 حفظ التوثيق":"💾 Save documentation","📋 لصق من إكسل":"📋 Paste from Excel","📋 نسخ الصف ده":"📋 Copy this row","🔒 البحث مقفول":"🔒 Search locked","🔴 المتأخر فوق":"🔴 Overdue on top","🗑️ حذف العمود":"🗑️ Delete column","🗑️ حذف المحدد":"🗑️ Delete selected","🗑️ حذف المحول":"🗑️ Delete transformer","🗑️ مسح المؤقت":"🗑️ Clear temporary","🧭 الشمال لفوق":"🧭 North up","🧹 مسح المنتهي":"🧹 Clear finished","\" alt=\"صورة من":"\" alt=\"Photo from","To / إلى تاريخ":"To / To date","· كل الصلاحيات":"· All permissions","أعمدة As Built":"As Built columns","إضافة بالنموذج":"Add via form","ادخل / Open ➡️":"Enter / Open ➡️","الرقم التسلسلي":"Serial number","العامل/المساح:":"Worker/Surveyor:","العمل هيضاف في":"Work will be added in","القايمة / Menu":"Menu / Menu","الملف المحفوظ:":"Saved file:","بحث في القائمة":"Search list","تحديد / Select":"Select / Select","تمسح الرسم ده؟":"Delete this drawing?","تمسح السجل ده؟":"Delete this record?","تمسح نقطة تتبع":"Delete tracking point","جاري الدخول...":"Signing in...","حجم الأيقونة (":"Icon size (","حذف صف الإدخال":"Delete entry row","سلك تأريض نحاس":"Copper earthing wire","صف في As Built":"Row in As Built","صلاحيات الفريق":"Team permissions","صورة أو PDF بس":"Photo or PDF only","عداد ذكي أحادي":"Single-phase smart meter","عداد ذكي ثلاثي":"Three-phase smart meter","كيبل من الرسمة":"Cable from drawing","لا يوجد / None":"None / None","لسه مفيش رسم -":"No drawing yet -","ماعندكش صلاحية":"You don't have permission","مدير / Manager":"Manager / Manager","معالجات اللمس:":"Touch handlers:","معلومات الموقع":"Site information","مفتوح للعمال ✅":"Open to workers ✅","— وهيتمسح كمان":"— and will also be deleted","⏳ جاري مسك قفل":"⏳ Grabbing lock","▲ تطليع الشريط":"▲ Raise bar","▼ تنزيل الشريط":"▼ Lower bar","⛶ تصغير الشاشة":"⛶ Minimize screen","⛶ تكبير الشاشة":"⛶ Maximize screen","✂️ قص المعلومة":"✂️ Cut info","✅ إنهاء الكيبل":"✅ Finish cable","✏️ أدوات الرسم":"✏️ Drawing tools","➕ اضافه صف تحت":"➕ Add row below","➕ اضافه صف فوق":"➕ Add row above","💾 حفظ Ctrl + S":"💾 Save Ctrl + S","📋 لصق المعلومة":"📋 Paste info","📋 لصق من اكسيل":"📋 Paste from Excel","📋 نسخ المعلومة":"📋 Copy info","📐 حجم الأيقونة":"📐 Icon size","🔎 فلتر الكوابل":"🔎 Cable filter","🔐 دخول بالحساب":"🔐 Account login","🔒 القفل بقى مع":"🔒 Lock is now with","🗑️ احذف العمود":"🗑️ Delete column","🗑️ حذف الصف ده":"🗑️ Delete this row","🗺️ تعديل الرسم":"🗺️ Edit drawing","🙈 إخفاء العمود":"🙈 Hide column","(الحجم الطبيعي)":"(Normal size)","From / من تاريخ":"From / From date","RMU عدادات 400A":"RMU meters 400A","RMU عدادات 630A":"RMU meters 630A","إضافة مكان جديد":"Add new place","إضافة ملف إكسيل":"Add Excel file","إعادة رصف/أسفلت":"Repaving/asphalt","إلغاء كلمة السر":"Cancel password","اكتب إيميل صحيح":"Enter a valid email","الكميات المنفذة":"Executed quantities","المحادثة للعمال":"Chat for workers","المرحلة / Stage":"Stage / Stage","انسخ الإحداثيات":"Copy coordinates","بحث في As Built":"Search As Built","بنعيد نشر موقعك":"Re-publishing your location","تركيب ميني بيلر":"Install mini pillar","تعيين كلمة السر":"Set password","تغيير كلمة السر":"Change password","تمديد كيبل أرضي":"Lay underground cable","تمسح الكيبل ده؟":"Delete this cable?","شوارع / Streets":"Streets / Streets","صغّر عرض العمود":"Narrow column width","كبّر عرض العمود":"Widen column width","كلمة سر التصدير":"Export password","لا توجد نتائج 🔍":"No results 🔍","ملاحظات / Notes":"Notes / Notes","نهاية LV خارجية":"LV outdoor termination","نهاية LV داخلية":"LV indoor termination","نهاية MV خارجية":"MV outdoor termination","نهاية MV داخلية":"MV indoor termination","• رقم أمر العمل":"• Work order No.","↩️ رجوع للقايمة":"↩️ Back to list","⏳ جاري الحفظ...":"⏳ Saving...","⛶ تكبير الخريطة":"⛶ Maximize map","✅ اتحفظ الكيبل:":"✅ Cable saved:","✕ إغلاق التكبير":"✕ Close zoom","✕ إلغاء التحديد":"✕ Cancel selection","➕ اضافه صف جديد":"➕ Add new row","📄 تقرير - اكسيل":"📄 Report - Excel","📥 إكسبورت إكسيل":"📥 Export Excel","🔄 استبدال الملف":"🔄 Replace file","🔍 بحث في الفريق":"🔍 Search team","🔍 رقم أمر العمل":"🔍 Work order No.","🔐 حسابات الفريق":"🔐 Team accounts","\">لا يوجد / None":"\">None / None","')\">🗑️ حذف الملف":"')\">🗑️ Delete file","+ ▲ تطليع الشريط":"+ ▲ Raise bar","100% من شغلك كله":"100% of all your work",": ناقص رقم الأمر":": Missing order No.",";color:#fff\">حذف":";color:#fff\">Delete","Firebase مش جاهز":"Firebase not ready","» - ده أول واحد:":"» - this is the first one:","آخر توثيق بواسطة":"Last documented by","إضافة صورة / PDF":"Add photo / PDF","اختار عمود الأول":"Choose a column first","اسحبها لتحريكها.":"Drag it to move it.","الصفوف المعروضة:":"Displayed rows:","تحذف الرسالة دي؟":"Delete this message?","تعديل سجل التتبع":"Edit tracking record","تعديل نوع الكيبل":"Edit cable type","تغيير اسم العمود":"Rename column","جوينت انتقالي LV":"LV transition joint","جوينت انتقالي MV":"MV transition joint","حرّك الجدول شمال":"Move table left","حرّك الجدول يمين":"Move table right","شد موصلات هوائية":"String overhead conductors","صغّر ارتفاع الصف":"Reduce row height","كبّر ارتفاع الصف":"Increase row height","كلمة سر التصدير:":"Export password:","معروض أحدث 30 من":"Showing latest 30 of","مفيش FL للأمر ده":"No FL for this order","مفيش سجلات تتمسح":"No records to delete","— استنى لما يخلص":"— Wait until they finish","— اكتب عشان تصفي":"— Type to filter","− ▼ تنزيل الشريط":"− ▼ Lower bar","⏳ بيجهز الملف...":"⏳ Preparing file...","⚠️ مرفق غير صالح":"⚠️ Invalid attachment","✅ القفل معاك على":"✅ You hold the lock on","✅ تم حفظ التوثيق":"✅ Documentation saved","✏️ أسماء الأعمدة":"✏️ Column names","👑 المدير الأساسي":"👑 Main manager","🔎 فلتر الكيبلات:":"🔎 Cable filter:","🔐 الحذف - هنا بس":"🔐 Delete - here only","🔒 محادثة خاصة مع":"🔒 Private chat with","🔽 فلتر العمود ده":"🔽 Filter this column","+ إضافة مكان جديد":"+ Add new place","setList('مشاريع')":"setList('Projects')","أعمدة ضغط عالي MV":"MV high-voltage columns","أمر '+esc(o.no)+'":"Order '+esc(o.no)+'","أو رابط ملف الرسم":"Or drawing file link","اتضاف من As Built":"Added from As Built","اختار عمود اللصق:":"Choose paste column:","القايمة / المرحلة":"List / Stage","اللي تم في الموقع":"What was done on site","المكان / Location":"Place / Location","المكان / المدينة:":"Place / City:","تراجع عن آخر نقطة":"Undo last point","دوس تحط ميني بيلر":"Tap to place mini pillar","فتح في خرائط جوجل":"Open in Google Maps","مفيش أوامر مقفولة":"No locked orders","مفيش ملف رسم مرفق":"No drawing file attached","موقعك ظاهر للمدير":"Your location is visible to the manager","ميني بيلر 4 مخارج":"Mini pillar 4 outlets","ميني بيلر 6 مخارج":"Mini pillar 6 outlets","ميني بيلر 8 مخارج":"Mini pillar 8 outlets","↩️ تراجع Ctrl + Z":"↩️ Undo Ctrl + Z","↪️ اعادة Ctrl + Y":"↪️ Redo Ctrl + Y","⏳ بيجهز الصورة...":"⏳ Preparing photo...","⏳ جاري الإرسال...":"⏳ Sending...","⚠️ التسجيل كبير (":"⚠️ Recording is large (","⚠️ فشل فك القفل (":"⚠️ Failed to unlock (","✏️ غير اسم العمود":"✏️ Rename column","➕ إضافة مكان جديد":"➕ Add new place","➕ إنشاء حساب عامل":"➕ Create worker account","➕ اضافه عمود جديد":"➕ Add new column","➕ اضافه عمود شمال":"➕ Add column left","➕ اضافه عمود يمين":"➕ Add column right","💬 المحادثة للعمال":"💬 Chat for workers","💾 بيتحفظ الرسم...":"💾 Saving drawing...","💾 حفظ وإضافة الكل":"💾 Save and add all","📥 إضافة ملف إكسيل":"📥 Add Excel file","📦 إجمالي شغلي كله":"📦 Total of all my work","🔍 بحث في As Built":"🔍 Search As Built",") - ظاهر رسمه بس (":") - only its drawing shown (","setList('توصيلات')":"setList('Connections')","أعمدة ضغط منخفض LV":"LV low-voltage columns","اتحدّث من As Built":"Updated from As Built","اسم المكان بالعربي":"Place name in Arabic","الرقم الوظيفي / FL":"Employee No. / FL","المنطقة / المدينة:":"Region / City:","بجيب اسم المكان...":"Getting place name...","تاريخ الأمر / Date":"Order date / Date","تمسح المحول TR ده؟":"Delete this TR transformer?","توصيلات ولا مشاريع":"Connections or Projects","جوينت LV 4x16-4x70":"LV joint 4x16-4x70","حالة سماع الأقفال:":"Lock listening status:","حدد موقعي بالـ GPS":"Locate me with GPS","حذف الصفوف المحددة":"Delete selected rows","كل المدن / الأماكن":"All cities / places","لصق كميات من اكسيل":"Paste quantities from Excel","مسح البحث والفلترة":"Clear search and filtering","✅ تم الحفظ — اتضاف":"✅ Saved — added","✅ تم مسك القفل على":"✅ Lock grabbed on","🌐 اللغة / Language":"🌐 Language / Language","🎨 الثيمات - 16 لون":"🎨 Themes - 16 colours","💬 إعدادات المحادثة":"💬 Chat settings","- اتحفظ في Firebase":"- Saved in Firebase","- استنى لحد ما يخلص":"- Wait until they finish","PDF بواسطة / PDF By":"PDF by / PDF By","آخر موعد / Deadline":"Deadline / Deadline","أمر '+esc(x.o.no)+'":"Order '+esc(x.o.no)+'","اتحرك الكيبل واتحفظ":"Cable moved and saved","اسم المشروع / الكود":"Project name / code","تغيير اسماء القوائم":"Rename lists","جوينت LV 4x95-4x185":"Joint LV 4x95-4x185","جوينت MV 3x70-3x120":"Joint MV 3x70-3x120","عدد الصفوف المحددة:":"Selected rows:","مش متحدد (رسم قديم)":"Not specified (old drawing)","مش مربوط (رسم قديم)":"Not linked (old drawing)","مفيش محاولة قفل لسه":"No lock attempt yet","موجود بس بكود مختلف":"Exists but with a different code","موقعي / My location":"My location","نسيت باسورد الحساب؟":"Forgot account password?","نهايات Terminations":"Terminations","⏳ الخريطة بتحمّل...":"⏳ Map loading...","⚡ RASED - كليك يمين":"⚡ RASED - Right click","✅ اللي تم في الموقع":"✅ Done on site","✏️ تغيير اسم العمود":"✏️ Rename column","🔄 أدوات تعديل الرسم":"🔄 Drawing edit tools","🔄 روتيشن / Rotation":"🔄 Rotation","🔴 فلتر: المتأخر فقط":"🔴 Filter: Overdue only","'+c+' أمر - '+pct+'%":"'+c+' orders - '+pct+'%","',false)\">إلغاء الكل":"',false)\">Deselect all",")\">🔑 الصلاحيات إلغاء":")\">🔑 Permissions Cancel","| آخر ملاحظة محفوظة:":"| Last saved note:","أمر عدى الـ Deadline":"orders past the Deadline","اكتب الاسم + الايميل":"Enter name + email","التوصيلات / المشاريع":"Connections / Projects","الرئيسية / Dashboard":"Dashboard","جاري إنشاء الحساب...":"Creating account...","جوينت LV 4x240-4x300":"Joint LV 4x240-4x300","جوينت MV 3x150-3x240":"Joint MV 3x150-3x240","جوينت MV 3x300-3x500":"Joint MV 3x300-3x500","رقم الأمر / Order No":"Order No","صف من قائمة As Built":"Row from As Built list","قمر + أسماء (Hybrid)":"Satellite + labels (Hybrid)","ماعندكش صلاحية الحذف":"You don't have delete permission","مفيش رسايل هنا لسه 💬":"No messages here yet 💬","↩️ تراجع عن آخر نقطة":"↩️ Undo last point","⏳ بدور على المكان...":"⏳ Searching for place...","✅ القفل معاك على أمر":"✅ You hold the lock on order","📋 اتنسخت الإحداثيات:":"📋 Coordinates copied:","📋 لصق كميات من اكسيل":"📋 Paste quantities from Excel","🔗 فتح رابط ملف الرسم":"🔗 Open drawing file link","🗑️ حذف وتعديل وتحريك":"🗑️ Delete, edit and move","): الأمر مقفول بواسطة":"): Order locked by","» - كمّل كتابة الرقم.":"» - keep typing the number.","إرسال الرسالة الصوتية":"Send voice message","اتحركت النقطة واتحفظت":"Point moved and saved","اتلغت كلمة سر التصدير":"Export password removed","اسم المكان بالإنجليزي":"Place name in English","الأمر ده مقفول بواسطة":"This order is locked by","التوصيلات Small Works":"Connections Small Works","تصدير كل الداتا إكسيل":"Export all data to Excel","تعيين كلمة سر التصدير":"Set export password","توصيلات ولا مشاريع؟ *":"Connections or Projects? *","حصلت مشكلة، حاول تاني":"Something went wrong, try again","رسم خط / كيبل - Cable":"Draw line / Cable","قمر صناعي / Satellite":"Satellite","مفيش حساب بالإيميل ده":"No account with this email","من الرسمة - حدد النوع":"From drawing - select type","ميني بيلر Mini Pillar":"Mini Pillar","⏳ بدور في السعودية...":"⏳ Searching in Saudi Arabia...","⚠️ سماع الأقفال وقف (":"⚠️ Lock listening stopped (","⚠️ مفيش حاجة اتحفظت —":"⚠️ Nothing was saved —","✅ اتبعتت للجروب العام":"✅ Sent to general group","❌ مفيش أمر عمل برقم «":"❌ No work order numbered «","🎤 التسجيل ما اشتغلش (":"🎤 Recording didn't work (","📄 فتح/تنزيل PDF الرسم":"📄 Open/download drawing PDF","📄 ملف الرسم والملاحظة":"📄 Drawing file and note","📍 موقعي - الدقة حوالي":"📍 My location - accuracy about","🗑️ حذف الصفوف المحددة":"🗑️ Delete selected rows","\" placeholder=\"الكمية\"":"\" placeholder=\"Quantity\"","\" placeholder=\"الوحدة\"":"\" placeholder=\"Unit\"","'+(canDel?'حذف':'🔒')+'":"'+(canDel?'Delete':'🔒')+'",". كمّل الرقم لو مش هو.":". Keep typing the number if it's not it.",">مسح <option value=\"2\"":">Clear <option value=\"2\"","الأوامر المقفولة حاليا":"Currently locked orders","التوصيلات ولا المشاريع":"Connections or Projects","الشمال لفوق / North up":"North up","المدير بس يقدر يفك قفل":"Only the manager can unlock","ده توصيلات ولا مشاريع؟":"Is this Connections or Projects?","فتح تعديل الرسم للعمال":"Allow workers to edit drawings","مفيش مقاس مطابق — أخرى":"No matching size — Other","من الرسمة - حدد القدرة":"From drawing - select capacity","موقع الأمر على الخريطة":"Order location on map","— انت شغال على الصف ده":"— You're working on this row","✏️ تغيير اسماء القوائم":"✏️ Rename lists","👆 دوس هنا تشيل التظليل":"👆 Tap here to clear highlight","🔒 انت شغال على الصف ده":"🔒 You're working on this row","): ماعندكش صلاحية قائمة":"): You don't have permission for list","اكتب إيميل العامل الأول":"Enter worker's email first","الاتنين مع بعض / Hybrid":"Hybrid","التوصيلات / Small Works":"Connections / Small Works","المرفق مش صورة/PDF صالح":"Attachment is not a valid image/PDF","كلمة سر جديدة (للتغيير)":"New password (to change)","كوابل أرضية ضغط عالي MV":"Underground MV cables","من الرسمة - حدد المخارج":"From drawing - select feeders","ميني بيلر / Mini Pillar":"Mini Pillar","نوع الكيبل / Cable type":"Cable type","⚠️ اختار صورة أو PDF بس":"⚠️ Choose an image or PDF only","⚠️ اكتب رقم الأمر الأول":"⚠️ Enter order number first","⚠️ سماع الأقفال مبدأش (":"⚠️ Lock listening didn't start (","✂️ قص المعلومة Ctrl + X":"✂️ Cut Ctrl + X","👁️ إظهار كل أوامر العمل":"👁️ Show all work orders","📋 '+(en?'Copy':'نسخ')+'":"📋 '+(en?'Copy':'Copy')+'","📋 لصق المعلومة Ctrl + V":"📋 Paste Ctrl + V","📋 نسخ المعلومة Ctrl + C":"📋 Copy Ctrl + C","📦 تصدير كل الداتا إكسيل":"📦 Export all data to Excel",")) closeModal();\">🗑️ حذف":")) closeModal();\">🗑️ Delete",">تسليم <option value=\"5\"":">Handover <option value=\"5\"",">تصميم <option value=\"4\"":">Design <option value=\"4\"","dashOpen('all','مشاريع')":"dashOpen('all','Projects')","، عايز تكسر القفل وتعدل؟":", do you want to break the lock and edit?","، عايز تكسر القفل وتمسح؟":", do you want to break the lock and delete?","آخر توثيق: '+esc(d.by)+'":"Last documented by: '+esc(d.by)+'","أدوات تانية / More tools":"More tools","أمر (تسليم/تم) — الموثق:":"orders (Handover/Done) — documented:","إعادة إرسال للجروب العام":"Resend to general group","اسحب لتغيير ترتيب العمود":"Drag to reorder column","اسحب لتكبير / تصغير الصف":"Drag to resize row","اكتب رقم أمر العمل الأول":"Enter work order number first","البحث مقفول من الإعدادات":"Search is disabled in Settings","المسح بواسطة / Survey By":"Survey By","تدوير شمال / Rotate left":"Rotate left","دوس على الخريطة تحط نقطة":"Tap map to place a point","في صفوف FL مقفولة بواسطة":"There are FL rows locked by","كوابل أرضية ضغط منخفض LV":"Underground LV cables","محولات هوائية (على عمود)":"Pole-mounted transformers","موجود قبل كده بنفس الكود":"Already exists with same code","⏳ بجيب موقعك بالـ GPS...":"⏳ Getting your GPS location...","⏳ بنعيد نشر موقعك للمدير":"⏳ Re-publishing your location to manager","🔒 الأوامر المقفولة حاليا":"🔒 Currently locked orders",") - أقصى حجم للإرفاق 2 MB":") - max attachment size 2 MB","- الرسم زي ما هو في مكانه":"- Drawing stays where it is","- جرب تسمعها من جهاز تاني":"- Try playing it on another device","dashOpen('all','توصيلات')":"dashOpen('all','Connections')","أخرى (اكتبها في الملاحظة)":"Other (write it in the note)","أعمدة التوصيلات والمشاريع":"Connections and Projects columns","اختار نوع الكيبل (إجباري)":"Select cable type (required)","اسحب الرسم عشان تحركه كله":"Drag drawing to move it all","القوايم: الأسماء والترتيب":"Lists: names and order","الوضع الليلي / Night mode":"Night mode","تدوير يمين / Rotate right":"Rotate right","حفظ الرسم / Save drawings":"Save drawings","رقم التوصيلة / Connection":"Connection No.","في حساب بالإيميل ده أصلًا":"An account with this email already exists","لصق عادي بدون اختيار عمود":"Normal paste without selecting a column","محولات أرضية (Pad/Ground)":"Pad/Ground transformers","يخرج إكسيل / Export Excel":"Export Excel","⚠️ التسجيل وقف - جرب تاني":"⚠️ Recording stopped - try again","⚠️ القفل متمسكش: مفيش أمر":"⚠️ Lock not held: no order","✅ اتحفظ الرسم في Firebase":"✅ Drawing saved in Firebase","🏠 التوصيلات / Small Works":"🏠 Connections / Small Works","📋 لصق من اكسيل - عدد كبير":"📋 Paste from Excel - bulk","🗑️ حذف كل بيانات As Built":"🗑️ Delete all As Built data",": اختار توصيلات ولا مشاريع":": choose Connections or Projects","، أو ارفق صورة 🖼️ أو ملف 📎":", or attach an image 🖼️ or file 📎","إغلاق البحث / Close search":"Close search","إيميل أو باسورد الحساب غلط":"Wrong email or account password","اسم المكان مش متاح (النت؟)":"Place name unavailable (internet?)","افتح أمر العمل في قايمة FL":"Open work order in FL list","التصميم بواسطة / Design By":"Design By","⚠️ التسجيل فاضي - جرب تاني":"⚠️ Recording is empty - try again","✏️ '+(en?'Edit':'تعديل')+'":"✏️ '+(en?'Edit':'Edit')+'","🔒 البحث مقفول من الإعدادات":"🔒 Search is disabled in Settings","🗑️ '+(en?'Delete':'حذف')+'":"🗑️ '+(en?'Delete':'Delete')+'",")، اتأكد من النت وحاول تاني":"), check internet and try again",",this.checked)\"> يقدر يصدّر":",this.checked)\"> Can export","اتجهز PDF — دوس حفظ التوثيق":"PDF ready — tap Save documentation","اتنسخ - اسحب النسخة لمكانها":"Copied - drag the copy into place","اكتب إيميل الحساب والباسورد":"Enter account email and password","الخريطة زوّمت إن على رسمه (":"Map zoomed in on its drawing (","بيسجل... دوس إرسال لما تخلص":"Recording... tap Send when done","حدد رسم الأول بأداة التحديد":"Select a drawing first with the select tool","دوس على الخريطة تحط محول TR":"Tap map to place a TR transformer","فلتر الكوابل / Cable filter":"Cable filter","كل الشغل (توصيلات + مشاريع)":"All work (Connections + Projects)","⏳ جاري الحفظ في Firebase...":"⏳ Saving to Firebase...","⚠️ مفيش حاجة اتحفظت — صلّح:":"⚠️ Nothing was saved — fix:","📑 القوايم: الأسماء والترتيب":"📑 Lists: names and order","📧 إرسال رابط تغيير الباسورد":"📧 Send password change link","🔒 المحادثة مقفولة من المدير":"🔒 Chat is locked by manager","'+(on?'مفتوح ✅':'مقفول 🔒')+'":"'+(on?'Open ✅':'Locked 🔒')+'",") — اتأكد من النت وحاول تاني":") — check internet and try again","اقفل الشريط / Close this bar":"Close this bar","الحذف ما تمش - اتأكد من النت":"Delete failed - check internet","الكيبل لازم نقطتين على الأقل":"Cable needs at least two points","انسخ صلاحيات من عامل تاني...":"Copy permissions from another worker...","حذف المحدد / Delete selected":"Delete selected","رجّع الأسماء والترتيب الأصلي":"Restore original names and order","شريط تمرير الجدول يمين وشمال":"Table horizontal scrollbar","طريقة الرقم الوظيفي / Method":"Employee No. method","🏗️ توثيق أمر '+esc(x.o.no)+'":"🏗️ Document order '+esc(x.o.no)+'","🔴 المتأخر - عدى الـ Deadline":"🔴 Overdue - past the Deadline","')\">📋 لصق من اكسيل - عدد كبير":"')\">📋 Paste from Excel - bulk","'+esc(f.name||'صورة الرسم')+'":"'+esc(f.name||'Drawing image')+'","<img alt=\"رسم As Built\" src=\"":"<img alt=\"As Built drawing\" src=\"","اختار: التوصيلات ولا المشاريع":"Choose: Connections or Projects","في تكرار في أوامر العمل دي:\\n":"There are duplicates in these work orders:\\n","كوابل/موصلات هوائية ضغط منخفض":"LV overhead cables/conductors","مقدرتش أقرا الملف - جرّب تاني":"Couldn't read file - try again","🔒 القايمة دي مقفولة من المدير":"🔒 This list is locked by manager","🕐 آخر 5 أوامر - آخر شغل دخلته":"🕐 Last 5 orders - your latest entries","'+(c.h?'👁️ إظهار':'🙈 إخفاء')+'":"'+(c.h?'👁️ Show':'🙈 Hide')+'","'+(hid?'👁️ إظهار':'🙈 إخفاء')+'":"'+(hid?'👁️ Show':'🙈 Hide')+'","'+esc(m.name||'ملف')+(m.size?'":"'+esc(m.name||'File')+(m.size?'","تصغير الشاشة / Exit fullscreen":"Exit fullscreen","موصلات هوائية ضغط عالي ACSR/AW":"High-voltage overhead conductors ACSR/AW","وهيتمسح كمان من قائمة As Built":"And will also be deleted from As Built list","⚠️ القفل متسجلش على Firebase (":"⚠️ Lock not saved on Firebase (","⚠️ فشل فك القفل على Firebase (":"⚠️ Unlock failed on Firebase (","🔑 صلاحيات الفريق / Permissions":"🔑 Team Permissions","🔒 الإعدادات مقفولة - المدير بس":"🔒 Settings locked - manager only",") واتضافوا أوتوماتيك في قوائمهم":") and were added automatically to their lists","الحالة <select id=\"abDocStatus\"":"Status <select id=\"abDocStatus\"","المكان: '+esc(x.o.place||'-')+'":"Place: '+esc(x.o.place||'-')+'","حدد عامل على خريطة التتبع الأول":"Select a worker on tracking map first","ماعندكش صلاحية تبعت في المحادثة":"You don't have permission to send in chat","مفيش أوامر في المرحلة دي دلوقتي":"No orders in this stage right now","من الرسمة - حدد النوع والارتفاع":"From drawing - select type and height","↩️ رجّع الأسماء والترتيب الأصلي":"↩️ Restore original names and order","↪️ معاد إرسالها من الخاص بواسطة":"↪️ Forwarded from private by","✅ اتبعت رابط تغيير الباسورد على":"✅ Password change link sent to","✅ موقعك ظاهر للمدير - آخر تحديث":"✅ Your location is visible to manager - last update","🔍 إحداثيات أو اسم مكان / مستشفى":"🔍 Coordinates or place / hospital name","🗑️ '+(mapEn()?'Delete':'حذف')+'":"🗑️ '+(mapEn()?'Delete':'Delete')+'","\\nوهيتمسح كمان من قائمة As Built":"\\nAnd will also be deleted from As Built list","إعادة تعيين الصلاحيات الافتراضية":"Reset default permissions","اقفل شريط الروتيشن وحجم الأيقونة":"Close rotation and icon size bar","الاسم <input id=\"euName\" value=\"":"Name <input id=\"euName\" value=\"","الملف فاضي أو مفيهوش صفوف بيانات":"File is empty or has no data rows","تغيير الاسم / إخفاء / حذف العمود":"Rename / hide / delete column","⚠️ الصورة مفتحتش، جرب صورة تانية":"⚠️ Image didn't open, try another image","⚠️ معرفناش نقرا الملف - جرب تاني":"⚠️ Couldn't read file - try again","⚠️ مفيش نت — التعديلات مش هتتحفظ":"⚠️ No internet — changes won't be saved","➕ إضافة أمر عمل جديد في As Built":"➕ Add new work order in As Built","🔒 ماعندكش صلاحية لقائمة As Built":"🔒 You don't have permission for As Built list","🔴 فلتر: المتأخر فقط ✕ شيل الفلتر":"🔴 Filter: Overdue only ✕ Clear filter","'+(done?'موثق ✅':'مستني توثيق')+'":"'+(done?'Documented ✅':'Awaiting documentation')+'",") - أقصى حجم 2 MB، سجل رسالة أقصر":") - max size 2 MB, record a shorter message",">مستني توثيق <option value=\"done\"":">Awaiting documentation <option value=\"done\"","» لا في التوصيلات ولا في المشاريع":"» in neither Connections nor Projects","اتمسح البحث - العرض رجع زي ما كان":"Search cleared - view restored","تحديد الكل إلغاء الكل 💾 حفظ إلغاء":"Select all Deselect all 💾 Save Cancel","حصلت مشكلة في التصدير - جرّب تاني":"Export problem - try again","في حد بيحدث على الأمر ده دلوقتي -":"Someone is updating this order now -","هيتحذف الملف لما تدوس حفظ التوثيق":"File will be deleted when you tap Save documentation","⚠️ القفل متمسكش: Firebase مش جاهز":"⚠️ Lock not held: Firebase not ready","⚠️ القفل متمسكش: مفيش مستخدم داخل":"⚠️ Lock not held: no user signed in","➕ إضافة كمية 📋 لصق كميات من اكسيل":"➕ Add quantity 📋 Paste quantities from Excel","➕ اضافه صف جديد ➕ اضافه عمود جديد":"➕ Add new row ➕ Add new column","🔒 اتقفل الرسم — التعديل للمدير بس":"🔒 Drawing locked — editing for manager only","🔒 الرسم مقفول — التعديل للمدير بس":"🔒 Drawing is locked — editing for manager only",") — القفل مش هيوصل للأجهزة التانية":") — lock won't reach other devices","اكتب إيميل العامل والباسورد المؤقت":"Enter worker's email and temporary password","الزاوية بالدرجة / Angle in degrees":"Angle in degrees","حذف الرسم المحدد / Delete selected":"Delete selected drawing","صف كميات — راجعهم ودوس حفظ التوثيق":"quantity rows — review them and tap Save documentation","لازم عمود واحد على الأقل يفضل ظاهر":"At least one column must stay visible","هيتم حذف كل الصفوف المحددة، متأكد؟":"All selected rows will be deleted, are you sure?","⚠️ القفل: الصف مش مربوط بأمر معروف":"⚠️ Lock: row not linked to a known order","🎤 مفيش ميكروفون متاح على الجهاز ده":"🎤 No microphone available on this device","🔍 بحث برقم الأمر / المكان / العامل":"🔍 Search by order No. / place / worker","آخر خطأ: '+esc(_lockDiag.err):'')+'":"Last error: '+esc(_lockDiag.err):'')+'","اسبليت وحديد اتحذفوا - بقت الرئيسية":"Split and Hadid deleted - now Home","دوس على الرسم واسحبه عشان تحركه كله":"Tap drawing and drag it to move it all","محاولات كتير، استنى شوية وحاول تاني":"Too many attempts, wait a bit and try again","ملف كبير - المزامنة ممكن تبقى بطيئة":"Large file - sync may be slow","♻️ إعادة تعيين الصلاحيات الافتراضية":"♻️ Reset default permissions","⚠️ رابط الملف لازم يبدأ بـ https://":"⚠️ File link must start with https://","➕ '+(en?'Add point':'إضافة نقطة')+'":"➕ '+(en?'Add point':'Add point')+'","المدير الأساسي له كل الصلاحيات دائما":"Main manager always has all permissions","تدوير شمال 15 درجة / Rotate left 15°":"Rotate left 15°","كبّر الأيقونة / Make the icon bigger":"Make the icon bigger","مفيش اتصال، اتأكد من النت وحاول تاني":"No connection, check internet and try again","✅ تم الحفظ — الأمر في قائمة المشاريع":"✅ Saved — order is in Projects list","🔍 إحداثيات أو اسم مكان / مستشفى / حي":"🔍 Coordinates or place / hospital / district name","🔒 جاري التعديل في حساب آخر - بواسطة:":"🔒 Being edited in another account - by:","🔴 '+lateCount+' أمر عدى الـ Deadline":"🔴 '+lateCount+' orders past the Deadline","🟢 شغالين دلوقتي وظاهرين على الخريطة:":"🟢 Working now and visible on map:","'+(c.h?'اظهر العمود':'اخفي العمود')+'":"'+(c.h?'Show column':'Hide column')+'","'+(hid?'اظهر العمود':'اخفي العمود')+'":"'+(hid?'Show column':'Hide column')+'",")\">💾 حفظ <button class=\"btn2\" title=\"":")\">💾 Save <button class=\"btn2\" title=\"","<select aria-label=\"المكان / المدينة\"":"<select aria-label=\"Place / City\"","setList('مشاريع');go('homePage',this)":"setList('Projects');go('homePage',this)","»؟ البيانات اللي فيه هتتمسح من الجدول":"»? The data in it will be deleted from the table","الرقم ده موجود في القايمتين - ده بتاع":"This number exists in both lists - this one belongs to","تدوير يمين 15 درجة / Rotate right 15°":"Rotate right 15°","تعيد الصلاحيات الافتراضية لكل الفريق؟":"Reset default permissions for whole team?","صغّر الأيقونة / Make the icon smaller":"Make the icon smaller","مش قادر يجهز خدمة الحسابات، حاول تاني":"Can't set up account service, try again","✅ تم الحفظ — الأمر في قائمة التوصيلات":"✅ Saved — order is in Connections list","🔒 دوس على صف عشان يبان حالة القفل هنا":"🔒 Tap a row to show lock status here","🔓 فتح تعديل الرسم للعمال (كل الأوامر)":"🔓 Allow workers to edit drawings (all orders)","\"> الايميل <input id=\"euEmail\" value=\"":"\"> Email <input id=\"euEmail\" value=\"","'+(en?'Select place':'اختار المكان')+'":"'+(en?'Select place':'Select place')+'","- اسحبه للتحريك، وكليك يمين للاختيارات":"- Drag to move, right-click for options","setList('توصيلات');go('homePage',this)":"setList('Connections');go('homePage',this)","اكتب اسم المدينة / Enter the city name":"Enter the city name","المتصفح ده مش بيدعم تحديد الموقع (GPS)":"This browser doesn't support location (GPS)","المدير بس يقدر يحذف كل بيانات As Built":"Only manager can delete all As Built data","المديرين اللي يقدروا يصدّروا كل الداتا":"Managers who can export all data","تدوير شمال درجة واحدة / Rotate left 1°":"Rotate left 1°","تنزيل / تطليع الشريط - Hide / show bar":"Hide / show bar","دوس نقطتين على الأقل على الخريطة الأول":"Tap at least two points on map first","مفيش رسايل هنا لسه 💬'+(chatCanSend()?'":"No messages here yet 💬'+(chatCanSend()?'","— تغيير ترتيب صفوف FL واقف لحد ما يخلص":"— FL row reordering is paused until it finishes","👑 المدير الأساسي له كل الصلاحيات دائما":"👑 Main manager always has all permissions","👥 الفريق كله'+(chatUnread('general')?'":"👥 Whole team'+(chatUnread('general')?'","📊 الدايرة البيانية - النسب % - كل شغلك":"📊 Pie chart - percentages % - all your work","🔒 إرفاق الصور والملفات مقفول من المدير":"🔒 Attaching images and files is locked by manager","🔒 دوس على أمر عشان يبان حالة القفل هنا":"🔒 Tap an order to show lock status here","'+(en?'No work order':'بدون أمر عمل')+'":"'+(en?'No work order':'No work order')+'","'+(mapEn()?'Cable point':'نقطة كيبل')+'":"'+(mapEn()?'Cable point':'Cable point')+'","، تغيير ترتيب الصفوف هيكسر القفل. تكمل؟":", reordering rows will break the lock. Continue?","إرفاق الصور والملفات في المحادثة للعمال":"Allow workers to attach images and files in chat","اتضغطت الصورة واتجهزت — دوس حفظ التوثيق":"Image compressed and ready — tap Save documentation","اختار ملف إكسيل (.xlsx أو .xls أو .csv)":"Choose an Excel file (.xlsx or .xls or .csv)","تدوير يمين درجة واحدة / Rotate right 1°":"Rotate right 1°","تم تسجيل الدخول، جاري تحميل البيانات...":"Signed in, loading data...","حجم أيقونة المعدة / Equipment icon size":"Equipment icon size","حصلت مشكلة في الدخول بالحساب، حاول تاني":"Problem signing in to account, try again","صف محدد من FL؟\\nإلغاء = مش هيتمسح حاجة.":"selected FL rows?\\nCancel = nothing will be deleted.","⚠️ سماع الأقفال مبدأش: Firebase مش جاهز":"⚠️ Lock listening didn't start: Firebase not ready","🔒 دوس على عامل عشان يبان حالة القفل هنا":"🔒 Tap a worker to show lock status here","' +(en?'Coordinates: ':'الإحداثيات: ')+'":"' +(en?'Coordinates: ':'Coordinates: ')+'","(الدقة ضعيفة، فعّل الـ GPS واستنى ثواني)":"(Accuracy is low, enable GPS and wait a few seconds)","\\nلو عايز ترفع صورة أو PDF دوس 🔄 استبدال":"\\nTo upload an image or PDF tap 🔄 Replace","الإيميلات دي موجودة في الفريق قبل كده:\\n":"These emails already exist in the team:\\n","رقم الأمر ده موجود بس بكود مختلف، متأكد؟":"This order number exists but with a different code, are you sure?","مفيش رسم جوه المستطيل - التحديد زي ما هو":"No drawing inside rectangle - selection unchanged","ملاحظة <textarea id=\"abDocNote\" rows=\"3\"":"Note <textarea id=\"abDocNote\" rows=\"3\"","📍 '+(en?'Add pin here':'أضف دبوس هنا')+'":"📍 '+(en?'Add pin here':'Add pin here')+'","🔒 دوس على صف FL عشان يبان حالة القفل هنا":"🔒 Tap an FL row to show lock status here","🔒 عرض بس — ماعندكش صلاحية تعديل As Built":"🔒 View only — you don't have As Built edit permission","- دوس النقطة اللي بعدها أو «إنهاء الكيبل»":"- Tap next point or «Finish cable»","اسم المكان بالعربي / Place name in Arabic":"Place name in Arabic","العمل ده هيضاف في التوصيلات ولا المشاريع؟":"Will this work be added to Connections or Projects?","العمود ده أساسي في As Built ومينفعش يتمسح":"This column is essential in As Built and can't be deleted","رقم أمر العمل ده موجود قبل كده بنفس الكود":"This work order number already exists with same code","👥 محادثة عامة - كل الفريق شايف الرسايل دي":"👥 General chat - whole team sees these messages","📴 اتحفظ على الجهاز وهيتزامن لما النت يرجع":"📴 Saved on device, will sync when internet returns","🔒 القفل مع '+esc(lk.name||lk.email||'')+'":"🔒 Lock held by '+esc(lk.name||lk.email||'')+'","% اتحفظ على الجهاز - هيتزامن لما النت يرجع":"% saved on device - will sync when internet returns","'+(expPassHash()?'متعينة 🔒':'مش متعينة')+'":"'+(expPassHash()?'Set 🔒':'Not set')+'","- دوس النقطة اللي بعدها، أو «إنهاء الكيبل»":"- Tap next point, or «Finish cable»","- زرار الحذف أو كليك يمين أو Delete بيمسحه":"- Delete button, right-click or Delete removes it","° اتحفظ على الجهاز - هيتزامن لما النت يرجع":"° saved on device - will sync when internet returns","اكتب أول رسالة، أو دوس 🎤 وابعت رسالة صوتية":"Write first message, or tap 🎤 and send a voice message","اكتب إحداثيات، أو اسم مكان، أو رقم أمر عمل":"Enter coordinates, place name, or work order number","مفيش نتائج — دوس «مسح» عشان تشوف كل الصفوف":"No results — tap «Clear» to see all rows","⚠️ المرفق ده غير صالح ومينفعش يتعاد إرساله":"⚠️ This attachment is invalid and can't be resent","⚠️ معرفناش نقرا الصورة دي - جرب صورة تانية":"⚠️ Couldn't read this image - try another image","⚠️ مفيش صلاحية تعديل على FL، فالقفل متمسكش":"⚠️ No permission to edit FL, so the lock was not held","➕ إضافة أوامر عمل في As Built — جدول إدخال":"➕ Add work orders in As Built — entry table","📴 اتحفظ على الجهاز - هيتزامن لما النت يرجع":"📴 Saved on device - will sync when internet returns","🔍 اكتب رقم أمر العمل أو الاسم أو المكان...":"🔍 Type work order no., name or place...","🖼️ إرفاق الصور والملفات في المحادثة للعمال":"🖼️ Attach photos and files in chat for workers","\" class=\"noResults\">لا توجد نتائج اظهر الكل":"\" class=\"noResults\">No results Show all","<select aria-label=\"التوصيلات ولا المشاريع\"":"<select aria-label=\"Connections or Projects\"","» من FL؟ البيانات اللي فيه هتتمسح من الجدول":"» from FL? The data in it will be deleted from the table","أوامر التسليم والتم المستنية توثيق As Built":"Delivery and Done orders awaiting As Built documentation","اختار صفوف بعلامة صح ✅ الأول وبعدين دوس حذف":"Select rows with ✅ first, then tap Delete","اسم القايمة (سيبه فاضي للرجوع للاسم الأصلي)":"List name (leave empty to restore original name)","افتح أمر As Built الأول وبعدين الصق الكميات":"Open an As Built order first, then paste quantities","⏳ بننشر موقعك - اسمح بالموقع لو المتصفح طلب":"⏳ Publishing your location - allow location if browser asks","📍 '+(en?'Location info':'معلومات الموقع')+'":"📍 '+(en?'Location info':'Location info')+'","📦 تصدير كل الداتا إكسيل - المدير الأساسي بس":"📦 Export all data to Excel - main manager only","🔒 دوس على سجل تتبع عشان يبان حالة القفل هنا":"🔒 Tap a tracking record to show lock status here","'+(en?'✏️ Drawing tools':'✏️ أدوات الرسم')+'":"'+(en?'✏️ Drawing tools':'✏️ Drawing tools')+'","- دوس «إنهاء الكيبل» وبعدين اختار نوع الكيبل":"- Tap «Finish cable», then choose cable type","قفل رسم أمر العمل ده — المدير بس اللي يبدّله":"Lock this work order's drawing — only manager can toggle it","معروض أحدث 30 من '+trackingList.length+' سجل":"Showing latest 30 of '+trackingList.length+' records","⚠️ التسجيل ما اتجهزش للإرسال - جرب تسجل تاني":"⚠️ Recording wasn't ready to send - try recording again","✖ '+(en?'Clear selection':'إلغاء التحديد')+'":"✖ '+(en?'Clear selection':'Clear selection')+'","- اسحبه للتحريك، وزرار الحذف أو Delete بيمسحه":"- Drag it to move, Delete button or Delete key removes it","اسم المكان بالإنجليزي / Place name in English":"Place name in English","العامل/المساح: '+esc(abDocWorker(x.o)||'-')+'":"Worker/Surveyor: '+esc(abDocWorker(x.o)||'-')+'","زاوية تدوير المعدة / Equipment rotation angle":"Equipment rotation angle","كلمة السر لازم تكون 6 حروف أو أرقام على الأقل":"Password must be at least 6 characters or digits","🔓 اتفتح تعديل الرسم للعمال — هيتقفل لما يتحفظ":"🔓 Drawing editing opened for workers — will lock when saved","اختار أمر عمل الأول من قايمة «اختار أمر العمل»":"Choose a work order first from «Choose work order» list","اختار العمل ده هيضاف في التوصيلات ولا المشاريع":"Choose whether this work will be added to Connections or Projects","تكبير الخريطة على الشاشة كلها / Fullscreen map":"Fullscreen map","حالة سماع الأقفال: '+esc(_lockDiag.listener)+'":"Lock listener status: '+esc(_lockDiag.listener)+'","رقم أمر العمل ده متكرر قبل كده، هل توافق عليه؟":"This work order number is duplicated before, do you approve it?","في سجلات تتبع مقفولة، المسح هيكسر القفل. تكمل؟":"There are locked tracking records; clearing will break the lock. Continue?","قائمة As Built فاضية أصلاً — مفيش بيانات تتمسح":"As Built list is already empty — no data to delete","⚠️ اكتب أمر عمل واحد على الأقل في جدول الإدخال":"⚠️ Enter at least one work order in entry table","✅ اتعينت كلمة سر التصدير - هتتطلب عند كل تصدير":"✅ Export password set - will be required at every export","🔍 بحث في '+esc(ASBUILT_CATALOG[r.cat].label)+'":"🔍 Search in '+esc(ASBUILT_CATALOG[r.cat].label)+'","'+(en?'🔄 Edit drawing':'🔄 أدوات تعديل الرسم')+'":"'+(en?'🔄 Edit drawing':'🔄 Edit drawing tools')+'","مفيش صفوف لسه — ضيف صف بالنموذج أو الصق من إكسل":"No rows yet — add a row with form or paste from Excel","⚠️ مفيش نت — الرسالة مش هتتبعت، استنى النت يرجع":"⚠️ No internet — message won't be sent, wait for internet to return","✏️ '+(en?'Edit / Properties':'تعديل / خصائص')+'":"✏️ '+(en?'Edit / Properties':'Edit / Properties')+'","📋 '+(en?'Copy coordinates':'انسخ الإحداثيات')+'":"📋 '+(en?'Copy coordinates':'Copy coordinates')+'",") - جرب تاني أو افتح التطبيق من رابطه في المتصفح":") - try again or open app from its link in browser","<input data-f=\"sizeSearch\" placeholder=\"🔍 بحث في":"<input data-f=\"sizeSearch\" placeholder=\"🔍 Search in","event.stopPropagation();dashOpen('all','مشاريع')":"event.stopPropagation();dashOpen('all','مشاريع')","آخر حالة: '+esc(_lockDiag.last)+(_lockDiag.err?'":"Last status: '+esc(_lockDiag.last)+(_lockDiag.err?'","حجم الأيقونة بالنسبة المئوية / Icon size percent":"Icon size percent","خدمة الحسابات لسه محملتش، استنى ثواني وحاول تاني":"Accounts service hasn't loaded yet, wait a few seconds and try again","ماعندكش صلاحية قائمة المشاريع — اطلبها من المدير":"You don't have Projects list permission — ask manager","⚠️ الرسالة ما اتبعتتش - اتأكد من النت وحاول تاني":"⚠️ Message wasn't sent - check internet and try again","❌ البحث عن المكان فشل - اتأكد من النت وجرّب تاني":"❌ Place search failed - check internet and try again","🔒 الإرسال مقفول لصلاحياتك - تقدر تقرا الرسايل بس":"🔒 Sending locked for your permissions - you can only read messages","event.stopPropagation();dashOpen('all','توصيلات')":"event.stopPropagation();dashOpen('all','توصيلات')","تلغي كلمة سر التصدير؟ التصدير هيتم من غير كلمة سر":"Remove export password? Export will happen without password","داخل بـ: '+esc((currentUser&¤tUser.email)||'—')+'":"Signed in as: '+esc((currentUser&¤tUser.email)||'—')+'","رجّعها مستقيمة - صفر درجة / Straighten back to 0°":"Straighten back to 0°","ماعندكش صلاحية قائمة التوصيلات — اطلبها من المدير":"You don't have Connections list permission — ask manager","يمسح الرسم المؤقت بس (دايرة الموقع ومسودة الكيبل)":"Deletes temporary drawing only (location circle and cable draft)","⏹️ التتبع واقف - المدير مش شايف موقعك الحي دلوقتي":"⏹️ Tracking stopped - manager can't see your live location now","⚠️ اختار العمل ده هيضاف في التوصيلات ولا المشاريع":"⚠️ Choose whether this work will be added to Connections or Projects","⚠️ مفيش نت — التعديلات مش هتتحفظ، استنى النت يرجع":"⚠️ No internet — edits won't be saved, wait for internet to return","' +(en?'Stage: ':'المرحلة: ')+esc(stageLabel(o))+'":"' +(en?'Stage: ':'Stage: ')+esc(stageLabel(o))+'","'+(en?'Open in Google Maps':'فتح في خرائط جوجل')+'":"'+(en?'Open in Google Maps':'Open in Google Maps')+'","setList('مشاريع');go('homePage');toggleMenu(false)":"setList('مشاريع');go('homePage');toggleMenu(false)","دوس على خط الكيبل نفسه عشان تضيف نقطة في المكان ده":"Tap cable line itself to add a point at this place","رجّع الحجم الطبيعي 100% / Back to normal size 100%":"Back to normal size 100%","مقدرتش أجهز ملف الإكسيل - اتأكد من النت وجرّب تاني":"Couldn't prepare Excel file - check internet and try again","⏳ بننشر موقعك للمدير - اسمح بالموقع لو المتصفح طلب":"⏳ Publishing your location to manager - allow location if browser asks","⚠️ مفيش صلاحية تعديل على القايمة دي، فالقفل متمسكش":"⚠️ No permission to edit this list, so the lock was not held","🎤 الميكروفون مشغول في تطبيق تاني - اقفله وجرب تاني":"🎤 Microphone busy in another app - close it and try again","🔒 المحادثة مقفولة من المدير - تقدر تقرا الرسايل بس":"🔒 Chat locked by manager - you can only read messages","'+(en?'Location: ':'المكان: ')+esc(placeLabel(o))+'":"'+(en?'Location: ':'Location: ')+esc(placeLabel(o))+'","'+(en?'Order No.: ':'رقم الأمر: ')+esc(o.no||'—')+'":"'+(en?'Order No.: ':'Order No.: ')+esc(o.no||'—')+'","'+(mapEn()?'Drag to move it.':'اسحبها لتحريكها.')+'":"'+(mapEn()?'Drag to move it.':'Drag to move it.')+'","setList('توصيلات');go('homePage');toggleMenu(false)":"setList('توصيلات');go('homePage');toggleMenu(false)","الباسورد المؤقت لازم يكون 6 حروف أو أرقام على الأقل":"Temporary password must be at least 6 characters or digits","✅ اللي تم في الموقع 📏 الكميات 📄 ملف الرسم والملاحظة":"✅ Done on site 📏 Quantities 📄 Drawing file and note","📴 أوفلاين - اتحفظ على الجهاز وهيتزامن لما النت يرجع":"📴 Offline - saved on device and will sync when internet returns","🔍 '+esc(name||(en?'Search result':'نتيجة البحث'))+'":"🔍 '+esc(name||(en?'Search result':'Search result'))+'","' +(en?'Location: ':'المكان: ')+esc(placeLabel(o))+'":"' +(en?'Location: ':'Location: ')+esc(placeLabel(o))+'",",-1);flSelectedRows.clear();saveFL();renderFL()\">حذف":",-1);flSelectedRows.clear();saveFL();renderFL()\">Delete","- دوس بحث أو Enter عشان تروحله، أو كمّل كتابة الرقم.":"- Tap Search or Enter to go to it, or keep typing the number.","- دوس نقط للكيبل اللي بعده، أو حدده بالتحديد للتعديل":"- Tap points for next cable, or select it with selection to edit","أي رسم ترسمه دلوقتي هياخد معلومات الأمر ده أوتوماتيك":"Any drawing you draw now will automatically take this order's info","الباسورد المؤقت ضعيف، خليه 6 حروف أو أرقام على الأقل":"Temporary password is weak, make it at least 6 characters or digits","⏸️ اتمسحت نقطة تتبعك - دوس «بدأت شغل» عشان تظهر تاني":"⏸️ Your tracking point was deleted - tap «Started work» to appear again","⚠️ الرسالة الصوتية دي صيغتها مش مدعومة على الجهاز ده":"⚠️ This voice message format isn't supported on this device","🔍 بحث برقم الأمر / Code / FL / المكان / رقم التوصيلة":"🔍 Search by order no. / Code / FL / place / connection no.","🗑️ '+(mapEn()?'Delete this point':'حذف النقطة دي')+'":"🗑️ '+(mapEn()?'Delete this point':'Delete this point')+'","\" target=\"_blank\" rel=\"noopener\">🔗 فتح رابط ملف الرسم":"\" target=\"_blank\" rel=\"noopener\">🔗 Open drawing file link","'+(en?'Stage: ':'المرحلة: ')+esc(stageLabel(o)); h+='":"'+(en?'Stage: ':'Stage: ')+esc(stageLabel(o)); h+='","اكتب إيميل الحساب الأول وبعدين دوس نسيت باسورد الحساب":"Enter account email first, then tap Forgot account password","الصق هنا من إكسيل... كل سطر هيبقى صف لوحده بنفس العدد":"Paste here from Excel... each line becomes its own row with same count","⚠️ الخريطة مش محملة - اتأكد من النت وافتح الصفحة تاني":"⚠️ Map not loaded - check internet and reopen page","💡 الصور ابعتها من زرار 🖼️ عشان حجمها يصغر وتوصل بسرعة":"💡 Send photos via 🖼️ button so size shrinks and arrives quickly","📍 '+(en?'All cities / places':'كل المدن / الأماكن')+'":"📍 '+(en?'All cities / places':'All cities / places')+'","🧭 اتدوّرت الخريطة - دوس البوصلة عشان الشمال يرجع لفوق":"🧭 Map rotated - tap compass to bring north back up","\" target=\"_blank\" rel=\"noopener\">📄 فتح/تنزيل PDF الرسم":"\" target=\"_blank\" rel=\"noopener\">📄 Open/download drawing PDF","اتضافت نقطة - اسحبها لتحريكها، وكليك يمين عليها لحذفها":"Point added - drag to move it, right-click it to delete","↪️ معاد إرسالها من الخاص بواسطة '+esc(m.forwardedBy)+'":"↪️ Forwarded from private by '+esc(m.forwardedBy)+'","رقم الأمر القايمة / المرحلة المكان العامل/المساح الحالة":"Order no. List / Stage Place Worker/Surveyor Status","مفيش أعضاء فريق تانيين لسه - ضيفهم من صفحة الفريق الأول":"No other team members yet - add them from Team page first","'+(en?'🗑️ Delete, edit & move':'🗑️ حذف وتعديل وتحريك')+'":"'+(en?'🗑️ Delete, edit & move':'🗑️ Delete, edit & move')+'","الكود: '+esc(x.o.code||'-')+' — FL: '+esc(x.o.fl||'-')+'":"Code: '+esc(x.o.code||'-')+' — FL: '+esc(x.o.fl||'-')+'","تعيد إرسال الرسالة دي للجروب العام (الفريق كله هيشوفها)؟":"Resend this message to general group (whole team will see it)?","📴 مقدرتش أنشر موقعك - اتأكد من النت، وهنحاول تاني لوحدنا":"📴 Couldn't publish your location - check internet, we'll retry automatically","النقطة دي موجودة أصلًا - دوس أبعد شوية، أو «إنهاء الكيبل»":"This point already exists - tap a bit farther, or «Finish cable»","▶ البداية: '+fmtT(t.start)+' | ⏹ النهاية: '+fmtT(t.end)+'":"▶ Start: '+fmtT(t.start)+' | ⏹ End: '+fmtT(t.end)+'","⚠️ متأكد؟ هيتمسح كل بيانات As Built نهائياً من Firebase (":"⚠️ Sure? All As Built data will be permanently deleted from Firebase (","✅ تم الحفظ — اتمسحت كل بيانات As Built والقائمة بقت فاضية":"✅ Saved — all As Built data deleted and list is empty","💾 '+(expPassHash()?'تغيير كلمة السر':'تعيين كلمة السر')+'":"💾 '+(expPassHash()?'Change password':'Set password')+'","#'+(rowIdx+1)+' - أمر '+esc(o.no)+' - '+esc(o.place||'')+'":"#'+(rowIdx+1)+' - Order '+esc(o.no)+' - '+esc(o.place||'')+'","' +(en?'List: ':'القائمة: ')+esc(listLabel(o._list||''))+'":"' +(en?'List: ':'List: ')+esc(listLabel(o._list||''))+'","مقدرتش أحدد موقعك - فعّل الـ GPS واسمح بالموقع، وجرّب تاني":"Couldn't determine your location - enable GPS, allow location, try again","مقدرتش أقرا الملف ده - اتأكد إنه ملف إكسيل سليم وجرّب تاني":"Couldn't read this file - make sure it's a valid Excel file and try again","⏳ استنى الاتصال بـ Firebase يكمل الأول وبعدين دوس حذف تاني":"⏳ Wait for Firebase connection to complete first, then tap Delete again","➕ اضافه صف تحت ➕ اضافه صف فوق 📋 نسخ الصف ده 🗑️ حذف الصف ده":"➕ Add row below ➕ Add row above 📋 Copy this row 🗑️ Delete this row","📴 اتحفظ على الجهاز وهيتزامن مع Firebase أول ما النت يوصل —":"📴 Saved on device and will sync with Firebase as soon as internet arrives —","الملف كبير قوي (أقصى 4MB) - صغّره الأول عشان Firebase يقبله":"File too large (max 4MB) - shrink it first so Firebase accepts it","مش قادر يحمّل البيانات بعد الدخول، اتأكد من النت وحاول تاني":"Can't load data after sign-in, check internet and try again","معالجات اللمس: '+(_lockDiag.handlers?'شغالة':'مش متسجلة')+'":"Touch handlers: '+(_lockDiag.handlers?'Working':'Not registered')+'","⏳ الـ GPS لسه مجابش موقعك - فعّل الموقع وخليك في مكان مفتوح":"⏳ GPS hasn't got your location yet - enable location and stay in open place","✏️ تغيير اسماء القوائم <input type=\"checkbox\" data-keep=\"1\"":"✏️ Rename lists <input type=\"checkbox\" data-keep=\"1\"","📴 مفيش نت - اتأكد من الاتصال وهيتحدث موقعك أول ما النت يرجع":"📴 No internet - check connection; your location will update when internet returns","'+(en?'Looking up the place name...':'بجيب اسم المكان...')+'":"'+(en?'Looking up the place name...':'Looking up the place name...')+'","\\n\\nموافق تضيفهم تاني؟\\nإلغاء = تخطي المكرر وإضافة الباقي بس":"\\n\\nAdd them again?\\nCancel = skip duplicates and add rest only","\\n\\nموافق تضيفهم كلهم؟\\nإلغاء = تخطي المكرر وإضافة الباقي بس":"\\n\\nAdd them all?\\nCancel = skip duplicates and add rest only","تفتح تعديل رسم الأمر ده للعمال؟ هيتقفل تاني لما يتحفظ الرسم.":"Open drawing editing for this order for workers? It will lock again when drawing is saved.","⚠️ التدوير مش متاح دلوقتي - اتأكد من النت وافتح الخريطة تاني":"⚠️ Rotation unavailable now - check internet and reopen map","دوس على كيبل الأول عشان يتحدد، وبعدين دوس على خطه لإضافة نقطة":"Tap a cable first to select it, then tap its line to add a point","رسم) وباقي الرسومات مخفية. دوس مسح عشان العرض يرجع زي ما كان.":"drawings) and other drawings are hidden. Tap Clear to restore view.","فتح وقفل القوايم للعمال - انت كمدير تقدر تدخل أي قايمة دايماً":"Open/close lists for workers - as manager you can always enter any list","❌ ملقتش المكان في السعودية - اتأكد من الاسم، أو اكتب إحداثيات":"❌ Couldn't find place in Saudi Arabia - check name, or enter coordinates","ده موقعك انت بس - دوس «بدأت شغل» عشان المدير يشوفك على الخريطة":"This is only your location - tap «Started work» so manager sees you on map","🔒 إرفاق الصور والملفات مقفول من المدير - الكتابة والصوت شغالين":"🔒 Attaching photos/files locked by manager - text and voice still work","الاتصال بـ Firebase بطيء أو مفيش نت، اتأكد من الاتصال وحاول تاني":"Firebase connection slow or no internet, check connection and try again","⚠️ الصورة لسه كبيرة بعد الضغط — حط رابطها بدل الحفظ جوّه التطبيق":"⚠️ Photo still large after compression — put its link instead of saving inside app","العمود ده أساسي ومينفعش يتمسح — تقدر تخفيه من السهم اللي جنب اسمه":"This column is essential and can't be deleted — you can hide it from arrow beside its name","📴 مفيش اتصال بـ Firebase - اتحفظ على الجهاز وهيتزامن لما النت يرجع":"📴 No Firebase connection - saved on device, will sync when internet returns","⏳ اتحفظ على الجهاز - مستني الاتصال بـ Firebase وهيتزامن أول ما يوصل":"⏳ Saved on device - waiting for Firebase connection, will sync once it arrives","⚠️ PDF أكبر من 1.5MB — ارفعه على درايف وحط رابطه بدل ما يتقل التطبيق":"⚠️ PDF larger than 1.5MB — upload it to Drive and put its link instead of slowing app","⚠️ التتبع مقفول من الإعدادات - اطلب من المدير يفتح 🧭 تتبع عشان يشوفك":"⚠️ Tracking locked from Settings - ask manager to open 🧭 Tracking so he sees you","⚠️ المتصفح ده مش بيدعم الـ GPS - افتح التطبيق في كروم من رابطه https":"⚠️ This browser doesn't support GPS - open app in Chrome from its https link","✅ اتحفظ الرسم واتقفل 🔒 — التعديل للمدير بس، أو افتحه من أيقونة القفل":"✅ Drawing saved and locked 🔒 — editing for manager only, or open it from lock icon","🔒 إرفاق الصور والملفات مقفول من المدير - الرسالة دي ما اتبعتتش للعام":"🔒 Attaching photos/files locked by manager - this message wasn't sent to general","'+(expPassHash()?'كلمة سر جديدة (للتغيير)':'تعيين كلمة سر التصدير')+'":"'+(expPassHash()?'New password (to change)':'Set export password')+'","دوس على كيبل عشان يتحدد، وبعدين دوس على خطه (أو علامات +) لإضافة نقطة":"Tap a cable to select it, then tap its line (or + marks) to add a point","مقدرتش أحدد موقعك - فعّل الـ GPS واسمح بالموقع، وبعدين دوس «بدأت شغل»":"Couldn't determine your location - enable GPS, allow location, then tap «Started work»","⚠️ مفيش اتصال بـ Firebase - اتأكد من النت وافتح التطبيق من رابطه https":"⚠️ No Firebase connection - check internet and open app from its https link","❌ ملقتش المكان ده - اتأكد من الاسم، أو اكتب إحداثيات زي 18.123, 42.456":"❌ Couldn't find this place - check name, or enter coordinates like 18.123, 42.456","'+(en?'Heading to order: ':'رايح لأمر: ')+esc(t.order||'—'); if(o) h+='":"'+(en?'Heading to order: ':'Heading to order: ')+esc(t.order||'—'); if(o) h+='","⚠️ مفيش اتصال بـ Firebase - الرسالة ما اتبعتتش، اتأكد من النت وحاول تاني":"⚠️ No Firebase connection - message wasn't sent, check internet and try again","'+(mapEn()?'Last update: ':'آخر تحديث: ')+esc(fmtT(t.updated||t.start))+'":"'+(mapEn()?'Last update: ':'Last update: ')+esc(fmtT(t.updated||t.start))+'","الحساب ده مش مربوط بحد في فريق راصد، كلم المدير يضيف إيميلك في صفحة الفريق":"This account isn't linked to anyone in RASED team, ask manager to add your email on Team page","'+(en?'Place name not available (offline?)':'اسم المكان مش متاح (النت؟)')+'":"'+(en?'Place name not available (offline?)':'Place name not available (offline?)')+'","'+esc(item.cableType||(en?'Not set (old drawing)':'مش متحدد (رسم قديم)'))+'":"'+esc(item.cableType||(en?'Not set (old drawing)':'Not set (old drawing)'))+'","دوس على عامل على خريطة التتبع عشان تحدده، وبعدين حذف أو كليك يمين أو Delete":"Tap a worker on tracking map to select him, then Delete or right-click or Delete","⚠️ مش قادر يوصل للمحادثة في Firebase - اتأكد من النت وافتح التطبيق من رابطه":"⚠️ Can't reach chat in Firebase - check internet and open app from its link","'+esc(item.orderNo||(en?'Not linked (old drawing)':'مش مربوط (رسم قديم)'))+'":"'+esc(item.orderNo||(en?'Not linked (old drawing)':'Not linked (old drawing)'))+'","إذن الموقع مرفوض - اسمح بالموقع للمتصفح من الإعدادات وبعدين دوس «موقعي» تاني":"Location permission denied - allow location for browser in Settings, then tap «My location» again","الـ GPS خد وقت طويل ومجابش موقع - فعّل الموقع، واطلع لمكان مفتوح، وجرّب تاني":"GPS took long and got no location - enable location, go to open place, try again","➕ اضافه صف تحت ➕ اضافه صف فوق 📋 نسخ الصف ده 🗑️ حذف الصف ده ➕ اضافه عمود يمين":"➕ Add row below ➕ Add row above 📋 Copy this row 🗑️ Delete this row ➕ Add column right","'+(mapEn()?'🟢 Live now: ':'🟢 شغالين دلوقتي وظاهرين على الخريطة: ')+_activeN+'":"'+(mapEn()?'🟢 Live now: ':'🟢 Live now and shown on map: ')+_activeN+'","أو رابط ملف الرسم <input id=\"abDocFileLink\" placeholder=\"https://...\" value=\"":"Or drawing file link <input id=\"abDocFileLink\" placeholder=\"https://...\" value=\"","<input placeholder=\"فلترة...\" onkeydown=\"navCell(event)\" oninput=\"filterByCol(":"<input placeholder=\"Filter...\" onkeydown=\"navCell(event)\" oninput=\"filterByCol(","⚠️ الرسالة الصوتية دي صيغتها مش مدعومة على الجهاز ده - جرب تسمعها من جهاز تاني":"⚠️ This voice message format isn't supported on this device - try listening from another device","حدد معدة واحدة الأول (عداد / RMU / ميني بيلر / عامود / TR / دبوس) وبعدين دوّرها":"Select one equipment first (meter / RMU / mini pillar / pole / TR / pin), then rotate it","⚠️ إذن الموقع مقفول - فعّل الـ GPS واسمح بالموقع للمتصفح، وبعدين دوس «بدأت شغل»":"⚠️ Location permission locked - enable GPS, allow location for browser, then tap «Started work»","تحديد الموقع خد وقت طويل - فعّل الـ GPS، واطلع لمكان مفتوح، ودوس «بدأت شغل» تاني":"Locating took long - enable GPS, go to open place, tap «Started work» again","'+(en?(open?'Drawing open':'Drawing locked'):(open?'الرسم مفتوح':'الرسم مقفول'))+'":"'+(en?(open?'Drawing open':'Drawing locked'):(open?'Drawing open':'Drawing locked'))+'","اتبعت رابط تغيير باسورد الحساب على إيميلك، افتحه وغير الباسورد وبعدين ادخل بالحساب":"Account password change link sent to your email, open it, change password, then sign in","تطوير وتصميم: Eng. Moaaz Elgamal - mmeljamal@gmail.com - جميع الحقوق محفوظة © 2026":"Developed & designed by: Eng. Moaaz Elgamal - mmeljamal@gmail.com - All rights reserved © 2026","، والشريط اللي تحت بيعدّل ميلها (🔄 روتيشن) وبيكبّر ويصغّر أيقونتها (📐 حجم الأيقونة)":", and bottom bar adjusts its tilt (🔄 Rotation) and enlarges/shrinks its icon (📐 Icon size)","<input type=\"checkbox\" id=\"selectAllCheck\" class=\"selectAllCheck\" title=\"تحديد الكل\"":"<input type=\"checkbox\" id=\"selectAllCheck\" class=\"selectAllCheck\" title=\"Select all\"","📐 '+(en?'Icon size ('+drawIconPct(item)+'%)':'حجم الأيقونة ('+drawIconPct(item)+'%)')+'":"📐 '+(en?'Icon size ('+drawIconPct(item)+'%)':'Icon size ('+drawIconPct(item)+'%)')+'","- ادي العامل الباسورد المؤقت وخليه يدخل بيه. اتأكد إن نفس الإيميل مكتوب في تبويب الفريق.":"- Give worker temporary password and let him sign in with it. Make sure same email is in Team tab.","م <input type=\"checkbox\" id=\"flSelectAllCheck\" class=\"selectAllCheck\" title=\"تحديد الكل\"":"# <input type=\"checkbox\" id=\"flSelectAllCheck\" class=\"selectAllCheck\" title=\"Select all\"","متضافش أي صف من الملف - اتأكد إن الملف بنفس ترتيب أعمدة الجدول وإن الصفوف فيها رقم أمر أو كود":"No row added from file - make sure file has same table column order and rows have order no. or code","📴 مفيش اتصال بـ Firebase دلوقتي - التصدير ده من داتا الجهاز الحالي بس، وممكن متكونش أحدث نسخة":"📴 No Firebase connection now - this export is from current device data only, may not be latest version","حدد معدة واحدة الأول (عداد / RMU / ميني بيلر / عامود / TR / دبوس) وبعدين كبّر أو صغّر أيقونتها":"Select one equipment first (meter / RMU / mini pillar / pole / TR / pin), then enlarge/shrink its icon","المتصفح ده مش بيدعم تحديد الموقع (GPS)، فالمدير مش هيشوفك. افتح التطبيق في كروم من رابطه https.":"This browser doesn't support location (GPS), so manager won't see you. Open app in Chrome from its https link.","معروض كل أوامر العمل ورسماتها - كل أمر بلون مختلف. التحديد والتحريك والتعديل والحذف شغالين عادي.":"All work orders and their drawings shown - each order in different color. Selection, moving, editing and deleting work normally.","🔄 '+(en?'Rotation ('+normDrawRot(item.rotation)+'°)':'روتيشن ('+normDrawRot(item.rotation)+'°)')+'":"🔄 '+(en?'Rotation ('+normDrawRot(item.rotation)+'°)':'Rotation ('+normDrawRot(item.rotation)+'°)')+'","اكتب أول رسالة، أو دوس 🎤 وابعت رسالة صوتية'+(chatCanAttach()?'، أو ارفق صورة 🖼️ أو ملف 📎':''):'')+'":"Type first message, or tap 🎤 and send voice message'+(chatCanAttach()?', or attach photo 🖼️ or file 📎':''):'')+'","📐 استخدم صف حجم الأيقونة تحت: − صغّر / + كبّر، أو السلايدر، أو اكتب النسبة - و⟲ 100% هو الحجم الطبيعي":"📐 Use icon size row below: − smaller / + bigger, or slider, or type percent - ⟲ 100% is normal size","🔄 استخدم شريط الروتيشن تحت: ↺/↻ درجة أو 15 درجة، أو السلايدر، أو اكتب الزاوية - و⟲ 0° بترجعها مستقيمة":"🔄 Use rotation bar below: ↺/↻ 1° or 15°, or slider, or type angle - ⟲ 0° straightens it","الرسم المحفوظ مقفول للعمال افتراضيًا. تقدر تفتح أمر واحد من أيقونة 🔒 على الخريطة، أو تفتح الكل من هنا.":"Saved drawing locked for workers by default. You can open one order from 🔒 icon on map, or open all from here.","دوس على أي رسم عشان يتحدد واسحب لتحريك الخريطة - أو ارجع للسهم العادي واسحب مستطيل لتحديد كله مرة واحدة":"Tap any drawing to select it and drag to move map - or return to normal arrow and drag rectangle to select all at once","اتخفت كل أوامر العمل تاني - ظاهر رسم الأمر المختار بس. افتح «إظهار كل أوامر العمل» وقت ما تحب تشوف الكل.":"All work orders hidden again - only selected order's drawing shown. Open «Show all work orders» whenever you want to see all.","'+esc(o.no)+' - '+esc(placeLabel(Object.assign({},o,{_list:'مشاريع'})))+' ('+(en?'Projects':'المشاريع')+')":"'+esc(o.no)+' - '+esc(placeLabel(Object.assign({},o,{_list:'مشاريع'})))+' ('+(en?'Projects':'Projects')+')","إظهار كل أوامر العمل ورسمها على الخريطة - مقفول لحد ما تفتحه بنفسك / Show all work orders and their drawings":"Show all work orders and their drawings","دوس على عامل على خريطة التتبع عشان تحدده، وبعدين حذف أو كليك يمين أو Delete - الرسم بيظهر في قائمة الخرائط بس":"Tap a worker on tracking map to select him, then Delete or right-click or Delete - drawing shows in Maps list only","'+esc(o.no)+' - '+esc(placeLabel(Object.assign({},o,{_list:'توصيلات'})))+' ('+(en?'Connections':'التوصيلات')+')":"'+esc(o.no)+' - '+esc(placeLabel(Object.assign({},o,{_list:'توصيلات'})))+' ('+(en?'Connections':'Connections')+')","'+(mapEn()?'Location: ':'المكان: ')+esc(placeLabel(o))+' | '+(mapEn()?'Stage: ':'المرحلة: ')+esc(stageLabel(o))+'":"'+(mapEn()?'Location: ':'Location: ')+esc(placeLabel(o))+' | '+(mapEn()?'Stage: ':'Stage: ')+esc(stageLabel(o))+'","رسم - اسحب أي واحد فيهم عشان تحركهم كلهم مع بعض، وزرار الحذف أو Delete بيمسحهم كلهم، ودوس مكان فاضي لإلغاء التحديد":"drawings - drag any of them to move them all together, Delete button or Delete removes them all, tap empty place to clear selection","صف).\\n\\nأوامر العمل في التوصيلات والمشاريع مش هتتمس وهتفضل زي ما هي.\\n\\nالحذف ده مش هيرجع. دوس موافق للحذف النهائي.":"rows).\\n\\nWork orders in Connections and Projects won't be touched and will stay as they are.\\n\\nThis deletion can't be undone. Tap OK for permanent deletion.","⚠️ المتصفح ده مش بيدعم تسجيل الصوت - افتح التطبيق من رابطه في Safari أو Chrome (مش من جوه تطبيق تاني) وحدّث المتصفح":"⚠️ This browser doesn't support voice recording - open app from its link in Safari or Chrome (not inside another app) and update browser","لصق عادي = البيانات تنزل بترتيب أعمدة الجدول زي ما هي. اختيار عمود = كل سطر يبقى صف جديد والقيمة تنزل في العمود ده بس.":"Normal paste = data goes in table column order as-is. Choosing column = each line becomes new row and value goes in that column only.","'+(asbuiltList.length?'مفيش نتائج — دوس «مسح» عشان تشوف كل الصفوف':'مفيش صفوف لسه — ضيف صف بالنموذج أو الصق من إكسل')+'":"'+(asbuiltList.length?'No results — tap «Clear» to see all rows':'No rows yet — add a row with form or paste from Excel')+'","⚠️ الرسالة الصوتية دي صيغتها مش مدعومة على الجهاز ده'+(m.dur?' ('+chatFmtDur(m.dur)+')':'')+' - جرب تسمعها من جهاز تاني":"⚠️ This voice message format isn't supported on this device'+(m.dur?' ('+chatFmtDur(m.dur)+')':'')+' - try listening from another device",")\" style=\"padding:8px 12px;border-radius:8px;font-weight:900;cursor:pointer;border:none;background:#D32F2F;color:#fff\">حذف":")\" style=\"padding:8px 12px;border-radius:8px;font-weight:900;cursor:pointer;border:none;background:#D32F2F;color:#fff\">Delete","<select aria-label=\"المكان / Location\" style=\"flex:1;min-width:0;margin:0;padding:8px 4px\" onchange=\"pushUndo();updateOrder(":"<select aria-label=\"Location\" style=\"flex:1;min-width:0;margin:0;padding:8px 4px\" onchange=\"pushUndo();updateOrder(","الزرار بيظهر ليك وللمديرين اللي تختارهم هنا بس، وبيطلع كل الداتا في ملف إكسيل واحد، كل جدول في Sheet لوحده بنفس ترتيب أعمدته.":"Button appears only to you and managers you choose here, and exports all data in one Excel file, each table in its own Sheet with same column order.","- دوس على المعدة نفسها والكيبل هيتوصل عليها بالظبط - «تراجع عن آخر نقطة» لو غلطت، و«إنهاء الكيبل» لما تخلص. تحريك الخريطة بصابعين مش هينزل نقط":"- Tap equipment itself and cable will connect to it exactly - «Undo last point» if you erred, «Finish cable» when done. Moving map with two fingers won't drop points","سهم عادي - دوس على رسم لتحديده، أو اسحب مستطيل حواليه لتحديد كله مرة واحدة زي الأوتوكاد (لتحريك الخريطة اسحب بصابعين، أو مسافة+سحب، أو اختار Select)":"Normal arrow - tap drawing to select it, or drag rectangle around it to select all at once like AutoCAD (to move map drag with two fingers, or Space+drag, or choose Select)","🗺️ تعديل الرسم 🔓 فتح تعديل الرسم للعمال (كل الأوامر) الرسم المحفوظ مقفول للعمال افتراضيًا. تقدر تفتح أمر واحد من أيقونة 🔒 على الخريطة، أو تفتح الكل من هنا.":"🗺️ Drawing editing 🔓 Open drawing editing for workers (all orders) Saved drawing locked for workers by default. You can open one order from 🔒 icon on map, or open all from here.","اعمل حساب دخول لعامل من هنا. الإيميل لازم يبقى نفس إيميله في تبويب الفريق بالحرف، والباسورد مؤقت تديهوله وهو يغيره من «نسيت باسورد الحساب؟» لو إيميله حقيقي.":"Create sign-in account for a worker here. Email must exactly match his email in Team tab, password is temporary to give him and he changes it via «Forgot account password?» if his email is real.","تغيير إيميل عامل = اعمل حساب بالإيميل الجديد هنا وعدّل إيميله في تبويب الفريق. حذف أو إيقاف حساب قديم بيتم من Firebase Console (Authentication → Users)، مش من التطبيق.":"Changing worker email = create account with new email here and edit his email in Team tab. Deleting/disabling old account is via Firebase Console (Authentication → Users), not from app.","سهم عادي - دوس على رسم لتحديده، أو اسحب مستطيل لتحديد كله مرة واحدة زي الأوتوكاد / Normal arrow - tap a drawing, or drag a rectangle to select everything inside at once (AutoCAD style)":"Normal arrow - tap a drawing, or drag a rectangle to select everything inside at once (AutoCAD style)","🎤 الميكروفون مقفول - اسمح بالميكروفون للموقع ده من إعدادات المتصفح (في الآيفون: الإعدادات ← Safari ← الميكروفون ← سماح)، وافتح التطبيق من رابطه في المتصفح مش من جوه تطبيق تاني، وبعدين دوس 🎤 تاني":"🎤 Microphone locked - allow microphone for this site in browser settings (on iPhone: Settings ← Safari ← Microphone ← Allow), open app from its link in browser not inside another app, then tap 🎤 again","اكتب أكتر من أمر عمل مرة واحدة في الصفوف اللي تحت، واختار لكل صف توصيلات ولا مشاريع، وبعدين دوس «حفظ وإضافة الكل» — هيتضافوا كلهم في As Built ويتضافوا أوتوماتيك على التوصيلات أو المشاريع. الصف الفاضي بيتلغي لوحده.":"Type more than one work order at once in rows below, choose Connections or Projects for each row, then tap «Save and add all» — they'll all be added in As Built and automatically added to Connections or Projects. Empty row is discarded automatically.","⚠️ إذن الموقع مقفول، فالمدير مش شايفك.\\n١) فعّل الـ GPS / الموقع من الموبايل.\\n٢) من المتصفح اسمح بالموقع للموقع ده (علامة القفل / إعدادات الموقع > الموقع > سماح).\\n٣) افتح التطبيق من رابطه https، وبعدين دوس «بدأت شغل».":"⚠️ Location permission locked, so manager can't see you.\\n1) Enable GPS / location on phone.\\n2) In browser allow location for this site (lock icon / Site settings > Location > Allow).\\n3) Open app from its https link, then tap «Started work».","سهم عادي - دوس على رسم لتحديده، أو اسحب مستطيل حواليه لتحديد كله مرة واحدة زي الأوتوكاد (من الشمال لليمين = اللي جوه بالكامل بس، ومن اليمين للشمال = أي حاجة يلمسها). لتحريك الخريطة: اسحب بصابعين، أو مسافة+سحب، أو اختار Select":"Normal arrow - tap drawing to select it, or drag rectangle around it to select all at once like AutoCAD (left to right = fully inside only, right to left = anything it touches). To move map: drag with two fingers, or Space+drag, or choose Select","'+(item?esc(drawKindLabel(item.kind))+(item.orderNo?' - '+esc(item.orderNo):'')+(item.cableType?' - '+esc(item.cableType):''):(en?'Map':'الخريطة')+(_ctxLatLng?' · '+_ctxLatLng.lat.toFixed(5)+', '+_ctxLatLng.lng.toFixed(5):''))+'":"'+(item?esc(drawKindLabel(item.kind))+(item.orderNo?' - '+esc(item.orderNo):'')+(item.cableType?' - '+esc(item.cableType):''):(en?'Map':'Map')+(_ctxLatLng?' · '+_ctxLatLng.lat.toFixed(5)+', '+_ctxLatLng.lng.toFixed(5):''))+'"});
+Object.assign(EN_DICT,{'إعدادات المحادثة':'Chat settings','بحث برقم الأمر':'Search by order number','الفريق كله':'Whole team','👥 الفريق كله':'👥 Whole team','احذف العمود':'Delete column','تم حفظ':'Saved','رسم':'drawing','محول':'Transformer','ميني بيلر':'Mini pillar','تعديل الرسم':'Drawing editing','🗺️ تعديل الرسم':'🗺️ Drawing editing','فتح تعديل الرسم للعمال (كل الأوامر)':'Open drawing editing for workers (all orders)','🔓 فتح تعديل الرسم للعمال (كل الأوامر)':'🔓 Open drawing editing for workers (all orders)','الرسم مقفول':'Drawing locked','الرسم مفتوح':'Drawing open','مفتوح للعمال':'Open for workers','مفتوح للعمال ✅':'Open for workers ✅','أوامر العمل':'Work orders','البلد:':'Country:','المنطقة / المدينة:':'City / Area:','اسم المشروع:':'Project:','حرّك الجدول يمين':'Scroll table right','حرّك الجدول شمال':'Scroll table left','مفيش حساب بالإيميل ده':'No account with this email','حصلت مشكلة، حاول تاني':'Something went wrong, try again','تطوير وتصميم: Eng. Moaaz Elgamal - mmeljamal@gmail.com - جميع الحقوق محفوظة © 2026':'Developed & designed by Eng. Moaaz Elgamal - mmeljamal@gmail.com - All rights reserved © 2026'});
 var EN_PAT=[
 [/^(\d+)% من شغلك كله$/,'$1% of all your work'],
 [/^(\d+)% متأخر$/,'$1% late'],
@@ -4622,7 +4652,15 @@ var EN_PAT=[
 [/^✅ لقيته: ([\s\S]*)$/,'✅ Found: $1'],
 [/^✅ الكود: ([\s\S]*)$/,'✅ Code: $1'],
 [/^خطأ: ([\s\S]*)$/,'Error: $1'],
-[/^مشكلة: ([\s\S]*)$/,'Problem: $1']
+[/^مشكلة: ([\s\S]*)$/,'Problem: $1'],
+[/^(\d+) أمر$/,'$1 orders'],
+[/^(\d+) صف$/,'$1 rows'],
+[/^(\d+) رسم$/,'$1 drawings'],
+[/^نقط: (\d+)$/,'Points: $1'],
+[/^نقط الكيبل: (\d+)$/,'Cable points: $1'],
+[/^المعروض: (\d+) من (\d+)$/,'Showing: $1 of $2'],
+[/^تم حفظ (\d+) رسم$/,'Saved $1 drawings'],
+[/^اتحفظ (\d+) رسم$/,'Saved $1 drawings']
 ];
 var _trOrig=new Map(),_trObs=null,OBS_OPTS={childList:true,subtree:true,characterData:true};
 function hasAr(s){return /[\u0600-\u06FF]/.test(s);}
@@ -4639,14 +4677,33 @@ function trCore(core,ctx){
  if(EN_DICT.hasOwnProperty(body)) return pre+EN_DICT[body]+post;
  var parts=body.split(' / ');
  if(parts.length===2){var a=hasAr(parts[0]),b=hasAr(parts[1]);if(a&&!b) return pre+parts[1]+post;if(!a&&b) return pre+parts[0]+post;}
+ /* composed UI strings: translate each segment (alerts/toasts/labels built
+    from known fragments + numbers/names); unknown segments (user data) stay */
+ var seps=['\n',' - ',' | ','، ',': ','؛ ','. ','؟ ','! ',' (',' «','» ',' + ',' / '];
+ for(var si=0;si<seps.length;si++){
+  if(body.indexOf(seps[si])<0) continue;
+  var seg=body.split(seps[si]),out=[],changed=false;
+  for(var sj=0;sj<seg.length;sj++){
+   var t=hasAr(seg[sj])?trCore(seg[sj],ctx):seg[sj];
+   if(t!==null&&t!==seg[sj]) changed=true;
+   out.push(t===null?seg[sj]:t);
+  }
+  if(changed) return pre+out.join(seps[si]==='؟ '?'? ':seps[si]==='، '||seps[si]==='؛ '?', ':seps[si])+post;
+ }
  return null;
+}
+function trDigits(s){
+ return s.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})
+  .replace(/(\d(?::\d+)?)\s*ص(?![\u0600-\u06FF])/g,'$1 AM')
+  .replace(/(\d(?::\d+)?)\s*م(?![\u0600-\u06FF])/g,'$1 PM');
 }
 function trText(s,ctx){
  if(LANG!=='en'||typeof s!=='string'||!hasAr(s)) return s;
  var m0=s.match(/^(\s*)([\s\S]*?)(\s*)$/);var core=m0[2];
  if(!core) return s;
- var r=trCore(core,ctx);
- return r===null?s:m0[1]+r+m0[3];
+ var r=trCore(core,ctx);if(r===null)r=trCore(trDigits(core),ctx);
+ if(r===null){var d=trDigits(s);return d!==s?d:s;}
+ return m0[1]+trDigits(r)+m0[3];
 }
 function trSkip(n){var p=n.parentNode;if(!p) return true;var tg=p.nodeName;if(tg==='SCRIPT'||tg==='STYLE'||tg==='TEXTAREA'||tg==='NOSCRIPT') return true;if(tg==='OPTION'&&!p.hasAttribute('value')) return true;if(p.closest&&p.closest('[data-nt]')) return true;return false;}
 function trNode(n){
@@ -4655,7 +4712,7 @@ function trNode(n){
  if(o!==v){_trOrig.set(n,[v,o]);n.nodeValue=o;}
 }
 function trAttr(el){
- ['placeholder','title'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&hasAr(v)){var o=trText(v);if(o!==v){el.setAttribute('data-o-'+a,v);el.setAttribute(a,o);}}});
+ ['placeholder','title','aria-label'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&hasAr(v)){var o=trText(v);if(o!==v){el.setAttribute('data-o-'+a,v);el.setAttribute(a,o);}}});
 }
 function translateTree(root){
  if(!root) return;
@@ -4665,12 +4722,12 @@ function translateTree(root){
  while((n=w.nextNode())) list.push(n);
  list.forEach(trNode);
  if(root.nodeType===1) trAttr(root);
- if(root.querySelectorAll) root.querySelectorAll('[placeholder],[title]').forEach(trAttr);
+ if(root.querySelectorAll) root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(trAttr);
 }
 function restoreAll(){
  _trOrig.forEach(function(v,n){if(n.isConnected&&n.nodeValue===v[1]) n.nodeValue=v[0];});
  _trOrig.clear();
- ['placeholder','title'].forEach(function(a){document.querySelectorAll('[data-o-'+a+']').forEach(function(e){e.setAttribute(a,e.getAttribute('data-o-'+a));e.removeAttribute('data-o-'+a);});});
+ ['placeholder','title','aria-label'].forEach(function(a){document.querySelectorAll('[data-o-'+a+']').forEach(function(e){e.setAttribute(a,e.getAttribute('data-o-'+a));e.removeAttribute('data-o-'+a);});});
 }
 function startObs(){
  if(_trObs||!window.MutationObserver) return;
@@ -5353,7 +5410,7 @@ function deleteFLCol(i){
  saveFL(true);renderFL();renderColRenameSettings();
 }
 function openFL(fl){go('flPage');if(fl){flSearch=fl;var inp=document.getElementById('flSearchInput');if(inp) inp.value=fl;}else{flSearch='';var inp2=document.getElementById('flSearchInput');if(inp2) inp2.value='';}renderFL();}
-function exportFLExcel(){var vis=flCols.map(function(c,i){return i;}).filter(function(i){return !isColHidden('fl',i);});var rows=[['م'].concat(vis.map(function(i){return flCols[i];}))];flRows.forEach(function(r,i){rows.push([i+1].concat(vis.map(function(ci){return r[ci];})));});downloadXLSX(xlExportName('fl'),'FL',rows,{headerRows:[0],textCols:vis.indexOf(0)>=0?[vis.indexOf(0)+1]:[],autoFilter:true});}
+function exportFLExcel(){var vis=flCols.map(function(c,i){return i;}).filter(function(i){return !isColHidden('fl',i);});var rows=[[xlHdr('م')].concat(vis.map(function(i){return xlHdr(flCols[i]);}))];flRows.forEach(function(r,i){rows.push([i+1].concat(vis.map(function(ci){return r[ci];})));});downloadXLSX(xlExportName('fl'),'FL',rows,{headerRows:[0],textCols:vis.indexOf(0)>=0?[vis.indexOf(0)+1]:[],autoFilter:true});}
 function setMapTool(tool,preset){
  if(currentMapTool==='cable'&&tool!=='cable') clearCableDraft();
  currentMapTool=tool;
@@ -5404,7 +5461,7 @@ function goToSearchPoint(ll,name){
  hidePlaceInfo();
  _mapFittedFor=mapList;
  mapObj.invalidateSize();
- mapObj.setView([ll.lat,ll.lng],17);
+ mapObj.setView([ll.lat,ll.lng],19);
  if(_searchMarker){try{mapObj.removeLayer(_searchMarker);}catch(e){}}
  _searchLatLng={lat:ll.lat,lng:ll.lng};
  _searchMarker=L.marker([ll.lat,ll.lng],{zIndexOffset:1200}).addTo(mapObj);
@@ -5485,7 +5542,7 @@ var ms=document.getElementById('mapListSelect');if(ms) ms.value=mapList;
 var sel=document.getElementById('mapOrderSelect');
 if(sel){var cur=sel.value;var _selSig=(typeof LANG!=='undefined'?LANG:'')+'|'+list.map(function(o){return o._list+'|'+o.no+'|'+(o.place||'');}).join('\n');if(_selSig!==_mapOrderSelSig){_mapOrderSelSig=_selSig;sel.innerHTML=list.map(function(o){return '<option value="'+esc(o.no)+'|'+o._list+'">'+esc(o.no)+' - '+esc(placeLabel(o))+'</option>';}).join('');}var activeInfo=_mapActiveOrderKey?findOrderByKey(_mapActiveOrderKey):null;var want=activeInfo?(activeInfo.no+'|'+activeInfo.list):cur;if(want&&[].some.call(sel.options,function(op){return op.value===want;})) sel.value=want;}
 if(!window.L){var hint=document.getElementById('mapToolHint');if(hint) hint.innerText=mapEn()?'⏳ Loading the map...':'⏳ الخريطة بتحمّل...';ensureLeaflet(function(){renderMap();});return;}
-if(!mapObj){mapObj=L.map('map',{rotate:true,touchRotate:true,rotateControl:false,bearing:0}).setView([18.30,42.55],9);mapLayers.streets=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});mapLayers.sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'});mapLayers.hybrid=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'}),L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap © CARTO'})]);mapLayers.plan=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OpenStreetMap © CARTO'});(mapLayers[mapBaseType]||mapLayers.streets).addTo(mapObj);mapObj.on('click',function(e){handleMapClick(e.latlng);});mapObj.on('mousemove',function(e){cableHoverMove(e.latlng);});mapObj.on('mouseout',function(){cableHoverMove(null);});(function(){var c=mapObj.getContainer(),down=null,multi=false;c.addEventListener('pointerdown',function(e){if(down&&e.pointerId!==down.id)multi=true;else down={id:e.pointerId,x:e.clientX,y:e.clientY};},true);c.addEventListener('pointermove',function(e){if(down&&e.pointerId===down.id&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>12)_mapPanSuppressUntil=Date.now()+400;},true);function up(e){if(multi)_mapPanSuppressUntil=Date.now()+400;if(down&&e.pointerId===down.id)down=null;multi=false;}c.addEventListener('pointerup',up,true);c.addEventListener('pointercancel',up,true);})();mapObj.on('dblclick',function(e){if(Date.now()-_rectJustAt<450) return;if(currentMapTool==='cable'){drawDblPressOnLayer();return;}if(currentMapTool==='none'||currentMapTool==='select'||currentMapTool==='move'){_placeInfoDblAt=Date.now();showPlaceInfo(e.latlng);}});mapObj.on('contextmenu',function(e){if(e.originalEvent){e.originalEvent.preventDefault();}if(Date.now()-_ctxShownAt<350) return;showMapCtx(e.latlng,e.originalEvent?e.originalEvent.clientX:0,e.originalEvent?e.originalEvent.clientY:0,null,-1);});mapObj.on('movestart zoomstart',function(){hideDrawCtx();if(Date.now()-_placeInfoDblAt>900&&Date.now()-_drawPopupAt>900){hidePlaceInfo();try{mapObj.closePopup();}catch(e){}}var _cf3=document.getElementById('cableTypeFlyout');if(_cf3) _cf3.style.display='none';var _mp3=document.getElementById('mapMorePanel');if(_mp3) _mp3.style.display='none';var _fp3=document.getElementById('cableFilterPanel');if(_fp3) _fp3.style.display='none';var _fb3=document.getElementById('cableFilterBtn');if(_fb3){_fb3.classList.remove('active');_fb3.setAttribute('aria-expanded','false');}});mapObj.on('rotate',function(){updateNorthNeedle();});updateNorthNeedle();applyMapCursor();if(currentMapTool==='cable'&&mapObj.doubleClickZoom) mapObj.doubleClickZoom.disable();}
+if(!mapObj){mapObj=L.map('map',{rotate:true,touchRotate:true,rotateControl:false,bearing:0,maxZoom:22}).setView([18.30,42.55],9);mapLayers.streets=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:22,maxNativeZoom:19,attribution:'© OpenStreetMap'});mapLayers.sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:22,maxNativeZoom:19,attribution:'Esri World Imagery'});mapLayers.hybrid=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:22,maxNativeZoom:19,attribution:'Esri World Imagery'}),L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',{maxZoom:22,maxNativeZoom:20,attribution:'© OpenStreetMap © CARTO'})]);mapLayers.plan=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:22,maxNativeZoom:20,attribution:'© OpenStreetMap © CARTO'});(mapLayers[mapBaseType]||mapLayers.streets).addTo(mapObj);mapObj.on('click',function(e){handleMapClick(e.latlng);});mapObj.on('mousemove',function(e){cableHoverMove(e.latlng);});mapObj.on('mouseout',function(){cableHoverMove(null);});(function(){var c=mapObj.getContainer(),down=null,multi=false;c.addEventListener('pointerdown',function(e){if(down&&e.pointerId!==down.id)multi=true;else down={id:e.pointerId,x:e.clientX,y:e.clientY};},true);c.addEventListener('pointermove',function(e){if(down&&e.pointerId===down.id&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>12)_mapPanSuppressUntil=Date.now()+400;},true);function up(e){if(multi)_mapPanSuppressUntil=Date.now()+400;if(down&&e.pointerId===down.id)down=null;multi=false;}c.addEventListener('pointerup',up,true);c.addEventListener('pointercancel',up,true);})();mapObj.on('dblclick',function(e){if(Date.now()-_rectJustAt<450) return;if(currentMapTool==='cable'){drawDblPressOnLayer();return;}if(currentMapTool==='none'||currentMapTool==='select'||currentMapTool==='move'){_placeInfoDblAt=Date.now();showPlaceInfo(e.latlng);}});mapObj.on('contextmenu',function(e){if(e.originalEvent){e.originalEvent.preventDefault();}if(Date.now()-_ctxShownAt<350) return;showMapCtx(e.latlng,e.originalEvent?e.originalEvent.clientX:0,e.originalEvent?e.originalEvent.clientY:0,null,-1);});mapObj.on('movestart zoomstart',function(){hideDrawCtx();if(Date.now()-_placeInfoDblAt>900&&Date.now()-_drawPopupAt>900){hidePlaceInfo();try{mapObj.closePopup();}catch(e){}}var _cf3=document.getElementById('cableTypeFlyout');if(_cf3) _cf3.style.display='none';var _mp3=document.getElementById('mapMorePanel');if(_mp3) _mp3.style.display='none';var _fp3=document.getElementById('cableFilterPanel');if(_fp3) _fp3.style.display='none';var _fb3=document.getElementById('cableFilterBtn');if(_fb3){_fb3.classList.remove('active');_fb3.setAttribute('aria-expanded','false');}});mapObj.on('rotate',function(){updateNorthNeedle();});updateNorthNeedle();applyMapCursor();if(currentMapTool==='cable'&&mapObj.doubleClickZoom) mapObj.doubleClickZoom.disable();}
 fitMapBoxHeight(document.getElementById('map'),'mapPage');
 initRectSelect();
 var pts=[];
@@ -5950,7 +6007,7 @@ function deleteThisCol(){
  autoSave(true);closeModal();render(currentSearch);renderColRenameSettings();
 }
 function saveAll(){lockReleaseAll();autoSave(true);}
-function exportExcel(){if(!can(currentList,'export')){alert('ماعندكش صلاحية');return;}var vis=cols.map(function(c,i){return i;}).filter(function(i){return !isColHidden('main',i);});var rows=[vis.map(function(i){return cols[i];})];orders.forEach(function(o,i){var full=[i+1,o.no,o.code,orderHasFL(o)?(o.fl||'✅'):'',o.conn,o.place,o.date,o.deadline,o.survey,o.pdf,o.design,stageNames[o.stage-1],attLabel(o),o.note].concat(o.ex||[]);rows.push(vis.map(function(ci){return full[ci];}));});downloadXLSX(xlExportName(currentList),currentList||'أوامر العمل',rows,{headerRows:[0],textCols:[1,2,3,4].filter(function(ci){return vis.indexOf(ci)>=0;}).map(function(ci){return vis.indexOf(ci);}),autoFilter:true});}
+function exportExcel(){if(!can(currentList,'export')){alert('ماعندكش صلاحية');return;}var vis=cols.map(function(c,i){return i;}).filter(function(i){return !isColHidden('main',i);});var rows=[vis.map(function(i){return xlHdr(cols[i]);})];orders.forEach(function(o,i){var full=[i+1,o.no,o.code,orderHasFL(o)?(o.fl||'✅'):'',o.conn,o.place,o.date,o.deadline,o.survey,o.pdf,o.design,xlStage(stageNames[o.stage-1]),xlUi(attLabel(o)),o.note].concat(o.ex||[]);rows.push(vis.map(function(ci){return full[ci];}));});downloadXLSX(xlExportName(currentList),xlUi(currentList||'أوامر العمل'),rows,{headerRows:[0],textCols:[1,2,3,4].filter(function(ci){return vis.indexOf(ci)>=0;}).map(function(ci){return vis.indexOf(ci);}),autoFilter:true});}
 var STEPS=[{s:2,key:'survey',label:'Survey finished'},{s:3,key:'pdf',label:'PDF uploaded'},{s:4,key:'design',label:'Designed'},{s:5,key:'delivery',label:'Delivered'}];
 function parseStageLog(h){if(typeof h!=='string'||h.indexOf('STAGE|')!==0) return null;var p=h.split('|');return {s:parseInt(p[1]),d:p[2],by:p.slice(3).join('|')};}
 function stepKey(st){return STEPS.filter(function(x){return x.s===st;})[0];}
@@ -7281,24 +7338,24 @@ function buildAllSheets(d){
  var abColsH=abNormCols(expNormArr(d.asbuiltCols).length?d.asbuiltCols:asbuiltCols);
  var flRowsD=expNormArr(d.flRows);
  var flSet={};flRowsD.forEach(function(r){expNormArr(r).forEach(function(c){var v=normNS(c==null?'':c);if(v)flSet[v]=1;});});
- function orderRows(list){var rows=[colsH.slice()];expNormArr(list).forEach(function(o){if(!o||typeof o!=='object')return;rows.push([rows.length,o.no||'',o.code||'',orderHasFL(o,flSet)?(o.fl||'✅'):'',o.conn||'',o.place||'',o.date||'',o.deadline||'',o.survey||'',o.pdf||'',o.design||'',stageNames[(o.stage||1)-1]||'',attLabel(o),o.note||''].concat(expNormArr(o.ex)));});return rows;}
- var flRowsOut=[['م'].concat(flColsH)];
+ function orderRows(list){var rows=[colsH.map(xlHdr)];expNormArr(list).forEach(function(o){if(!o||typeof o!=='object')return;rows.push([rows.length,o.no||'',o.code||'',orderHasFL(o,flSet)?(o.fl||'✅'):'',o.conn||'',o.place||'',o.date||'',o.deadline||'',o.survey||'',o.pdf||'',o.design||'',xlStage(stageNames[(o.stage||1)-1]||''),xlUi(attLabel(o)),o.note||''].concat(expNormArr(o.ex)));});return rows;}
+ var flRowsOut=[[xlHdr('م')].concat(flColsH.map(xlHdr))];
  flRowsD.forEach(function(r){flRowsOut.push([flRowsOut.length].concat(expNormArr(r)));});
- var abRows=[['م'].concat(abColsH.map(function(c){return c.l;}))];
+ var abRows=[[xlHdr('م')].concat(abColsH.map(function(c){return xlHdr(c.l);}))];
  expNormArr(d.asbuiltList).forEach(function(a){if(!a||typeof a!=='object')return;abRows.push([abRows.length].concat(abColsH.map(function(c){return abExportVal(a,c.k);})));});
  var abTc=[];abColsH.forEach(function(c,j){if(['no','code','fl','conn'].indexOf(c.k)>=0)abTc.push(j+1);});
- var teamRows=[['م','الاسم','الإيميل','الموبايل','الوظيفة','يقدر يحذف؟','الحالة']];
- expNormArr(d.team).forEach(function(t){if(!t||typeof t!=='object')return;teamRows.push([teamRows.length,t.name||'',t.email||'',t.phone||'',t.role||'',t.canDelete==='yes'?'أيوه':'لا',t.active==='stopped'?'موقوف':'شغال']);});
- var trackRows=[['م','الاسم','الإيميل','أمر العمل','الحالة','البداية','النهاية','آخر تحديث','خط العرض','خط الطول']];
- expNormArr(d.trackingList).forEach(function(t){if(!t||typeof t!=='object')return;trackRows.push([trackRows.length,t.name||'',t.email||'',t.order||'',t.status||'',expFmtDT(t.start),expFmtDT(t.end),expFmtDT(t.updated),t.lat==null?'':t.lat,t.lng==null?'':t.lng]);});
+ var teamRows=[['م','الاسم','الإيميل','الموبايل','الوظيفة','يقدر يحذف؟','الحالة'].map(xlHdr)];
+ expNormArr(d.team).forEach(function(t){if(!t||typeof t!=='object')return;teamRows.push([teamRows.length,t.name||'',t.email||'',t.phone||'',xlUi(t.role||''),xlUi(t.canDelete==='yes'?'أيوه':'لا'),xlUi(t.active==='stopped'?'موقوف':'شغال')]);});
+ var trackRows=[['م','الاسم','الإيميل','أمر العمل','الحالة','البداية','النهاية','آخر تحديث','خط العرض','خط الطول'].map(xlHdr)];
+ expNormArr(d.trackingList).forEach(function(t){if(!t||typeof t!=='object')return;trackRows.push([trackRows.length,t.name||'',t.email||'',t.order||'',xlUi(t.status||''),expFmtDT(t.start),expFmtDT(t.end),expFmtDT(t.updated),t.lat==null?'':t.lat,t.lng==null?'':t.lng]);});
  var ordOpts={headerRows:[0],textCols:[1,2,3,4],autoFilter:true};
  return [
-  {name:'التوصيلات',rows:orderRows(d.orders),opts:ordOpts},
-  {name:'المشاريع',rows:orderRows(d.projects),opts:ordOpts},
+  {name:xlUi('التوصيلات'),rows:orderRows(d.orders),opts:ordOpts},
+  {name:xlUi('المشاريع'),rows:orderRows(d.projects),opts:ordOpts},
   {name:'FL',rows:flRowsOut,opts:{headerRows:[0],textCols:[1],autoFilter:true}},
   {name:'As Built',rows:abRows,opts:{headerRows:[0],textCols:abTc,autoFilter:true}},
-  {name:'الفريق',rows:teamRows,opts:{headerRows:[0],textCols:[3],autoFilter:true}},
-  {name:'التتبع',rows:trackRows,opts:{headerRows:[0],textCols:[3,5,6,7],autoFilter:true}}
+  {name:xlUi('الفريق'),rows:teamRows,opts:{headerRows:[0],textCols:[3],autoFilter:true}},
+  {name:xlUi('التتبع'),rows:trackRows,opts:{headerRows:[0],textCols:[3,5,6,7],autoFilter:true}}
  ];
 }
 function downloadAllXLSX(name,sheets){xlEnsureLib(function(ok){if(!ok){alert('مقدرتش أجهز ملف الإكسيل - اتأكد من النت وجرّب تاني');return;}try{var wb=new ExcelJS.Workbook();wb.creator='RASED GIS';sheets.forEach(function(s){xlAddSheet(wb,s.name,s.rows,s.opts||{});});xlSaveWB(wb,name);}catch(e){if(window.console)console.error('Export all failed',e);alert('حصلت مشكلة في التصدير - جرّب تاني');}});}
@@ -7309,7 +7366,7 @@ function doExportAll(){
  function finish(d,fromDevice){
   if(done)return;done=true;
   var sheets=buildAllSheets(d||{});
-  var dataRows=sheets.filter(function(s){return s.name!=='الفريق';}).reduce(function(n,s){return n+Math.max(0,s.rows.length-1);},0);
+  var dataRows=sheets.filter(function(s){return s.name!=='الفريق'&&s.name!=='Team';}).reduce(function(n,s){return n+Math.max(0,s.rows.length-1);},0);
   if(!dataRows){alert('مفيش داتا');return;}
   if(fromDevice)alert('📴 مفيش اتصال بـ Firebase دلوقتي - التصدير ده من داتا الجهاز الحالي بس، وممكن متكونش أحدث نسخة');
   downloadAllXLSX(xlExportName('all'),sheets);
@@ -7344,7 +7401,7 @@ function confirmExportPass(){
 Object.assign(EN_DICT,{'📦 تصدير كل الداتا إكسيل':'📦 Export all data to Excel','تصدير كل الداتا إكسيل':'Export all data to Excel','📦 تصدير كل الداتا إكسيل - المدير الأساسي بس':'📦 Export all data to Excel - main manager only','كلمة سر التصدير':'Export password','كلمة السر':'Password','كلمة السر غلط':'Wrong password','📦 تصدير':'📦 Export','مفيش داتا':'No data','الفريق':'Team','التتبع':'Tracking','الاسم':'Name','الموبايل':'Mobile','الوظيفة':'Role','يقدر يحذف؟':'Can delete?','الحالة':'Status','أمر العمل':'Work order','البداية':'Start','النهاية':'End','آخر تحديث':'Last update','خط العرض':'Latitude','خط الطول':'Longitude','يقدر يصدّر':'Can export','دايماً':'Always','👑 المدير الأساسي':'👑 Main manager','تعيين كلمة السر':'Set password','تغيير كلمة السر':'Change password','إلغاء كلمة السر':'Remove password','المديرين اللي يقدروا يصدّروا كل الداتا':'Managers who can export all data'});
 applyRowH();fillColSelects();
 
-startObs();applyLang(true);updateTopH();applyDyn();
+document.querySelectorAll('.eqBtnIco[data-eq]').forEach(function(e){e.innerHTML=eqSymbolSVG(e.getAttribute('data-eq'));});startObs();applyLang(true);updateTopH();applyDyn();
 }catch(err){var b=document.getElementById('errBox');if(b){b.style.display='block';b.innerText='مشكلة: '+err.message;}}
 </script>
 <script>
@@ -7434,9 +7491,10 @@ function chatRenderThreads(){
 function chatFmtDur(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
 function chatFmtWhen(at){
  var d=new Date(at),now=new Date();
- var t=d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
+ var _loc=(typeof LANG!=='undefined'&&LANG==='en')?'en-GB':'ar-EG';
+ var t=d.toLocaleTimeString(_loc,{hour:'numeric',minute:'2-digit'});
  if(d.toDateString()===now.toDateString()) return t;
- return d.toLocaleDateString('ar-EG',{day:'numeric',month:'numeric'})+' - '+t;
+ return d.toLocaleDateString(_loc,{day:'numeric',month:'numeric'})+' - '+t;
 }
 function chatFmtSize(n){if(!n) return '';if(n<1024) return n+' B';if(n<1048576) return Math.round(n/1024)+' KB';return (n/1048576).toFixed(1)+' MB';}
 function chatDataOk(m){
@@ -7871,11 +7929,11 @@ function renderAsBuilt(force){
 
 function exportAsBuiltDocsExcel(){
  if(!abCan('export')){alert('ماعندكش صلاحية');return;}
- var rows=[['م','رقم الأمر','القايمة','المرحلة','المكان','العامل/المساح','الحالة','اللي تم في الموقع','الكميات','ملاحظة','آخر توثيق بواسطة','وقت التوثيق']];
+ var rows=[['م','رقم الأمر','القايمة','المرحلة','المكان','العامل/المساح','الحالة','اللي تم في الموقع','الكميات','ملاحظة','آخر توثيق بواسطة','وقت التوثيق'].map(xlHdr)];
  abDocOrders().forEach(function(x,i){
   var d=asbuiltDocs[x.key]||{};
   var qty=(d.qty||[]).map(function(q){var c=ASBUILT_CATALOG[q.cat];return (c?c.label:q.cat)+' '+(q.size||'')+': '+q.qty+' '+(q.unit||'');}).join(' | ');
-  rows.push([i+1,x.o.no,x.list,stageNames[x.o.stage-1]||'',x.o.place||'',abDocWorker(x.o)||'',abDocIsDone(x.key)?'موثق ✅':'مستني توثيق',(d.checks||[]).join(' | '),qty,d.note||'',d.by||'',d.at||'']);
+  rows.push([i+1,x.o.no,xlUi(x.list),xlStage(stageNames[x.o.stage-1]||''),x.o.place||'',abDocWorker(x.o)||'',xlUi(abDocIsDone(x.key)?'موثق ✅':'مستني توثيق'),(d.checks||[]).map(xlUi).join(' | '),xlUi(qty),d.note||'',d.by||'',d.at||'']);
  });
  downloadXLSX(xlExportName('asbuilt'),'As Built',rows,{headerRows:[0],textCols:[1],autoFilter:true});
 }
@@ -8241,6 +8299,345 @@ function abApplyLockUI(){
  window._srchSel={eligible:eligible,norm:norm,open:open,close:close,
   _state:function(){return{open:!!(panel&&panel.classList.contains('open')),shown:shown.length,total:curOpts.length};}};
 })();
+</script>
+
+<script>
+/* ===== Drawing lock per work order + improved location search (2026-12-21) =====
+   Rule: an order that already has a saved drawing is LOCKED for workers.
+   A brand-new drawing (order had no drawing) stays editable in this
+   session until «حفظ» is pressed, then it locks. Manager can toggle the
+   🔒/🔓 icon on the map per order, or open drawing edit for all workers
+   from Settings. Lock state lives in rased_v4/drawingLocks, written only
+   by partial updates, so old-version whole-node saves cannot wipe it. */
+var drawingLocks={};
+try{drawingLocks=JSON.parse(localStorage.getItem('rased_drawingLocks_v1')||'{}')||{};}catch(e){drawingLocks={};}
+var _drawSessionOpen={},_drawBaseline={},_drawBaselineCoords={};
+function dlSafeKey(k){return String(k||'').replace(/[^A-Za-z0-9_-]/g,function(c){return '_'+c.charCodeAt(0).toString(16)+'_';});}
+function dlStateFor(key){if(!key) return null;var st=drawingLocks[dlSafeKey(key)];return (st&&typeof st==='object')?st:null;}
+function dlGlobalOpen(){return !!(typeof appSettings!=='undefined'&&appSettings&&appSettings.drawingEditOpenWorkers===true);}
+function dlIsManager(){return !!(typeof isManagerUser==='function'&&isManagerUser());}
+function dlOrderHasDrawing(key){return !!key&&(typeof mapDrawData!=='undefined'?mapDrawData:[]).some(function(x){return itemOrderKey(x)===key;});}
+function dlLockedForWorker(key){
+ if(!key||dlGlobalOpen()) return false;
+ if(_drawSessionOpen[key]) return false;
+ var st=dlStateFor(key);
+ if(st&&typeof st.locked==='boolean') return st.locked;
+ return dlOrderHasDrawing(key);
+}
+function dlCanEdit(key){return dlIsManager()||!dlLockedForWorker(key);}
+function dlActiveKey(){var info=(typeof currentMapOrder==='function')?currentMapOrder():null;return info?orderKeyOf(info.list,info.no):(typeof _mapActiveOrderKey!=='undefined'?_mapActiveOrderKey:'');}
+function dlItemKey(id){var it=id&&typeof findDrawItem==='function'?findDrawItem(id):null;return it?itemOrderKey(it):'';}
+function dlSelectedKey(){return (typeof selectedDrawId!=='undefined'&&selectedDrawId)?dlItemKey(selectedDrawId):'';}
+function dlNotice(){
+ var t=(typeof mapEn==='function'&&mapEn())?'🔒 Drawing is locked — editing is for the manager only':'🔒 الرسم مقفول — التعديل للمدير بس';
+ if(typeof setDrawHint==='function') setDrawHint(t);
+ var m=document.getElementById('mapSearchMsg');if(m){m.innerText=t;m.style.color='#FF8A80';}
+}
+function dlGuard(key){
+ key=key||dlActiveKey();
+ if(dlCanEdit(key)) return true;
+ dlNotice();dlUpdateUI();return false;
+}
+function dlRefreshBaseline(){
+ _drawBaseline={};_drawBaselineCoords={};
+ (typeof mapDrawData!=='undefined'?mapDrawData:[]).forEach(function(x){
+  try{_drawBaseline[x.id]=JSON.parse(JSON.stringify(x));}catch(e){}
+  if(x.kind==='pin'){var k=itemOrderKey(x);var info=k&&typeof findOrderByKey==='function'?findOrderByKey(k):null;if(info)_drawBaselineCoords[k]={lat:info.o.lat,lng:info.o.lng};}
+ });
+}
+function dlEnforce(){
+ if(dlIsManager()||dlGlobalOpen()||typeof mapDrawData==='undefined') return false;
+ var lockedKeys={};
+ Object.keys(_drawBaseline).forEach(function(id){var k=itemOrderKey(_drawBaseline[id]);if(k&&dlLockedForWorker(k))lockedKeys[k]=1;});
+ mapDrawData.forEach(function(x){var k=itemOrderKey(x);if(k&&dlLockedForWorker(k))lockedKeys[k]=1;});
+ if(!Object.keys(lockedKeys).length) return false;
+ var changed=false,out=[],seen={};
+ mapDrawData.forEach(function(x){
+  var k=itemOrderKey(x);
+  if(k&&lockedKeys[k]){
+   if(_drawBaseline[x.id]){out.push(JSON.parse(JSON.stringify(_drawBaseline[x.id])));seen[x.id]=1;
+    if(JSON.stringify(x)!==JSON.stringify(_drawBaseline[x.id]))changed=true;}
+   else changed=true; /* addition to a locked order: drop it */
+  }else out.push(x);
+ });
+ Object.keys(_drawBaseline).forEach(function(id){
+  var b=_drawBaseline[id],k=itemOrderKey(b);
+  if(k&&lockedKeys[k]&&!seen[id]){out.push(JSON.parse(JSON.stringify(b)));changed=true;}
+ });
+ if(changed){
+  mapDrawData=out;
+  Object.keys(_drawBaselineCoords).forEach(function(k){
+   if(!lockedKeys[k])return;var info=typeof findOrderByKey==='function'?findOrderByKey(k):null;
+   if(info){info.o.lat=_drawBaselineCoords[k].lat;info.o.lng=_drawBaselineCoords[k].lng;}
+  });
+  dlNotice();
+  if(typeof renderMapDrawings==='function')try{renderMapDrawings();}catch(e){}
+ }
+ return changed;
+}
+function dlPersistLock(key,locked){
+ var sk=dlSafeKey(key);
+ var st={key:key,locked:!!locked,by:currentUser?(currentUser.name||currentUser.email||''):'',at:Date.now()};
+ drawingLocks[sk]=st;
+ try{localStorage.setItem('rased_drawingLocks_v1',JSON.stringify(drawingLocks));}catch(e){}
+ if(typeof fbReady!=='undefined'&&fbReady&&typeof fbRef!=='undefined'&&fbRef){
+  var u={};u['drawingLocks/'+sk]=st;
+  try{fbRef.update(u).catch(function(e){console.log(e);});}catch(e){}
+ }
+ return st;
+}
+function dlEnsureUI(){
+ var top=document.querySelector('#mapPage .mapCtlTop');
+ if(top&&!document.getElementById('drawLockBtn')){
+  var b=document.createElement('button');b.type='button';b.id='drawLockBtn';
+  b.onclick=function(){toggleDrawingLock();};
+  top.appendChild(b);
+ }
+ var card=document.getElementById('chatSettingsCard');
+ if(card&&!document.getElementById('drawingEditSettingsCard')){
+  var d=document.createElement('div');d.className='card';d.id='drawingEditSettingsCard';
+  d.innerHTML='<b>🗺️ تعديل الرسم</b><div class="setRow"><span style="flex:1">🔓 فتح تعديل الرسم للعمال (كل الأوامر)</span><span id="drawingEditState" style="font-size:12px;font-weight:900"></span><button type="button" id="drawingEditToggle" class="toggle" onclick="toggleDrawingEditWorkers()" aria-label="فتح تعديل الرسم للعمال"></button></div><p style="font-size:12px;margin:6px 0">الرسم المحفوظ مقفول للعمال افتراضيًا. تقدر تفتح أمر واحد من أيقونة 🔒 على الخريطة، أو تفتح الكل من هنا.</p>';
+  card.parentNode.insertBefore(d,card.nextSibling);
+ }
+}
+function dlUpdateUI(){
+ dlEnsureUI();
+ var b=document.getElementById('drawLockBtn');if(!b)return;
+ var key=dlActiveKey(),en=(typeof mapEn==='function'&&mapEn());
+ var locked=key?dlLockedForWorker(key):true;
+ var open=!!key&&!locked;
+ b.innerHTML=(open?'🔓':'🔒')+'<small>'+(en?(open?'Drawing open':'Drawing locked'):(open?'الرسم مفتوح':'الرسم مقفول'))+'</small>';
+ b.title=en?'Drawing lock for this work order (manager toggles)':'قفل رسم أمر العمل ده — المدير بس اللي يبدّله';
+ b.setAttribute('aria-label',b.title);
+ b.style.background=open?'#00C853':'#C62828';b.style.color='#fff';
+ b.style.border='2px solid '+(open?'#00C853':'#FF8A80');b.style.maxWidth='82px';var _sm=b.querySelector('small');if(_sm){_sm.style.fontSize='10px';_sm.style.whiteSpace='nowrap';}
+ var st=document.getElementById('drawingEditState'),tg=document.getElementById('drawingEditToggle');
+ if(st){st.innerText=dlGlobalOpen()?'مفتوح للعمال ✅':'مقفول 🔒';st.style.color=dlGlobalOpen()?'#00C853':'#FF8A80';}
+ if(tg)tg.className='toggle '+(dlGlobalOpen()?'on':'');
+ /* disable dragging of locked equipment / cable vertices for workers */
+ if(!dlIsManager()&&!dlGlobalOpen()&&typeof _drawLayersById!=='undefined'){
+  Object.keys(_drawLayersById).forEach(function(id){
+   var rec=_drawLayersById[id];
+   if(rec&&rec.marker&&rec.marker.dragging&&dlLockedForWorker(dlItemKey(id)))try{rec.marker.dragging.disable();}catch(e){}
+  });
+  if(typeof _drawLayer!=='undefined'&&_drawLayer&&_drawLayer.eachLayer&&dlLockedForWorker(dlSelectedKey())){
+   _drawLayer.eachLayer(function(l){
+    if(l&&l.dragging&&l.options&&l.options.icon&&l.options.icon.options&&String(l.options.icon.options.html||'').indexOf('vertexHandle')>=0)
+     try{l.dragging.disable();}catch(e){}
+   });
+  }
+ }
+}
+function toggleDrawingLock(){
+ var key=dlActiveKey();
+ if(!key){alert('اختار أمر عمل الأول من قايمة «اختار أمر العمل»');return;}
+ if(!dlIsManager()){dlNotice();return;}
+ var locked=dlLockedForWorker(key);
+ if(locked){
+  if(!confirm('تفتح تعديل رسم الأمر ده للعمال؟ هيتقفل تاني لما يتحفظ الرسم.'))return;
+  delete _drawSessionOpen[key];dlPersistLock(key,false);
+  if(typeof setDrawHint==='function')setDrawHint('🔓 اتفتح تعديل الرسم للعمال — هيتقفل لما يتحفظ');
+ }else{
+  delete _drawSessionOpen[key];dlPersistLock(key,true);
+  if(typeof setDrawHint==='function')setDrawHint('🔒 اتقفل الرسم — التعديل للمدير بس');
+ }
+ dlRefreshBaseline();dlUpdateUI();
+ if(typeof renderMapDrawings==='function')try{renderMapDrawings();}catch(e){}
+}
+function toggleDrawingEditWorkers(){
+ if(!dlIsManager()){alert('المدير بس');return;}
+ if(typeof ensureSettings==='function')ensureSettings();
+ appSettings.drawingEditOpenWorkers=!dlGlobalOpen();
+ if(typeof autoSave==='function')autoSave(true);
+ if(typeof renderSettings==='function')renderSettings();
+ dlUpdateUI();
+}
+/* ---- wrap data flow ---- */
+(function(){
+ if(typeof fbPayload==='function'){var _p=fbPayload;fbPayload=function(){var p=_p();delete p.drawingLocks;return p;};}
+ if(typeof applyFBData==='function'){var _a=applyFBData;applyFBData=function(d,first){
+   if(d&&d.drawingLocks&&typeof d.drawingLocks==='object'&&!Array.isArray(d.drawingLocks)){
+    drawingLocks=d.drawingLocks;
+    try{localStorage.setItem('rased_drawingLocks_v1',JSON.stringify(drawingLocks));}catch(e){}
+   }
+   var r=_a(d,first);dlRefreshBaseline();dlUpdateUI();return r;
+ };}
+ if(typeof autoSave==='function'){var _s=autoSave;autoSave=function(explicit){
+   dlEnforce();
+   var r=_s(explicit);
+   if(r&&r.then)r.then(function(){dlRefreshBaseline();dlUpdateUI();});
+   else{dlRefreshBaseline();dlUpdateUI();}
+   return r;
+ };}
+ if(typeof saveLocal==='function'){var _l=saveLocal;saveLocal=function(){var r=_l();
+   try{localStorage.setItem('rased_drawingLocks_v1',JSON.stringify(drawingLocks));}catch(e){}return r;};}
+ if(typeof renderSettings==='function'){var _rs=renderSettings;renderSettings=function(){var r=_rs();dlUpdateUI();return r;};}
+ if(typeof renderMap==='function'){var _rm=renderMap;renderMap=function(){var r=_rm();dlUpdateUI();return r;};}
+ if(typeof renderMapDrawings==='function'){var _rd=renderMapDrawings;renderMapDrawings=function(){var r=_rd();dlUpdateUI();return r;};}
+ if(typeof onMapOrderChosen==='function'){var _oc=onMapOrderChosen;onMapOrderChosen=function(){var r=_oc();dlUpdateUI();
+   var key=dlActiveKey();
+   if(key&&dlLockedForWorker(key)&&!dlIsManager())dlNotice();
+   return r;};}
+})();
+/* ---- guard every drawing edit path ---- */
+(function(){
+ function wrap(name,keyFn,before){
+  if(typeof window[name]!=='function')return;
+  var orig=window[name];
+  window[name]=function(){
+   var key=keyFn?keyFn.apply(null,arguments):dlActiveKey();
+   if(key&&!dlCanEdit(key)){dlNotice();dlUpdateUI();return false;}
+   if(before)before.apply(null,arguments);
+   return orig.apply(this,arguments);
+  };
+ }
+ function byId(id){return dlItemKey(id)||dlActiveKey();}
+ function bySelected(){return dlSelectedKey()||dlActiveKey();}
+ function markSession(){var k=dlActiveKey();if(k&&!dlOrderHasDrawing(k))_drawSessionOpen[k]=1;}
+ /* tools */
+ if(typeof setMapTool==='function'){var _tool=setMapTool;setMapTool=function(tool,preset){
+   var editTools=['pin','point','addpoint','pole','cable','rmu','mini','meter','tr','move'];
+   if(editTools.indexOf(tool)>=0&&!dlGuard(dlActiveKey()))return false;
+   return _tool(tool,preset);
+ };}
+ wrap('setCableTool',null,markSession);
+ wrap('handleMapClick',null,markSession);
+ wrap('placeTR',null,markSession);
+ wrap('placePinAt',null,markSession);
+ wrap('placeKindAt',null,markSession);
+ wrap('addPinAtSearch',null,markSession);
+ wrap('addPinAtInfo',null,markSession);
+ wrap('finishCable',null,markSession);
+ wrap('createCable',null,markSession);
+ wrap('chooseCableType',bySelected);
+ wrap('openCableTypeEdit',byId);
+ wrap('addPointToCable',byId);
+ wrap('deleteCablePoint',byId);
+ wrap('deleteDrawItem',byId);
+ wrap('deleteCable',byId);
+ wrap('copyDrawItem',byId);
+ wrap('openDrawProps',byId);
+ wrap('saveDrawProps',bySelected);
+ wrap('saveTR',bySelected);
+ wrap('deleteTR',bySelected);
+ wrap('applyDrawRotation',function(item){return item?itemOrderKey(item):dlActiveKey();});
+ wrap('applyDrawIconSize',function(item){return item?itemOrderKey(item):dlActiveKey();});
+ wrap('rotateSelectedBy',bySelected);
+ wrap('resizeSelectedBy',bySelected);
+ wrap('resetSelectedRotation',bySelected);
+ wrap('resetSelectedIconSize',bySelected);
+ wrap('setSelectedRotation',bySelected);
+ wrap('setSelectedIconSize',bySelected);
+ wrap('deleteSelectedDraw',bySelected);
+ wrap('clearMapDrawings',null);
+ wrap('mapUndo',null);
+ wrap('mapRedo',null);
+ wrap('moveCoincidentPins',null);
+ wrap('moveCoincidentVertices',null);
+ /* right-click edit menu actions */
+ if(typeof drawCtxAction==='function'){var _ctx=drawCtxAction;drawCtxAction=function(act){
+   var viewOnly=['select','toolnone','unselect'];
+   if(viewOnly.indexOf(act)<0){
+    var key=(typeof _ctxDrawId!=='undefined'&&_ctxDrawId)?byId(_ctxDrawId):dlActiveKey();
+    if(act==='copy'&&!(typeof _ctxDrawId!=='undefined'&&_ctxDrawId))return _ctx(act);
+    if(!dlGuard(key))return false;
+    markSession();
+   }
+   return _ctx(act);
+ };}
+ /* explicit save = finish + lock */
+ if(typeof saveMapDrawings==='function'){var _save=saveMapDrawings;saveMapDrawings=function(){
+   var key=dlActiveKey();
+   if(key&&!dlCanEdit(key)){dlNotice();return false;}
+   var r=_save();
+   var keys={};if(key)keys[key]=1;
+   Object.keys(_drawSessionOpen).forEach(function(k){keys[k]=1;});
+   Object.keys(keys).forEach(function(k){if(dlOrderHasDrawing(k))dlPersistLock(k,true);delete _drawSessionOpen[k];});
+   dlRefreshBaseline();dlUpdateUI();
+   if(Object.keys(keys).length&&typeof setDrawHint==='function')
+    setDrawHint('✅ اتحفظ الرسم واتقفل 🔒 — التعديل للمدير بس، أو افتحه من أيقونة القفل');
+   return r;
+ };}
+})();
+/* ---- improved location search: Saudi-biased, coordinates incl. DMS/Google links ---- */
+function dlParseCoords(q){
+ var t=String(q||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})
+  .replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);}).trim();
+ var g=t.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/)||t.match(/[?&]q=(-?\d+(?:\.\d+)?)(?:%2C|,)(-?\d+(?:\.\d+)?)/i);
+ if(g)return{lat:parseFloat(g[1]),lng:parseFloat(g[2])};
+ var dms=t.match(/(\d+(?:\.\d+)?)[°\s]+(\d+(?:\.\d+)?)?['′\s]*(\d+(?:\.\d+)?)?["″]?\s*([NSns])[^0-9]+(\d+(?:\.\d+)?)[°\s]+(\d+(?:\.\d+)?)?['′\s]*(\d+(?:\.\d+)?)?["″]?\s*([EWew])/);
+ if(dms){
+  function cv(d,m,sec,h){var v=parseFloat(d)+(parseFloat(m||0)/60)+(parseFloat(sec||0)/3600);return /[SWsw]/.test(h)?-v:v;}
+  return{lat:cv(dms[1],dms[2],dms[3],dms[4]),lng:cv(dms[5],dms[6],dms[7],dms[8])};
+ }
+ var lab=t.match(/(?:lat|latitude|خط العرض)\D*(-?\d+(?:\.\d+)?)\D+(?:lng|lon|longitude|خط الطول)\D*(-?\d+(?:\.\d+)?)/i);
+ if(lab)return{lat:parseFloat(lab[1]),lng:parseFloat(lab[2])};
+ return (typeof parseCoordsQuery==='function')?parseCoordsQuery(t):null;
+}
+function dlGeocodeUrl(q,center,hasAr){
+ var query=q;
+ if(!/السعودية|saudi/i.test(query))query=query+(hasAr?'، السعودية':', Saudi Arabia');
+ return 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&addressdetails=1&countrycodes=sa&bounded=0'
+  +'&accept-language='+(hasAr?'ar,en':'en,ar')
+  +'&viewbox='+(center.lng-3)+','+(center.lat+3)+','+(center.lng+3)+','+(center.lat-3)
+  +'&q='+encodeURIComponent(query);
+}
+(function(){
+ if(typeof searchMap!=='function')return;
+ var origSearch=searchMap;
+ searchMap=function(){
+  var inp=document.getElementById('mapSearchInput'),q=inp?inp.value.trim():'';
+  var coords=q?dlParseCoords(q):null;
+  if(coords&&isFinite(coords.lat)&&isFinite(coords.lng)&&Math.abs(coords.lat)<=90&&Math.abs(coords.lng)<=180){
+   var msg=document.getElementById('mapSearchMsg');if(msg)msg.innerText='';
+   var res=document.getElementById('mapSearchResults');if(res)res.innerHTML='';
+   goToSearchPoint(coords,(typeof mapEn==='function'&&mapEn())?'Coordinates':'الإحداثيات');
+   return;
+  }
+  /* place names: Saudi-biased geocoding with a choice list when ambiguous */
+  var all=(typeof connOrders!=='undefined'?connOrders:[]).concat(typeof projOrders!=='undefined'?projOrders:[]);
+  var isOrder=q&&all.some(function(o){return String(o.no)===q||(q.length>=4&&String(o.code||'')===q);});
+  if(!q||isOrder)return origSearch();
+  var msg=document.getElementById('mapSearchMsg'),resBox=document.getElementById('mapSearchResults');
+  var en=(typeof mapEn==='function'&&mapEn()),hasAr=/[\u0600-\u06FF]/.test(q);
+  var city=(typeof cityForPlace==='function')?cityForPlace(q):null;
+  if(resBox)resBox.innerHTML='';
+  if(msg)msg.innerText=en?'⏳ Searching in Saudi Arabia...':'⏳ بدور في السعودية...';
+  var center=(typeof mapObj!=='undefined'&&mapObj)?mapObj.getCenter():{lat:18.30,lng:42.55};
+  var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},12000):null;
+  fetch(dlGeocodeUrl(q,center,hasAr),ctrl?{signal:ctrl.signal}:undefined)
+  .then(function(r){return r.json();})
+  .then(function(list){
+   if(timer)clearTimeout(timer);
+   list=(list||[]).filter(function(r){return isFinite(parseFloat(r.lat))&&isFinite(parseFloat(r.lon));});
+   var seen={},dedup=[];
+   list.forEach(function(r){var k=parseFloat(r.lat).toFixed(4)+','+parseFloat(r.lon).toFixed(4);if(!seen[k]){seen[k]=1;dedup.push(r);}});
+   dedup.sort(function(a,b){
+    function dist(r){var dy=parseFloat(r.lat)-center.lat,dx=parseFloat(r.lon)-center.lng;return dy*dy+dx*dx;}
+    return dist(a)-dist(b);
+   });
+   if(!dedup.length){
+    if(city){if(msg)msg.innerText='';goToSearchPoint({lat:city.lat,lng:city.lng},en?city.en:city.ar);return;}
+    if(msg)msg.innerText=en?'❌ Not found in Saudi Arabia - check the name, or type coordinates':'❌ ملقتش المكان في السعودية - اتأكد من الاسم، أو اكتب إحداثيات';
+    return;
+   }
+   if(msg)msg.innerText='';
+   if(dedup.length===1){goToSearchPoint({lat:parseFloat(dedup[0].lat),lng:parseFloat(dedup[0].lon)},dedup[0].name||String(dedup[0].display_name||'').split(',')[0]);return;}
+   window._searchResults=dedup;
+   if(resBox)resBox.innerHTML=dedup.map(function(r,i){
+    return '<button type="button" onclick="pickSearchResult('+i+')">📍 '+esc(r.display_name||r.name||'')+'</button>';
+   }).join('');
+  })
+  .catch(function(){
+   if(timer)clearTimeout(timer);
+   if(city){if(msg)msg.innerText='';goToSearchPoint({lat:city.lat,lng:city.lng},en?city.en:city.ar);return;}
+   if(msg)msg.innerText=en?'❌ Place search failed - check your internet':'❌ البحث عن المكان فشل - اتأكد من النت وجرّب تاني';
+  });
+ };
+})();
+dlRefreshBaseline();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dlUpdateUI);else dlUpdateUI();
 </script>
 </body>
 </html>
