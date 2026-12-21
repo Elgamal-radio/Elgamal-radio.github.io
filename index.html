@@ -6390,7 +6390,7 @@ function tblAttachLock(w){
   if(target&&target.closest&&target.closest('.colRes,.colDrag,.tblFullClose')){st=null;return;}
   if(target&&(target.tagName==='INPUT'||target.tagName==='TEXTAREA'||target.tagName==='SELECT')&&document.activeElement===target&&target.type!=='checkbox'){st=null;return;}
   var t=e.touches[0];
-  st={id:t.identifier,x0:t.clientX,y0:t.clientY,x:t.clientX,y:t.clientY,axis:null,vx:0,vy:0,lastT:performance.now()};
+  st={id:t.identifier,x0:t.clientX,y0:t.clientY,x:t.clientX,y:t.clientY,axis:null,vx:0,vy:0,lastT:performance.now(),t0:performance.now()};
  },{passive:true});
  w.addEventListener('touchmove',function(e){
   if(!st||!mobOn()) return;
@@ -6401,6 +6401,9 @@ function tblAttachLock(w){
   var now=performance.now(),dt=Math.max(1,now-st.lastT);
   var dx,dy;
   if(!st.axis){
+   /* held still first (long-press): the user is selecting text inside the
+      cell — hand the gesture back to the browser, do not scroll */
+   if(now-st.t0>450){st=null;return;}
    var adx=Math.abs(t.clientX-st.x0),ady=Math.abs(t.clientY-st.y0);
    if(Math.max(adx,ady)<6){if(e.cancelable) e.preventDefault();return;}
    st.axis=adx>=ady?'x':'y';
@@ -9186,6 +9189,12 @@ window.xfRefresh=xfRefresh;
 <style>
 /* ===== copy / paste rows & cells (Excel-like, every list) ===== */
 td.cpSel{background:rgba(255,122,0,.38)!important;outline:2px solid #FF7A00;outline-offset:-2px}
+/* text inside cells/cards must stay highlightable (mouse drag / touch long-press) */
+td,th,.card,.abDocCard,#teamList,#trackList,#ordersList{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+td input,td textarea,.card input,.card textarea{user-select:text!important;-webkit-user-select:text!important;-webkit-touch-callout:default!important;cursor:text}
+td select{cursor:pointer}
+::selection{background:#FF7A00;color:#fff}
+input::selection,textarea::selection{background:#FF7A00;color:#fff}
 td.cpAnchor{outline:3px solid #FFB800;outline-offset:-3px}
 .cpCardSel{outline:3px solid #FF7A00!important;outline-offset:-3px;background:rgba(255,122,0,.18)!important}
 #cpBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 78px);z-index:2147482000;display:none;gap:6px;flex-wrap:wrap;justify-content:center;background:#12233F;border:2px solid #FF7A00;border-radius:16px;padding:8px;box-shadow:0 10px 30px #000000aa;max-width:96vw}
@@ -9206,7 +9215,7 @@ td.cpAnchor{outline:3px solid #FFB800;outline-offset:-3px}
 var CP=null;            /* {tblId, r1,c1,r2,c2} visible-row indexes */
 var CP_CARD=null;       /* {kind:'team'|'track'|'order', idx, el} */
 var CP_CLIP=null;       /* {tsv, kind:'cells'|'row', list, obj} internal fallback */
-var _cpDrag=false,_cpLongT=null,_cpPaintQ=false;
+var _cpDrag=false,_cpLongT=null,_cpPaintQ=false,_cpTextDrag=false;
 function cpEn(){return (typeof LANG!=='undefined'&&LANG==='en');}
 function cpT(ar,en){return cpEn()?en:ar;}
 function cpEsc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -9687,16 +9696,21 @@ document.addEventListener('pointerdown',function(e){
  if(!td)return;
  var pos=cpPos(td);if(!pos)return;
  if(e.target.closest('button,.rowCheck,.colRes,.flRowRes'))return;
- _cpDrag=true;
+ /* drag starting inside a text field = highlighting the text in the cell:
+    never turn it into a cell-range drag and never clear the highlight.
+    Range drag still works with Shift, or by dragging across plain cells. */
+ var _tf=e.target.closest?e.target.closest('input:not([type=checkbox]):not([type=date]),textarea'):null;
+ _cpTextDrag=!!_tf&&!e.shiftKey;
+ _cpDrag=!_cpTextDrag;
  cpSelect(pos,e.shiftKey);
  if(e.shiftKey)e.preventDefault();
- /* long-press on touch: select + bar (no keyboard / right-click needed) */
+ /* touch: a tap already selects the cell and shows the copy bar, so no
+    long-press timer here — long-press stays free for the native text
+    selection handles inside the cell */
  clearTimeout(_cpLongT);
- if(e.pointerType==='touch'){
-  _cpLongT=setTimeout(function(){cpSelect(pos,false);if(navigator.vibrate)navigator.vibrate(30);},550);
- }
 },true);
 document.addEventListener('pointerover',function(e){
+ if(_cpTextDrag)return; /* highlighting text inside a cell: leave it alone */
  if(!_cpDrag||!(e.buttons&1))return;
  var td=e.target.closest?e.target.closest('td'):null;
  if(!td)return;
@@ -9706,8 +9720,8 @@ document.addEventListener('pointerover',function(e){
   if(window.getSelection)window.getSelection().removeAllRanges();
  }
 },true);
-document.addEventListener('pointerup',function(){_cpDrag=false;clearTimeout(_cpLongT);},true);
-document.addEventListener('pointercancel',function(){_cpDrag=false;clearTimeout(_cpLongT);},true);
+document.addEventListener('pointerup',function(){_cpDrag=false;_cpTextDrag=false;clearTimeout(_cpLongT);},true);
+document.addEventListener('pointercancel',function(){_cpDrag=false;_cpTextDrag=false;clearTimeout(_cpLongT);},true);
 /* keep selection in sync when focus moves (arrows / tap into a cell) */
 document.addEventListener('focusin',function(e){
  var td=e.target.closest?e.target.closest('td'):null;
@@ -9725,6 +9739,13 @@ document.addEventListener('keydown',function(e){
  var ae=document.activeElement;
  var inText=ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA')&&ae.type!=='checkbox';
  var partialText=inText&&ae.selectionStart!==undefined&&ae.selectionStart!==ae.selectionEnd;
+ var winSelText='';
+ try{winSelText=window.getSelection?String(window.getSelection()):'';}catch(err){}
+ if(mod&&key==='c'&&(partialText||winSelText)){
+  /* highlighted text inside a cell: copy exactly that, nothing else */
+  var _txt=partialText?ae.value.substring(ae.selectionStart,ae.selectionEnd):winSelText;
+  if(_txt){e.preventDefault();cpWriteClip(_txt,'text','',null);cpMsg('📋 '+cpT('اتنسخ النص المحدد','Selected text copied'));return;}
+ }
  if(mod&&key==='c'&&(CP||CP_CARD)){
   var g=cpRange();
   var multi=CP_CARD||(g&&(g.r2>g.r1||g.c2>g.c1));
@@ -9815,7 +9836,13 @@ document.addEventListener('contextmenu',function(e){
  /* the older contextmenu handler may already have built its menu for
     main/FL; prepend the copy/paste items, keep everything else */
  setTimeout(function(){
-  var items=
+  var _selTxt='';
+  var _ae=document.activeElement;
+  if(_ae&&(_ae.tagName==='INPUT'||_ae.tagName==='TEXTAREA')&&_ae.selectionStart!==undefined&&_ae.selectionStart!==_ae.selectionEnd)
+   _selTxt=_ae.value.substring(_ae.selectionStart,_ae.selectionEnd);
+  if(!_selTxt){try{_selTxt=window.getSelection?String(window.getSelection()):'';}catch(err){}}
+  window._cpSelTxt=_selTxt;
+  var items=(_selTxt?'<button onclick="copySelTextCP();hideCtx()">📋 '+cpT('نسخ النص المحدد','Copy selected text')+' <small>Ctrl + C</small></button>':'')+
    '<button onclick="copyCellsCP();hideCtx()">📋 '+cpT('نسخ الخلية','Copy cell')+' <small>Ctrl + C</small></button>'+
    '<button onclick="copyRowCP();hideCtx()">📋 '+cpT('نسخ الصف','Copy row')+'</button>'+
    '<button onclick="pasteCellsCP();hideCtx()">📋 '+cpT('لصق','Paste')+' <small>Ctrl + V</small></button>'+
@@ -9842,6 +9869,12 @@ if(window.MutationObserver){
   if(rel&&(CP||CP_CARD))cpPaintSoon();
  }).observe(document.body,{childList:true,subtree:true});
 }
+window.copySelTextCP=function(){
+ var t=window._cpSelTxt||'';
+ if(!t){try{t=window.getSelection?String(window.getSelection()):'';}catch(e){}}
+ if(!t)return false;
+ cpWriteClip(t,'text','',null);cpMsg('📋 '+cpT('اتنسخ النص المحدد','Selected text copied'));return true;
+};
 window.cpState=function(){return {sel:CP,card:CP_CARD?{kind:CP_CARD.kind,idx:CP_CARD.idx}:null,clip:CP_CLIP?CP_CLIP.tsv:null};};
 window.cpPasteGrid=cpPasteGrid;
 window.cpParseTSV=cpParseTSV;
