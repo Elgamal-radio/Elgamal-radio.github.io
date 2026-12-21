@@ -9213,6 +9213,54 @@ td.cpAnchor{outline:3px solid #FFB800;outline-offset:-3px}
 #cpBar .cpInfo{color:#FFB800;font-weight:900;align-self:center;padding:0 4px;font-size:13px}
 @media print{#cpBar{display:none!important}td.cpSel{outline:none}}
 </style>
+<style>
+/* ===== responsive fit pass 2 (2026-12-22): new bars/panels on every screen.
+   Copy bar, drawing-lock button, Excel filter panel and the 11-item bottom
+   nav arrived after the first device-fit round; keep them inside phone
+   portrait, phone landscape, tablet, laptop, desktop and car screens. */
+#cpBar{bottom:calc(var(--navH,68px) + 10px);width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box}
+#cpBar button{white-space:nowrap}
+.xfBar,.xfCardBar{max-width:100%;box-sizing:border-box}
+.xfBar .xfCount{overflow-wrap:anywhere}
+@media(max-width:640px){
+ /* copy bar: full-width sheet above the bottom nav, two tidy rows */
+ #cpBar{left:8px;right:8px;transform:none;width:auto;padding:7px;gap:5px}
+ #cpBar .cpInfo{flex:1 1 100%;text-align:center;padding:0}
+ #cpBar button{flex:1 1 30%;min-width:0;min-height:44px;padding:8px 4px;font-size:12.5px;white-space:normal;line-height:1.25}
+ /* map top bars: 6 tools left + search/locate/fullscreen/lock right must
+    share 390px without overlapping; icon-only except the lock label */
+ .mapTopBar{max-width:calc(52% - 10px)}
+ .mapCtlTop{max-width:calc(48% - 10px)}
+ .mapTopBar button,.mapCtlTop button{flex:1 1 0;min-width:0;padding:3px 1px}
+ .mapTopBar button small,.mapCtlTop button:not(#drawLockBtn) small{display:none}
+ #drawLockBtn{flex:1.6 1 0;max-width:none!important}
+ #drawLockBtn small{font-size:8.5px!important;white-space:normal!important;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+ /* 11 nav items: labels wrap to two lines instead of clipping (EN too) */
+ .bottom>div{min-height:54px;padding:3px 1px}
+ .bottom div>span:first-child{font-size:17px}
+ .bottom span[data-l]{font-size:7.5px;white-space:normal;overflow-wrap:anywhere;line-height:1.1}
+ .chatVoice{min-width:0}
+ .chatMsg{max-width:88%}
+}
+@media(max-height:600px){
+ /* short screens (car, landscape phone): panels and bars stay compact */
+ #cpBar{padding:6px;gap:5px}
+ #cpBar button{min-height:42px;padding:7px 10px;font-size:12.5px}
+ #xfPanel .xfAct{min-height:40px;padding:8px 10px}
+ #xfPanel .xfVals{max-height:24dvh}
+ #xfPanel .xfVal{min-height:38px;padding:7px 8px}
+ #xfPanel .xfFoot button{min-height:42px;padding:8px}
+ #srchSelList{max-height:min(38dvh,300px)}
+ .ctxMenu,.drawCtxMenu{max-height:calc(100dvh - 16px)}
+}
+@media(min-width:641px) and (max-width:1180px){
+ /* tablet: copy bar and filter panel keep finger size, centred */
+ #cpBar{max-width:calc(100vw - 32px)}
+ #xfPanel{width:min(380px,calc(100vw - 24px))}
+}
+@media print{#cpBar{display:none!important}}
+</style>
+
 <script>
 /* ===== Copy/paste rows & cells in every list (Excel-like) =====
    Selection lives on the rendered cells; writing goes straight to the
@@ -9705,6 +9753,14 @@ document.addEventListener('pointerdown',function(e){
   CP=null;CP_CARD={kind:kind,idx:idx,el:card};cpPaint();
   return;
  }
+ /* pressing anywhere outside the cells/cards and the copy bar itself
+    dismisses the bar and clears the selection — no need for the ✕
+    (the ✕ stays too). Clicks on the bar buttons or the right-click
+    menu never dismiss before their action runs. */
+ if((CP||CP_CARD)&&!(e.target.closest&&e.target.closest('#cpBar,#ctxMenu'))){
+  var _pos=td?cpPos(td):null;
+  if(!_pos){window.clearSelCP();return;}
+ }
  if(!td)return;
  var pos=cpPos(td);if(!pos)return;
  if(e.target.closest('button,.rowCheck,.colRes,.flRowRes'))return;
@@ -9749,6 +9805,14 @@ document.addEventListener('keydown',function(e){
  var key=(e.key||'').toLowerCase();
  var mod=e.ctrlKey||e.metaKey;
  var ae=document.activeElement;
+ if(key==='escape'&&(CP||CP_CARD)){
+  /* if a menu/panel is open, Esc closes that first (existing handlers);
+     otherwise Esc dismisses the copy bar and clears the selection */
+  var _ctx=document.getElementById('ctxMenu'),_xf=document.getElementById('xfPanel');
+  var _open=(_ctx&&_ctx.style.display==='block')||(_xf&&_xf.style.display&&_xf.style.display!=='none');
+  if(!_open)window.clearSelCP();
+  return;
+ }
  var inText=ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA')&&ae.type!=='checkbox';
  var partialText=inText&&ae.selectionStart!==undefined&&ae.selectionStart!==ae.selectionEnd;
  var winSelText='';
