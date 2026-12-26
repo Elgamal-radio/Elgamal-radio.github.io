@@ -1228,7 +1228,7 @@ document.addEventListener('submit',function(e){
 <div id="sideOverlay" class="sideOverlay" onclick="toggleMenu(false)"></div>
 <div id="sideMenu" class="sideMenu"><div style="display:flex;justify-content:space-between;align-items:center"><b>☰ القايمة</b><button onclick="toggleMenu(false)" style="background:#D32F2F;border:none;color:#fff;padding:6px 10px;border-radius:8px;cursor:pointer">✕</button></div><div id="sideLinks"></div><a onclick="openSettings()">⚙️ الإعدادات</a><div style="margin-top:14px;border-top:2px solid #FF7A00;padding-top:10px"><b>🎨 الثيمات - 16 لون</b><div class="themeSection">🌙 غامق</div><div class="themeRow"><button onclick="setTheme('dark')" style="background:#0A1628;color:#fff">غامق</button><button onclick="setTheme('blueDark')" style="background:#14365F;color:#fff">أزرق غامق</button><button onclick="setTheme('greenDark')" style="background:#14382A;color:#fff">أخضر غامق</button><button onclick="setTheme('orangeDark')" style="background:#2A1E0F;color:#FFB800">برتقالي غامق</button><button onclick="setTheme('purpleDark')" style="background:#2E1A4D;color:#fff">موف غامق</button><button onclick="setTheme('tealDark')" style="background:#0F4A4A;color:#fff">تركوازي غامق</button><button onclick="setTheme('redDark')" style="background:#4D1A1A;color:#fff">أحمر غامق</button><button onclick="setTheme('brownDark')" style="background:#3A2A14;color:#fff">بني غامق</button></div><div class="themeSection">☀️ فاتح</div><div class="themeRow"><button onclick="setTheme('light')" style="background:#fff;color:#000">فاتح</button><button onclick="setTheme('blueLight')" style="background:#DCE8FF;color:#0B1E3A">أزرق فاتح</button><button onclick="setTheme('greenLight')" style="background:#D6EDDE;color:#0A1F16">أخضر فاتح</button><button onclick="setTheme('orangeLight')" style="background:#FFEED6;color:#1A120A">برتقالي فاتح</button><button onclick="setTheme('purpleLight')" style="background:#E6DCFF;color:#1A0A2E">موف فاتح</button><button onclick="setTheme('tealLight')" style="background:#D0EDED;color:#062A2A">تركوازي فاتح</button><button onclick="setTheme('pinkLight')" style="background:#FFE0EC;color:#2A0A1E">وردي فاتح</button><button onclick="setTheme('grayLight')" style="background:#E2E8F0;color:#0F172A">رمادي فاتح</button></div></div></div>
 <div id="loginScreen" class="loginScreen"><div class="loginBox"><div style="font-size:36px;font-weight:900">📡 RASED <span style="color:#FF7A00">GIS</span></div><p style="color:#B8C6D9;margin:8px 0">Login <span style="width:10px;height:10px;border-radius:50%;background:#00C853;display:inline-block"></span> <small style="color:#7CFF9A">متصل</small></p><div style="background:#0A1628;border:1px solid #FF7A00;border-radius:12px;padding:10px;margin:10px 0"><b>Moaz Eljamal</b><br><small style="color:#B8C6D9">Eng. Elgamal - RASED GIS</small></div><div style="font-weight:800;color:#FFB800;margin:14px 0 8px">🔐 دخول بالحساب</div><label style="text-align:right">إيميل الحساب</label><input id="acctEmail" type="email" value="mmeljamal@gmail.com" autocomplete="username" onkeydown="if(event.key==='Enter') doAccountLogin()"><label style="text-align:right">باسورد الحساب</label><input id="acctPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter') doAccountLogin()"><button id="acctBtn" class="btn-green" style="width:100% !important;max-width:none;margin-top:12px;background:#1565C0 !important" onclick="doAccountLogin()">🔐 دخول بالحساب</button><br><button onclick="forgotAccountPass()" style="background:none;border:none;color:#FFB800;cursor:pointer;margin-top:10px;font-weight:700;text-decoration:underline">نسيت باسورد الحساب؟</button><p id="acctMsg" style="color:#FF1744;margin-top:8px"></p><div class="lockVer"></div><button onclick="hardReset()" style="background:none;border:1px solid #555;color:#888;padding:6px 10px;border-radius:8px;cursor:pointer;margin-top:10px;font-size:11px">لو مبيفتحش دوس هنا</button></div></div>
-<div id="mainApp" style="display:none"><div class="top"><button class="menuBtn" title="القايمة / Menu" aria-label="القايمة / Menu" onclick="toggleMenu(true)">☰</button><button class="themeBtn" title="الوضع الليلي / Night mode" aria-label="الوضع الليلي / Night mode" onclick="toggleThemeQuick()">🌙<span class="hdrWide"> / ☀️</span></button><div class="logo"><span class="logoIco">📡</span> RASED <span>GIS</span> <span class="connBadge" title="متصل / Online" style="font-size:11px;background:#00C853;padding:2px 8px;border-radius:10px">🟢 <span class="hdrWide">متصل</span></span></div><div class="creditLine" dir="rtl" style="font-size:11px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.6;text-align:center;padding:0 10px">تطوير وتصميم: Eng. Moaaz Elgamal - mmeljamal@gmail.com - جميع الحقوق محفوظة © 2026 <span id="pasteVerMark" style="color:#FFB800">• نسخة اللصق 4</span></div><div class="userCenter"><span id="currentUserName"></span><span class="hdrSep"> - </span><button title="خروج / Logout" onclick="doLogout()">خروج</button><span class="hdrSep"> | </span><span id="userBadge">مدير</span><span id="trackPill"></span></div><div class="topRow"><button id="topBack" title="رجوع / Back" aria-label="رجوع / Back" onclick="goBack()" style="display:none">⬅<span class="hdrWide"> رجوع / Back</span></button><button id="langBtn" data-nt="1" title="EN / عربي" aria-label="EN / عربي" onclick="toggleLang()">EN</button></div></div>
+<div id="mainApp" style="display:none"><div class="top"><button class="menuBtn" title="القايمة / Menu" aria-label="القايمة / Menu" onclick="toggleMenu(true)">☰</button><button class="themeBtn" title="الوضع الليلي / Night mode" aria-label="الوضع الليلي / Night mode" onclick="toggleThemeQuick()">🌙<span class="hdrWide"> / ☀️</span></button><div class="logo"><span class="logoIco">📡</span> RASED <span>GIS</span> <span class="connBadge" title="متصل / Online" style="font-size:11px;background:#00C853;padding:2px 8px;border-radius:10px">🟢 <span class="hdrWide">متصل</span></span></div><div class="creditLine" dir="rtl" style="font-size:11px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.6;text-align:center;padding:0 10px">تطوير وتصميم: Eng. Moaaz Elgamal - mmeljamal@gmail.com - جميع الحقوق محفوظة © 2026 <span id="pasteVerMark" style="color:#FFB800">• نسخة اللصق 5</span></div><div class="userCenter"><span id="currentUserName"></span><span class="hdrSep"> - </span><button title="خروج / Logout" onclick="doLogout()">خروج</button><span class="hdrSep"> | </span><span id="userBadge">مدير</span><span id="trackPill"></span></div><div class="topRow"><button id="topBack" title="رجوع / Back" aria-label="رجوع / Back" onclick="goBack()" style="display:none">⬅<span class="hdrWide"> رجوع / Back</span></button><button id="langBtn" data-nt="1" title="EN / عربي" aria-label="EN / عربي" onclick="toggleLang()">EN</button></div></div>
 <div id="mainPage"><div class="pageTitle"><h1>🏠 <span>الرئيسية / Dashboard</span></h1><button class="btn noPrint pPrintBtn" title="طباعة" onclick="printDash()">🖨️</button><p style="color:#B8C6D9;font-size:13px;margin-top:4px">لامة كل شغلك - توصيلات + مشاريع - مش تقرير، التقرير للاكسيل بس</p></div>
 <div class="dashTop"><div class="dashCard" onclick="dashOpen('all')"><b id="dashTotal">0</b><span>📦 إجمالي شغلي كله</span><div id="dashTotalPct" style="color:#FFB800;font-weight:900;margin-top:4px"></div></div><div class="dashCard" onclick="dashOpen('late')" style="border-color:#D32F2F"><b id="dashLate" style="color:#FF5252">0</b><span>🔴 المتأخر - عدى الـ Deadline</span><div id="dashLatePct" style="color:#FF8A80;font-weight:900;margin-top:4px"></div></div><div class="dashCard" onclick="dashOpen('done')" style="border-color:#00C853"><b id="dashDone" style="color:#00C853">0</b><span>✅ تم / Done</span><div id="dashDonePct" style="color:#7CFF9A;font-weight:900;margin-top:4px"></div></div></div>
 <div class="card"><b>📊 الدايرة البيانية - النسب % - كل شغلك</b><div class="pieWrap"><div><div id="pieChart" class="pie" onclick="pieClick(event)"><div class="pieCenter"><b id="pieCenterTotal" style="font-size:22px">0</b><span style="font-size:11px;color:#B8C6D9">أمر / Order</span><span id="pieCenterDone" style="font-size:11px;color:#00C853;font-weight:900"></span></div></div></div><div style="flex:1;min-width:220px" id="pieLegend"></div></div><div id="dashBars" style="margin-top:10px"></div></div>
@@ -6909,6 +6909,33 @@ function pasteDupAccepted(items,dup,mode){
  if(mode==='new')return items.filter(function(_,i){return !dup[i];});
  return items;
 }
+/* Chosen-column paste: if the user copied whole rows from Excel and
+   chose a column, take that column's cell from each row (with or
+   without the serial column); a single copied column is taken as-is. */
+function pasteChosenVal(cells,target,colChoice){
+ cells=cells||[];
+ if(cells.length<=1)return (cells[0]||'').trim();
+ var w=0,off=0;
+ if(target==='fl'){w=(flCols||[]).length;off=0;}
+ else if(target==='asbuilt'){w=(asbuiltCols||[]).length;off=-1;}
+ else if(target==='team'){w=6;off=0;}
+ else if(target==='track'){w=8;off=0;}
+ else if(target==='abqty'){w=4;off=0;}
+ else{w=(cols||[]).length-1;off=-1;}
+ var idx=null;
+ if(w>0&&cells.length===w)idx=colChoice+off;
+ else if(w>0&&cells.length===w+1)idx=colChoice+off+1;
+ if(idx!==null&&idx>=0&&idx<cells.length)return (cells[idx]||'').trim();
+ return (cells[0]||'').trim();
+}
+/* Duplicate indexes for chosen-column paste when the chosen column is
+   not the list's usual key: compare each pasted value with the values
+   already in that same column, so the choice message counts correctly
+   whichever column the user picked. */
+function pasteChosenDup(values,existingValues){
+ return pasteDupIndexes(values,(existingValues||[]).map(function(v){return pasteKeyNorm(v);}),
+  function(v){return pasteKeyNorm(v);});
+}
 /* paste from Excel: unlimited rows, one work order per pasted row */
 var _lastPasteSig='',_lastPasteAt=0;
 function doPaste(txt,target,colChoice){
@@ -6950,7 +6977,7 @@ function doPaste(txt,target,colChoice){
  }
  if(target==='fl'){if(!can('fl','add')){alert('ماعندكش صلاحية');return false;}
   var newFl;
-  if(colChoice!==undefined&&colChoice!==null&&colChoice>=0){newFl=rows.map(function(cells){var r=flCols.map(function(){return '';});r[colChoice]=(cells[0]||'').trim();return r;}).filter(function(r){return !pasteCellIsJunk(r[colChoice]);});}
+  if(colChoice!==undefined&&colChoice!==null&&colChoice>=0){newFl=rows.map(function(cells){var r=flCols.map(function(){return '';});r[colChoice]=pasteChosenVal(cells,'fl',colChoice);return r;}).filter(function(r){return !pasteCellIsJunk(r[colChoice]);});}
   else{newFl=rows.map(function(cells){return flCols.map(function(c,i){return cells[i]||'';});}).filter(function(r){
    if(pasteRowIsEmpty(r))return false;
    var eqIdx=(flCols||[]).map(function(c,i){var n=String(c==null?'':c).toUpperCase().replace(/[^A-Z0-9]+/g,'');return /(RMU|FL|MP|TR)EQ|EQ(RMU|FL|MP|TR)/.test(n)?i:-1;}).filter(function(i){return i>=0;});
@@ -6961,7 +6988,10 @@ function doPaste(txt,target,colChoice){
    if(!flStructuralGuard()) return false;
    var _flDupCols=flPasteDupCols();
    var _flExisting=[];(flRows||[]).forEach(function(r){flRowDupKeys(r,_flDupCols).forEach(function(k){_flExisting.push(k);});});
-   var _flDup=pasteDupIndexes(newFl,_flExisting,function(r){return flRowDupKeys(r,_flDupCols);});
+   var _flDup;
+   if(colChoice!==undefined&&colChoice!==null&&colChoice>=0&&_flDupCols.indexOf(colChoice)<0){
+    _flDup=pasteChosenDup(newFl.map(function(r){return r[colChoice];}),(flRows||[]).map(function(r){return r&&r[colChoice];}));
+   }else _flDup=pasteDupIndexes(newFl,_flExisting,function(r){return flRowDupKeys(r,_flDupCols);});
    var _flDupCount=Object.keys(_flDup).length;
    askPasteDupChoice(newFl.length,_flDupCount,(typeof LANG!=='undefined'&&LANG==='en')?'Duplicate is measured on RMU-EQ / FL-EQ / MP-EQ / TR-EQ.':'قياس التكرار على أعمدة RMU-EQ / FL-EQ / MP-EQ / TR-EQ.',function(mode){
     var accepted=pasteDupAccepted(newFl,_flDup,mode);
@@ -6976,7 +7006,7 @@ function doPaste(txt,target,colChoice){
   var newAb=[];
   if(colChoice!==undefined&&colChoice!==null&&colChoice>=0&&asbuiltCols[colChoice]){
    var ck=asbuiltCols[colChoice].k;
-   newAb=rows.map(function(cells){var a=abBlankRow();a[ck]=abTransformVal(ck,cells[0]||'');return a;}).filter(function(a){return a[ck];});
+   newAb=rows.map(function(cells){var a=abBlankRow();a[ck]=abTransformVal(ck,pasteChosenVal(cells,'asbuilt',colChoice));return a;}).filter(function(a){return a[ck];});
   }else{
    var hdr=abHeaderMap(rows[0]);
    if(hdr){
@@ -6988,7 +7018,11 @@ function doPaste(txt,target,colChoice){
    newAb=newAb.filter(function(a){return asbuiltCols.some(function(c){return String(abVal(a,c.k)).trim();});});
   }
    if(!newAb.length) return false;
-   var _abDup=pasteDupIndexes(newAb,(asbuiltList||[]).map(function(a){return normNS(abVal(a,'no'));}),function(a){return normNS(abVal(a,'no'));});
+   var _abDup;
+   if(colChoice!==undefined&&colChoice!==null&&colChoice>=0&&asbuiltCols[colChoice]&&asbuiltCols[colChoice].k!=='no'){
+    var _ack=asbuiltCols[colChoice].k;
+    _abDup=pasteChosenDup(newAb.map(function(a){return abVal(a,_ack);}),(asbuiltList||[]).map(function(a){return abVal(a,_ack);}));
+   }else _abDup=pasteDupIndexes(newAb,(asbuiltList||[]).map(function(a){return normNS(abVal(a,'no'));}),function(a){return normNS(abVal(a,'no'));});
    askPasteDupChoice(newAb.length,Object.keys(_abDup).length,'',function(mode){
     var accepted=pasteDupAccepted(newAb,_abDup,mode);
     if(!accepted.length)return;
@@ -7006,7 +7040,7 @@ function doPaste(txt,target,colChoice){
   if(!isManagerUser()){alert('المدير بس');return false;}
   var teamRows=rows.map(function(cells){
    var v=['','','','','',''];
-   if(colChoice!==undefined&&colChoice!==null&&colChoice>=0) v[colChoice]=(cells[0]||'').trim();
+   if(colChoice!==undefined&&colChoice!==null&&colChoice>=0) v[colChoice]=pasteChosenVal(cells,'team',colChoice);
    else cells.forEach(function(c,i){if(i<6)v[i]=(c||'').trim();});
    return v;
   }).filter(function(v){return v.some(function(x){return x;});});
@@ -7024,7 +7058,11 @@ function doPaste(txt,target,colChoice){
     perms:permDefaultFor(role,em)};
   });
    if(!newTeam.length) return false;
-   var _teamDup=pasteDupIndexes(newTeam,team.map(function(u){return u.email?String(u.email).toLowerCase():'';}),function(u){return u.email||'';});
+   var _teamDup;
+   if(colChoice!==undefined&&colChoice!==null&&colChoice>=0&&colChoice!==1){
+    var _tf=['name','email','phone','role','canDelete','active'][colChoice];
+    _teamDup=pasteChosenDup(teamRows.map(function(v){return v[colChoice];}),team.map(function(u){return _tf?u[_tf]:'';}));
+   }else _teamDup=pasteDupIndexes(newTeam,team.map(function(u){return u.email?String(u.email).toLowerCase():'';}),function(u){return u.email||'';});
    askPasteDupChoice(newTeam.length,Object.keys(_teamDup).length,teamDup.length?teamDup.join('\n'):'',function(mode){
     var accepted=pasteDupAccepted(newTeam,_teamDup,mode);
     if(!accepted.length)return;
@@ -7036,7 +7074,7 @@ function doPaste(txt,target,colChoice){
   if(!isManagerUser()&&!can('track','add')){alert('ماعندكش صلاحية');return false;}
   var trackRows=rows.map(function(cells){
    var v=['','','','','','','',''];
-   if(colChoice!==undefined&&colChoice!==null&&colChoice>=0) v[colChoice]=(cells[0]||'').trim();
+   if(colChoice!==undefined&&colChoice!==null&&colChoice>=0) v[colChoice]=pasteChosenVal(cells,'track',colChoice);
    else cells.forEach(function(c,i){if(i<8)v[i]=(c||'').trim();});
    return v;
   }).filter(function(v){return v[0]||v[1]||v[2];});
@@ -7050,7 +7088,11 @@ function doPaste(txt,target,colChoice){
     updated:new Date().toISOString()};
   });
    var _trKey=function(r){return r.order?((r.email||r.name||'')+'|'+normNS(r.order)):'';};
-   var _trDup=pasteDupIndexes(newTrack,(trackingList||[]).map(_trKey),_trKey);
+   var _trDup;
+   if(colChoice!==undefined&&colChoice!==null&&colChoice>=0&&colChoice!==1&&colChoice!==2){
+    var _trf=['name','email','order','status','start','end','lat','lng'][colChoice];
+    _trDup=pasteChosenDup(trackRows.map(function(v){return v[colChoice];}),(trackingList||[]).map(function(r){return _trf?r[_trf]:'';}));
+   }else _trDup=pasteDupIndexes(newTrack,(trackingList||[]).map(_trKey),_trKey);
    askPasteDupChoice(newTrack.length,Object.keys(_trDup).length,'',function(mode){
     var accepted=pasteDupAccepted(newTrack,_trDup,mode);
     if(!accepted.length)return;
@@ -7072,7 +7114,7 @@ function doPaste(txt,target,colChoice){
   }
   var qtyRows=rows.map(function(cells){
    var v=['','','',''];
-   if(colChoice!==undefined&&colChoice!==null&&colChoice>=0) v[colChoice]=(cells[0]||'').trim();
+   if(colChoice!==undefined&&colChoice!==null&&colChoice>=0) v[colChoice]=pasteChosenVal(cells,'abqty',colChoice);
    else cells.forEach(function(c,i){if(i<4)v[i]=(c||'').trim();});
    var cat=_abCatOf(v[0]);
    return {cat:cat,size:v[1]||'أخرى',qty:v[2]===''?1:Number(String(v[2]).replace(',','.')),unit:v[3]||ASBUILT_CATALOG[cat].unit};
@@ -7081,7 +7123,11 @@ function doPaste(txt,target,colChoice){
    if(!qtyRows.length) return false;
    var qbox=document.getElementById('abQtyRows');if(!qbox) return false;
    var _qKey=function(r){return (r.cat||'')+'|'+normNS(r.size||'')+'|'+normNS(r.unit||'');};
-   var _qDup=pasteDupIndexes(qtyRows,((_abDocDraft&&_abDocDraft.qty)||[]).map(_qKey),_qKey);
+   var _qDup;
+   if(colChoice!==undefined&&colChoice!==null&&colChoice>=0){
+    var _qf=['cat','size','qty','unit'][colChoice];
+    _qDup=pasteChosenDup(qtyRows.map(function(r){return r[_qf];}),((_abDocDraft&&_abDocDraft.qty)||[]).map(function(r){return r[_qf];}));
+   }else _qDup=pasteDupIndexes(qtyRows,((_abDocDraft&&_abDocDraft.qty)||[]).map(_qKey),_qKey);
    askPasteDupChoice(qtyRows.length,Object.keys(_qDup).length,'',function(mode){
     var accepted=pasteDupAccepted(qtyRows,_qDup,mode);
     if(!accepted.length)return;
@@ -7097,7 +7143,7 @@ function doPaste(txt,target,colChoice){
   /* one chosen column only: every pasted line is a new row, the value
      lands in that column and the rest stays empty/default */
   rows.forEach(function(cells){
-   var v=(cells[0]||'').trim();if(pasteCellIsJunk(v)) return;
+   var v=pasteChosenVal(cells,'orders',colChoice);if(pasteCellIsJunk(v)) return;
    var o=blankOrder(["من إكسل"]);setOrderColValue(o,colChoice,v);cands.push(o);
   });
  }else{
@@ -7126,6 +7172,14 @@ function doPaste(txt,target,colChoice){
   if(kind){dupSet[i]=1;dupLines.push('• رقم أمر العمل '+o.no+(kind==='same'?' موجود قبل كده بنفس الكود':(normNS(o.code||'')?' موجود بس بكود مختلف':' موجود قبل كده')));}
   seen.push(o);
  });
+ if(colChoice!==undefined&&colChoice!==null&&colChoice>=0&&colChoice!==1){
+  /* chosen column is not the order number: duplicates are the values
+     already present in that same column */
+  var _chDup=pasteChosenDup(cands.map(function(o){return getColVal(o,colChoice);}),
+   connOrders.concat(projOrders).map(function(o){return getColVal(o,colChoice);}));
+  dupSet=_chDup;
+  dupLines=Object.keys(_chDup).map(function(i){return '• '+getColVal(cands[+i],colChoice)+' موجود قبل كده في نفس العمود';});
+ }
   askPasteDupChoice(cands.length,Object.keys(dupSet).length,dupLines.join('\n'),function(mode){
    var accepted=pasteDupAccepted(cands,dupSet,mode);
    if(!accepted.length)return;
