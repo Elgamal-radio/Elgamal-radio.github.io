@@ -1228,7 +1228,7 @@ document.addEventListener('submit',function(e){
 <div id="sideOverlay" class="sideOverlay" onclick="toggleMenu(false)"></div>
 <div id="sideMenu" class="sideMenu"><div style="display:flex;justify-content:space-between;align-items:center"><b>☰ القايمة</b><button onclick="toggleMenu(false)" style="background:#D32F2F;border:none;color:#fff;padding:6px 10px;border-radius:8px;cursor:pointer">✕</button></div><div id="sideLinks"></div><a onclick="openSettings()">⚙️ الإعدادات</a><div style="margin-top:14px;border-top:2px solid #FF7A00;padding-top:10px"><b>🎨 الثيمات - 16 لون</b><div class="themeSection">🌙 غامق</div><div class="themeRow"><button onclick="setTheme('dark')" style="background:#0A1628;color:#fff">غامق</button><button onclick="setTheme('blueDark')" style="background:#14365F;color:#fff">أزرق غامق</button><button onclick="setTheme('greenDark')" style="background:#14382A;color:#fff">أخضر غامق</button><button onclick="setTheme('orangeDark')" style="background:#2A1E0F;color:#FFB800">برتقالي غامق</button><button onclick="setTheme('purpleDark')" style="background:#2E1A4D;color:#fff">موف غامق</button><button onclick="setTheme('tealDark')" style="background:#0F4A4A;color:#fff">تركوازي غامق</button><button onclick="setTheme('redDark')" style="background:#4D1A1A;color:#fff">أحمر غامق</button><button onclick="setTheme('brownDark')" style="background:#3A2A14;color:#fff">بني غامق</button></div><div class="themeSection">☀️ فاتح</div><div class="themeRow"><button onclick="setTheme('light')" style="background:#fff;color:#000">فاتح</button><button onclick="setTheme('blueLight')" style="background:#DCE8FF;color:#0B1E3A">أزرق فاتح</button><button onclick="setTheme('greenLight')" style="background:#D6EDDE;color:#0A1F16">أخضر فاتح</button><button onclick="setTheme('orangeLight')" style="background:#FFEED6;color:#1A120A">برتقالي فاتح</button><button onclick="setTheme('purpleLight')" style="background:#E6DCFF;color:#1A0A2E">موف فاتح</button><button onclick="setTheme('tealLight')" style="background:#D0EDED;color:#062A2A">تركوازي فاتح</button><button onclick="setTheme('pinkLight')" style="background:#FFE0EC;color:#2A0A1E">وردي فاتح</button><button onclick="setTheme('grayLight')" style="background:#E2E8F0;color:#0F172A">رمادي فاتح</button></div></div></div>
 <div id="loginScreen" class="loginScreen"><div class="loginBox"><div style="font-size:36px;font-weight:900">📡 RASED <span style="color:#FF7A00">GIS</span></div><p style="color:#B8C6D9;margin:8px 0">Login <span style="width:10px;height:10px;border-radius:50%;background:#00C853;display:inline-block"></span> <small style="color:#7CFF9A">متصل</small></p><div style="background:#0A1628;border:1px solid #FF7A00;border-radius:12px;padding:10px;margin:10px 0"><b>Moaz Eljamal</b><br><small style="color:#B8C6D9">Eng. Elgamal - RASED GIS</small></div><div style="font-weight:800;color:#FFB800;margin:14px 0 8px">🔐 دخول بالحساب</div><label style="text-align:right">إيميل الحساب</label><input id="acctEmail" type="email" value="mmeljamal@gmail.com" autocomplete="username" onkeydown="if(event.key==='Enter') doAccountLogin()"><label style="text-align:right">باسورد الحساب</label><input id="acctPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter') doAccountLogin()"><button id="acctBtn" class="btn-green" style="width:100% !important;max-width:none;margin-top:12px;background:#1565C0 !important" onclick="doAccountLogin()">🔐 دخول بالحساب</button><br><button onclick="forgotAccountPass()" style="background:none;border:none;color:#FFB800;cursor:pointer;margin-top:10px;font-weight:700;text-decoration:underline">نسيت باسورد الحساب؟</button><p id="acctMsg" style="color:#FF1744;margin-top:8px"></p><div class="lockVer"></div><button onclick="hardReset()" style="background:none;border:1px solid #555;color:#888;padding:6px 10px;border-radius:8px;cursor:pointer;margin-top:10px;font-size:11px">لو مبيفتحش دوس هنا</button></div></div>
-<div id="mainApp" style="display:none"><div class="top"><button class="menuBtn" title="القايمة / Menu" aria-label="القايمة / Menu" onclick="toggleMenu(true)">☰</button><button class="themeBtn" title="الوضع الليلي / Night mode" aria-label="الوضع الليلي / Night mode" onclick="toggleThemeQuick()">🌙<span class="hdrWide"> / ☀️</span></button><div class="logo"><span class="logoIco">📡</span> RASED <span>GIS</span> <span class="connBadge" title="متصل / Online" style="font-size:11px;background:#00C853;padding:2px 8px;border-radius:10px">🟢 <span class="hdrWide">متصل</span></span></div><div class="creditLine" dir="rtl" style="font-size:11px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.6;text-align:center;padding:0 10px">تطوير وتصميم: Eng. Moaaz Elgamal - mmeljamal@gmail.com - جميع الحقوق محفوظة © 2026 <span id="pasteVerMark" style="color:#FFB800">• نسخة اللصق 2</span></div><div class="userCenter"><span id="currentUserName"></span><span class="hdrSep"> - </span><button title="خروج / Logout" onclick="doLogout()">خروج</button><span class="hdrSep"> | </span><span id="userBadge">مدير</span><span id="trackPill"></span></div><div class="topRow"><button id="topBack" title="رجوع / Back" aria-label="رجوع / Back" onclick="goBack()" style="display:none">⬅<span class="hdrWide"> رجوع / Back</span></button><button id="langBtn" data-nt="1" title="EN / عربي" aria-label="EN / عربي" onclick="toggleLang()">EN</button></div></div>
+<div id="mainApp" style="display:none"><div class="top"><button class="menuBtn" title="القايمة / Menu" aria-label="القايمة / Menu" onclick="toggleMenu(true)">☰</button><button class="themeBtn" title="الوضع الليلي / Night mode" aria-label="الوضع الليلي / Night mode" onclick="toggleThemeQuick()">🌙<span class="hdrWide"> / ☀️</span></button><div class="logo"><span class="logoIco">📡</span> RASED <span>GIS</span> <span class="connBadge" title="متصل / Online" style="font-size:11px;background:#00C853;padding:2px 8px;border-radius:10px">🟢 <span class="hdrWide">متصل</span></span></div><div class="creditLine" dir="rtl" style="font-size:11px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.6;text-align:center;padding:0 10px">تطوير وتصميم: Eng. Moaaz Elgamal - mmeljamal@gmail.com - جميع الحقوق محفوظة © 2026 <span id="pasteVerMark" style="color:#FFB800">• نسخة اللصق 3</span></div><div class="userCenter"><span id="currentUserName"></span><span class="hdrSep"> - </span><button title="خروج / Logout" onclick="doLogout()">خروج</button><span class="hdrSep"> | </span><span id="userBadge">مدير</span><span id="trackPill"></span></div><div class="topRow"><button id="topBack" title="رجوع / Back" aria-label="رجوع / Back" onclick="goBack()" style="display:none">⬅<span class="hdrWide"> رجوع / Back</span></button><button id="langBtn" data-nt="1" title="EN / عربي" aria-label="EN / عربي" onclick="toggleLang()">EN</button></div></div>
 <div id="mainPage"><div class="pageTitle"><h1>🏠 <span>الرئيسية / Dashboard</span></h1><button class="btn noPrint pPrintBtn" title="طباعة" onclick="printDash()">🖨️</button><p style="color:#B8C6D9;font-size:13px;margin-top:4px">لامة كل شغلك - توصيلات + مشاريع - مش تقرير، التقرير للاكسيل بس</p></div>
 <div class="dashTop"><div class="dashCard" onclick="dashOpen('all')"><b id="dashTotal">0</b><span>📦 إجمالي شغلي كله</span><div id="dashTotalPct" style="color:#FFB800;font-weight:900;margin-top:4px"></div></div><div class="dashCard" onclick="dashOpen('late')" style="border-color:#D32F2F"><b id="dashLate" style="color:#FF5252">0</b><span>🔴 المتأخر - عدى الـ Deadline</span><div id="dashLatePct" style="color:#FF8A80;font-weight:900;margin-top:4px"></div></div><div class="dashCard" onclick="dashOpen('done')" style="border-color:#00C853"><b id="dashDone" style="color:#00C853">0</b><span>✅ تم / Done</span><div id="dashDonePct" style="color:#7CFF9A;font-weight:900;margin-top:4px"></div></div></div>
 <div class="card"><b>📊 الدايرة البيانية - النسب % - كل شغلك</b><div class="pieWrap"><div><div id="pieChart" class="pie" onclick="pieClick(event)"><div class="pieCenter"><b id="pieCenterTotal" style="font-size:22px">0</b><span style="font-size:11px;color:#B8C6D9">أمر / Order</span><span id="pieCenterDone" style="font-size:11px;color:#00C853;font-weight:900"></span></div></div></div><div style="flex:1;min-width:220px" id="pieLegend"></div></div><div id="dashBars" style="margin-top:10px"></div></div>
@@ -5421,6 +5421,37 @@ function flDupNorm(v){
   .replace(/^0+(?=\d)/,'')
   .replace(/^([a-z]+)0+(?=\d)/,'$1');
 }
+/* Equipment column recognition for paste/import duplicate choice:
+   the user's FL column names may carry Arabic words, spaces around the
+   hyphen, or suffixes (e.g. "رقم FL - EQ"), so match the FL/MP/TR+EQ
+   token anywhere in the compacted name, not only as an exact prefix. */
+function flEqToken(name){
+ var n=String(name==null?'':name).toUpperCase().replace(/[^A-Z0-9]+/g,'');
+ var m=n.match(/(FL|MP|TR)EQ/)||n.match(/EQ(FL|MP|TR)/);
+ return m?m[1]:'';
+}
+function flPasteDupCols(){
+ return (flCols||[]).map(function(c,i){return flEqToken(c)?i:-1;}).filter(function(i){return i>=0;});
+}
+/* Duplicate keys for one equipment value: the normalised value plus its
+   numeric core, so "0326", "326" and "FL-0326" in the exported file all
+   match the stored value. */
+function flDupKeys(v){
+ var k=flDupNorm(v);if(!k)return [];
+ var out=[k],d=k.replace(/[^0-9]/g,'').replace(/^0+(?=\d)/,'');
+ if(d.length>=3&&out.indexOf('#'+d)<0)out.push('#'+d);
+ return out;
+}
+function flRowDupKeys(r,cols){
+ if(cols&&cols.length){
+  var out=[];cols.forEach(function(ci){flDupKeys(r&&r[ci]).forEach(function(k){out.push(k);});});return out;
+ }
+ /* No recognisable FL-EQ/MP-EQ/TR-EQ column: fall back to exact-row
+    matching so re-importing the app's own export never counts every
+    existing row as new. */
+ var joined=(Array.isArray(r)?r:[]).map(function(c){return flDupNorm(c);}).join('|');
+ return joined.replace(/\|/g,'')?['row:'+joined]:[];
+}
 function flDupOccurrences(){
  var cols=flDupColIdxs(),map={};
  (flRows||[]).forEach(function(r,ri){
@@ -6922,15 +6953,15 @@ function doPaste(txt,target,colChoice){
   if(colChoice!==undefined&&colChoice!==null&&colChoice>=0){newFl=rows.map(function(cells){var r=flCols.map(function(){return '';});r[colChoice]=(cells[0]||'').trim();return r;}).filter(function(r){return !pasteCellIsJunk(r[colChoice]);});}
   else{newFl=rows.map(function(cells){return flCols.map(function(c,i){return cells[i]||'';});}).filter(function(r){
    if(pasteRowIsEmpty(r))return false;
-   var eqIdx=(flCols||[]).map(function(c,i){var n=String(c==null?'':c).trim().toUpperCase().replace(/[\s_]+/g,'-');return /^(RMU|FL|MP|TR)-EQ/.test(n)?i:-1;}).filter(function(i){return i>=0;});
+   var eqIdx=(flCols||[]).map(function(c,i){var n=String(c==null?'':c).toUpperCase().replace(/[^A-Z0-9]+/g,'');return /(RMU|FL|MP|TR)EQ|EQ(RMU|FL|MP|TR)/.test(n)?i:-1;}).filter(function(i){return i>=0;});
    if(eqIdx.length&&!eqIdx.some(function(ci){return !pasteCellIsJunk(r[ci]);}))return false;
    return true;
   });}
    if(!newFl.length) return false;
    if(!flStructuralGuard()) return false;
-   var _flDupCols=(flCols||[]).map(function(c,i){var n=String(c==null?'':c).trim().toUpperCase().replace(/[\s_]+/g,'-');return (n==='FL-EQ'||n==='MP-EQ'||n==='TR-EQ'||n.indexOf('FL-EQ-')===0||n.indexOf('MP-EQ-')===0||n.indexOf('TR-EQ-')===0)?i:-1;}).filter(function(i){return i>=0;});
-   var _flExisting=[];(flRows||[]).forEach(function(r){_flDupCols.forEach(function(ci){var k=flDupNorm(r&&r[ci]);if(k)_flExisting.push(k);});});
-   var _flDup=pasteDupIndexes(newFl,_flExisting,function(r){return _flDupCols.map(function(ci){return flDupNorm(r&&r[ci]);});});
+   var _flDupCols=flPasteDupCols();
+   var _flExisting=[];(flRows||[]).forEach(function(r){flRowDupKeys(r,_flDupCols).forEach(function(k){_flExisting.push(k);});});
+   var _flDup=pasteDupIndexes(newFl,_flExisting,function(r){return flRowDupKeys(r,_flDupCols);});
    var _flDupCount=Object.keys(_flDup).length;
    askPasteDupChoice(newFl.length,_flDupCount,(typeof LANG!=='undefined'&&LANG==='en')?'Duplicate is measured on FL-EQ / MP-EQ / TR-EQ only.':'قياس التكرار على أعمدة FL-EQ / MP-EQ / TR-EQ بس.',function(mode){
     var accepted=pasteDupAccepted(newFl,_flDup,mode);
@@ -7211,7 +7242,7 @@ function xlImportLooksSerial(rows,labels){
  if(rows[0]&&rows[0].length>labels.length)return true;
  /* same width or narrower: a running 1,2,3.. first column is the serial;
     otherwise data starts at column 1 (the paste order), nothing shifts */
- if(checked>1&&seq===checked){
+ if(checked>1&&seq===checked&&rows.some(function(r){return r.length>labels.length;})){
   var firstNum=null;
   for(var k=0;k<rows.length;k++){if(/^\d{1,6}$/.test(rows[k][0])){firstNum=parseInt(rows[k][0],10);break;}}
   return firstNum!==null&&firstNum<=2;
@@ -7241,6 +7272,28 @@ function xlImportPrepare(rows,target){
     });
     return o;
    }).filter(function(r){return r.some(function(c){return c;});});
+  }
+ }
+ if(isHeader){
+  /* Map file columns to table columns by header name, so an export
+     with hidden columns (or columns in another order) lands every
+     value under its own column instead of shifting left. */
+  var _map={},_used={};
+  first.forEach(function(h,fi){
+   if(fi===0&&xlImportHdrMatch(h,'م / Serial',XL_SERIAL_HDR))return;
+   for(var li=0;li<labels.length;li++){
+    if(_used[li])continue;
+    if(xlImportHdrMatch(h,labels[li],xlImportAliases(target,li))){_map[fi]=li;_used[li]=1;return;}
+   }
+   var tok=(target==='fl')?flEqToken(h):'';
+   if(tok){for(var lj=0;lj<labels.length;lj++){if(!_used[lj]&&flEqToken(labels[lj])===tok){_map[fi]=lj;_used[lj]=1;return;}}}
+  });
+  if(Object.keys(_map).length>=2){
+   return rows.slice(1).map(function(r){
+    var o=labels.map(function(){return '';});
+    Object.keys(_map).forEach(function(fi){o[_map[fi]]=r[fi]||'';});
+    return o;
+   }).filter(function(r){return !pasteRowIsEmpty(r);});
   }
  }
  var offset;
@@ -9684,10 +9737,7 @@ function cpPermAdd(tblId){
 /* Duplicate keys for cell-grid / paste-as-new-row, same rules as the
    Excel paste choice: orders & As Built by order number, FL by the
    FL-EQ / MP-EQ / TR-EQ equipment values only. */
-function cpFlDupCols(){
- return (flCols||[]).map(function(c,i){var n=String(c==null?'':c).trim().toUpperCase().replace(/[\s_]+/g,'-');
-  return (n==='FL-EQ'||n==='MP-EQ'||n==='TR-EQ'||n.indexOf('FL-EQ-')===0||n.indexOf('MP-EQ-')===0||n.indexOf('TR-EQ-')===0)?i:-1;}).filter(function(i){return i>=0;});
-}
+function cpFlDupCols(){return flPasteDupCols();}
 function cpDupDetail(tblId){
  return tblId==='flTable'?cpT('قياس التكرار على أعمدة FL-EQ / MP-EQ / TR-EQ بس.','Duplicate is measured on FL-EQ / MP-EQ / TR-EQ only.'):'';
 }
@@ -9757,12 +9807,12 @@ function cpPasteGrid(txt){
  }else if(tbl.id==='flTable'){
   var _dc=cpFlDupCols(),_ftgt={};
   _plan.forEach(function(e){var rr=startR+e.ri;if(rr<rows.length)_ftgt[+rows[rr].getAttribute('data-flidx')]=1;});
-  (flRows||[]).forEach(function(row,fi){if(_ftgt[fi])return;_dc.forEach(function(ci){var k=flDupNorm(row&&row[ci]);if(k)_existKeys.push(k);});});
+  (flRows||[]).forEach(function(row,fi){if(_ftgt[fi])return;flRowDupKeys(row,_dc).forEach(function(k){_existKeys.push(k);});});
   _dupKeys=_plan.map(function(e){
    var rr=startR+e.ri,base=rr<rows.length?(flRows[+rows[rr].getAttribute('data-flidx')]||[]):[];
    var res=base.slice();
    e.line.forEach(function(val,ci){var col=startC+ci-1;if(col>=0&&col<flCols.length)res[col]=String(val).trim();});
-   return _dc.map(function(ci){return flDupNorm(res[ci]);});
+   return flRowDupKeys(res,_dc);
   });
  }else if(tbl.id==='abTable'){
   var _atgt={};
@@ -9926,8 +9976,8 @@ window.pasteRowNewCP=function(){
    _keys=hasObj?[pasteKeyNorm(CP_CLIP.obj.no)]:grid.map(function(line){return pasteKeyNorm(line[0]);});
   }else if(tblId==='flTable'){
    var _dc2=cpFlDupCols();
-   (flRows||[]).forEach(function(row){_dc2.forEach(function(ci){var k=flDupNorm(row&&row[ci]);if(k)_exist.push(k);});});
-   _keys=(hasObj?[CP_CLIP.obj]:grid).map(function(src){return _dc2.map(function(ci){return flDupNorm(src&&src[ci]);});});
+   (flRows||[]).forEach(function(row){flRowDupKeys(row,_dc2).forEach(function(k){_exist.push(k);});});
+   _keys=(hasObj?[CP_CLIP.obj]:grid).map(function(src){return flRowDupKeys(src,_dc2);});
   }else if(tblId==='abTable'){
    asbuiltList=abNormList(asbuiltList);
    (asbuiltList||[]).forEach(function(a){if(a&&pasteKeyNorm(abVal(a,'no')))_exist.push(pasteKeyNorm(abVal(a,'no')));});
