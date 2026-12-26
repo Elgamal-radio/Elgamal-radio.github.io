@@ -1351,7 +1351,7 @@ document.addEventListener('submit',function(e){
 <input type="file" id="chatFileInput" style="display:none" onchange="chatFileChosen(this)">
 </div></div>
 <div id="chatImgView" onclick="this.style.display='none'"><img id="chatImgViewImg" alt="صورة مرفقة"></div>
-<div class="modal" id="pasteModal"><div class="in"><h3>📋 لصق من إكسل</h3><textarea id="pasteText" rows="10" placeholder="الصق هنا من إكسيل... كل سطر هيبقى صف لوحده بنفس العدد"></textarea><div class="pasteColLabel">اختار عمود اللصق:</div><div id="pasteColList" class="pasteColList"></div><div class="pasteColHint">لصق عادي = البيانات تنزل بترتيب أعمدة الجدول زي ما هي. اختيار عمود = كل سطر يبقى صف جديد والقيمة تنزل في العمود ده بس.</div><div class="actions"><button class="btn-green" onclick="pasteFromExcel()">💾 إضافة</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="delSelModal"><div class="in"><h3>🗑️ حذف الصفوف المحددة</h3><p style="font-size:16px;font-weight:700;line-height:1.8">هيتم حذف كل الصفوف المحددة، متأكد؟</p><p id="delSelCount" style="color:var(--muted);font-size:13px"></p><div class="actions"><button class="btn-red" onclick="confirmDeleteSelected()">نعم</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="detailModal"><div class="in"><button class="btn2" style="font-size:15px;padding:10px 16px" onclick="closeModal()">⬅ رجوع / Back</button><div id="detailContent"></div><button class="btn2" onclick="closeModal()">إغلاق</button></div></div><div class="modal" id="headModal"><div class="in"><h3 id="headTitle">تعديل العمود</h3><label>اسم جديد</label><input id="newHead"><div class="actions"><button class="btn-green" onclick="saveHead()">💾 حفظ</button><button class="btn-red" onclick="deleteThisCol()">🗑️ حذف</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="editUserModal"><div class="in"><h3>تعديل العامل</h3><div id="editUserContent"></div></div></div><div class="modal" id="filterModal"><div class="in"><h3 id="filterTitle">فلتر العمود</h3><div id="filterContent"></div><div class="actions"><button class="btn-green" onclick="applyExcelFilter()">✅ تطبيق</button><button class="btn2" onclick="clearExcelFilter()">مسح</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div>
+<div class="modal" id="pasteModal"><div class="in"><h3>📋 لصق من إكسل</h3><textarea id="pasteText" rows="10" placeholder="الصق هنا من إكسيل... كل سطر هيبقى صف لوحده بنفس العدد"></textarea><div class="pasteColLabel">اختار عمود اللصق:</div><div id="pasteColList" class="pasteColList"></div><div class="pasteColHint">لصق عادي = البيانات تنزل بترتيب أعمدة الجدول زي ما هي. اختيار عمود = كل سطر يبقى صف جديد والقيمة تنزل في العمود ده بس.</div><div class="actions"><button class="btn-green" onclick="pasteFromExcel()">💾 إضافة</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="pasteDupModal"><div class="in"><h3 id="pasteDupTitle">📋 تنزيل من إكسيل</h3><p id="pasteDupText" style="font-size:16px;font-weight:700;line-height:1.9"></p><p id="pasteDupDetail" style="color:var(--muted);font-size:13px;line-height:1.8;white-space:pre-line;max-height:30vh;overflow:auto"></p><div class="actions"><button class="btn-green" id="pasteDupAllBtn" onclick="pasteDupChoose('all')">تنزيل الكل</button><button class="btn2" id="pasteDupNewBtn" onclick="pasteDupChoose('new')">اللي مش موجود بس</button><button class="btn-red" id="pasteDupCancelBtn" onclick="pasteDupChoose('cancel')">إلغاء</button></div></div></div><div class="modal" id="delSelModal"><div class="in"><h3>🗑️ حذف الصفوف المحددة</h3><p style="font-size:16px;font-weight:700;line-height:1.8">هيتم حذف كل الصفوف المحددة، متأكد؟</p><p id="delSelCount" style="color:var(--muted);font-size:13px"></p><div class="actions"><button class="btn-red" onclick="confirmDeleteSelected()">نعم</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="detailModal"><div class="in"><button class="btn2" style="font-size:15px;padding:10px 16px" onclick="closeModal()">⬅ رجوع / Back</button><div id="detailContent"></div><button class="btn2" onclick="closeModal()">إغلاق</button></div></div><div class="modal" id="headModal"><div class="in"><h3 id="headTitle">تعديل العمود</h3><label>اسم جديد</label><input id="newHead"><div class="actions"><button class="btn-green" onclick="saveHead()">💾 حفظ</button><button class="btn-red" onclick="deleteThisCol()">🗑️ حذف</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div><div class="modal" id="editUserModal"><div class="in"><h3>تعديل العامل</h3><div id="editUserContent"></div></div></div><div class="modal" id="filterModal"><div class="in"><h3 id="filterTitle">فلتر العمود</h3><div id="filterContent"></div><div class="actions"><button class="btn-green" onclick="applyExcelFilter()">✅ تطبيق</button><button class="btn2" onclick="clearExcelFilter()">مسح</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div>
 <div class="modal" id="placeModal"><div class="in"><h3>➕ إضافة مكان جديد</h3><label>اسم المكان بالعربي</label><input id="placeAr" aria-label="اسم المكان بالعربي / Place name in Arabic" onkeydown="if(event.key==='Enter'){event.preventDefault();saveNewPlace();}"><label>اسم المكان بالإنجليزي</label><input id="placeEn" aria-label="اسم المكان بالإنجليزي / Place name in English" onkeydown="if(event.key==='Enter'){event.preventDefault();saveNewPlace();}"><div class="actions"><button class="btn-green" onclick="saveNewPlace()">💾 حفظ</button><button class="btn2" onclick="closePlaceModal()">إلغاء</button></div></div></div><div class="modal" id="trackModal"><div class="in"><h3>تعديل سجل التتبع</h3><label>أمر العمل</label><select id="tmOrder"></select><label>الحالة</label><select id="tmStatus"><option value="شغال">شغال</option><option value="خلص">خلص</option></select><label>البداية</label><input type="datetime-local" id="tmStart"><label>النهاية</label><input type="datetime-local" id="tmEnd"><div class="actions"><button class="btn-green" onclick="saveTrack()">💾 حفظ</button><button class="btn2" onclick="closeModal()">إلغاء</button></div></div></div>
 <div class="modal" id="trModal" style="z-index:1000" onclick="if(event.target===this)closeTRModal()"><div class="in"><h3 id="trModalTitle">⚡ محول TR</h3><div id="trOrderInfo" style="font-size:13px;color:#FFB800;font-weight:700;line-height:1.8"></div><label>رقم المحول</label><input id="trNo" placeholder="مثال: TR-101"><label>القدرة</label><input id="trCapacity" placeholder="مثال: 500 kVA"><label>المكان</label><input id="trPlace" list="trPlaceList" placeholder="المكان / المدينة"><datalist id="trPlaceList"></datalist><div class="actions"><button class="btn-green" onclick="saveTR()">💾 حفظ</button><button class="btn-red" onclick="deleteTR()">🗑️ حذف المحول</button><button class="btn2" onclick="closeTRModal()">إغلاق</button></div></div></div>
 <div class="modal" id="cableTypeModal" style="z-index:1000" onclick="if(event.target===this)closeCableTypeModal()"><div class="in"><h3 id="cableTypeTitle">اختار نوع الكيبل (إجباري)</h3><div class="cableTypeList"><button class="cableTypeBtn" onclick="chooseCableType('MV UG')"><span class="cableSample" style="border-top:5px solid #D32F2F"></span>MV UG</button><button class="cableTypeBtn" onclick="chooseCableType('MV OH')"><span class="cableSample" style="border-top:5px dashed #FF7A00"></span>MV OH</button><button class="cableTypeBtn" onclick="chooseCableType('LV UG')"><span class="cableSample" style="border-top:4px solid #1565C0"></span>LV UG</button><button class="cableTypeBtn" onclick="chooseCableType('LV OH')"><span class="cableSample" style="border-top:4px dashed #00A651"></span>LV OH</button></div><div class="actions"><button class="btn2" onclick="closeCableTypeModal()">إلغاء</button></div></div></div>
@@ -5824,7 +5824,7 @@ function updateDeleteUI(){var btn=document.getElementById('deleteToggleBtn');var
 function deleteRowSafe(no){var idx=orders.findIndex(function(x){return x.no===no;});if(idx>=0) deleteRowSafeIdx(idx);}
 function deleteRowSafeIdx(idx){if(isManagerUser()||isSuper()){deleteOrderAt(idx);return;}if(!can(currentList,'delete')){alert('ماعندكش صلاحية');return;}if(!deleteAllowed){alert('الحذف مقفول');return;}if(currentUser.canDelete!=='yes'&&!myPerms()){alert('معندكش صلاحية');return;}deleteOrderAt(idx);}
 function go(id,el){if(featBlocked(pageFeat(id))){if(!goFallback()) alert('🔒 القايمة دي مقفولة من المدير');return;}var _pk=pageKey(id);if(currentUser&&_pk&&!(_pk==='asbuilt'?abCan('open'):can(_pk,'open'))){alert('ماعندكش صلاحية');return;}if(!_isBack&&_curPage&&_curPage!==id){navStack.push({p:_curPage,l:currentList});if(navStack.length>60) navStack.shift();}if(_curPage!==id) lockReleaseAll();_curPage=id;setTimeout(afterGo,0);['mainPage','homePage','asbuiltPage','addPage','teamPage','chatPage','reportPage','flPage','mapPage','trackPage','settingsPage'].forEach(function(p){var e=document.getElementById(p);if(e)e.style.display='none';});document.getElementById(id).style.display='block';document.body.classList.toggle('mapFullPage',id==='mapPage'||id==='trackPage');if(typeof hideColMenu==='function') hideColMenu();updateBottomActive();window.scrollTo(0,0);if(id==='mainPage') renderDashboard();if((id==='homePage'||id==='teamPage')&&(_dirtyPages.homePage||_dirtyPages.teamPage)) render(currentSearch);if(id==='addPage'){var ol=document.getElementById('oList');if(ol) ol.value=currentList;syncAddList();fillSelects();var d=document.getElementById('oDate');if(d&&!d.value)d.value=todayStr();}if(id==='reportPage') buildReportUI();if(id==='asbuiltPage') renderAsBuilt(true);if(id==='flPage') renderFL();if(id==='mapPage'){showAllOrders=false;_mapFittedFor=null;updateDrawToolUI();renderMap();}if(id==='trackPage'){_trkFitted=false;_trkReload=true;renderTracking();if(isWorkerUser()&&!_autoTrackOn&&!_trackStoppedByUser&&!_autoTrackSuppressed) startAutoTracking();}if(id==='settingsPage') renderSettings();if(id==='chatPage'&&typeof renderChat==='function') renderChat();updateUnselectBtn();}
-function closeModal(){var _dm=document.getElementById('detailModal');var _em=document.getElementById('editUserModal');var _pm=document.getElementById('permModal');var _tm=document.getElementById('trackModal');if((_dm&&_dm.style.display==='block')||(_em&&_em.style.display==='block')||(_pm&&_pm.style.display==='block')||(_tm&&_tm.style.display==='block')) lockReleaseAll();document.querySelectorAll('.modal').forEach(function(m){m.style.display='none';});}
+function closeModal(){var _dm=document.getElementById('detailModal');var _em=document.getElementById('editUserModal');var _pm=document.getElementById('permModal');var _tm=document.getElementById('trackModal');if((_dm&&_dm.style.display==='block')||(_em&&_em.style.display==='block')||(_pm&&_pm.style.display==='block')||(_tm&&_tm.style.display==='block')) lockReleaseAll();document.querySelectorAll('.modal').forEach(function(m){if(m.id==='pasteDupModal'&&typeof _pasteDupPending!=='undefined'&&_pasteDupPending)return;m.style.display='none';});}
 function isLate(o){if(o.stage===5) return false;if(!o.deadline) return false;var today=todayStr();return o.deadline < today;}
 function filterStage(s){currentFilter=s;document.querySelectorAll('.stat').forEach(function(el){el.classList.remove('active');});if(s>0)document.getElementById('st'+s).classList.add('active');render(currentSearch);}
 function sortBy(m){sortMode=m;render(currentSearch);}
@@ -6774,6 +6774,50 @@ function setOrderColValue(o,ci,v){
  /* ci===0 is the automatic serial: the row is still created, the pasted
     value has no field of its own to land in */
 }
+/* Paste/import duplicate choice: when some pasted rows already exist,
+   ask first with clear counts — download everything (duplicates stay
+   red/warned exactly as before), download only the rows that are not
+   already in the app, or cancel and add nothing. No duplicates = the
+   paste proceeds exactly as before with no extra message. */
+var _pasteDupPending=null;
+function pasteDupIndexes(items,existingKeys,keyFn){
+ var seen={},dup={};
+ (existingKeys||[]).forEach(function(k){if(k)seen[k]=1;});
+ (items||[]).forEach(function(it,i){
+  var ks=keyFn(it)||[];if(!Array.isArray(ks))ks=[ks];
+  ks=ks.filter(function(k){return !!k;});
+  if(ks.some(function(k){return seen[k];}))dup[i]=1;
+  ks.forEach(function(k){seen[k]=1;});
+ });
+ return dup;
+}
+function askPasteDupChoice(total,dupCount,detail,cb){
+ if(!dupCount){cb('all');return;}
+ var en=(typeof LANG!=='undefined'&&LANG==='en');
+ var newCount=total-dupCount;
+ _pasteDupPending=cb;
+ var t=document.getElementById('pasteDupTitle'),x=document.getElementById('pasteDupText'),d=document.getElementById('pasteDupDetail');
+ if(t)t.textContent=en?'📋 Paste / import from Excel':'📋 تنزيل من إكسيل';
+ if(x)x.textContent=en
+  ?('Total rows: '+total+' — new: '+newCount+' — already in the app (duplicate): '+dupCount+'. Download everything, or only the rows that are not already here?')
+  :('إجمالي الصفوف: '+total+' — جديد: '+newCount+' — موجود قبل كده (مكرر): '+dupCount+'. عاوز تنزّل كل اللي في الإكسيل ولا تنزّل اللي مش موجود بس؟');
+ if(d)d.textContent=detail||'';
+ var a=document.getElementById('pasteDupAllBtn'),n=document.getElementById('pasteDupNewBtn'),c=document.getElementById('pasteDupCancelBtn');
+ if(a)a.textContent=en?('Download all ('+total+')'):('تنزيل الكل ('+total+')');
+ if(n)n.textContent=en?('Only new ('+newCount+')'):('اللي مش موجود بس ('+newCount+')');
+ if(c)c.textContent=en?'Cancel':'إلغاء';
+ var m=document.getElementById('pasteDupModal');if(m)m.style.display='block';
+}
+function pasteDupChoose(mode){
+ var m=document.getElementById('pasteDupModal');if(m)m.style.display='none';
+ var cb=_pasteDupPending;_pasteDupPending=null;
+ if(cb)cb(mode);
+}
+function pasteDupAccepted(items,dup,mode){
+ if(mode==='cancel')return [];
+ if(mode==='new')return items.filter(function(_,i){return !dup[i];});
+ return items;
+}
 /* paste from Excel: unlimited rows, one work order per pasted row */
 function doPaste(txt,target,colChoice){
  if(typeof netOfflineBlocked==='function'&&netOfflineBlocked()) return false;
@@ -6803,9 +6847,19 @@ function doPaste(txt,target,colChoice){
   var newFl;
   if(colChoice!==undefined&&colChoice!==null&&colChoice>=0){newFl=rows.map(function(cells){var r=flCols.map(function(){return '';});r[colChoice]=(cells[0]||'').trim();return r;}).filter(function(r){return r[colChoice];});}
   else{newFl=rows.map(function(cells){return flCols.map(function(c,i){return cells[i]||'';});});}
-  if(!newFl.length) return false;
-  if(!flStructuralGuard()) return false;
-  pushUndo();flSelectedRows.clear();flRows=newFl.concat(flRows);flRowHShift(0,newFl.length);saveFL(true);renderFL();flDupWarnRows(newFl.map(function(_,i){return i;}));return true;}
+   if(!newFl.length) return false;
+   if(!flStructuralGuard()) return false;
+   var _flDupCols=(flCols||[]).map(function(c,i){var n=String(c==null?'':c).trim().toUpperCase().replace(/[\s_]+/g,'-');return (n==='FL-EQ'||n==='MP-EQ'||n==='TR-EQ'||n.indexOf('FL-EQ-')===0||n.indexOf('MP-EQ-')===0||n.indexOf('TR-EQ-')===0)?i:-1;}).filter(function(i){return i>=0;});
+   var _flExisting=[];(flRows||[]).forEach(function(r){_flDupCols.forEach(function(ci){var k=flDupNorm(r&&r[ci]);if(k)_flExisting.push(k);});});
+   var _flDup=pasteDupIndexes(newFl,_flExisting,function(r){return _flDupCols.map(function(ci){return flDupNorm(r&&r[ci]);});});
+   var _flDupCount=Object.keys(_flDup).length;
+   askPasteDupChoice(newFl.length,_flDupCount,(typeof LANG!=='undefined'&&LANG==='en')?'Duplicate is measured on FL-EQ / MP-EQ / TR-EQ only.':'قياس التكرار على أعمدة FL-EQ / MP-EQ / TR-EQ بس.',function(mode){
+    var accepted=pasteDupAccepted(newFl,_flDup,mode);
+    if(!accepted.length)return;
+    if(!flStructuralGuard())return;
+    pushUndo();flSelectedRows.clear();flRows=accepted.concat(flRows);flRowHShift(0,accepted.length);saveFL(true);renderFL();flDupWarnRows(accepted.map(function(_,i){return i;}));
+   });
+   return true;}
  if(target==='asbuilt'){
   if(!abCan('add')){alert('ماعندكش صلاحية');return false;}
   asbuiltList=abNormList(asbuiltList);ensureAbPlaceCol(asbuiltCols);
@@ -6823,14 +6877,19 @@ function doPaste(txt,target,colChoice){
    }
    newAb=newAb.filter(function(a){return asbuiltCols.some(function(c){return String(abVal(a,c.k)).trim();});});
   }
-  if(!newAb.length) return false;
-  pushUndo();
-  asbuiltList=newAb.concat(asbuiltList);
-  abClearFiltersState();
-  var pAb=autoSave(true);
-  renderAsBuilt(true);
-  if(pAb&&pAb.then) pAb.then(function(ok){if(ok) showSaveMsg('✅ تم الحفظ — اتضاف '+newAb.length+' صف في As Built');});
-  return true;
+   if(!newAb.length) return false;
+   var _abDup=pasteDupIndexes(newAb,(asbuiltList||[]).map(function(a){return normNS(abVal(a,'no'));}),function(a){return normNS(abVal(a,'no'));});
+   askPasteDupChoice(newAb.length,Object.keys(_abDup).length,'',function(mode){
+    var accepted=pasteDupAccepted(newAb,_abDup,mode);
+    if(!accepted.length)return;
+    pushUndo();
+    asbuiltList=accepted.concat(asbuiltList);
+    abClearFiltersState();
+    var pAb=autoSave(true);
+    renderAsBuilt(true);
+    if(pAb&&pAb.then) pAb.then(function(ok){if(ok) showSaveMsg('✅ تم الحفظ — اتضاف '+accepted.length+' صف في As Built');});
+   });
+   return true;
  }
 
  if(target==='team'){
@@ -6854,12 +6913,14 @@ function doPaste(txt,target,colChoice){
     active:/^(stopped|موقوف|واقف)$/i.test(v[5]||'')?'stopped':'active',
     perms:permDefaultFor(role,em)};
   });
-  if(teamDup.length&&!confirm('الإيميلات دي موجودة في الفريق قبل كده:\n'+teamDup.join('\n')+'\n\nموافق تضيفهم تاني؟\nإلغاء = تخطي المكرر وإضافة الباقي بس')){
-   var _seen2={};team.forEach(function(u){if(u.email)_seen2[String(u.email).toLowerCase()]=1;});
-   newTeam=newTeam.filter(function(u){if(u.email&&_seen2[u.email])return false;if(u.email)_seen2[u.email]=1;return true;});
-  }
-  if(!newTeam.length) return false;
-  pushUndo();team=newTeam.concat(team);autoSave(true);render(currentSearch);return true;
+   if(!newTeam.length) return false;
+   var _teamDup=pasteDupIndexes(newTeam,team.map(function(u){return u.email?String(u.email).toLowerCase():'';}),function(u){return u.email||'';});
+   askPasteDupChoice(newTeam.length,Object.keys(_teamDup).length,teamDup.length?teamDup.join('\n'):'',function(mode){
+    var accepted=pasteDupAccepted(newTeam,_teamDup,mode);
+    if(!accepted.length)return;
+    pushUndo();team=accepted.concat(team);autoSave(true);render(currentSearch);
+   });
+   return true;
  }
  if(target==='track'){
   if(!isManagerUser()&&!can('track','add')){alert('ماعندكش صلاحية');return false;}
@@ -6878,8 +6939,15 @@ function doPaste(txt,target,colChoice){
     lat:v[6]===''?null:Number(v[6]),lng:v[7]===''?null:Number(v[7]),
     updated:new Date().toISOString()};
   });
-  trackingList=normTrackList(newTrack.concat(trackingList||[]));
-  publishTrackingList();renderTracking();return true;
+   var _trKey=function(r){return r.order?((r.email||r.name||'')+'|'+normNS(r.order)):'';};
+   var _trDup=pasteDupIndexes(newTrack,(trackingList||[]).map(_trKey),_trKey);
+   askPasteDupChoice(newTrack.length,Object.keys(_trDup).length,'',function(mode){
+    var accepted=pasteDupAccepted(newTrack,_trDup,mode);
+    if(!accepted.length)return;
+    trackingList=normTrackList(accepted.concat(trackingList||[]));
+    publishTrackingList();renderTracking();
+   });
+   return true;
  }
  if(target==='abqty'){
   if(!(abCan('edit')||abCan('add'))){alert('ماعندكش صلاحية');return false;}
@@ -6899,12 +6967,19 @@ function doPaste(txt,target,colChoice){
    var cat=_abCatOf(v[0]);
    return {cat:cat,size:v[1]||'أخرى',qty:v[2]===''?1:Number(String(v[2]).replace(',','.')),unit:v[3]||ASBUILT_CATALOG[cat].unit};
   }).filter(function(r){return r.size||r.qty;});
-  qtyRows=abCleanQtyRows(qtyRows);
-  if(!qtyRows.length) return false;
-  var qbox=document.getElementById('abQtyRows');if(!qbox) return false;
-  qtyRows.forEach(function(r){qbox.insertAdjacentHTML('beforeend',abQtyRowHTML(r,qbox.children.length,false));});
-  abDocMsg('اتلصق '+qtyRows.length+' صف كميات — راجعهم ودوس حفظ التوثيق',true);
-  return true;
+   qtyRows=abCleanQtyRows(qtyRows);
+   if(!qtyRows.length) return false;
+   var qbox=document.getElementById('abQtyRows');if(!qbox) return false;
+   var _qKey=function(r){return (r.cat||'')+'|'+normNS(r.size||'')+'|'+normNS(r.unit||'');};
+   var _qDup=pasteDupIndexes(qtyRows,((_abDocDraft&&_abDocDraft.qty)||[]).map(_qKey),_qKey);
+   askPasteDupChoice(qtyRows.length,Object.keys(_qDup).length,'',function(mode){
+    var accepted=pasteDupAccepted(qtyRows,_qDup,mode);
+    if(!accepted.length)return;
+    var box=document.getElementById('abQtyRows');if(!box)return;
+    accepted.forEach(function(r){box.insertAdjacentHTML('beforeend',abQtyRowHTML(r,box.children.length,false));});
+    abDocMsg('اتلصق '+accepted.length+' صف كميات — راجعهم ودوس حفظ التوثيق',true);
+   });
+   return true;
  }
  if(!can(currentList,'add')){alert('ماعندكش صلاحية');return false;}
  var cands=[];
@@ -6937,16 +7012,15 @@ function doPaste(txt,target,colChoice){
   if(kind){dupSet[i]=1;dupLines.push('• رقم أمر العمل '+o.no+(kind==='same'?' موجود قبل كده بنفس الكود':(normNS(o.code||'')?' موجود بس بكود مختلف':' موجود قبل كده')));}
   seen.push(o);
  });
- var accepted=cands;
- if(dupLines.length){
-  var dupAll='في تكرار في أوامر العمل دي:\n'+dupLines.join('\n')+'\n\nموافق تضيفهم كلهم؟\nإلغاء = تخطي المكرر وإضافة الباقي بس';
-  if(!confirm(dupAll)) accepted=cands.filter(function(o,i){return !dupSet[i];});
- }
- if(!accepted.length) return false;
- pushUndo();orders=accepted.concat(orders);syncList();
- currentFilter=0;colFilter={col:-1,val:""};yearFilter='';dashLate=false;currentSearch='';
- var s=document.getElementById('searchInput');if(s) s.value='';var y=document.getElementById('yearFilter');if(y) y.value='';
- autoSave(true);render('');return true;
+  askPasteDupChoice(cands.length,Object.keys(dupSet).length,dupLines.join('\n'),function(mode){
+   var accepted=pasteDupAccepted(cands,dupSet,mode);
+   if(!accepted.length)return;
+   pushUndo();orders=accepted.concat(orders);syncList();
+   currentFilter=0;colFilter={col:-1,val:""};yearFilter='';dashLate=false;currentSearch='';
+   var s=document.getElementById('searchInput');if(s) s.value='';var y=document.getElementById('yearFilter');if(y) y.value='';
+   autoSave(true);render('');
+  });
+  return true;
 }
 /* ===== Excel file import: same table order, no paste, no column chooser.
    The file mirrors the table exactly (serial first, then the columns in
