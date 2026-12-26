@@ -428,8 +428,21 @@ div.repTbl{max-height:calc(100vh - 260px);max-height:calc(100dvh - 260px)}
    box only. Every rule below lives inside the phone media query, so
    the laptop layout, columns, colours and data are completely untouched. */
 .mobHandle,#mobTopHandle{display:none}
-/* horizontal table bar + arrows: phone only, never on the laptop/print */
-.tblHScroll{display:none}
+/* horizontal table bar + arrows: every list, every device (phone,
+   tablet, laptop), sticky above the bottom nav so it stays visible
+   and reachable from anywhere in a long table, not only underneath it */
+.tblHScroll{display:flex;align-items:center;gap:8px;margin:2px 10px 12px;padding:4px 6px;background:var(--card2);border:1px solid #FF7A00;border-radius:14px;touch-action:pan-x;direction:ltr;position:sticky;bottom:calc(var(--navH,68px) + 6px);z-index:30;box-shadow:0 4px 14px #00000066}
+.modal .tblHScroll{bottom:6px;margin:2px 0 14px}
+body.mobKb .tblHScroll{display:none}
+.tblHScroll.tblNoX{opacity:.45}
+.tblHArrow{flex:0 0 auto;width:52px;min-width:52px;height:44px;min-height:44px;padding:0;background:#FF7A00;color:#fff;border:none;border-radius:12px;font-size:24px;font-weight:900;line-height:1;cursor:pointer;touch-action:pan-x;-webkit-tap-highlight-color:transparent}
+.tblHArrow:disabled{background:var(--border);color:var(--muted);cursor:default}
+.tblHRange{flex:1 1 auto;min-width:0;width:100%;height:44px;min-height:44px;margin:0;padding:0;background:transparent;-webkit-appearance:none;appearance:none;touch-action:pan-x;cursor:pointer}
+.tblHRange::-webkit-slider-runnable-track{height:12px;border-radius:8px;background:var(--input);border:1px solid var(--border)}
+.tblHRange::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:var(--tblThumb,64px);height:30px;margin-top:-10px;border-radius:10px;background:#FF7A00;border:2px solid #FFB800;box-shadow:0 1px 4px #00000088}
+.tblHRange::-moz-range-track{height:12px;border-radius:8px;background:var(--input);border:1px solid var(--border)}
+.tblHRange::-moz-range-thumb{width:var(--tblThumb,64px);height:28px;border-radius:10px;background:#FF7A00;border:2px solid #FFB800}
+.tblHRange:disabled{cursor:default}
 @media print{.tblHScroll{display:none!important}}
 @media(max-width:768px),(max-height:500px) and (pointer:coarse){
  /* --- 1. screen movement: up/down only, smooth, nothing sideways --- */
@@ -5404,7 +5417,9 @@ function flDupNorm(v){
  return String(v==null?'':v).trim()
   .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})
   .replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);})
-  .replace(/\s+/g,' ').toLowerCase();
+  .replace(/\s+/g,'').toLowerCase()
+  .replace(/^0+(?=\d)/,'')
+  .replace(/^([a-z]+)0+(?=\d)/,'$1');
 }
 function flDupOccurrences(){
  var cols=flDupColIdxs(),map={};
@@ -6371,7 +6386,6 @@ function tblScrollY(w,dy){
  window.scrollBy(0,leftover);
 }
 function tblArrow(w,chevron){
- if(!mobOn()) return;
  tblCancelMomentum(w);
  var step=Math.max(240,Math.round(w.clientWidth*0.6));
  var rtl=tblDir(w)==='rtl';
@@ -6780,11 +6794,23 @@ function setOrderColValue(o,ci,v){
    already in the app, or cancel and add nothing. No duplicates = the
    paste proceeds exactly as before with no extra message. */
 var _pasteDupPending=null;
+/* A row copied/imported from Excel that carries nothing but a serial
+   number (formatted/formula rows under the real data) or dashes is not
+   a data row: it must not be counted in the duplicate-choice message
+   and must not be downloaded as a blank row. */
+function pasteRowIsEmpty(cells){
+ var vals=(cells||[]).map(function(c){return String(c==null?'':c).trim();});
+ var filled=vals.filter(function(c){return c&&c!=='-'&&c!=='\u2014';});
+ if(!filled.length)return true;
+ if(vals.length>1&&filled.length===1&&vals[0]===filled[0]&&/^\d{1,6}$/.test(filled[0]))return true;
+ return false;
+}
+function pasteKeyNorm(v){return flDupNorm(v);}
 function pasteDupIndexes(items,existingKeys,keyFn){
  var seen={},dup={};
  (existingKeys||[]).forEach(function(k){if(k)seen[k]=1;});
  (items||[]).forEach(function(it,i){
-  var ks=keyFn(it)||[];if(!Array.isArray(ks))ks=[ks];
+  var ks=keyFn(it,i)||[];if(!Array.isArray(ks))ks=[ks];
   ks=ks.filter(function(k){return !!k;});
   if(ks.some(function(k){return seen[k];}))dup[i]=1;
   ks.forEach(function(k){seen[k]=1;});
@@ -6841,12 +6867,12 @@ function doPaste(txt,target,colChoice){
  }
  row.push(cell.trim());rows.push(row);
  /* drop completely empty rows only; a partly-filled row never stops the rest */
- rows=rows.filter(function(r){return r.some(function(c){return c;});});
+ rows=rows.filter(function(r){return !pasteRowIsEmpty(r);});
  if(!rows.length) return false;
  if(target==='fl'){if(!can('fl','add')){alert('ماعندكش صلاحية');return false;}
   var newFl;
   if(colChoice!==undefined&&colChoice!==null&&colChoice>=0){newFl=rows.map(function(cells){var r=flCols.map(function(){return '';});r[colChoice]=(cells[0]||'').trim();return r;}).filter(function(r){return r[colChoice];});}
-  else{newFl=rows.map(function(cells){return flCols.map(function(c,i){return cells[i]||'';});});}
+  else{newFl=rows.map(function(cells){return flCols.map(function(c,i){return cells[i]||'';});}).filter(function(r){return !pasteRowIsEmpty(r);});}
    if(!newFl.length) return false;
    if(!flStructuralGuard()) return false;
    var _flDupCols=(flCols||[]).map(function(c,i){var n=String(c==null?'':c).trim().toUpperCase().replace(/[\s_]+/g,'-');return (n==='FL-EQ'||n==='MP-EQ'||n==='TR-EQ'||n.indexOf('FL-EQ-')===0||n.indexOf('MP-EQ-')===0||n.indexOf('TR-EQ-')===0)?i:-1;}).filter(function(i){return i>=0;});
@@ -6987,7 +7013,7 @@ function doPaste(txt,target,colChoice){
   /* one chosen column only: every pasted line is a new row, the value
      lands in that column and the rest stays empty/default */
   rows.forEach(function(cells){
-   var v=(cells[0]||'').trim();if(!v) return;
+   var v=(cells[0]||'').trim();if(!v||v==='-'||v==='\u2014') return;
    var o=blankOrder(["من إكسل"]);setOrderColValue(o,colChoice,v);cands.push(o);
   });
  }else{
@@ -7009,6 +7035,10 @@ function doPaste(txt,target,colChoice){
  var dupSet={},dupLines=[],seen=[];
  cands.forEach(function(o,i){
   var kind=dupOrderKind(o.no,o.code,null,seen);
+  if(!kind&&pasteKeyNorm(o.no)){
+   var _ex=connOrders.concat(projOrders).concat(seen);
+   for(var _di=0;_di<_ex.length;_di++){if(_ex[_di]&&pasteKeyNorm(_ex[_di].no)===pasteKeyNorm(o.no)){kind='diff';break;}}
+  }
   if(kind){dupSet[i]=1;dupLines.push('• رقم أمر العمل '+o.no+(kind==='same'?' موجود قبل كده بنفس الكود':(normNS(o.code||'')?' موجود بس بكود مختلف':' موجود قبل كده')));}
   seen.push(o);
  });
@@ -7132,7 +7162,7 @@ function xlImportLooksSerial(rows,labels){
 }
 function xlImportPrepare(rows,target){
  rows=(rows||[]).map(function(r){return (r||[]).map(function(c){return String(c==null?'':c).trim();});})
-  .filter(function(r){return r.some(function(c){return c;});});
+  .filter(function(r){return !pasteRowIsEmpty(r);});
  if(!rows.length)return [];
  var labels=xlImportLabels(target);
  var first=rows[0],scoreSerial=0,scoreNo=0,i;
@@ -7159,7 +7189,7 @@ function xlImportPrepare(rows,target){
  if(isHeader){offset=scoreSerial>=scoreNo?1:0;rows=rows.slice(1);}
  else offset=(target==='asbuilt'?abLooksSerial(rows):xlImportLooksSerial(rows,labels))?1:0;
  return rows.map(function(r){return r.slice(offset,offset+labels.length);})
-  .filter(function(r){return r.some(function(c){return c;});});
+  .filter(function(r){return !pasteRowIsEmpty(r);});
 }
 function xlImportStage(v){
  var s=String(v||'').trim();if(!s)return stageNames[0];
@@ -9292,7 +9322,7 @@ td.cpAnchor{outline:3px solid #FFB800;outline-offset:-3px}
    Copy bar, drawing-lock button, Excel filter panel and the 11-item bottom
    nav arrived after the first device-fit round; keep them inside phone
    portrait, phone landscape, tablet, laptop, desktop and car screens. */
-#cpBar{bottom:calc(var(--navH,68px) + 10px);width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box}
+#cpBar{bottom:calc(var(--navH,68px) + 78px);width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box}
 #cpBar button{white-space:nowrap}
 .xfBar,.xfCardBar{max-width:100%;box-sizing:border-box}
 .xfBar .xfCount{overflow-wrap:anywhere}
@@ -9588,6 +9618,16 @@ function cpPermAdd(tblId){
  if(tblId==='abTable')return abCan('add');
  return false;
 }
+/* Duplicate keys for cell-grid / paste-as-new-row, same rules as the
+   Excel paste choice: orders & As Built by order number, FL by the
+   FL-EQ / MP-EQ / TR-EQ equipment values only. */
+function cpFlDupCols(){
+ return (flCols||[]).map(function(c,i){var n=String(c==null?'':c).trim().toUpperCase().replace(/[\s_]+/g,'-');
+  return (n==='FL-EQ'||n==='MP-EQ'||n==='TR-EQ'||n.indexOf('FL-EQ-')===0||n.indexOf('MP-EQ-')===0||n.indexOf('TR-EQ-')===0)?i:-1;}).filter(function(i){return i>=0;});
+}
+function cpDupDetail(tblId){
+ return tblId==='flTable'?cpT('قياس التكرار على أعمدة FL-EQ / MP-EQ / TR-EQ بس.','Duplicate is measured on FL-EQ / MP-EQ / TR-EQ only.'):'';
+}
 /* ---------- paste grid into a table ---------- */
 function cpPasteGrid(txt){
  if(!CP)return false;
@@ -9635,15 +9675,65 @@ function cpPasteGrid(txt){
   if(!isSuper()){lockMsg(_locked[0]);return false;}
   if(!confirm(cpT('في صفوف مقفولة بواسطة ','Some rows are locked by ')+(_locked[0].name||'')+cpT('، عايز تكسر القفل وتلصق؟',' — break the lock and paste?')))return false;
  }
+ /* effectively-empty lines (blank / serial-only formatted rows from
+    Excel) are neither counted nor pasted; the rest go through the same
+    duplicate choice as Excel paste/import before anything is written */
+ var _plan=[];
+ grid.forEach(function(line,ri){if(!pasteRowIsEmpty(line))_plan.push({ri:ri,line:line});});
+ if(!_plan.length){cpAlert(cpT('مفيش صفوف بيانات تتلصق','No data rows to paste'));return false;}
+ var _dupKeys=[],_existKeys=[];
+ if(tbl.id==='mainTable'){
+  var _tgtIdx={};
+  _plan.forEach(function(e){var rr=startR+e.ri;if(rr<rows.length)_tgtIdx[+rows[rr].getAttribute('data-idx')]=1;});
+  orders.forEach(function(o,oi){if(!_tgtIdx[oi]&&o&&pasteKeyNorm(o.no))_existKeys.push(pasteKeyNorm(o.no));});
+  _dupKeys=_plan.map(function(e){
+   var rr=startR+e.ri,o=rr<rows.length?orders[+rows[rr].getAttribute('data-idx')]:null;
+   var no=(startC<=1&&1<startC+e.line.length)?String(e.line[1-startC]).trim():(o?o.no:'');
+   return pasteKeyNorm(no);
+  });
+ }else if(tbl.id==='flTable'){
+  var _dc=cpFlDupCols(),_ftgt={};
+  _plan.forEach(function(e){var rr=startR+e.ri;if(rr<rows.length)_ftgt[+rows[rr].getAttribute('data-flidx')]=1;});
+  (flRows||[]).forEach(function(row,fi){if(_ftgt[fi])return;_dc.forEach(function(ci){var k=flDupNorm(row&&row[ci]);if(k)_existKeys.push(k);});});
+  _dupKeys=_plan.map(function(e){
+   var rr=startR+e.ri,base=rr<rows.length?(flRows[+rows[rr].getAttribute('data-flidx')]||[]):[];
+   var res=base.slice();
+   e.line.forEach(function(val,ci){var col=startC+ci-1;if(col>=0&&col<flCols.length)res[col]=String(val).trim();});
+   return _dc.map(function(ci){return flDupNorm(res[ci]);});
+  });
+ }else if(tbl.id==='abTable'){
+  var _atgt={};
+  _plan.forEach(function(e){var rr=startR+e.ri;if(rr<rows.length)_atgt[+rows[rr].getAttribute('data-idx')]=1;});
+  (asbuiltList||[]).forEach(function(a,ai){if(!_atgt[ai]&&a&&pasteKeyNorm(abVal(a,'no')))_existKeys.push(pasteKeyNorm(abVal(a,'no')));});
+  var _anchor=rows[startR]||rows[0],_cks=[];
+  if(_anchor)[].forEach.call(_anchor.children,function(td){var inp=td.querySelector('[data-ab-k]');_cks.push(inp?inp.getAttribute('data-ab-k'):null);});
+  _dupKeys=_plan.map(function(e){
+   var rr=startR+e.ri,a=rr<rows.length?asbuiltList[+rows[rr].getAttribute('data-idx')]:null;
+   var no=a?abVal(a,'no'):'';
+   e.line.forEach(function(val,ci){if(_cks[startC+ci]==='no')no=String(val).trim();});
+   return pasteKeyNorm(no);
+  });
+ }
+ var _dupMap=pasteDupIndexes(_plan,_existKeys,function(e,i){return _dupKeys[i];});
+ askPasteDupChoice(_plan.length,Object.keys(_dupMap).length,cpDupDetail(tbl.id),function(mode){
+  var _accepted=pasteDupAccepted(_plan,_dupMap,mode);
+  if(!_accepted.length)return;
+  cpPasteGridExec(tbl,rows,startR,startC,_accepted);
+ });
+ return true;
+}
+function cpPasteGridExec(tbl,rows,startR,startC,_accepted){
+ var grid=_accepted.map(function(e){return e.line;});
+ var i,r,c;
  pushUndo();
  var skipped=0,written=0,newIdxs=[];
  if(tbl.id==='mainTable'){
   var targets=[];
-  for(r=0;r<grid.length;r++){
-   if(startR+r<rows.length)targets.push(orders[+rows[startR+r].getAttribute('data-idx')]);
+  _accepted.forEach(function(e){
+   var rr=startR+e.ri;
+   if(rr<rows.length)targets.push(orders[+rows[rr].getAttribute('data-idx')]);
    else{var no=blankOrder(['لصق']);orders.push(no);targets.push(no);newIdxs.push(orders.length-1);}
-  }
-  /* acquire locks (manager break-lock confirm lives in guardOrderEdit) */
+  });
   for(i=0;i<targets.length;i++){if(targets[i])lockAcquire(targets[i],true);}
   grid.forEach(function(line,ri){
    var o=targets[ri];if(!o)return;
@@ -9656,10 +9746,11 @@ function cpPasteGrid(txt){
   syncList();autoSave(true);render(currentSearch);
  }else if(tbl.id==='flTable'){
   var ftargets=[];
-  for(r=0;r<grid.length;r++){
-   if(startR+r<rows.length)ftargets.push(+rows[startR+r].getAttribute('data-flidx'));
+  _accepted.forEach(function(e){
+   var rr=startR+e.ri;
+   if(rr<rows.length)ftargets.push(+rows[rr].getAttribute('data-flidx'));
    else{flRows.push(flCols.map(function(){return '';}));ftargets.push(flRows.length-1);newIdxs.push(flRows.length-1);}
-  }
+  });
   for(i=0;i<ftargets.length;i++){lockAcquireKey(flLockKey(ftargets[i]),flLockLabel(ftargets[i]),'FL','fl',ftargets[i],'',true);}
   grid.forEach(function(line,ri){
    var fi=ftargets[ri];
@@ -9675,10 +9766,11 @@ function cpPasteGrid(txt){
  }else if(tbl.id==='abTable'){
   asbuiltList=abNormList(asbuiltList);
   var atargets=[];
-  for(r=0;r<grid.length;r++){
-   if(startR+r<rows.length)atargets.push(+rows[startR+r].getAttribute('data-idx'));
+  _accepted.forEach(function(e){
+   var rr=startR+e.ri;
+   if(rr<rows.length)atargets.push(+rows[rr].getAttribute('data-idx'));
    else{asbuiltList.push(abBlankRow());atargets.push(asbuiltList.length-1);newIdxs.push(asbuiltList.length-1);}
-  }
+  });
   /* column keys from the rendered header cells of the anchor row */
   var anchorTr=rows[startR]||rows[0];
   var colKeys=[];
@@ -9727,7 +9819,6 @@ window.pasteRowNewCP=function(){
  if(CP_CARD&&CP_CARD.kind==='abdoc'){
   if(!can(currentList,'add')&&!abCan('add')){cpAlert(cpT('ماعندكش صلاحية إضافة','You do not have add permission'));return false;}
   var finishAb=function(txt){
-   pushUndo();
    var o,lst='توصيلات';
    if(CP_CLIP&&CP_CLIP.kind==='row'&&CP_CLIP.obj&&CP_CLIP.obj.order){
     o=JSON.parse(JSON.stringify(CP_CLIP.obj.order));lst=CP_CLIP.obj._abList||lst;
@@ -9738,11 +9829,15 @@ window.pasteRowNewCP=function(){
     if(grid[0][1]&&(grid[0][1].indexOf('مشاريع')>=0))lst='مشاريع';
    }
    var arr=getListByName(lst);
-   var warn=o.no&&arr.some(function(x){return normNS(x.no)===normNS(o.no);});
-   o.history=(o.history||[]).concat(['لصق كصف جديد As Built']);
-   arr.push(o);syncList();autoSave(true);renderAsBuilt(true);
-   cpMsg('📋 '+cpT('اتلصق كصف جديد في','Pasted as a new row in')+' '+lst);
-   if(warn)setTimeout(function(){alert(cpT('⚠️ رقم الأمر '+o.no+' موجود قبل كده — اتلصق زي ما هو، غيّره لو مش قصدك تكرار','⚠️ Order no '+o.no+' already exists — pasted as-is'));},80);
+   var warn=o.no&&arr.some(function(x){return pasteKeyNorm(x.no)===pasteKeyNorm(o.no);});
+   askPasteDupChoice(1,warn?1:0,'',function(mode){
+    if(mode==='cancel'||(mode==='new'&&warn))return;
+    pushUndo();
+    o.history=(o.history||[]).concat(['لصق كصف جديد As Built']);
+    arr.push(o);syncList();autoSave(true);renderAsBuilt(true);
+    cpMsg('📋 '+cpT('اتلصق كصف جديد في','Pasted as a new row in')+' '+lst);
+    if(warn)setTimeout(function(){alert(cpT('⚠️ رقم الأمر '+o.no+' موجود قبل كده — اتلصق زي ما هو، غيّره لو مش قصدك تكرار','⚠️ Order no '+o.no+' already exists — pasted as-is'));},80);
+   });
   };
   if(CP_CLIP&&CP_CLIP.kind==='row'&&CP_CLIP.obj)finishAb(CP_CLIP.tsv);
   else cpReadClip(finishAb);
@@ -9760,8 +9855,29 @@ window.pasteRowNewCP=function(){
    (CP_CLIP.list===tblId||(tblId==='mainTable'&&CP_CLIP.list==='order'));
   if(!hasObj&&!grid.length){cpAlert(cpT('مفيش حاجة في الحافظة — انسخ الصف الأول','Clipboard is empty — copy the row first'));return;}
   if(tblId==='flTable'&&!flStructuralGuard())return;
-  pushUndo();
-  var added=0,warn='';
+  if(!hasObj)grid=grid.filter(function(line){return !pasteRowIsEmpty(line);});
+  if(!hasObj&&!grid.length){cpAlert(cpT('مفيش صفوف بيانات تتلصق','No data rows to paste'));return;}
+  var _srcCount=hasObj?1:grid.length,_keys=[],_exist=[];
+  if(tblId==='mainTable'){
+   orders.forEach(function(x){if(x&&pasteKeyNorm(x.no))_exist.push(pasteKeyNorm(x.no));});
+   _keys=hasObj?[pasteKeyNorm(CP_CLIP.obj.no)]:grid.map(function(line){return pasteKeyNorm(line[0]);});
+  }else if(tblId==='flTable'){
+   var _dc2=cpFlDupCols();
+   (flRows||[]).forEach(function(row){_dc2.forEach(function(ci){var k=flDupNorm(row&&row[ci]);if(k)_exist.push(k);});});
+   _keys=(hasObj?[CP_CLIP.obj]:grid).map(function(src){return _dc2.map(function(ci){return flDupNorm(src&&src[ci]);});});
+  }else if(tblId==='abTable'){
+   asbuiltList=abNormList(asbuiltList);
+   (asbuiltList||[]).forEach(function(a){if(a&&pasteKeyNorm(abVal(a,'no')))_exist.push(pasteKeyNorm(abVal(a,'no')));});
+   _keys=hasObj?[pasteKeyNorm(CP_CLIP.obj.no)]:grid.map(function(line){return pasteKeyNorm(line[0]);});
+  }
+  var _items=[];for(var _ii=0;_ii<_srcCount;_ii++)_items.push(_ii);
+  var _dup2=pasteDupIndexes(_items,_exist,function(it,i){return _keys[i];});
+  askPasteDupChoice(_srcCount,Object.keys(_dup2).length,cpDupDetail(tblId),function(mode){
+   var _acc=pasteDupAccepted(_items,_dup2,mode);
+   if(!_acc.length)return;
+   if(!hasObj)grid=_acc.map(function(i){return grid[i];});
+   pushUndo();
+   var added=0,warn='';
   if(tblId==='mainTable'){
    var srcRows=hasObj?[CP_CLIP.obj]:grid;
    srcRows.forEach(function(src){
@@ -9812,6 +9928,7 @@ window.pasteRowNewCP=function(){
   cpMsg('📋 '+cpT('اتلصق','Pasted')+' '+added+' '+cpT('صف جديد','new row(s)'));
   if(warn)setTimeout(function(){alert(warn);},80);
   cpPaintSoon();
+  });
  };
  if(CP_CLIP&&CP_CLIP.kind==='row'&&CP_CLIP.obj)finish(CP_CLIP.tsv);
  else cpReadClip(finish);
