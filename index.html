@@ -1228,7 +1228,7 @@ document.addEventListener('submit',function(e){
 <div id="sideOverlay" class="sideOverlay" onclick="toggleMenu(false)"></div>
 <div id="sideMenu" class="sideMenu"><div style="display:flex;justify-content:space-between;align-items:center"><b>☰ القايمة</b><button onclick="toggleMenu(false)" style="background:#D32F2F;border:none;color:#fff;padding:6px 10px;border-radius:8px;cursor:pointer">✕</button></div><div id="sideLinks"></div><a onclick="openSettings()">⚙️ الإعدادات</a><div style="margin-top:14px;border-top:2px solid #FF7A00;padding-top:10px"><b>🎨 الثيمات - 16 لون</b><div class="themeSection">🌙 غامق</div><div class="themeRow"><button onclick="setTheme('dark')" style="background:#0A1628;color:#fff">غامق</button><button onclick="setTheme('blueDark')" style="background:#14365F;color:#fff">أزرق غامق</button><button onclick="setTheme('greenDark')" style="background:#14382A;color:#fff">أخضر غامق</button><button onclick="setTheme('orangeDark')" style="background:#2A1E0F;color:#FFB800">برتقالي غامق</button><button onclick="setTheme('purpleDark')" style="background:#2E1A4D;color:#fff">موف غامق</button><button onclick="setTheme('tealDark')" style="background:#0F4A4A;color:#fff">تركوازي غامق</button><button onclick="setTheme('redDark')" style="background:#4D1A1A;color:#fff">أحمر غامق</button><button onclick="setTheme('brownDark')" style="background:#3A2A14;color:#fff">بني غامق</button></div><div class="themeSection">☀️ فاتح</div><div class="themeRow"><button onclick="setTheme('light')" style="background:#fff;color:#000">فاتح</button><button onclick="setTheme('blueLight')" style="background:#DCE8FF;color:#0B1E3A">أزرق فاتح</button><button onclick="setTheme('greenLight')" style="background:#D6EDDE;color:#0A1F16">أخضر فاتح</button><button onclick="setTheme('orangeLight')" style="background:#FFEED6;color:#1A120A">برتقالي فاتح</button><button onclick="setTheme('purpleLight')" style="background:#E6DCFF;color:#1A0A2E">موف فاتح</button><button onclick="setTheme('tealLight')" style="background:#D0EDED;color:#062A2A">تركوازي فاتح</button><button onclick="setTheme('pinkLight')" style="background:#FFE0EC;color:#2A0A1E">وردي فاتح</button><button onclick="setTheme('grayLight')" style="background:#E2E8F0;color:#0F172A">رمادي فاتح</button></div></div></div>
 <div id="loginScreen" class="loginScreen"><div class="loginBox"><div style="font-size:36px;font-weight:900">📡 RASED <span style="color:#FF7A00">GIS</span></div><p style="color:#B8C6D9;margin:8px 0">Login <span style="width:10px;height:10px;border-radius:50%;background:#00C853;display:inline-block"></span> <small style="color:#7CFF9A">متصل</small></p><div style="background:#0A1628;border:1px solid #FF7A00;border-radius:12px;padding:10px;margin:10px 0"><b>Moaz Eljamal</b><br><small style="color:#B8C6D9">Eng. Elgamal - RASED GIS</small></div><div style="font-weight:800;color:#FFB800;margin:14px 0 8px">🔐 دخول بالحساب</div><label style="text-align:right">إيميل الحساب</label><input id="acctEmail" type="email" value="mmeljamal@gmail.com" autocomplete="username" onkeydown="if(event.key==='Enter') doAccountLogin()"><label style="text-align:right">باسورد الحساب</label><input id="acctPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter') doAccountLogin()"><button id="acctBtn" class="btn-green" style="width:100% !important;max-width:none;margin-top:12px;background:#1565C0 !important" onclick="doAccountLogin()">🔐 دخول بالحساب</button><br><button onclick="forgotAccountPass()" style="background:none;border:none;color:#FFB800;cursor:pointer;margin-top:10px;font-weight:700;text-decoration:underline">نسيت باسورد الحساب؟</button><p id="acctMsg" style="color:#FF1744;margin-top:8px"></p><div class="lockVer"></div><button onclick="hardReset()" style="background:none;border:1px solid #555;color:#888;padding:6px 10px;border-radius:8px;cursor:pointer;margin-top:10px;font-size:11px">لو مبيفتحش دوس هنا</button></div></div>
-<div id="mainApp" style="display:none"><div class="top"><button class="menuBtn" title="القايمة / Menu" aria-label="القايمة / Menu" onclick="toggleMenu(true)">☰</button><button class="themeBtn" title="الوضع الليلي / Night mode" aria-label="الوضع الليلي / Night mode" onclick="toggleThemeQuick()">🌙<span class="hdrWide"> / ☀️</span></button><div class="logo"><span class="logoIco">📡</span> RASED <span>GIS</span> <span class="connBadge" title="متصل / Online" style="font-size:11px;background:#00C853;padding:2px 8px;border-radius:10px">🟢 <span class="hdrWide">متصل</span></span></div><div class="creditLine" dir="rtl" style="font-size:11px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.6;text-align:center;padding:0 10px">تطوير وتصميم: Eng. Moaaz Elgamal - mmeljamal@gmail.com - جميع الحقوق محفوظة © 2026</div><div class="userCenter"><span id="currentUserName"></span><span class="hdrSep"> - </span><button title="خروج / Logout" onclick="doLogout()">خروج</button><span class="hdrSep"> | </span><span id="userBadge">مدير</span><span id="trackPill"></span></div><div class="topRow"><button id="topBack" title="رجوع / Back" aria-label="رجوع / Back" onclick="goBack()" style="display:none">⬅<span class="hdrWide"> رجوع / Back</span></button><button id="langBtn" data-nt="1" title="EN / عربي" aria-label="EN / عربي" onclick="toggleLang()">EN</button></div></div>
+<div id="mainApp" style="display:none"><div class="top"><button class="menuBtn" title="القايمة / Menu" aria-label="القايمة / Menu" onclick="toggleMenu(true)">☰</button><button class="themeBtn" title="الوضع الليلي / Night mode" aria-label="الوضع الليلي / Night mode" onclick="toggleThemeQuick()">🌙<span class="hdrWide"> / ☀️</span></button><div class="logo"><span class="logoIco">📡</span> RASED <span>GIS</span> <span class="connBadge" title="متصل / Online" style="font-size:11px;background:#00C853;padding:2px 8px;border-radius:10px">🟢 <span class="hdrWide">متصل</span></span></div><div class="creditLine" dir="rtl" style="font-size:11px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.6;text-align:center;padding:0 10px">تطوير وتصميم: Eng. Moaaz Elgamal - mmeljamal@gmail.com - جميع الحقوق محفوظة © 2026 <span id="pasteVerMark" style="color:#FFB800">• نسخة اللصق 2</span></div><div class="userCenter"><span id="currentUserName"></span><span class="hdrSep"> - </span><button title="خروج / Logout" onclick="doLogout()">خروج</button><span class="hdrSep"> | </span><span id="userBadge">مدير</span><span id="trackPill"></span></div><div class="topRow"><button id="topBack" title="رجوع / Back" aria-label="رجوع / Back" onclick="goBack()" style="display:none">⬅<span class="hdrWide"> رجوع / Back</span></button><button id="langBtn" data-nt="1" title="EN / عربي" aria-label="EN / عربي" onclick="toggleLang()">EN</button></div></div>
 <div id="mainPage"><div class="pageTitle"><h1>🏠 <span>الرئيسية / Dashboard</span></h1><button class="btn noPrint pPrintBtn" title="طباعة" onclick="printDash()">🖨️</button><p style="color:#B8C6D9;font-size:13px;margin-top:4px">لامة كل شغلك - توصيلات + مشاريع - مش تقرير، التقرير للاكسيل بس</p></div>
 <div class="dashTop"><div class="dashCard" onclick="dashOpen('all')"><b id="dashTotal">0</b><span>📦 إجمالي شغلي كله</span><div id="dashTotalPct" style="color:#FFB800;font-weight:900;margin-top:4px"></div></div><div class="dashCard" onclick="dashOpen('late')" style="border-color:#D32F2F"><b id="dashLate" style="color:#FF5252">0</b><span>🔴 المتأخر - عدى الـ Deadline</span><div id="dashLatePct" style="color:#FF8A80;font-weight:900;margin-top:4px"></div></div><div class="dashCard" onclick="dashOpen('done')" style="border-color:#00C853"><b id="dashDone" style="color:#00C853">0</b><span>✅ تم / Done</span><div id="dashDonePct" style="color:#7CFF9A;font-weight:900;margin-top:4px"></div></div></div>
 <div class="card"><b>📊 الدايرة البيانية - النسب % - كل شغلك</b><div class="pieWrap"><div><div id="pieChart" class="pie" onclick="pieClick(event)"><div class="pieCenter"><b id="pieCenterTotal" style="font-size:22px">0</b><span style="font-size:11px;color:#B8C6D9">أمر / Order</span><span id="pieCenterDone" style="font-size:11px;color:#00C853;font-weight:900"></span></div></div></div><div style="flex:1;min-width:220px" id="pieLegend"></div></div><div id="dashBars" style="margin-top:10px"></div></div>
@@ -6798,12 +6798,37 @@ var _pasteDupPending=null;
    number (formatted/formula rows under the real data) or dashes is not
    a data row: it must not be counted in the duplicate-choice message
    and must not be downloaded as a blank row. */
+function pasteCellIsJunk(c){
+ var v=String(c==null?'':c).trim();
+ if(!v||v==='-'||v==='\u2014'||v==='\u2013')return true;
+ /* Excel formula/formatted rows under the real data report 0, FALSE or
+    an error code instead of blank — none of that is real data */
+ if(/^-?0+(\.0+)?$/.test(v))return true;
+ if(/^(false|null|undefined|nan|#n\/a|#value!|#ref!|#div\/0!|#name\?|#num!|#null!)$/i.test(v))return true;
+ return false;
+}
 function pasteRowIsEmpty(cells){
  var vals=(cells||[]).map(function(c){return String(c==null?'':c).trim();});
- var filled=vals.filter(function(c){return c&&c!=='-'&&c!=='\u2014';});
+ var filled=vals.filter(function(c){return !pasteCellIsJunk(c);});
  if(!filled.length)return true;
  if(vals.length>1&&filled.length===1&&vals[0]===filled[0]&&/^\d{1,6}$/.test(filled[0]))return true;
  return false;
+}
+/* A copied header row is not data, wherever it sits in the paste */
+function pasteIsHeaderRow(cells,target){
+ var vals=(cells||[]).map(function(c){return String(c==null?'':c).trim();});
+ var labels=[];
+ try{labels=xlImportLabels(target==='orders'?'orders':target);}catch(e){}
+ var score=0;
+ vals.forEach(function(v,i){
+  if(!v)return;
+  if(i===0&&xlImportHdrMatch(v,'م / Serial',XL_SERIAL_HDR))score+=2;
+  labels.forEach(function(lab,li){
+   if(xlImportHdrMatch(v,lab,xlImportAliases(target,li)))score++;
+  });
+  if(/^(rmu|fl|mp|tr)[\s_-]?eq$/i.test(v))score++;
+ });
+ return score>=2;
 }
 function pasteKeyNorm(v){return flDupNorm(v);}
 function pasteDupIndexes(items,existingKeys,keyFn){
@@ -6817,8 +6842,13 @@ function pasteDupIndexes(items,existingKeys,keyFn){
  });
  return dup;
 }
+var _pasteChoiceBusy=false;
 function askPasteDupChoice(total,dupCount,detail,cb){
- if(!dupCount){cb('all');return;}
+ /* The message comes before ANY download, duplicates or not, so the
+    user always sees the exact count first. A second request while the
+    message is open (double handler / double click) is ignored. */
+ if(_pasteChoiceBusy||_pasteDupPending)return false;
+ _pasteChoiceBusy=true;
  var en=(typeof LANG!=='undefined'&&LANG==='en');
  var newCount=total-dupCount;
  _pasteDupPending=cb;
@@ -6833,11 +6863,15 @@ function askPasteDupChoice(total,dupCount,detail,cb){
  if(n)n.textContent=en?('Only new ('+newCount+')'):('اللي مش موجود بس ('+newCount+')');
  if(c)c.textContent=en?'Cancel':'إلغاء';
  var m=document.getElementById('pasteDupModal');if(m)m.style.display='block';
+ ['pasteDupAllBtn','pasteDupNewBtn','pasteDupCancelBtn'].forEach(function(id){var b=document.getElementById(id);if(b)b.disabled=false;});
+ return true;
 }
 function pasteDupChoose(mode){
+ if(!_pasteDupPending)return; /* one choice, executed exactly once */
  var m=document.getElementById('pasteDupModal');if(m)m.style.display='none';
+ ['pasteDupAllBtn','pasteDupNewBtn','pasteDupCancelBtn'].forEach(function(id){var b=document.getElementById(id);if(b)b.disabled=true;});
  var cb=_pasteDupPending;_pasteDupPending=null;
- if(cb)cb(mode);
+ try{if(cb)cb(mode);}finally{_pasteChoiceBusy=false;}
 }
 function pasteDupAccepted(items,dup,mode){
  if(mode==='cancel')return [];
@@ -6845,10 +6879,16 @@ function pasteDupAccepted(items,dup,mode){
  return items;
 }
 /* paste from Excel: unlimited rows, one work order per pasted row */
+var _lastPasteSig='',_lastPasteAt=0;
 function doPaste(txt,target,colChoice){
  if(typeof netOfflineBlocked==='function'&&netOfflineBlocked()) return false;
  txt=String(txt||'');
  if(!txt.trim()) return false;
+ /* same paste fired twice (two handlers / double click) runs once */
+ var _sig=target+'|'+colChoice+'|'+txt.length+'|'+txt.slice(0,200)+'|'+txt.slice(-200);
+ var _now=Date.now();
+ if(_sig===_lastPasteSig&&_now-_lastPasteAt<1500)return true;
+ _lastPasteSig=_sig;_lastPasteAt=_now;
  /* Excel puts tabs between cells and a new line per row; a cell that itself
     contains a line break/tab/quote is wrapped in double quotes. Parse that
     properly so every pasted row stays one row, however many there are. */
@@ -6869,10 +6909,23 @@ function doPaste(txt,target,colChoice){
  /* drop completely empty rows only; a partly-filled row never stops the rest */
  rows=rows.filter(function(r){return !pasteRowIsEmpty(r);});
  if(!rows.length) return false;
+ /* copied header + serial column: align paste with file import */
+ if((target==='fl'||target==='orders')&&(colChoice===undefined||colChoice===null||colChoice<0)){
+  rows=xlImportPrepare(rows,target);
+  if(!rows.length) return false;
+ }else{
+  rows=rows.filter(function(r){return !pasteIsHeaderRow(r,target);});
+  if(!rows.length) return false;
+ }
  if(target==='fl'){if(!can('fl','add')){alert('ماعندكش صلاحية');return false;}
   var newFl;
-  if(colChoice!==undefined&&colChoice!==null&&colChoice>=0){newFl=rows.map(function(cells){var r=flCols.map(function(){return '';});r[colChoice]=(cells[0]||'').trim();return r;}).filter(function(r){return r[colChoice];});}
-  else{newFl=rows.map(function(cells){return flCols.map(function(c,i){return cells[i]||'';});}).filter(function(r){return !pasteRowIsEmpty(r);});}
+  if(colChoice!==undefined&&colChoice!==null&&colChoice>=0){newFl=rows.map(function(cells){var r=flCols.map(function(){return '';});r[colChoice]=(cells[0]||'').trim();return r;}).filter(function(r){return !pasteCellIsJunk(r[colChoice]);});}
+  else{newFl=rows.map(function(cells){return flCols.map(function(c,i){return cells[i]||'';});}).filter(function(r){
+   if(pasteRowIsEmpty(r))return false;
+   var eqIdx=(flCols||[]).map(function(c,i){var n=String(c==null?'':c).trim().toUpperCase().replace(/[\s_]+/g,'-');return /^(RMU|FL|MP|TR)-EQ/.test(n)?i:-1;}).filter(function(i){return i>=0;});
+   if(eqIdx.length&&!eqIdx.some(function(ci){return !pasteCellIsJunk(r[ci]);}))return false;
+   return true;
+  });}
    if(!newFl.length) return false;
    if(!flStructuralGuard()) return false;
    var _flDupCols=(flCols||[]).map(function(c,i){var n=String(c==null?'':c).trim().toUpperCase().replace(/[\s_]+/g,'-');return (n==='FL-EQ'||n==='MP-EQ'||n==='TR-EQ'||n.indexOf('FL-EQ-')===0||n.indexOf('MP-EQ-')===0||n.indexOf('TR-EQ-')===0)?i:-1;}).filter(function(i){return i>=0;});
@@ -7013,7 +7066,7 @@ function doPaste(txt,target,colChoice){
   /* one chosen column only: every pasted line is a new row, the value
      lands in that column and the rest stays empty/default */
   rows.forEach(function(cells){
-   var v=(cells[0]||'').trim();if(!v||v==='-'||v==='\u2014') return;
+   var v=(cells[0]||'').trim();if(pasteCellIsJunk(v)) return;
    var o=blankOrder(["من إكسل"]);setOrderColValue(o,colChoice,v);cands.push(o);
   });
  }else{
@@ -7158,7 +7211,12 @@ function xlImportLooksSerial(rows,labels){
  if(rows[0]&&rows[0].length>labels.length)return true;
  /* same width or narrower: a running 1,2,3.. first column is the serial;
     otherwise data starts at column 1 (the paste order), nothing shifts */
- return checked>1&&seq===checked;
+ if(checked>1&&seq===checked){
+  var firstNum=null;
+  for(var k=0;k<rows.length;k++){if(/^\d{1,6}$/.test(rows[k][0])){firstNum=parseInt(rows[k][0],10);break;}}
+  return firstNum!==null&&firstNum<=2;
+ }
+ return false;
 }
 function xlImportPrepare(rows,target){
  rows=(rows||[]).map(function(r){return (r||[]).map(function(c){return String(c==null?'':c).trim();});})
@@ -7296,9 +7354,13 @@ function xlImportParseDelimited(txt){
  row.push(cell.trim());rows.push(row);
  return rows.filter(function(r){return r.some(function(c){return c;});});
 }
+var _excelBusy=false,_lastExcelSig='',_lastExcelAt=0;
 function excelFileChosen(inp){
  var f=inp.files&&inp.files[0];inp.value='';
- if(!f)return;
+ if(!f||_excelBusy)return;
+ var _esig=(f.name||'')+'|'+(f.size||0)+'|'+(f.lastModified||0);
+ if(_esig===_lastExcelSig&&Date.now()-_lastExcelAt<2000)return;
+ _lastExcelSig=_esig;_lastExcelAt=Date.now();_excelBusy=true;
  var target=_excelTarget;
  var _pk2=excelPermKey(target);
  if(!(_pk2==='asbuilt'?abCan('add'):can(_pk2,'add'))){alert('ماعندكش صلاحية');return;}
@@ -7308,8 +7370,9 @@ function excelFileChosen(inp){
  var isXlsx=/\.xlsx$/.test(name);
  if(!isCsv&&!isXls&&!isXlsx){alert('اختار ملف إكسيل (.xlsx أو .xls أو .csv)');return;}
  var done=function(buf){
-  if(!buf){alert('مقدرتش أقرا الملف - جرّب تاني');return;}
+  if(!buf){_excelBusy=false;alert('مقدرتش أقرا الملف - جرّب تاني');return;}
   var finish=function(rows){
+   _excelBusy=false;
    if(!rows){alert('مقدرتش أقرا الملف ده - اتأكد إنه ملف إكسيل سليم وجرّب تاني');return;}
    var prepared=xlImportPrepare(rows,target);
    if(!prepared.length){alert('الملف فاضي أو مفيهوش صفوف بيانات');return;}
@@ -9679,7 +9742,7 @@ function cpPasteGrid(txt){
     Excel) are neither counted nor pasted; the rest go through the same
     duplicate choice as Excel paste/import before anything is written */
  var _plan=[];
- grid.forEach(function(line,ri){if(!pasteRowIsEmpty(line))_plan.push({ri:ri,line:line});});
+ grid.forEach(function(line,ri){if(!pasteRowIsEmpty(line)&&!pasteIsHeaderRow(line,tbl.id==='flTable'?'fl':tbl.id==='abTable'?'asbuilt':'orders'))_plan.push({ri:ri,line:line});});
  if(!_plan.length){cpAlert(cpT('مفيش صفوف بيانات تتلصق','No data rows to paste'));return false;}
  var _dupKeys=[],_existKeys=[];
  if(tbl.id==='mainTable'){
@@ -9855,7 +9918,7 @@ window.pasteRowNewCP=function(){
    (CP_CLIP.list===tblId||(tblId==='mainTable'&&CP_CLIP.list==='order'));
   if(!hasObj&&!grid.length){cpAlert(cpT('مفيش حاجة في الحافظة — انسخ الصف الأول','Clipboard is empty — copy the row first'));return;}
   if(tblId==='flTable'&&!flStructuralGuard())return;
-  if(!hasObj)grid=grid.filter(function(line){return !pasteRowIsEmpty(line);});
+  if(!hasObj)grid=grid.filter(function(line){return !pasteRowIsEmpty(line)&&!pasteIsHeaderRow(line,tblId==='flTable'?'fl':tblId==='abTable'?'asbuilt':'orders');});
   if(!hasObj&&!grid.length){cpAlert(cpT('مفيش صفوف بيانات تتلصق','No data rows to paste'));return;}
   var _srcCount=hasObj?1:grid.length,_keys=[],_exist=[];
   if(tblId==='mainTable'){
