@@ -1228,7 +1228,7 @@ document.addEventListener('submit',function(e){
 <div id="sideOverlay" class="sideOverlay" onclick="toggleMenu(false)"></div>
 <div id="sideMenu" class="sideMenu"><div style="display:flex;justify-content:space-between;align-items:center"><b>☰ القايمة</b><button onclick="toggleMenu(false)" style="background:#D32F2F;border:none;color:#fff;padding:6px 10px;border-radius:8px;cursor:pointer">✕</button></div><div id="sideLinks"></div><a onclick="openSettings()">⚙️ الإعدادات</a><div style="margin-top:14px;border-top:2px solid #FF7A00;padding-top:10px"><b>🎨 الثيمات - 16 لون</b><div class="themeSection">🌙 غامق</div><div class="themeRow"><button onclick="setTheme('dark')" style="background:#0A1628;color:#fff">غامق</button><button onclick="setTheme('blueDark')" style="background:#14365F;color:#fff">أزرق غامق</button><button onclick="setTheme('greenDark')" style="background:#14382A;color:#fff">أخضر غامق</button><button onclick="setTheme('orangeDark')" style="background:#2A1E0F;color:#FFB800">برتقالي غامق</button><button onclick="setTheme('purpleDark')" style="background:#2E1A4D;color:#fff">موف غامق</button><button onclick="setTheme('tealDark')" style="background:#0F4A4A;color:#fff">تركوازي غامق</button><button onclick="setTheme('redDark')" style="background:#4D1A1A;color:#fff">أحمر غامق</button><button onclick="setTheme('brownDark')" style="background:#3A2A14;color:#fff">بني غامق</button></div><div class="themeSection">☀️ فاتح</div><div class="themeRow"><button onclick="setTheme('light')" style="background:#fff;color:#000">فاتح</button><button onclick="setTheme('blueLight')" style="background:#DCE8FF;color:#0B1E3A">أزرق فاتح</button><button onclick="setTheme('greenLight')" style="background:#D6EDDE;color:#0A1F16">أخضر فاتح</button><button onclick="setTheme('orangeLight')" style="background:#FFEED6;color:#1A120A">برتقالي فاتح</button><button onclick="setTheme('purpleLight')" style="background:#E6DCFF;color:#1A0A2E">موف فاتح</button><button onclick="setTheme('tealLight')" style="background:#D0EDED;color:#062A2A">تركوازي فاتح</button><button onclick="setTheme('pinkLight')" style="background:#FFE0EC;color:#2A0A1E">وردي فاتح</button><button onclick="setTheme('grayLight')" style="background:#E2E8F0;color:#0F172A">رمادي فاتح</button></div></div></div>
 <div id="loginScreen" class="loginScreen"><div class="loginBox"><div style="font-size:36px;font-weight:900">📡 RASED <span style="color:#FF7A00">GIS</span></div><p style="color:#B8C6D9;margin:8px 0">Login <span style="width:10px;height:10px;border-radius:50%;background:#00C853;display:inline-block"></span> <small style="color:#7CFF9A">متصل</small></p><div style="background:#0A1628;border:1px solid #FF7A00;border-radius:12px;padding:10px;margin:10px 0"><b>Moaz Eljamal</b><br><small style="color:#B8C6D9">Eng. Elgamal - RASED GIS</small></div><div style="font-weight:800;color:#FFB800;margin:14px 0 8px">🔐 دخول بالحساب</div><label style="text-align:right">إيميل الحساب</label><input id="acctEmail" type="email" value="mmeljamal@gmail.com" autocomplete="username" onkeydown="if(event.key==='Enter') doAccountLogin()"><label style="text-align:right">باسورد الحساب</label><input id="acctPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter') doAccountLogin()"><button id="acctBtn" class="btn-green" style="width:100% !important;max-width:none;margin-top:12px;background:#1565C0 !important" onclick="doAccountLogin()">🔐 دخول بالحساب</button><br><button onclick="forgotAccountPass()" style="background:none;border:none;color:#FFB800;cursor:pointer;margin-top:10px;font-weight:700;text-decoration:underline">نسيت باسورد الحساب؟</button><p id="acctMsg" style="color:#FF1744;margin-top:8px"></p><div class="lockVer"></div><button onclick="hardReset()" style="background:none;border:1px solid #555;color:#888;padding:6px 10px;border-radius:8px;cursor:pointer;margin-top:10px;font-size:11px">لو مبيفتحش دوس هنا</button></div></div>
-<div id="mainApp" style="display:none"><div class="top"><button class="menuBtn" title="القايمة / Menu" aria-label="القايمة / Menu" onclick="toggleMenu(true)">☰</button><button class="themeBtn" title="الوضع الليلي / Night mode" aria-label="الوضع الليلي / Night mode" onclick="toggleThemeQuick()">🌙<span class="hdrWide"> / ☀️</span></button><div class="logo"><span class="logoIco">📡</span> RASED <span>GIS</span> <span class="connBadge" title="متصل / Online" style="font-size:11px;background:#00C853;padding:2px 8px;border-radius:10px">🟢 <span class="hdrWide">متصل</span></span></div><div class="creditLine" dir="rtl" style="font-size:11px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.6;text-align:center;padding:0 10px">تطوير وتصميم: Eng. Moaaz Elgamal - mmeljamal@gmail.com - جميع الحقوق محفوظة © 2026 <span id="pasteVerMark" style="color:#FFB800">• نسخة اللصق 6</span></div><div class="userCenter"><span id="currentUserName"></span><span class="hdrSep"> - </span><button title="خروج / Logout" onclick="doLogout()">خروج</button><span class="hdrSep"> | </span><span id="userBadge">مدير</span><span id="trackPill"></span></div><div class="topRow"><button id="topBack" title="رجوع / Back" aria-label="رجوع / Back" onclick="goBack()" style="display:none">⬅<span class="hdrWide"> رجوع / Back</span></button><button id="langBtn" data-nt="1" title="EN / عربي" aria-label="EN / عربي" onclick="toggleLang()">EN</button></div></div>
+<div id="mainApp" style="display:none"><div class="top"><button class="menuBtn" title="القايمة / Menu" aria-label="القايمة / Menu" onclick="toggleMenu(true)">☰</button><button class="themeBtn" title="الوضع الليلي / Night mode" aria-label="الوضع الليلي / Night mode" onclick="toggleThemeQuick()">🌙<span class="hdrWide"> / ☀️</span></button><div class="logo"><span class="logoIco">📡</span> RASED <span>GIS</span> <span class="connBadge" title="متصل / Online" style="font-size:11px;background:#00C853;padding:2px 8px;border-radius:10px">🟢 <span class="hdrWide">متصل</span></span></div><div class="creditLine" dir="rtl" style="font-size:11px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.6;text-align:center;padding:0 10px">تطوير وتصميم: Eng. Moaaz Elgamal - mmeljamal@gmail.com - جميع الحقوق محفوظة © 2026 <span id="pasteVerMark" style="color:#FFB800">• نسخة الأرك 1</span></div><div class="userCenter"><span id="currentUserName"></span><span class="hdrSep"> - </span><button title="خروج / Logout" onclick="doLogout()">خروج</button><span class="hdrSep"> | </span><span id="userBadge">مدير</span><span id="trackPill"></span></div><div class="topRow"><button id="topBack" title="رجوع / Back" aria-label="رجوع / Back" onclick="goBack()" style="display:none">⬅<span class="hdrWide"> رجوع / Back</span></button><button id="langBtn" data-nt="1" title="EN / عربي" aria-label="EN / عربي" onclick="toggleLang()">EN</button></div></div>
 <div id="mainPage"><div class="pageTitle"><h1>🏠 <span>الرئيسية / Dashboard</span></h1><button class="btn noPrint pPrintBtn" title="طباعة" onclick="printDash()">🖨️</button><p style="color:#B8C6D9;font-size:13px;margin-top:4px">لامة كل شغلك - توصيلات + مشاريع - مش تقرير، التقرير للاكسيل بس</p></div>
 <div class="dashTop"><div class="dashCard" onclick="dashOpen('all')"><b id="dashTotal">0</b><span>📦 إجمالي شغلي كله</span><div id="dashTotalPct" style="color:#FFB800;font-weight:900;margin-top:4px"></div></div><div class="dashCard" onclick="dashOpen('late')" style="border-color:#D32F2F"><b id="dashLate" style="color:#FF5252">0</b><span>🔴 المتأخر - عدى الـ Deadline</span><div id="dashLatePct" style="color:#FF8A80;font-weight:900;margin-top:4px"></div></div><div class="dashCard" onclick="dashOpen('done')" style="border-color:#00C853"><b id="dashDone" style="color:#00C853">0</b><span>✅ تم / Done</span><div id="dashDonePct" style="color:#7CFF9A;font-weight:900;margin-top:4px"></div></div></div>
 <div class="card"><b>📊 الدايرة البيانية - النسب % - كل شغلك</b><div class="pieWrap"><div><div id="pieChart" class="pie" onclick="pieClick(event)"><div class="pieCenter"><b id="pieCenterTotal" style="font-size:22px">0</b><span style="font-size:11px;color:#B8C6D9">أمر / Order</span><span id="pieCenterDone" style="font-size:11px;color:#00C853;font-weight:900"></span></div></div></div><div style="flex:1;min-width:220px" id="pieLegend"></div></div><div id="dashBars" style="margin-top:10px"></div></div>
@@ -1242,6 +1242,38 @@ document.addEventListener('submit',function(e){
 <div class="stickyBar"><div class="compactBar"><input id="searchInput" placeholder="🔍 بحث برقم الأمر / Code / FL / المكان / رقم التوصيلة" oninput="onSearchInput(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();runOrderSearch();}"><button id="searchBtn" onclick="runOrderSearch()" title="بحث">🔍 بحث</button><button id="clearSearchBtn" onclick="clearAllFilters()" title="مسح البحث والفلترة" aria-label="مسح البحث والفلترة" style="background:#D32F2F">🧹 مسح</button><button id="showAllBtn" onclick="clearAllFilters()" style="background:#00C853">اظهر الكل</button><select id="yearFilter" onchange="setYearFilter(this.value)"><option value="">📅 كل السنين</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option></select></div>
 <div id="searchLockMsg" style="display:none;color:#FFB800;font-size:12px;padding:4px 8px">🔒 البحث مقفول من الإعدادات</div><div class="toolbarRow"><button class="pExport" onclick="exportExcel()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">📊 أكسيل</button><button class="pAdd" onclick="openPaste('orders')" style="background:#00C853;color:#fff">📋 لصق من اكسيل</button><button class="pAdd" onclick="pickExcelFile('orders')" style="background:#1565C0;color:#fff">📥 إضافة ملف إكسيل</button><button onclick="copySelectedInfo()" style="background:var(--input);border:1px solid #FF7A00;color:var(--text)">📋 نسخ المعلومة</button><button onclick="cutSelectedInfo()" style="background:#D32F2F;color:#fff">✂️ قص المعلومة</button><button onclick="pasteSelectedInfo()" style="background:#2196F3;color:#fff">📋 لصق المعلومة</button><div class="colWrap pAdd"><span>عمود</span><input id="newColName" class="smallColInput" placeholder="اسم العمود"><button onclick="addColumn()" style="background:#FF7A00;color:#fff;width:32px;height:32px;padding:0;font-size:18px">+</button></div><button class="pAdd" onclick="addRow()" style="background:#FF7A00;color:#fff">+ اضافه صف</button><button class="pDel" onclick="deleteSelectedRows()" style="background:#D32F2F;color:#fff">🗑️ حذف المحدد</button><button onclick="clearAllSelection()" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">✕ إلغاء التحديد</button><button onclick="toggleTableFull('mainTable')" style="background:var(--input);border:1px solid #FFB800;color:#FFB800">⛶ تكبير الشاشة</button><div class="colCtl"><span>عمود</span><select id="colSelect" onchange="selectColFromList('mainTable',this.value)"></select><button onclick="resizeSelectedCol('mainTable',-20)" title="صغّر عرض العمود">−</button><button onclick="resizeSelectedCol('mainTable',20)" title="كبّر عرض العمود">+</button><span>الصف</span><button onclick="changeRowH(-6)" title="صغّر ارتفاع الصف">−</button><button onclick="changeRowH(6)" title="كبّر ارتفاع الصف">+</button></div><button onclick="undoLast()" style="background:#FFB800;color:#000">↩️ تراجع</button><button onclick="redoLast()" style="background:#2196F3;color:#fff">↪️ اعادة</button><button onclick="saveAll()" style="background:#00C853;color:#fff">💾 حفظ</button></div></div>
 <div id="lockStatus">🔒 دوس على صف عشان يبان حالة القفل هنا</div><div class="tableWrap"><table id="mainTable"><thead><tr id="headRow"></tr></thead><tbody id="bodyRows"></tbody></table></div><div class="emptyClick" onclick="clearAllSelection()">👆 دوس هنا تشيل التظليل</div><p style="text-align:center;color:#7CFF9A" id="saveMsg"></p><div id="ordersList"></div></div>
+
+<div id="arcgisPage" style="display:none"><div class="pageTitle"><h1>🗺️ <span>GIS</span></h1></div>
+<div class="card"><b>🧭 محول الإحداثيات</b>
+<p style="color:var(--muted);font-size:13px">حط إحداثية واحدة بأي صيغة: درجات عشرية، DMS، UTM، أو رابط خرائط جوجل. التحويل فوري بين الكل.</p>
+<div class="repRange"><div style="flex:2"><label>الإحداثية</label><input id="arcCoordIn" placeholder="21.4858, 39.1925  أو  21°29'09&quot;N 39°11'33&quot;E" oninput="arcConvertOne()"></div>
+<div><label>UTM Zone</label><select id="arcZone"><option value="">تلقائي من خط الطول</option></select></div></div>
+<div id="arcCoordOut" style="margin-top:10px;font-size:14px;line-height:2"></div>
+<div class="actions"><button class="btn2" onclick="arcCopyResult()">📋 نسخ النتيجة</button></div>
+<label style="display:block;margin-top:10px">لصق جماعي (سطر لكل نقطة، الاسم اختياري قبل الإحداثية)</label>
+<textarea id="arcBulkIn" rows="4" style="width:100%" placeholder="RMU-1 21.4858,39.1925"></textarea>
+<div class="actions"><button class="btn-green" onclick="arcConvertBulk()">🔄 حوّل الكل وعاين</button></div>
+<div id="arcBulkOut"></div></div>
+
+<div class="card"><b>📤 تصدير من راصد</b>
+<div class="repRange"><div><label>الوجهة</label><select id="arcDest" onchange="arcDestNote()"><option value="arcgis">ArcGIS Pro — إكسيل/CSV بحقول إنجليزية X/Y</option><option value="autocad">AutoCAD — DXF نقاط + CSV ‏X,Y,Z</option><option value="civil">Civil 3D — ملف نقاط PNEZD</option><option value="earth">Google Earth — ملف KML</option></select></div>
+<div><label>النطاق</label><select id="arcScope"><option value="fl">معدات FL + إحداثيات الرسم</option><option value="orders">أوامر التوصيلات والمشاريع</option><option value="cables">الكوابل (بداية/نهاية/نوع/طول)</option></select></div>
+<div><label>أمر عمل واحد (اختياري)</label><input id="arcOrderNo" placeholder="رقم الأمر"></div></div>
+<p id="arcDestNote" style="color:var(--muted);font-size:13px"></p>
+<div id="arcReview"></div>
+<div class="actions"><button class="btn2" onclick="arcReviewExport()">🔎 مراجعة قبل التصدير</button>
+<button class="btn-green" onclick="arcExport()">📤 تصدير</button>
+<button class="btn2" onclick="arcTemplate()">📋 قالب إكسيل جاهز</button></div></div>
+
+<div class="card"><b>📥 ملف راجع / تحويل ملف لصيغة الوجهة</b>
+<p style="color:var(--muted);font-size:13px">ارفع إكسيل/CSV بأي صيغة إحداثيات، هيتحول تلقائيًا لصيغة الوجهة المختارة فوق، أو قارنه براصد وحدّث منه.</p>
+<input type="file" id="arcFileIn" accept=".xlsx,.xls,.csv" onchange="arcFileChosen(this)">
+<div id="arcImportOut"></div>
+<div class="actions"><button class="btn-green" id="arcConvBtn" style="display:none" onclick="arcExportConverted()">📤 تنزيل الملف المحوّل</button>
+<button class="btn2" id="arcApplyBtn" style="display:none" onclick="arcApplyImport()">✅ تحديث راصد من الملف</button></div></div>
+
+<div class="card"><b>🧾 سجل التصدير</b><div id="arcLogList"></div></div>
+</div>
 <div id="settingsPage" style="display:none"><div class="pageTitle"><h1>⚙️ <span>الإعدادات</span></h1></div><div id="settingsLocked" style="display:none" class="card"><b>🔒 الإعدادات مقفولة - المدير بس</b></div><div id="settingsBody"><div class="card" id="chatSettingsCard"><b>💬 إعدادات المحادثة</b><div class="setRow"><span style="flex:1">💬 المحادثة للعمال</span><span id="chatEnableState" style="font-size:12px;font-weight:900"></span><button type="button" id="chatEnableToggle" class="toggle" onclick="toggleSetting('enableChat')" aria-label="المحادثة للعمال"></button></div><div class="setRow"><span style="flex:1">🖼️ إرفاق الصور والملفات في المحادثة للعمال</span><span id="chatAttachState" style="font-size:12px;font-weight:900"></span><button type="button" id="chatAttachToggle" class="toggle" onclick="toggleSetting('chatAttach')" aria-label="إرفاق الصور والملفات في المحادثة للعمال"></button></div></div><div class="card" id="teamAccountsCard" style="display:none"><b>🔐 حسابات الفريق</b><p style="font-size:12px;margin:6px 0">اعمل حساب دخول لعامل من هنا. الإيميل لازم يبقى نفس إيميله في تبويب الفريق بالحرف، والباسورد مؤقت تديهوله وهو يغيره من «نسيت باسورد الحساب؟» لو إيميله حقيقي.</p><label>إيميل العامل</label><input id="newAcctEmail" type="email" autocomplete="off"><label>باسورد مؤقت</label><input id="newAcctPass" type="password" autocomplete="new-password"><div class="actions"><button class="btn-green" onclick="createWorkerAccount()">➕ إنشاء حساب عامل</button><button class="btn2" onclick="sendWorkerReset()">📧 إرسال رابط تغيير الباسورد</button></div><p id="acctAdminMsg" style="font-size:13px;min-height:18px"></p><p style="font-size:12px;color:#FFB800">تغيير إيميل عامل = اعمل حساب بالإيميل الجديد هنا وعدّل إيميله في تبويب الفريق. حذف أو إيقاف حساب قديم بيتم من Firebase Console (Authentication → Users)، مش من التطبيق.</p></div><div class="card"><b>🎨 الألوان</b><div id="colorSettings"></div></div><div class="card"><b>⚙️ مفاتيح</b><p style="font-size:12px;margin:6px 0 2px">فتح وقفل القوايم للعمال - انت كمدير تقدر تدخل أي قايمة دايماً</p><div id="toggleSettings"></div></div><div class="card keepOn"><b>🌐 اللغة / Language</b><select id="langSelect" onchange="setLang(this.value)"><option value="ar">عربي</option><option value="en">English</option></select></div><div class="card"><b>🔑 صلاحيات الفريق / Permissions</b><div id="permSettings"></div><div class="actions"><button class="btn2" onclick="permResetAll()">♻️ إعادة تعيين الصلاحيات الافتراضية</button></div></div><div class="card"><b>🔒 الأوامر المقفولة حاليا</b> <span class="lockVer"></span><div id="locksAdmin"></div></div><div class="card"><b>📑 القوايم: الأسماء والترتيب</b><div id="menuSettings"></div></div><div class="card"><b>✏️ أسماء الأعمدة</b><div id="colRenameSettings"></div></div><div class="card keepOn" id="exportCtlCard" style="display:none"><b>📦 تصدير كل الداتا إكسيل - المدير الأساسي بس</b><div id="exportCtlBody"></div></div><div class="card"><b>🔐 الحذف - هنا بس</b><div class="setRow"><span>الحذف للعمال</span><button id="settingsDeleteBtn" class="toggle" onclick="toggleSetting('deleteAllowed')"></button></div><p id="settingsDeleteLabel" style="color:#FFB800;font-size:12px"></p><div class="setRow"><span>قفل / فتح سريع</span><button id="deleteToggleBtn" onclick="toggleDeletePermission()" style="padding:10px 16px;border-radius:10px;font-weight:900;cursor:pointer;border:none">🔒</button></div><span id="deleteStatus" style="font-size:12px;color:#FF8A80"></span></div></div></div>
 <div id="mapPage" style="display:none"><div class="pageTitle"><h1>📍 <span>خريطة</span></h1></div><div class="card" style="display:flex;gap:8px;flex-wrap:wrap;align-items:start"><div style="flex:1;min-width:150px"><label>اختار القايمة</label><select id="mapListSelect" onchange="onMapListChosen(this.value)"><option value="توصيلات">التوصيلات / Small Works</option><option value="مشاريع">المشاريع</option><option value="الكل" selected>الكل</option></select></div><div style="flex:2;min-width:230px"><label>بحث بأمر العمل</label><div style="display:flex;gap:6px;align-items:center"><input id="mapOrderSearchInput" placeholder="🔍 رقم أمر العمل" autocomplete="off" enterkeyhint="search" aria-label="بحث برقم أمر العمل" style="flex:1;min-width:0;margin:0" oninput="onMapOrderSearchInput(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();runMapOrderSearch(true);}"><button type="button" onclick="runMapOrderSearch(true)" title="بحث" style="background:#FF7A00;border:none;color:#fff;padding:11px 13px;border-radius:10px;font-weight:900;cursor:pointer;white-space:nowrap;min-height:44px">🔍 بحث</button><button type="button" onclick="clearMapOrderSearch()" title="مسح البحث" aria-label="مسح البحث" style="background:#D32F2F;border:none;color:#fff;padding:11px 13px;border-radius:10px;font-weight:900;cursor:pointer;white-space:nowrap;min-height:44px">🧹 مسح</button></div><div id="mapOrderSearchMsg" style="font-size:12.5px;font-weight:700;line-height:1.7;min-height:20px;padding-top:2px;color:#FFB800"></div></div><div style="flex:2;min-width:190px"><label>اختار أمر العمل</label><select id="mapOrderSelect" onchange="onMapOrderChosen()"></select></div></div>
 <div class="mapWrap"><div id="map" class="mapBox"></div>
@@ -1497,11 +1529,11 @@ function pageShown(id){var e=document.getElementById(id);return !!(e&&e.style.di
 function markDirty(id){_dirtyPages[id]=true;}
 var mapDrawData=safeJSON('rased_mapDraw_v1',[]);
 var trackingList=safeJSON('rased_tracking_v7',[]);
-var bottomOrder=["main","توصيلات","مشاريع","map","track","fl","asbuilt","add","team","chat","report"];
-var bottomMeta={"main":{icon:"🏠",label:"الرئيسية",go:"go('mainPage',this)"},"توصيلات":{icon:"🏠",label:'<span data-l="ar">التوصيلات</span><br>Small Works',go:"setList('توصيلات');go('homePage',this)"},"مشاريع":{icon:"📁",label:"المشاريع",go:"setList('مشاريع');go('homePage',this)"},"map":{icon:"📍",label:"الخريطة",go:"go('mapPage',this)"},"track":{icon:"🧭",label:"تتبع",go:"go('trackPage',this)"},"fl":{icon:"🔢",label:"FL",go:"go('flPage',this)"},"asbuilt":{icon:"🏗️",label:"As Built",go:"go('asbuiltPage',this)"},"add":{icon:"➕",label:"جديد",go:"go('addPage',this)"},"team":{icon:"👥",label:"الفريق",go:"go('teamPage',this)"},"chat":{icon:"💬",label:"محادثة",go:"go('chatPage',this)"},"report":{icon:"📄",label:"تقرير",go:"go('reportPage',this)"}};
-var defaultSettings={showHints:false,enableMain:true,enableConn:true,enableProj:true,enableMap:true,enableTracking:true,enableSearch:true,enableFL:true,enableAsbuilt:true,enableAdd:true,enableTeam:true,enableChat:true,chatAttach:true,enableReport:true,stageColors:["#FF7A00","#2196F3","#9C27B0","#FFB800","#00C853"]};
+var bottomOrder=["main","توصيلات","مشاريع","map","track","fl","asbuilt","add","team","chat","arcgis","report"];
+var bottomMeta={"main":{icon:"🏠",label:"الرئيسية",go:"go('mainPage',this)"},"توصيلات":{icon:"🏠",label:'<span data-l="ar">التوصيلات</span><br>Small Works',go:"setList('توصيلات');go('homePage',this)"},"مشاريع":{icon:"📁",label:"المشاريع",go:"setList('مشاريع');go('homePage',this)"},"map":{icon:"📍",label:"الخريطة",go:"go('mapPage',this)"},"track":{icon:"🧭",label:"تتبع",go:"go('trackPage',this)"},"fl":{icon:"🔢",label:"FL",go:"go('flPage',this)"},"asbuilt":{icon:"🏗️",label:"As Built",go:"go('asbuiltPage',this)"},"add":{icon:"➕",label:"جديد",go:"go('addPage',this)"},"team":{icon:"👥",label:"الفريق",go:"go('teamPage',this)"},"chat":{icon:"💬",label:"محادثة",go:"go('chatPage',this)"},"arcgis":{icon:"🗺️",label:"GIS",go:"go('arcgisPage',this)"},"report":{icon:"📄",label:"تقرير",go:"go('reportPage',this)"}};
+var defaultSettings={showHints:false,enableMain:true,enableConn:true,enableProj:true,enableMap:true,enableTracking:true,enableSearch:true,enableFL:true,enableAsbuilt:true,enableAdd:true,enableTeam:true,enableChat:true,chatAttach:true,enableArcgis:true,enableReport:true,stageColors:["#FF7A00","#2196F3","#9C27B0","#FFB800","#00C853"]};
 var appSettings=safeJSON('rased_settings_v8',defaultSettings);
-var SWITCH_KEYS=['enableMain','enableConn','enableProj','enableMap','enableTracking','enableSearch','enableFL','enableAsbuilt','enableAdd','enableTeam','enableChat','chatAttach','enableReport'];
+var SWITCH_KEYS=['enableMain','enableConn','enableProj','enableMap','enableTracking','enableSearch','enableFL','enableAsbuilt','enableAdd','enableTeam','enableChat','chatAttach','enableArcgis','enableReport'];
 if(!appSettings.stageColors) appSettings.stageColors=defaultSettings.stageColors;
 /* ===== place list (connections + projects + add-new) ===== */
 var defaultPlaces=[{ar:'أبها',en:'Abha'},{ar:'خميس مشيط',en:'Khamis Mushait'},{ar:'أحد رفيدة',en:'Ahad Rafidah'},{ar:'محايل',en:'Mahayel'},{ar:'المجاردة',en:'Al Majardah'},{ar:'رجال ألمع',en:'Rijal Almaa'},{ar:'سراة عبيدة',en:'Sarat Abidah'},{ar:'ظهران الجنوب',en:'Dhahran Al Janub'},{ar:'بيشة',en:'Bisha'},{ar:'النماص',en:'Al Namas'},{ar:'محايل عسير',en:'Mahayel Asir'}];
@@ -4578,11 +4610,11 @@ function featOn(k){return appSettings[k]!==false;}
 /* A switch the manager turned off closes that list for workers only:
    the manager himself is never locked out of any list. */
 function featBlocked(k){return !!k&&appSettings[k]===false&&!isManagerUser();}
-var MENU_FEAT={main:'enableMain',"توصيلات":'enableConn',"مشاريع":'enableProj',map:'enableMap',track:'enableTracking',fl:'enableFL',asbuilt:'enableAsbuilt',add:'enableAdd',team:'enableTeam',chat:'enableChat',report:'enableReport'};
-function pageFeat(id){if(id==='homePage') return currentList==='مشاريع'?'enableProj':'enableConn';return {mainPage:'enableMain',mapPage:'enableMap',trackPage:'enableTracking',flPage:'enableFL',asbuiltPage:'enableAsbuilt',addPage:'enableAdd',teamPage:'enableTeam',chatPage:'enableChat',reportPage:'enableReport'}[id]||null;}
+var MENU_FEAT={main:'enableMain',"توصيلات":'enableConn',"مشاريع":'enableProj',map:'enableMap',track:'enableTracking',fl:'enableFL',asbuilt:'enableAsbuilt',add:'enableAdd',team:'enableTeam',chat:'enableChat',arcgis:'enableArcgis',report:'enableReport'};
+function pageFeat(id){if(id==='homePage') return currentList==='مشاريع'?'enableProj':'enableConn';return {mainPage:'enableMain',mapPage:'enableMap',trackPage:'enableTracking',flPage:'enableFL',asbuiltPage:'enableAsbuilt',addPage:'enableAdd',teamPage:'enableTeam',chatPage:'enableChat',arcgisPage:'enableArcgis',reportPage:'enableReport'}[id]||null;}
 var _featRedirecting=false;
-function goFallback(){if(_featRedirecting) return false;var k=(typeof firstAllowed==='function')?firstAllowed():null;if(!k) return false;_featRedirecting=true;try{if(k==='توصيلات'||k==='مشاريع'){setList(k);go('homePage');}else go({main:'mainPage',map:'mapPage',track:'trackPage',fl:'flPage',asbuilt:'asbuiltPage',add:'addPage',team:'teamPage',chat:'chatPage',report:'reportPage'}[k]);}finally{_featRedirecting=false;}return true;}
-var MENU_SIDE={main:{icon:'🏠',name:'الرئيسية / Dashboard - لامة كل شغلك',go:"go('mainPage');toggleMenu(false)"},"توصيلات":{icon:'🏠',name:'التوصيلات / Small Works',go:"setList('توصيلات');go('homePage');toggleMenu(false)"},"مشاريع":{icon:'📁',name:'المشاريع',go:"setList('مشاريع');go('homePage');toggleMenu(false)"},map:{icon:'📍',name:'الخريطة',go:"go('mapPage');toggleMenu(false)"},track:{icon:'🧭',name:'تتبع',go:"go('trackPage');toggleMenu(false)"},fl:{icon:'🔢',name:'FL',go:"go('flPage');toggleMenu(false)"},asbuilt:{icon:'🏗️',name:'As Built',go:"go('asbuiltPage');toggleMenu(false)"},add:{icon:'➕',name:'جديد',go:"go('addPage');toggleMenu(false)"},team:{icon:'👥',name:'الفريق',go:"go('teamPage');toggleMenu(false)"},chat:{icon:'💬',name:'محادثة',go:"go('chatPage');toggleMenu(false)"},report:{icon:'📄',name:'تقرير - اكسيل',go:"go('reportPage');toggleMenu(false)"}};
+function goFallback(){if(_featRedirecting) return false;var k=(typeof firstAllowed==='function')?firstAllowed():null;if(!k) return false;_featRedirecting=true;try{if(k==='توصيلات'||k==='مشاريع'){setList(k);go('homePage');}else go({main:'mainPage',map:'mapPage',track:'trackPage',fl:'flPage',asbuilt:'asbuiltPage',add:'addPage',team:'teamPage',chat:'chatPage',arcgis:'arcgisPage',report:'reportPage'}[k]);}finally{_featRedirecting=false;}return true;}
+var MENU_SIDE={main:{icon:'🏠',name:'الرئيسية / Dashboard - لامة كل شغلك',go:"go('mainPage');toggleMenu(false)"},"توصيلات":{icon:'🏠',name:'التوصيلات / Small Works',go:"setList('توصيلات');go('homePage');toggleMenu(false)"},"مشاريع":{icon:'📁',name:'المشاريع',go:"setList('مشاريع');go('homePage');toggleMenu(false)"},map:{icon:'📍',name:'الخريطة',go:"go('mapPage');toggleMenu(false)"},track:{icon:'🧭',name:'تتبع',go:"go('trackPage');toggleMenu(false)"},fl:{icon:'🔢',name:'FL',go:"go('flPage');toggleMenu(false)"},asbuilt:{icon:'🏗️',name:'As Built',go:"go('asbuiltPage');toggleMenu(false)"},add:{icon:'➕',name:'جديد',go:"go('addPage');toggleMenu(false)"},team:{icon:'👥',name:'الفريق',go:"go('teamPage');toggleMenu(false)"},chat:{icon:'💬',name:'محادثة',go:"go('chatPage');toggleMenu(false)"},arcgis:{icon:'🗺️',name:'GIS',go:"go('arcgisPage');toggleMenu(false)"},report:{icon:'📄',name:'تقرير - اكسيل',go:"go('reportPage');toggleMenu(false)"}};
 function menuName(k,side){var c=appSettings.menuNames&&appSettings.menuNames[k];if(c) return c;return side?MENU_SIDE[k].name:MENU_SIDE[k].name;}
 function bottomLabel(k){var c=appSettings.menuNames&&appSettings.menuNames[k];return c?esc(c):bottomMeta[k].label;}
 function getMenuOrder(){var base=bottomOrder.slice();var o=(appSettings.menuOrder||[]).filter(function(k){return base.indexOf(k)>=0;});base.forEach(function(k){if(o.indexOf(k)<0) o.push(k);});return o;}
@@ -4601,14 +4633,14 @@ function applyFeatures(){
  var si=document.getElementById('searchInput');if(si) si.style.display=s?'':'none';
  var sb=document.getElementById('searchBtn');if(sb) sb.style.display=s?'':'none';
  var lm=document.getElementById('searchLockMsg');if(lm) lm.style.display=s?'none':'block';
- var pg={mainPage:'enableMain',homePage:pageFeat('homePage'),flPage:'enableFL',mapPage:'enableMap',trackPage:'enableTracking',asbuiltPage:'enableAsbuilt',addPage:'enableAdd',teamPage:'enableTeam',chatPage:'enableChat',reportPage:'enableReport'};
+ var pg={mainPage:'enableMain',homePage:pageFeat('homePage'),flPage:'enableFL',mapPage:'enableMap',trackPage:'enableTracking',asbuiltPage:'enableAsbuilt',addPage:'enableAdd',teamPage:'enableTeam',chatPage:'enableChat',arcgisPage:'enableArcgis',reportPage:'enableReport'};
  for(var id in pg){var e=document.getElementById(id);if(e&&e.style.display==='block'&&featBlocked(pg[id])){goFallback();break;}}
 }
 /* the bottom icon of the list that is actually open stays clearly
    marked, however the user got there (bottom bar, side menu, dashboard,
    back, or switching توصيلات/مشاريع), and re-rendering the bar (sync,
    permissions, menu rename) never wipes the mark */
-function bottomKeyForPage(){var p=(typeof _curPage!=='undefined')?_curPage:'mainPage';if(p==='homePage') return currentList;return {mainPage:'main',mapPage:'map',trackPage:'track',flPage:'fl',asbuiltPage:'asbuilt',addPage:'add',teamPage:'team',chatPage:'chat',reportPage:'report'}[p]||null;}
+function bottomKeyForPage(){var p=(typeof _curPage!=='undefined')?_curPage:'mainPage';if(p==='homePage') return currentList;return {mainPage:'main',mapPage:'map',trackPage:'track',flPage:'fl',asbuiltPage:'asbuilt',addPage:'add',teamPage:'team',chatPage:'chat',arcgisPage:'arcgis',reportPage:'report'}[p]||null;}
 function updateBottomActive(){var k=bottomKeyForPage();document.querySelectorAll('#bottomNav > div').forEach(function(d){var on=d.getAttribute('data-k')===k;d.classList.toggle('active',on);if(on) d.setAttribute('aria-current','page');else d.removeAttribute('aria-current');});}
 function renderBottomNav(){var nav=document.getElementById('bottomNav');nav.innerHTML=getMenuOrder().filter(menuVisible).map(function(k){var m=bottomMeta[k];return '<div data-k="'+k+'" onclick="'+m.go+'"><span>'+m.icon+'</span>'+bottomLabel(k)+'</div>';}).join('');renderSideMenu();applyMenuNames();applyFeatures();applyTitles();updateBottomActive();updateTopH();if(typeof chatUpdateBadge==='function') chatUpdateBadge();}
 function updateBigTitle(){var t=document.getElementById('bigListTitle');if(t){var icon=currentList==='توصيلات'?'🏠':'📁';var nm=(currentList==='توصيلات'||currentList==='مشاريع')?menuName(currentList,true):currentList;t.innerHTML=icon+' <span>'+esc(nm)+'</span>';}}
@@ -4787,10 +4819,10 @@ var locksData={},myLocks={},LOCK_MS=10*60*1000,lockRelT=null,_lockTick=0,_dynQ=f
 function lockStatus(msg,ok){_lockDiag.last=msg;['lockStatus','flLockStatus','teamLockStatus','trackLockStatus','abLockStatus'].forEach(function(id){var el=document.getElementById(id);if(el){el.textContent=msg;el.style.color=ok?'#7CFF9A':'#FFB800';el.style.borderColor=ok?'#00C853':'#FFB800';}});if(typeof renderLocksAdmin==='function')renderLocksAdmin();}
 function lockErrText(e){return 'فشل: '+((e&&(e.code||e.message))||e||'سبب مش معروف');}
 try{myLocks=JSON.parse(localStorage.getItem('rased_mylocks_v1')||'{}')||{};}catch(e){myLocks={};}
-var MENU_KEYS=['main','توصيلات','مشاريع','map','track','fl','asbuilt','add','team','chat','report'];
+var MENU_KEYS=['main','توصيلات','مشاريع','map','track','fl','asbuilt','add','team','chat','arcgis','report'];
 var PERM_ACTS=['view','open','add','edit','delete','print','export','search'];
 var PERM_ACT_LBL={view:'يشوف / View',open:'يدخل / Open',add:'يضيف / Add',edit:'يعدل / Edit','delete':'يحذف / Delete',print:'يطبع / Print',export:'يخرج إكسيل / Export Excel',search:'يبحث / Search'};
-var PAGE_KEY={mainPage:'main',mapPage:'map',trackPage:'track',flPage:'fl',asbuiltPage:'asbuilt',addPage:'add',teamPage:'team',chatPage:'chat',reportPage:'report'};
+var PAGE_KEY={mainPage:'main',mapPage:'map',trackPage:'track',flPage:'fl',asbuiltPage:'asbuilt',addPage:'add',teamPage:'team',chatPage:'chat',arcgisPage:'arcgis',reportPage:'report'};
 /* ===== search ===== */
 function normS(s){s=String(s==null?'':s).toLowerCase();return s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[٠-٩]/g,function(d){return String(d.charCodeAt(0)-1632);}).replace(/[۰-۹]/g,function(d){return String(d.charCodeAt(0)-1776);});}
 function normNS(s){return normS(s).replace(/\s+/g,'');}
@@ -5157,7 +5189,7 @@ window.addEventListener('orientationchange',function(){
 });
 function afterGo(){applyDyn();applyTitles();updateTopH();try{applyFeatures();}catch(e){}}
 /* ===== titles ===== */
-var TITLE_DEF={mainPage:['main','الرئيسية / Dashboard'],mapPage:['map','خريطة'],trackPage:['track','تتبع المساح'],flPage:['fl','FL'],asbuiltPage:['asbuilt','As Built'],addPage:['add','جديد'],teamPage:['team','الفريق'],chatPage:['chat','محادثة'],reportPage:['report','تقرير - اكسيل']};
+var TITLE_DEF={mainPage:['main','الرئيسية / Dashboard'],mapPage:['map','خريطة'],trackPage:['track','تتبع المساح'],flPage:['fl','FL'],asbuiltPage:['asbuilt','As Built'],addPage:['add','جديد'],teamPage:['team','الفريق'],chatPage:['chat','محادثة'],arcgisPage:['arcgis','GIS'],reportPage:['report','تقرير - اكسيل']};
 function applyTitles(){
  Object.keys(TITLE_DEF).forEach(function(pid){var el=document.querySelector('#'+pid+' .pageTitle h1 span');if(!el) return;var k=TITLE_DEF[pid][0],c=appSettings.menuNames&&appSettings.menuNames[k];
   if(c){if(el.textContent!==c){el.textContent=c;}el.setAttribute('data-nt','1');}
@@ -5319,7 +5351,7 @@ Object.assign(EN_DICT,{'➕ صف جديد':'➕ New row','صف جديد':'New ro
 Object.assign(EN_DICT,{'➕ إضافة أوامر عمل في As Built — جدول إدخال':'➕ Add work orders to As Built — entry table','➕ صف إدخال':'➕ Entry row','➕ ٥ صفوف':'➕ 5 rows','💾 حفظ وإضافة الكل':'💾 Save and add all','توصيلات ولا مشاريع؟ *':'Small Works or Projects? *','حذف صف الإدخال':'Delete entry row','⚠️ اكتب أمر عمل واحد على الأقل في جدول الإدخال':'⚠️ Enter at least one work order in the entry table','🗑️ حذف كل بيانات As Built':'🗑️ Delete all As Built data','✅ تم الحفظ — اتمسحت كل بيانات As Built والقائمة بقت فاضية':'✅ Saved — all As Built data deleted, the list is now empty','اكتب أكتر من أمر عمل مرة واحدة في الصفوف اللي تحت، واختار لكل صف توصيلات ولا مشاريع، وبعدين دوس «حفظ وإضافة الكل» — هيتضافوا كلهم في As Built ويتضافوا أوتوماتيك على التوصيلات أو المشاريع. الصف الفاضي بيتلغي لوحده.':'Type several work orders at once in the rows below, choose Small Works or Projects for each row, then tap "Save and add all" — they all land in As Built and are added automatically to Small Works or Projects. Blank rows are ignored.'});
 EN_PAT.push([/^✅ تم الحفظ — اتضاف (\d+) أمر \(توصيلات (\d+) \+ مشاريع (\d+)\) واتضافوا أوتوماتيك في قوائمهم$/,'✅ Saved — $1 orders added (Small Works $2 + Projects $3) and added automatically to their lists']);
 EN_PAT.push([/^الصفوف المعروضة: (\d+) من (\d+)$/,'Rows shown: $1 of $2'],[/^✅ تم الحفظ — اتضاف (\d+) صف في As Built$/,'✅ Saved — $1 rows added to As Built']);
-function renderSettings(){var locked=!isManagerUser();var _tac=document.getElementById('teamAccountsCard');if(_tac)_tac.style.display=locked?'none':'block';document.getElementById('settingsLocked').style.display=locked?'block':'none';var c=stageColors();document.getElementById('colorSettings').innerHTML=stageNames.map(function(n,i){return '<div class="colorRow"><span style="flex:1">'+n+'</span><input type="color" value="'+c[i]+'" onchange="setStageColor('+i+',this.value)"></div>';}).join('');ensureSettings();var toggles=[['enableMain','🏠 الرئيسية'],['enableConn','🏠 '+menuName('توصيلات',true)],['enableProj','📁 '+menuName('مشاريع',true)],['enableMap','📍 الخريطة'],['enableTracking','🧭 تتبع'],['enableFL','🔢 FL'],['enableAsbuilt','🏗️ As Built'],['enableAdd','➕ جديد'],['enableTeam','👥 الفريق'],['enableChat','💬 محادثة'],['enableReport','📄 التقارير'],['enableSearch','🔍 البحث']];document.getElementById('toggleSettings').innerHTML=toggles.map(function(t){var on=appSettings[t[0]]!==false;return '<div class="setRow"><span style="flex:1">'+esc(t[1])+'</span><span style="font-size:12px;font-weight:900;color:'+(on?'#00C853':'#FF8A80')+'">'+(on?'مفتوح ✅':'مقفول 🔒')+'</span><button type="button" class="toggle '+(on?'on':'')+'" aria-label="'+esc(t[1])+'" onclick="toggleSetting(\''+t[0]+'\')"></button></div>';}).join('');var _ce=document.getElementById('chatEnableToggle');if(_ce) _ce.className='toggle '+(appSettings.enableChat?'on':'');var _ca=document.getElementById('chatAttachToggle');if(_ca) _ca.className='toggle '+(appSettings.chatAttach?'on':'');var _ces=document.getElementById('chatEnableState');if(_ces){_ces.innerText=appSettings.enableChat?'مفتوح ✅':'مقفول 🔒';_ces.style.color=appSettings.enableChat?'#00C853':'#FF8A80';}var _cas=document.getElementById('chatAttachState');if(_cas){_cas.innerText=appSettings.chatAttach?'مفتوح ✅':'مقفول 🔒';_cas.style.color=appSettings.chatAttach?'#00C853':'#FF8A80';}document.getElementById('settingsDeleteBtn').className='toggle '+(deleteAllowed?'on':'');document.getElementById('settingsDeleteLabel').innerText=deleteAllowed?'الحذف مفتوح ✅':'الحذف مقفول 🔒';lockSettingsBody(locked);renderMenuSettings();renderPermSettings();renderLocksAdmin();renderColRenameSettings();var _ls=document.getElementById('langSelect');if(_ls) _ls.value=LANG;renderExportAllUI();}
+function renderSettings(){var locked=!isManagerUser();var _tac=document.getElementById('teamAccountsCard');if(_tac)_tac.style.display=locked?'none':'block';document.getElementById('settingsLocked').style.display=locked?'block':'none';var c=stageColors();document.getElementById('colorSettings').innerHTML=stageNames.map(function(n,i){return '<div class="colorRow"><span style="flex:1">'+n+'</span><input type="color" value="'+c[i]+'" onchange="setStageColor('+i+',this.value)"></div>';}).join('');ensureSettings();var toggles=[['enableMain','🏠 الرئيسية'],['enableConn','🏠 '+menuName('توصيلات',true)],['enableProj','📁 '+menuName('مشاريع',true)],['enableMap','📍 الخريطة'],['enableTracking','🧭 تتبع'],['enableFL','🔢 FL'],['enableAsbuilt','🏗️ As Built'],['enableAdd','➕ جديد'],['enableTeam','👥 الفريق'],['enableChat','💬 محادثة'],['enableArcgis','🗺️ GIS'],['enableReport','📄 التقارير'],['enableSearch','🔍 البحث']];document.getElementById('toggleSettings').innerHTML=toggles.map(function(t){var on=appSettings[t[0]]!==false;return '<div class="setRow"><span style="flex:1">'+esc(t[1])+'</span><span style="font-size:12px;font-weight:900;color:'+(on?'#00C853':'#FF8A80')+'">'+(on?'مفتوح ✅':'مقفول 🔒')+'</span><button type="button" class="toggle '+(on?'on':'')+'" aria-label="'+esc(t[1])+'" onclick="toggleSetting(\''+t[0]+'\')"></button></div>';}).join('');var _ce=document.getElementById('chatEnableToggle');if(_ce) _ce.className='toggle '+(appSettings.enableChat?'on':'');var _ca=document.getElementById('chatAttachToggle');if(_ca) _ca.className='toggle '+(appSettings.chatAttach?'on':'');var _ces=document.getElementById('chatEnableState');if(_ces){_ces.innerText=appSettings.enableChat?'مفتوح ✅':'مقفول 🔒';_ces.style.color=appSettings.enableChat?'#00C853':'#FF8A80';}var _cas=document.getElementById('chatAttachState');if(_cas){_cas.innerText=appSettings.chatAttach?'مفتوح ✅':'مقفول 🔒';_cas.style.color=appSettings.chatAttach?'#00C853':'#FF8A80';}document.getElementById('settingsDeleteBtn').className='toggle '+(deleteAllowed?'on':'');document.getElementById('settingsDeleteLabel').innerText=deleteAllowed?'الحذف مفتوح ✅':'الحذف مقفول 🔒';lockSettingsBody(locked);renderMenuSettings();renderPermSettings();renderLocksAdmin();renderColRenameSettings();var _ls=document.getElementById('langSelect');if(_ls) _ls.value=LANG;renderExportAllUI();}
 function toggleMenu(open){document.getElementById('sideMenu').classList.toggle('open',open);document.getElementById('sideOverlay').style.display=open?'block':'none';}
 function syncList(){if(currentList==='توصيلات') connOrders=orders;else if(currentList==='مشاريع') projOrders=orders;}
 function getListByName(n){if(n==='توصيلات') return connOrders;return projOrders;}
@@ -5740,12 +5772,12 @@ function saveLocalSoon(){
  if(_saveLocalTimer) return;
  _saveLocalTimer=setTimeout(function(){_saveLocalTimer=null;saveLocal();},700);
 }
-function saveLocal(){if(_saveLocalTimer){clearTimeout(_saveLocalTimer);_saveLocalTimer=null;}syncList();try{localStorage.setItem('rased_orders_v4',JSON.stringify(connOrders));localStorage.setItem('rased_projects_v5',JSON.stringify(projOrders));localStorage.setItem('rased_team_v4',JSON.stringify(stripTeamPins(team)));localStorage.setItem('rased_cols_v4',JSON.stringify(cols));localStorage.setItem('rased_asbuilt_v4',JSON.stringify(asbuiltList));try{localStorage.setItem('rased_asbuiltDocs_v1',JSON.stringify(asbuiltDocs||{}));}catch(e){}localStorage.setItem('rased_logs_v4',JSON.stringify(logs));localStorage.setItem('rased_delete_allowed',deleteAllowed?'yes':'no');localStorage.setItem('rased_tracking_v7',JSON.stringify(trackingList));localStorage.setItem('rased_settings_v8',JSON.stringify(appSettings));localStorage.setItem('rased_asbuiltCols_v1',JSON.stringify(asbuiltCols));localStorage.setItem('rased_colw_v1',JSON.stringify(colW));localStorage.setItem('rased_colorder_v1',JSON.stringify(colOrder));localStorage.setItem('rased_flCols_v5',JSON.stringify(flCols));localStorage.setItem('rased_flRows_v5',JSON.stringify(flRows));localStorage.setItem('rased_mapDraw_v1',JSON.stringify(mapDrawData));}catch(e){}}
+function saveLocal(){if(_saveLocalTimer){clearTimeout(_saveLocalTimer);_saveLocalTimer=null;}syncList();try{localStorage.setItem('rased_orders_v4',JSON.stringify(connOrders));localStorage.setItem('rased_projects_v5',JSON.stringify(projOrders));localStorage.setItem('rased_team_v4',JSON.stringify(stripTeamPins(team)));localStorage.setItem('rased_cols_v4',JSON.stringify(cols));localStorage.setItem('rased_asbuilt_v4',JSON.stringify(asbuiltList));try{localStorage.setItem('rased_asbuiltDocs_v1',JSON.stringify(asbuiltDocs||{}));}catch(e){}localStorage.setItem('rased_logs_v4',JSON.stringify(logs));localStorage.setItem('rased_delete_allowed',deleteAllowed?'yes':'no');localStorage.setItem('rased_tracking_v7',JSON.stringify(trackingList));localStorage.setItem('rased_settings_v8',JSON.stringify(appSettings));localStorage.setItem('rased_asbuiltCols_v1',JSON.stringify(asbuiltCols));localStorage.setItem('rased_colw_v1',JSON.stringify(colW));localStorage.setItem('rased_colorder_v1',JSON.stringify(colOrder));localStorage.setItem('rased_flCols_v5',JSON.stringify(flCols));localStorage.setItem('rased_flRows_v5',JSON.stringify(flRows));localStorage.setItem('rased_mapDraw_v1',JSON.stringify(mapDrawData));try{localStorage.setItem('rased_arcLog_v1',JSON.stringify(typeof arcExportLog!=='undefined'?arcExportLog:[]));}catch(e){}}catch(e){}}
 /* trackingList is deliberately NOT in the whole-app payload: it is written
    only by the tracking publish functions, so no device's save can erase
    live workers with a stale copy. fbRef.update() leaves it untouched. */
 function stripTeamPins(list){return (Array.isArray(list)?list:[]).map(function(t){var c=Object.assign({},t);delete c.pin;return c;});}
-function fbPayload(){asbuiltList=abNormList(asbuiltList);ensureAbPlaceCol(asbuiltCols);var p={orders:connOrders,projects:projOrders,team:stripTeamPins(team),cols:cols,asbuiltList:asbuiltList,asbuiltDocs:(typeof asbuiltDocs!=='undefined'?asbuiltDocs:{}),logs:logs,deleteAllowed:deleteAllowed,updatedAt:Date.now(),settings:appSettings,asbuiltCols:asbuiltCols,colW:colW,colOrder:colOrder,flCols:flCols,flRows:flRows,mapDrawingsData:mapDrawData};
+function fbPayload(){asbuiltList=abNormList(asbuiltList);ensureAbPlaceCol(asbuiltCols);var p={orders:connOrders,projects:projOrders,team:stripTeamPins(team),cols:cols,asbuiltList:asbuiltList,asbuiltDocs:(typeof asbuiltDocs!=='undefined'?asbuiltDocs:{}),logs:logs,deleteAllowed:deleteAllowed,updatedAt:Date.now(),settings:appSettings,asbuiltCols:asbuiltCols,colW:colW,colOrder:colOrder,flCols:flCols,flRows:flRows,mapDrawingsData:mapDrawData,arcExportLog:(typeof arcExportLog!=='undefined'?arcExportLog:[])};
  if(currentUser&&!isManagerUser()){delete p.settings;var pl=customPlaces();if(pl.length) p['settings/places']=pl;if(typeof appSettings.rowH==='number') p['settings/rowH']=appSettings.rowH;if(appSettings.flRowH&&typeof appSettings.flRowH==='object'&&Object.keys(appSettings.flRowH).length) p['settings/flRowH']=appSettings.flRowH;if(appSettings.hiddenCols&&typeof appSettings.hiddenCols==='object'&&Object.keys(appSettings.hiddenCols).length) p['settings/hiddenCols']=appSettings.hiddenCols;if(appSettings.menuNames&&typeof appSettings.menuNames==='object'&&Object.keys(appSettings.menuNames).length) p['settings/menuNames']=appSettings.menuNames;if(Array.isArray(appSettings.menuOrder)&&appSettings.menuOrder.length) p['settings/menuOrder']=appSettings.menuOrder;}
  return p;}
 /* Core signature of the app data, ignoring updatedAt / trackingList / locks
@@ -5839,7 +5871,7 @@ function applyTrackingFromFB(d,quiet){
  if(!quiet){saveLocalSoon();renderTracking();refreshMapIfVisible();}
 }
 
-function applyFBData(d,firstSnap){if(!d) return;isSyncingFromFB=true;try{connOrders=d.orders||connOrders;projOrders=d.projects||projOrders;team=d.team?stripTeamPins(d.team):team;if(currentUser){var _cu=team.find(function(t){return String(t.email).toLowerCase()===String(currentUser.email).toLowerCase();});if(_cu) currentUser=_cu;}cols=d.cols||cols;asbuiltList=abNormList(d.asbuiltList);if(d.asbuiltDocs&&typeof d.asbuiltDocs==='object'&&!Array.isArray(d.asbuiltDocs))asbuiltDocs=d.asbuiltDocs;abMergePendingAdds(firstSnap);logs=d.logs||[];if(typeof d.deleteAllowed==='boolean') deleteAllowed=d.deleteAllowed;applyTrackingFromFB(d,true);if(d.settings){var _prevSet=appSettings||{};var _prevPlaces=customPlaces().slice();appSettings=d.settings;SWITCH_KEYS.forEach(function(k){if(typeof appSettings[k]!=='boolean'&&typeof _prevSet[k]==='boolean') appSettings[k]=_prevSet[k];});appSettings.places=cleanPlaces(_prevPlaces.concat(cleanPlaces(appSettings.places)));}ensureSettings();appSettings.lang=LANG;if(d.asbuiltCols!==undefined){var _abc=abNormCols(d.asbuiltCols);if(_abc.length) asbuiltCols=_abc;}if(d.colW&&typeof d.colW==='object') colW=d.colW;if(Array.isArray(d.colOrder)) colOrder=d.colOrder;if(Array.isArray(d.flCols)&&d.flCols.length) flCols=d.flCols;if(Array.isArray(d.flRows)){if(JSON.stringify(d.flRows)!==JSON.stringify(flRows)) flSelectedRows.clear();flRows=d.flRows;}if(d.mapDrawingsData!==undefined) mapDrawData=cleanMapDrawData(d.mapDrawingsData);if(d.updatedAt) fbUpdatedAt=d.updatedAt;orders=getListByName(currentList);_orderColorCache=null;saveLocalSoon();applyRowH();if(currentUser){updateDeleteUI();renderBottomNav();applyStageColors();if(typeof chatSubscribeDMs==='function') chatSubscribeDMs();if(typeof chatApplyControls==='function') chatApplyControls();if(pageShown('homePage')||pageShown('teamPage')) render(currentSearch);else{markDirty('homePage');markDirty('teamPage');}renderFL();buildReportUI();renderAsBuilt();renderTracking();if(pageShown('mapPage')) refreshMapIfVisible();else markDirty('mapPage');renderDashboard();if(pageShown('settingsPage')) renderSettings();else markDirty('settingsPage');}}catch(e){}isSyncingFromFB=false;}
+function applyFBData(d,firstSnap){if(!d) return;isSyncingFromFB=true;try{connOrders=d.orders||connOrders;projOrders=d.projects||projOrders;team=d.team?stripTeamPins(d.team):team;if(currentUser){var _cu=team.find(function(t){return String(t.email).toLowerCase()===String(currentUser.email).toLowerCase();});if(_cu) currentUser=_cu;}cols=d.cols||cols;asbuiltList=abNormList(d.asbuiltList);if(d.asbuiltDocs&&typeof d.asbuiltDocs==='object'&&!Array.isArray(d.asbuiltDocs))asbuiltDocs=d.asbuiltDocs;abMergePendingAdds(firstSnap);logs=d.logs||[];if(typeof d.deleteAllowed==='boolean') deleteAllowed=d.deleteAllowed;applyTrackingFromFB(d,true);if(d.settings){var _prevSet=appSettings||{};var _prevPlaces=customPlaces().slice();appSettings=d.settings;SWITCH_KEYS.forEach(function(k){if(typeof appSettings[k]!=='boolean'&&typeof _prevSet[k]==='boolean') appSettings[k]=_prevSet[k];});appSettings.places=cleanPlaces(_prevPlaces.concat(cleanPlaces(appSettings.places)));}ensureSettings();appSettings.lang=LANG;if(d.asbuiltCols!==undefined){var _abc=abNormCols(d.asbuiltCols);if(_abc.length) asbuiltCols=_abc;}if(d.colW&&typeof d.colW==='object') colW=d.colW;if(Array.isArray(d.colOrder)) colOrder=d.colOrder;if(Array.isArray(d.flCols)&&d.flCols.length) flCols=d.flCols;if(Array.isArray(d.flRows)){if(JSON.stringify(d.flRows)!==JSON.stringify(flRows)) flSelectedRows.clear();flRows=d.flRows;}if(d.mapDrawingsData!==undefined) mapDrawData=cleanMapDrawData(d.mapDrawingsData);if(Array.isArray(d.arcExportLog)) arcExportLog=d.arcExportLog;if(d.updatedAt) fbUpdatedAt=d.updatedAt;orders=getListByName(currentList);_orderColorCache=null;saveLocalSoon();applyRowH();if(currentUser){updateDeleteUI();renderBottomNav();applyStageColors();if(typeof chatSubscribeDMs==='function') chatSubscribeDMs();if(typeof chatApplyControls==='function') chatApplyControls();if(pageShown('homePage')||pageShown('teamPage')) render(currentSearch);else{markDirty('homePage');markDirty('teamPage');}renderFL();buildReportUI();renderAsBuilt();renderTracking();if(pageShown('mapPage')) refreshMapIfVisible();else markDirty('mapPage');renderDashboard();if(pageShown('settingsPage')) renderSettings();else markDirty('settingsPage');}}catch(e){}isSyncingFromFB=false;}
 var _fbListening=false,_fbFirstResolve=null,_fbFirstReject=null;
 function startFBDataListener(){if(_fbListening) return startFBDataListener._p;_fbListening=true;var _fbFirstPromise=new Promise(function(res,rej){_fbFirstResolve=res;_fbFirstReject=rej;});startFBDataListener._p=_fbFirstPromise;if(!(fbReady&&fbRef)){_fbFirstReject(new Error('firebase-not-ready'));return _fbFirstPromise;}fbRef.on('value',function(snap){var d=snap.val();var first=!fbLoaded;fbLoaded=true;if(first&&_fbFirstResolve){var _r=_fbFirstResolve;_fbFirstResolve=null;_fbFirstReject=null;setTimeout(_r,0);}if(!d){if(connOrders.length||projOrders.length||team.length>1){lastFBJson='';autoSave();}return;}var dd=Object.assign({},d);delete dd.locks;delete dd.chat;if(!Object.keys(dd).length){if(connOrders.length||projOrders.length){lastFBJson='';autoSave();}return;}fbHadData=((dd.orders||[]).length+(dd.projects||[]).length)>0;if(first){var off=safeJSON('r2OfflineStore',null);if(off&&off.pending&&off.base&&dd.updatedAt&&off.base===dd.updatedAt){fbUpdatedAt=dd.updatedAt;lastFBJson='';autoSave(true);return;}}if(!first&&(_autoSaveTimer||_autoSaveInFlight>0)){_deferredFB=dd;applyTrackingFromFB(dd);return;}
 var core=fbCoreSig(dd);
@@ -5869,7 +5901,7 @@ function toggleDeletePermission(){if(!isManagerUser()) return alert('المدي�
 function updateDeleteUI(){var btn=document.getElementById('deleteToggleBtn');var st=document.getElementById('deleteStatus');if(!btn) return;if(deleteAllowed){btn.innerText='🔓 مفتوح';btn.style.background='#00C853';if(st) st.innerText='مفتوح';}else{btn.innerText='🔒 مقفول';btn.style.background='#D32F2F';if(st) st.innerText='مقفول';}}
 function deleteRowSafe(no){var idx=orders.findIndex(function(x){return x.no===no;});if(idx>=0) deleteRowSafeIdx(idx);}
 function deleteRowSafeIdx(idx){if(isManagerUser()||isSuper()){deleteOrderAt(idx);return;}if(!can(currentList,'delete')){alert('ماعندكش صلاحية');return;}if(!deleteAllowed){alert('الحذف مقفول');return;}if(currentUser.canDelete!=='yes'&&!myPerms()){alert('معندكش صلاحية');return;}deleteOrderAt(idx);}
-function go(id,el){if(featBlocked(pageFeat(id))){if(!goFallback()) alert('🔒 القايمة دي مقفولة من المدير');return;}var _pk=pageKey(id);if(currentUser&&_pk&&!(_pk==='asbuilt'?abCan('open'):can(_pk,'open'))){alert('ماعندكش صلاحية');return;}if(!_isBack&&_curPage&&_curPage!==id){navStack.push({p:_curPage,l:currentList});if(navStack.length>60) navStack.shift();}if(_curPage!==id) lockReleaseAll();_curPage=id;setTimeout(afterGo,0);['mainPage','homePage','asbuiltPage','addPage','teamPage','chatPage','reportPage','flPage','mapPage','trackPage','settingsPage'].forEach(function(p){var e=document.getElementById(p);if(e)e.style.display='none';});document.getElementById(id).style.display='block';document.body.classList.toggle('mapFullPage',id==='mapPage'||id==='trackPage');if(typeof hideColMenu==='function') hideColMenu();updateBottomActive();window.scrollTo(0,0);if(id==='mainPage') renderDashboard();if((id==='homePage'||id==='teamPage')&&(_dirtyPages.homePage||_dirtyPages.teamPage)) render(currentSearch);if(id==='addPage'){var ol=document.getElementById('oList');if(ol) ol.value=currentList;syncAddList();fillSelects();var d=document.getElementById('oDate');if(d&&!d.value)d.value=todayStr();}if(id==='reportPage') buildReportUI();if(id==='asbuiltPage') renderAsBuilt(true);if(id==='flPage') renderFL();if(id==='mapPage'){showAllOrders=false;_mapFittedFor=null;updateDrawToolUI();renderMap();}if(id==='trackPage'){_trkFitted=false;_trkReload=true;renderTracking();if(isWorkerUser()&&!_autoTrackOn&&!_trackStoppedByUser&&!_autoTrackSuppressed) startAutoTracking();}if(id==='settingsPage') renderSettings();if(id==='chatPage'&&typeof renderChat==='function') renderChat();updateUnselectBtn();}
+function go(id,el){if(featBlocked(pageFeat(id))){if(!goFallback()) alert('🔒 القايمة دي مقفولة من المدير');return;}var _pk=pageKey(id);if(currentUser&&_pk&&!(_pk==='asbuilt'?abCan('open'):can(_pk,'open'))){alert('ماعندكش صلاحية');return;}if(!_isBack&&_curPage&&_curPage!==id){navStack.push({p:_curPage,l:currentList});if(navStack.length>60) navStack.shift();}if(_curPage!==id) lockReleaseAll();_curPage=id;setTimeout(afterGo,0);['mainPage','homePage','asbuiltPage','addPage','teamPage','chatPage','reportPage','flPage','mapPage','trackPage','arcgisPage','settingsPage'].forEach(function(p){var e=document.getElementById(p);if(e)e.style.display='none';});document.getElementById(id).style.display='block';document.body.classList.toggle('mapFullPage',id==='mapPage'||id==='trackPage');if(typeof hideColMenu==='function') hideColMenu();updateBottomActive();window.scrollTo(0,0);if(id==='mainPage') renderDashboard();if((id==='homePage'||id==='teamPage')&&(_dirtyPages.homePage||_dirtyPages.teamPage)) render(currentSearch);if(id==='addPage'){var ol=document.getElementById('oList');if(ol) ol.value=currentList;syncAddList();fillSelects();var d=document.getElementById('oDate');if(d&&!d.value)d.value=todayStr();}if(id==='reportPage') buildReportUI();if(id==='arcgisPage'&&typeof renderArcgis==='function') renderArcgis();if(id==='asbuiltPage') renderAsBuilt(true);if(id==='flPage') renderFL();if(id==='mapPage'){showAllOrders=false;_mapFittedFor=null;updateDrawToolUI();renderMap();}if(id==='trackPage'){_trkFitted=false;_trkReload=true;renderTracking();if(isWorkerUser()&&!_autoTrackOn&&!_trackStoppedByUser&&!_autoTrackSuppressed) startAutoTracking();}if(id==='settingsPage') renderSettings();if(id==='chatPage'&&typeof renderChat==='function') renderChat();updateUnselectBtn();}
 function closeModal(){var _dm=document.getElementById('detailModal');var _em=document.getElementById('editUserModal');var _pm=document.getElementById('permModal');var _tm=document.getElementById('trackModal');if((_dm&&_dm.style.display==='block')||(_em&&_em.style.display==='block')||(_pm&&_pm.style.display==='block')||(_tm&&_tm.style.display==='block')) lockReleaseAll();document.querySelectorAll('.modal').forEach(function(m){if(m.id==='pasteDupModal'&&typeof _pasteDupPending!=='undefined'&&_pasteDupPending)return;m.style.display='none';});}
 function isLate(o){if(o.stage===5) return false;if(!o.deadline) return false;var today=todayStr();return o.deadline < today;}
 function filterStage(s){currentFilter=s;document.querySelectorAll('.stat').forEach(function(el){el.classList.remove('active');});if(s>0)document.getElementById('st'+s).classList.add('active');render(currentSearch);}
@@ -10525,5 +10557,250 @@ window._selGuardRestore=restore;
  .mapWrap .mapRail #mapMoreBtn{grid-area:8/1}
 }
 </style>
+<script>
+/* ===== GIS / ArcGIS list (2026-12-27) ===== */
+if(typeof EN_DICT!=='undefined')Object.assign(EN_DICT,{'محول الإحداثيات':'Coordinate converter','الإحداثية':'Coordinate','تلقائي من خط الطول':'Auto from longitude','نسخ النتيجة':'Copy result','تصدير من راصد':'Export from RASED','الوجهة':'Destination','النطاق':'Scope','أمر عمل واحد (اختياري)':'Single work order (optional)','رقم الأمر':'Order number','مراجعة قبل التصدير':'Review before export','تصدير':'Export','قالب إكسيل جاهز':'Ready Excel template','سجل التصدير':'Export log','معدات FL + إحداثيات الرسم':'FL equipment + drawing coordinates','أوامر التوصيلات والمشاريع':'Connection & project orders','الكوابل (بداية/نهاية/نوع/طول)':'Cables (start/end/type/length)','تنزيل الملف المحوّل':'Download converted file','تحديث راصد من الملف':'Update RASED from file','حوّل الكل وعاين':'Convert all & preview','الأرك برو':'GIS'});
+var arcExportLog=safeJSON('rased_arcLog_v1',[]); if(!Array.isArray(arcExportLog))arcExportLog=[];
+var _arcLast=null,_arcBulk=[],_arcImport=null;
+function arcT(ar,en){return (typeof LANG!=='undefined'&&LANG==='en')?en:ar;}
+function arcDigits(s){return String(s==null?'':s).replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c);}).replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c);}).replace(/٫/g,'.').replace(/٬/g,'');}
+function arcZoneOf(lng){return Math.floor((lng+180)/6)+1;}
+function arcLLtoUTM(lat,lng,zone){
+ var a=6378137,f=1/298.257223563,k0=0.9996,e2=f*(2-f),ep2=e2/(1-e2);
+ zone=zone||arcZoneOf(lng);var lon0=(zone-1)*6-180+3,phi=lat*Math.PI/180,lam=(lng-lon0)*Math.PI/180;
+ var N=a/Math.sqrt(1-e2*Math.sin(phi)*Math.sin(phi)),T=Math.tan(phi)*Math.tan(phi),C=ep2*Math.cos(phi)*Math.cos(phi),A=Math.cos(phi)*lam;
+ var M=a*((1-e2/4-3*e2*e2/64-5*e2*e2*e2/256)*phi-(3*e2/8+3*e2*e2/32+45*e2*e2*e2/1024)*Math.sin(2*phi)+(15*e2*e2/256+45*e2*e2*e2/1024)*Math.sin(4*phi)-(35*e2*e2*e2/3072)*Math.sin(6*phi));
+ var x=k0*N*(A+(1-T+C)*A*A*A/6+(5-18*T+T*T+72*C-58*ep2)*Math.pow(A,5)/120)+500000;
+ var y=k0*(M+N*Math.tan(phi)*(A*A/2+(5-T+9*C+4*C*C)*Math.pow(A,4)/24+(61-58*T+T*T+600*C-330*ep2)*Math.pow(A,6)/720));
+ if(lat<0)y+=10000000;
+ return {zone:zone,hemi:lat<0?'S':'N',easting:x,northing:y};
+}
+function arcUTMtoLL(east,north,zone,hemi){
+ var a=6378137,f=1/298.257223563,k0=0.9996,e2=f*(2-f),ep2=e2/(1-e2);
+ var x=east-500000,y=hemi==='S'?north-10000000:north;
+ var M=y/k0,mu=M/(a*(1-e2/4-3*e2*e2/64-5*e2*e2*e2/256));
+ var e1=(1-Math.sqrt(1-e2))/(1+Math.sqrt(1-e2));
+ var phi=mu+(3*e1/2-27*e1*e1*e1/32)*Math.sin(2*mu)+(21*e1*e1/16-55*Math.pow(e1,4)/32)*Math.sin(4*mu)+(151*e1*e1*e1/96)*Math.sin(6*mu);
+ var N=a/Math.sqrt(1-e2*Math.sin(phi)*Math.sin(phi)),R=a*(1-e2)/Math.pow(1-e2*Math.sin(phi)*Math.sin(phi),1.5);
+ var T=Math.tan(phi)*Math.tan(phi),C=ep2*Math.cos(phi)*Math.cos(phi),D=x/(N*k0);
+ var lat=phi-(N*Math.tan(phi)/R)*(D*D/2-(5+3*T+10*C-4*C*C-9*ep2)*Math.pow(D,4)/24+(61+90*T+298*C+45*T*T-252*ep2-3*C*C)*Math.pow(D,6)/720);
+ var lng=(D-(1+2*T+C)*D*D*D/6+(5-2*C+28*T-8*C*C+8*ep2+24*T*T)*Math.pow(D,5)/120)/Math.cos(phi);
+ return {lat:lat*180/Math.PI,lng:(zone-1)*6-180+3+lng*180/Math.PI};
+}
+function arcDMS(v,pos,neg){var h=v<0?neg:pos;v=Math.abs(v);var d=Math.floor(v),m=Math.floor((v-d)*60),sec=((v-d)*60-m)*60;return d+'°'+String(m).padStart(2,'0')+"'"+sec.toFixed(2).padStart(5,'0')+'"'+h;}
+function arcParseCoord(raw,zoneHint){
+ var s=arcDigits(raw).trim();if(!s)return null;
+ var g=s.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/)||s.match(/[?&]q=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+ if(g)return{lat:+g[1],lng:+g[2],src:'Google Maps link'};
+ var utm=s.match(/(?:UTM\s*)?(\d{1,2})\s*([NS])?\b[^\d-]*(\d{5,7}(?:\.\d+)?)[\s,;]+(\d{6,8}(?:\.\d+)?)/i);
+ if(utm&&(+utm[3]>10000)&&(+utm[4]>100000)){var ll=arcUTMtoLL(+utm[3],+utm[4],+utm[1],(utm[2]||'N').toUpperCase());ll.src='UTM '+utm[1]+(utm[2]||'N');return ll;}
+ var dms=s.match(/(\d{1,3})[°\s]+(\d{1,2})['′\s]+(\d{1,2}(?:\.\d+)?)["″]?\s*([NSEW])[^0-9]*(\d{1,3})[°\s]+(\d{1,2})['′\s]+(\d{1,2}(?:\.\d+)?)["″]?\s*([NSEW])/i);
+ if(dms){function cv(d,m,sec,h){var v=+d+(+m)/60+(+sec)/3600;return /[SW]/i.test(h)?-v:v;}
+  var a=cv(dms[1],dms[2],dms[3],dms[4]),b=cv(dms[5],dms[6],dms[7],dms[8]);
+  return /[NS]/i.test(dms[4])?{lat:a,lng:b,src:'DMS'}:{lat:b,lng:a,src:'DMS'};}
+ var nums=s.match(/-?\d+(?:\.\d+)?/g);
+ if(nums&&nums.length>=2){var x=+nums[0],y=+nums[1];
+  if(Math.abs(x)<=90&&Math.abs(y)<=180&&!(Math.abs(x)>1000))return{lat:x,lng:y,src:'Decimal degrees'};
+  if(x>10000&&y>100000){var z=zoneHint||37;var l2=arcUTMtoLL(x,y,z,'N');l2.src='UTM (zone '+z+')';return l2;}}
+ return null;
+}
+function arcFmtAll(c,zone){
+ var u=arcLLtoUTM(c.lat,c.lng,zone||null);
+ return {decimal:c.lat.toFixed(7)+', '+c.lng.toFixed(7),dms:arcDMS(c.lat,'N','S')+' '+arcDMS(c.lng,'E','W'),
+  utm:u.zone+u.hemi+' '+u.easting.toFixed(2)+' '+u.northing.toFixed(2),zone:u.zone,
+  google:'https://www.google.com/maps/@'+c.lat.toFixed(7)+','+c.lng.toFixed(7)+',17z',x:c.lng,y:c.lat};
+}
+function arcZoneSel(){var z=document.getElementById('arcZone');return z&&z.value?+z.value:null;}
+function arcConvertOne(){
+ var inp=document.getElementById('arcCoordIn'),out=document.getElementById('arcCoordOut');if(!inp||!out)return;
+ var v=inp.value.trim();if(!v){out.innerHTML='';_arcLast=null;return;}
+ var c=arcParseCoord(v,arcZoneSel());
+ if(!c||Math.abs(c.lat)>90||Math.abs(c.lng)>180){out.innerHTML='<span style="color:#FF8A80">⚠️ '+arcT('ما اتعرفش على الصيغة دي','Unrecognized format')+'</span>';_arcLast=null;return;}
+ var f=arcFmtAll(c,arcZoneSel());_arcLast={coord:c,fmt:f};
+ out.innerHTML='<b>'+arcT('اتعرف عليها','Detected')+':</b> '+esc(c.src||'')+'<br><b>Decimal:</b> '+f.decimal+'<br><b>DMS:</b> '+f.dms+'<br><b>UTM:</b> '+f.utm+'<br><b>X / Y:</b> '+f.x.toFixed(7)+' / '+f.y.toFixed(7)+'<br><a href="'+f.google+'" target="_blank" rel="noopener">Google Maps ↗</a>';
+}
+function arcCopyResult(){if(!_arcLast)return alert(arcT('حوّل إحداثية الأول','Convert a coordinate first'));
+ var t='Decimal: '+_arcLast.fmt.decimal+'\nDMS: '+_arcLast.fmt.dms+'\nUTM: '+_arcLast.fmt.utm+'\n'+_arcLast.fmt.google;
+ if(navigator.clipboard)navigator.clipboard.writeText(t);alert(arcT('اتنسخت ✅','Copied ✅'));}
+function arcParseBulk(text){
+ var ok=[],bad=[];
+ String(text||'').split(/\r?\n/).forEach(function(line,i){line=line.trim();if(!line)return;
+  var c=arcParseCoord(line,arcZoneSel());
+  var name=line.replace(/@?-?\d+(?:\.\d+)?\s*[,; ]\s*-?\d+(?:\.\d+)?/,'').replace(/[°'"].*$/,'').trim();
+  if(c&&Math.abs(c.lat)<=90&&Math.abs(c.lng)<=180)ok.push({name:name||('P'+(ok.length+1)),lat:c.lat,lng:c.lng,src:c.src});
+  else bad.push({line:i+1,text:line});});
+ return{ok:ok,bad:bad};
+}
+function arcConvertBulk(){
+ var r=arcParseBulk(document.getElementById('arcBulkIn').value);_arcBulk=r.ok;
+ var h='<p><b>'+r.ok.length+'</b> '+arcT('نقطة اتحولت','points converted')+(r.bad.length?' — <span style="color:#FF8A80"><b>'+r.bad.length+'</b> '+arcT('ما اتعرفش عليها','unrecognized')+'</span>':'')+'</p>';
+ if(r.ok.length)h+='<div class="tableWrap"><table class="repTbl"><thead><tr><th>Name</th><th>Lat</th><th>Lng</th><th>UTM</th></tr></thead><tbody>'+r.ok.slice(0,50).map(function(p){var f=arcFmtAll(p,arcZoneSel());return '<tr><td>'+esc(p.name)+'</td><td>'+p.lat.toFixed(7)+'</td><td>'+p.lng.toFixed(7)+'</td><td>'+f.utm+'</td></tr>';}).join('')+'</tbody></table></div>'+(r.ok.length>50?'<small>…</small>':'');
+ if(r.bad.length)h+='<p style="color:#FF8A80">'+r.bad.map(function(b){return arcT('سطر','Line')+' '+b.line+': '+esc(b.text);}).join('<br>')+'</p>';
+ if(r.ok.length)h+='<div class="actions"><button class="btn-green" onclick="arcExportPoints(_arcBulk,\'converted\')">'+arcT('📤 تصدير المحوّل للوجهة المختارة','Export converted to selected destination')+'</button></div>';
+ document.getElementById('arcBulkOut').innerHTML=h;
+}
+function arcDest(){var d=document.getElementById('arcDest');return d?d.value:'arcgis';}
+function arcDestNote(){var n=document.getElementById('arcDestNote');if(!n)return;
+ var notes={arcgis:arcT('إكسيل بحقول إنجليزية موحدة + X (خط الطول) وY (خط العرض) — جاهز XY Table To Point في ArcGIS Pro.','Excel, unified English fields + X (longitude) / Y (latitude) — ready for XY Table To Point.'),
+ autocad:arcT('ملف DXF فيه النقط وأسماؤها + CSV بصيغة X,Y,Z تفتحه في AutoCAD.','DXF with points and names + X,Y,Z CSV for AutoCAD.'),
+ civil:arcT('ملف نقاط PNEZD: رقم، شمالي (Northing)، شرقي (Easting)، منسوب، وصف — استيراد نقاط Civil 3D.','PNEZD point file: number, northing, easting, elevation, description.'),
+ earth:arcT('ملف KML يفتح في Google Earth بالنقط والأسماء.','KML file opening in Google Earth with points and names.')};
+ n.textContent=notes[arcDest()]||'';}
+function arcDownload(name,content,type){var blob=new Blob([content],{type:type||'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+function arcStamp(){var d=new Date(),z=function(n){return(n<10?'0':'')+n;};return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes());}
+function arcLog(kind,count){arcExportLog.unshift({by:currentUser?currentUser.name:'',email:currentUser?currentUser.email:'',at:new Date().toISOString(),kind:kind,count:count});
+ if(arcExportLog.length>200)arcExportLog=arcExportLog.slice(0,200);autoSave();arcRenderLog();}
+function arcRenderLog(){var el=document.getElementById('arcLogList');if(!el)return;
+ el.innerHTML=arcExportLog.length?arcExportLog.slice(0,30).map(function(l){return '<div style="border-bottom:1px solid var(--border);padding:6px 0"><b>'+esc(l.kind)+'</b> — '+l.count+' '+arcT('صف','rows')+'<br><small>'+esc(l.by||'')+' • '+esc(new Date(l.at).toLocaleString('ar-EG'))+'</small></div>';}).join(''):arcT('لسه مفيش تصدير','No exports yet');}
+function arcExportPoints(points,label){
+ if(!can('arcgis','export'))return alert(arcT('ماعندكش صلاحية تصدير','No export permission'));
+ points=(points||[]).filter(function(p){return isFinite(p.lat)&&isFinite(p.lng);});
+ if(!points.length)return alert(arcT('مفيش نقط بإحداثيات للتصدير','No points with coordinates'));
+ var dest=arcDest(),base='GIS-'+label+'-'+arcStamp();
+ if(dest==='arcgis'){
+  var rows=[['EQUIP_NO','EQUIP_TYPE','ORDER_NO','PLACE','LAT','LNG','X','Y','UTM_ZONE','EASTING','NORTHING','NOTE']];
+  points.forEach(function(p){var u=arcLLtoUTM(p.lat,p.lng,arcZoneSel());
+   rows.push([p.name||'',p.type||'',p.orderNo||'',p.place||'',+p.lat.toFixed(7),+p.lng.toFixed(7),+p.lng.toFixed(7),+p.lat.toFixed(7),u.zone+u.hemi,+u.easting.toFixed(2),+u.northing.toFixed(2),p.note||'']);});
+  downloadXLSX(base+'.xlsx','GIS_Points',rows,{headerRows:[0],textCols:[0,2],autoFilter:true});
+ }else if(dest==='autocad'){
+  var csv='X,Y,Z,NAME\n'+points.map(function(p){var u=arcLLtoUTM(p.lat,p.lng,arcZoneSel());return u.easting.toFixed(3)+','+u.northing.toFixed(3)+',0,"'+String(p.name||'').replace(/"/g,'""')+'"';}).join('\n');
+  arcDownload(base+'.csv',csv,'text/csv');
+  var dxf='0\nSECTION\n2\nENTITIES\n';
+  points.forEach(function(p){var u=arcLLtoUTM(p.lat,p.lng,arcZoneSel());
+   dxf+='0\nPOINT\n8\nGIS_POINTS\n10\n'+u.easting.toFixed(3)+'\n20\n'+u.northing.toFixed(3)+'\n30\n0\n';
+   dxf+='0\nTEXT\n8\nGIS_LABELS\n10\n'+u.easting.toFixed(3)+'\n20\n'+u.northing.toFixed(3)+'\n30\n0\n40\n2.5\n1\n'+String(p.name||'').replace(/\n/g,' ')+'\n';});
+  dxf+='0\nENDSEC\n0\nEOF\n';arcDownload(base+'.dxf',dxf,'application/dxf');
+ }else if(dest==='civil'){
+  var txt=points.map(function(p,i){var u=arcLLtoUTM(p.lat,p.lng,arcZoneSel());
+   return (i+1)+','+u.northing.toFixed(3)+','+u.easting.toFixed(3)+',0,'+String(p.name||'').replace(/,/g,' ');}).join('\n');
+  arcDownload(base+'-PNEZD.csv',txt,'text/csv');
+ }else{
+  var kml='<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>RASED GIS</name>\n'+
+   points.map(function(p){return '<Placemark><name>'+esc(p.name||'')+'</name><description>'+esc((p.type||'')+' '+(p.orderNo||''))+'</description><Point><coordinates>'+p.lng.toFixed(7)+','+p.lat.toFixed(7)+',0</coordinates></Point></Placemark>';}).join('\n')+
+   '\n</Document></kml>';
+  arcDownload(base+'.kml',kml,'application/vnd.google-earth.kml+xml');
+ }
+ arcLog(dest+' / '+label,points.length);
+}
+function arcOrderFilter(){var v=document.getElementById('arcOrderNo');return v?v.value.trim():'';}
+function arcCollect(){
+ var scope=(document.getElementById('arcScope')||{}).value||'fl',only=arcOrderFilter(),pts=[],missing=[];
+ if(scope==='cables'){
+  (mapDrawData||[]).filter(function(x){return x.kind==='cable'&&x.points&&x.points.length>1&&(!only||String(x.orderNo||'')===only);})
+   .forEach(function(x){var a=x.points[0],b=x.points[x.points.length-1],len=0;
+    for(var i=1;i<x.points.length;i++){var p1=x.points[i-1],p2=x.points[i];var dLat=(p2[0]-p1[0])*111320,dLng=(p2[1]-p1[1])*111320*Math.cos(p1[0]*Math.PI/180);len+=Math.hypot(dLat,dLng);}
+    pts.push({name:x.orderNo||x.id,type:'CABLE '+(x.cableType||''),orderNo:x.orderNo||'',lat:a[0],lng:a[1],note:'END '+b[0].toFixed(7)+','+b[1].toFixed(7)+' LEN_M '+len.toFixed(1)});});
+  return{points:pts,missing:missing,scope:scope};
+ }
+ if(scope==='orders'){
+  [['توصيلات',connOrders],['مشاريع',projOrders]].forEach(function(pair){(pair[1]||[]).forEach(function(o){
+   if(only&&String(o.no)!==only)return;
+   if(isFinite(o.lat)&&isFinite(o.lng))pts.push({name:o.no,type:pair[0],orderNo:o.no,place:o.place||'',lat:+o.lat,lng:+o.lng,note:o.note||''});
+   else missing.push(o.no+' — '+arcT('مفيش إحداثيات','no coordinates'));});});
+  return{points:pts,missing:missing,scope:scope};
+ }
+ /* FL equipment + drawing coordinates */
+ var eqCols=flCols.map(function(c,i){return{c:String(c||''),i:i};}).filter(function(x){return /(RMU|FL|MP|TR)\s*-?\s*EQ/i.test(x.c);});
+ var orderCol=flCols.findIndex(function(c){return /order\s*no|رقم الأمر/i.test(String(c||''));});
+ var drawn={};(mapDrawData||[]).forEach(function(x){if(x.kind!=='cable'&&isFinite(x.lat)&&isFinite(x.lng)){if(x.no)drawn[String(x.no).trim()]=x;}});
+ var orderCoords={};[['توصيلات',connOrders],['مشاريع',projOrders]].forEach(function(pair){(pair[1]||[]).forEach(function(o){if(isFinite(o.lat)&&isFinite(o.lng))orderCoords[String(o.no)]=o;});});
+ (flRows||[]).forEach(function(r,ri){
+  var ono=orderCol>=0?String(r[orderCol]==null?'':r[orderCol]).trim():'';
+  if(only&&ono!==only)return;
+  var any=false;
+  eqCols.forEach(function(ec){var v=String(r[ec.i]==null?'':r[ec.i]).trim();if(!v)return;any=true;
+   var d=drawn[v],o=orderCoords[ono];
+   if(d)pts.push({name:v,type:ec.c,orderNo:ono,lat:+d.lat,lng:+d.lng});
+   else if(o)pts.push({name:v,type:ec.c,orderNo:ono,place:o.place||'',lat:+o.lat,lng:+o.lng,note:arcT('إحداثيات أمر العمل','work-order coordinates')});
+   else missing.push(v+' ('+ec.c+') — '+arcT('مفيش إحداثيات','no coordinates'));});
+  if(!any&&ono)missing.push(arcT('صف','Row')+' '+(ri+1)+' / '+ono+' — '+arcT('مفيش رقم معدة','no equipment number'));
+ });
+ return{points:pts,missing:missing,scope:scope};
+}
+function arcReviewExport(){
+ var r=arcCollect(),el=document.getElementById('arcReview');
+ el.innerHTML='<p><b>'+r.points.length+'</b> '+arcT('نقطة جاهزة للتصدير','points ready')+
+  (r.missing.length?' — <span style="color:#FF8A80"><b>'+r.missing.length+'</b> '+arcT('ناقصها إحداثيات أو رقم','missing coordinates/number')+'</span>':'')+'</p>'+
+  (r.missing.length?'<div style="max-height:160px;overflow:auto;font-size:13px;color:#FF8A80">'+r.missing.slice(0,100).map(esc).join('<br>')+'</div>':'');
+ return r;
+}
+function arcExport(){var r=arcReviewExport();
+ if(r.missing.length&&!confirm(arcT('فيه '+r.missing.length+' ناقصها إحداثيات أو رقم ومش هتنزل. تكمل تصدير الجاهز؟','Some rows lack coordinates/number and will be skipped. Continue?')))return;
+ arcExportPoints(r.points,arcOrderFilter()?('order-'+arcOrderFilter()):r.scope);}
+function arcTemplate(){
+ if(!can('arcgis','export'))return alert(arcT('ماعندكش صلاحية تصدير','No export permission'));
+ var rows=[['EQUIP_NO','EQUIP_TYPE','ORDER_NO','PLACE','LAT','LNG','X','Y','VOLTAGE','NOTE'],
+  ['مثال: 4020437269','RMU','254076716','أبها',18.2164,42.5053,42.5053,18.2164,'13.8kV','مثال — امسح الصف ده']];
+ downloadXLSX('GIS-Template-'+arcStamp()+'.xlsx','GIS_Template',rows,{headerRows:[0],textCols:[0,2]});
+ arcLog('template',0);
+}
+function arcRowsFromFile(file,cb){
+ var name=file.name.toLowerCase();
+ if(/\.csv$/.test(name)){var rd=new FileReader();rd.onload=function(){
+   var lines=String(rd.result).split(/\r?\n/).filter(function(l){return l.trim();});
+   cb(lines.map(function(l){return l.split(/[,;\t]/).map(function(c){return c.replace(/^"|"$/g,'').trim();});}));};rd.readAsText(file);return;}
+ xlEnsureSheetJS(function(ok){if(!ok)return alert(arcT('مكتبة الإكسيل ما حملتش','Excel library failed to load'));
+  var rd=new FileReader();rd.onload=function(){try{
+   var wb=XLSX.read(new Uint8Array(rd.result),{type:'array',cellDates:true});
+   var ws=wb.Sheets[wb.SheetNames[0]];
+   cb(XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:'',blankrows:false}));
+  }catch(e){alert(arcT('الملف ما اتقراش','Could not read file'));}};rd.readAsArrayBuffer(file);});
+}
+function arcFileChosen(inp){
+ var file=inp.files&&inp.files[0];if(!file)return;
+ arcRowsFromFile(file,function(rows){
+  var head=(rows[0]||[]).map(function(c){return String(c||'').toUpperCase();});
+  var hasHead=head.some(function(h){return /LAT|LNG|LON|EQUIP|ORDER|X|Y|NORTH|EAST/.test(h);});
+  var idx=function(re){return head.findIndex(function(h){return re.test(h);});};
+  var iName=hasHead?idx(/EQUIP|NAME|NO|رقم/):0,iType=hasHead?idx(/TYPE|نوع/):-1,
+      iOrder=hasHead?idx(/ORDER/):-1,iLat=hasHead?idx(/^LAT|Y$/):-1,iLng=hasHead?idx(/LNG|LON|^X$/):-1;
+  var body=hasHead?rows.slice(1):rows,pts=[],bad=[];
+  body.forEach(function(r,ri){
+   var lat=iLat>=0?parseFloat(arcDigits(r[iLat])):NaN,lng=iLng>=0?parseFloat(arcDigits(r[iLng])):NaN,c=null;
+   if(isFinite(lat)&&isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180)c={lat:lat,lng:lng};
+   else c=arcParseCoord(r.join(' '),arcZoneSel());
+   var nm=iName>=0?String(r[iName]==null?'':r[iName]).trim():'';
+   if(c)pts.push({name:nm||('P'+(pts.length+1)),type:iType>=0?String(r[iType]||''):'',orderNo:iOrder>=0?String(r[iOrder]||''):'',lat:c.lat,lng:c.lng,row:ri+(hasHead?2:1)});
+   else bad.push({row:ri+(hasHead?2:1),text:r.join(' | ')});});
+  _arcImport={points:pts,bad:bad};
+  /* compare with existing FL equipment numbers */
+  var existing={};var eqCols=flCols.map(function(c,i){return{c:String(c||''),i:i};}).filter(function(x){return /(RMU|FL|MP|TR)\s*-?\s*EQ/i.test(x.c);});
+  (flRows||[]).forEach(function(r){eqCols.forEach(function(ec){var v=String(r[ec.i]==null?'':r[ec.i]).trim();if(v)existing[v]=r;});});
+  var upd=0,fresh=0,same=0,diffs=[];
+  pts.forEach(function(p){if(existing[p.name]){upd++;}else fresh++;});
+  var h='<p><b>'+pts.length+'</b> '+arcT('نقطة اتعرف عليها','points recognized')+
+   (bad.length?' — <span style="color:#FF8A80"><b>'+bad.length+'</b> '+arcT('ما اتعرفش عليها','unrecognized')+'</span>':'')+'</p>'+
+   '<p>'+arcT('مقارنة براصد','Compared with RASED')+': <b>'+upd+'</b> '+arcT('هيتحدث (موجود)','to update (existing)')+' — <b>'+fresh+'</b> '+arcT('جديد','new')+'</p>';
+  if(pts.length)h+='<div class="tableWrap"><table class="repTbl"><thead><tr><th>Name</th><th>Lat</th><th>Lng</th><th>'+arcT('الحالة','Status')+'</th></tr></thead><tbody>'+
+   pts.slice(0,50).map(function(p){var ex=!!existing[p.name];
+    return '<tr'+(ex?' style="background:rgba(255,23,68,.15)"':'')+'><td>'+esc(p.name)+'</td><td>'+p.lat.toFixed(7)+'</td><td>'+p.lng.toFixed(7)+'</td><td>'+(ex?arcT('موجود — هيتحدث','existing — update'):arcT('جديد','new'))+'</td></tr>';}).join('')+'</tbody></table></div>';
+  if(bad.length)h+='<p style="color:#FF8A80">'+bad.slice(0,20).map(function(b){return arcT('صف','Row')+' '+b.row+': '+esc(b.text);}).join('<br>')+'</p>';
+  document.getElementById('arcImportOut').innerHTML=h;
+  document.getElementById('arcConvBtn').style.display=pts.length?'':'none';
+  document.getElementById('arcApplyBtn').style.display=pts.length?'':'none';
+ });
+ inp.value='';
+}
+function arcExportConverted(){if(_arcImport)arcExportPoints(_arcImport.points,'converted-file');}
+function arcApplyImport(){
+ if(!_arcImport||!_arcImport.points.length)return;
+ if(!can('arcgis','edit')&&!can('arcgis','add'))return alert(arcT('ماعندكش صلاحية','No permission'));
+ var pts=_arcImport.points;
+ if(!confirm(arcT('تحديث راصد بـ'+pts.length+' نقطة؟ الموجود هيتحدث إحداثياته والجديد هيتضاف كنقطة رسم.','Update RASED with '+pts.length+' points?')))return;
+ var added=0,updated=0;
+ pts.forEach(function(p){
+  var ex=(mapDrawData||[]).find(function(x){return x.kind!=='cable'&&String(x.no||'').trim()===String(p.name).trim();});
+  if(ex){ex.lat=p.lat;ex.lng=p.lng;updated++;}
+  else{mapDrawData.push({id:'arc'+Date.now()+'-'+added,kind:'pin',no:p.name,lat:p.lat,lng:p.lng,orderNo:p.orderNo||'',by:currentUser?currentUser.name:'',time:new Date().toISOString()});added++;}
+ });
+ autoSave();arcLog('import-update',pts.length);
+ alert(arcT('اتحدث '+updated+' واتضاف '+added+' ✅','Updated '+updated+', added '+added+' ✅'));
+}
+function renderArcgis(){
+ var z=document.getElementById('arcZone');
+ if(z&&z.options.length<2){for(var i=36;i<=42;i++){var o=document.createElement('option');o.value=i;o.textContent='Zone '+i+'N';z.appendChild(o);}}
+ arcDestNote();arcRenderLog();arcConvertOne();
+}
+</script>
 </body>
 </html>
