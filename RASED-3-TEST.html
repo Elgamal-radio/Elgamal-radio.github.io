@@ -15874,5 +15874,261 @@ X1BDzCv5QLfAyXrCB+u8s1DMKWY2mxh8TvXUJF7yqXSJDNN9xBrF9s+8StzXtmE+l4MDDMtmuqzv
 2iobHmmtyiDlCebVl01TNy1QHu4vlNZVZne4Wlx3dvPypr2dV9k71XDE1NJ3DQA=
 </script>
 
+<!-- RASED manager-only local assistant (2026-12-29): local rules only, no external AI, no fetch.
+     Visible only to manager, hidden on login and on CAD page (CAD assistant unchanged). -->
+<style>
+#rasedMgrAiBtn{position:fixed;bottom:calc(var(--navH,68px) + 14px);inset-inline-end:14px;z-index:99990;background:#FF7A00;color:#fff;border:2px solid #fff3;border-radius:999px;padding:12px 16px;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 8px 24px #0008;display:none}
+#rasedMgrAiPanel{position:fixed;bottom:calc(var(--navH,68px) + 70px);inset-inline-end:14px;z-index:99991;width:min(430px,94vw);max-height:min(72dvh,640px);display:none;flex-direction:column;background:var(--card,#12233d);color:var(--text,#fff);border:1px solid var(--border,#335);border-radius:18px;box-shadow:0 16px 44px #000a;overflow:hidden;font-family:inherit}
+#rasedMgrAiPanel.open{display:flex}
+#rasedMgrAiHead{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#0A1628;color:#fff}
+#rasedMgrAiHead b{flex:1;font-size:16px}
+#rasedMgrAiHead small{display:block;font-weight:600;opacity:.85;font-size:11.5px}
+#rasedMgrAiHead button{background:#ffffff22;color:#fff;border:0;border-radius:9px;padding:7px 10px;font-weight:900;cursor:pointer}
+#rasedMgrAiLog{padding:12px;overflow-y:auto;line-height:1.75;font-size:14.5px}
+.rasedMgrAiMsg{margin:0 0 10px;padding:10px 12px;border-radius:14px;white-space:pre-wrap;word-break:break-word}
+.rasedMgrAiMsg.me{background:#FF7A00;color:#fff;margin-inline-start:36px}
+.rasedMgrAiMsg.bot{background:var(--card2,#1a3050);margin-inline-end:18px}
+.rasedMgrAiMsg button{display:inline-block;margin:6px 4px 0 0;background:#FF7A00;color:#fff;border:0;border-radius:9px;padding:7px 11px;font-weight:800;cursor:pointer}
+#rasedMgrAiChips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
+#rasedMgrAiChips button{background:var(--input,#1a3050);color:var(--text,#fff);border:1px solid var(--border,#335);border-radius:999px;padding:7px 11px;font-weight:800;cursor:pointer;font-size:13px}
+#rasedMgrAiForm{display:flex;gap:7px;padding:11px;border-top:1px solid var(--border,#335)}
+#rasedMgrAiInput{flex:1;min-width:0;border-radius:11px;padding:11px;font-size:15px}
+#rasedMgrAiForm button{border:0;border-radius:11px;padding:0 14px;font-weight:900;cursor:pointer;background:#FF7A00;color:#fff}
+#rasedMgrAiVoice{background:var(--input,#1a3050)!important;color:var(--text,#fff)!important;border:1px solid var(--border,#335)!important}
+@media(max-width:640px){#rasedMgrAiBtn{padding:11px 13px;font-size:14px}#rasedMgrAiPanel{inset-inline-end:3vw}}
+</style>
+<button type="button" id="rasedMgrAiBtn" aria-label="مساعد راصد للمدير">✨ مساعد راصد</button>
+<section id="rasedMgrAiPanel" aria-label="مساعد راصد المحلي للمدير فقط">
+  <div id="rasedMgrAiHead"><b>✨ مساعد راصد<small>محلي على جهازك — للمدير فقط، ومش بيبعت شغلك بره</small></b><button type="button" id="rasedMgrAiClose" aria-label="إغلاق">✕</button></div>
+  <div id="rasedMgrAiLog"></div>
+  <div id="rasedMgrAiChips"></div>
+  <form id="rasedMgrAiForm"><button type="button" id="rasedMgrAiVoice" title="صوت">🎙️</button><input id="rasedMgrAiInput" placeholder="اكتب أو اتكلم… مثال: شغل النهاردة" autocomplete="off"><button type="submit">تنفيذ</button></form>
+</section>
+<script>
+(function(){
+'use strict';
+var btn=document.getElementById('rasedMgrAiBtn'),panel=document.getElementById('rasedMgrAiPanel'),log=document.getElementById('rasedMgrAiLog'),chips=document.getElementById('rasedMgrAiChips'),form=document.getElementById('rasedMgrAiForm'),input=document.getElementById('rasedMgrAiInput'),voiceBtn=document.getElementById('rasedMgrAiVoice');
+function mgr(){try{return typeof isManagerUser==='function'&&isManagerUser();}catch(e){return false;}}
+function page(){try{return typeof _curPage!=='undefined'?_curPage:'';}catch(e){return '';}}
+function visible(){
+  var app=document.getElementById('mainApp');
+  var on=mgr()&&app&&app.style.display!=='none'&&page()!=='cadPage';
+  btn.style.display=on?'block':'none';
+  if(!on){panel.classList.remove('open');log.innerHTML='';}
+  return on;
+}
+function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function norm(v){
+  var s=String(v==null?'':v).toLowerCase();
+  s=s.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);});
+  return s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim();
+}
+function arr(v){return Array.isArray(v)?v:[];}
+function allOrders(){
+  var out=[];
+  arr(typeof connOrders!=='undefined'?connOrders:[]).forEach(function(o){out.push({list:'توصيلات',o:o});});
+  arr(typeof projOrders!=='undefined'?projOrders:[]).forEach(function(o){out.push({list:'مشاريع',o:o});});
+  return out;
+}
+function stageName(o){var n=['مسح','PDF','تصميم','تسليم','تم'];return n[(+o.stage||1)-1]||('مرحلة '+o.stage);}
+function late(o){try{return typeof isLate==='function'?isLate(o):(+o.stage!==5&&o.deadline&&o.deadline<new Date().toISOString().slice(0,10));}catch(e){return false;}}
+function today(){return new Date().toISOString().slice(0,10);}
+function plusDays(n){var d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
+function orderLine(x){var o=x.o;return '• '+esc(o.no||'بدون رقم')+' — '+esc(x.list)+' — '+esc(stageName(o))+(o.place?' — '+esc(o.place):'')+(o.deadline?' — آخر موعد '+esc(o.deadline):'')+(late(o)?' 🔴 متأخر':'');}
+function openOrderBtn(x){return '<button type="button" data-mgr-open="'+esc(x.list)+'|'+esc(x.o.no||'')+'">افتح '+esc(x.o.no||'')+'</button>';}
+function say(html,me){
+  if(!mgr())return;
+  var d=document.createElement('div');d.className='rasedMgrAiMsg '+(me?'me':'bot');d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;
+}
+function missingFields(o){
+  var m=[];
+  if(!String(o.no||'').trim())m.push('رقم الأمر');
+  if(!String(o.place||'').trim())m.push('المكان');
+  if(!String(o.date||'').trim())m.push('تاريخ الأمر');
+  if(!String(o.deadline||'').trim()&&+o.stage!==5)m.push('آخر موعد');
+  if(!String(o.survey||'').trim())m.push('المسح بواسطة');
+  if(+o.stage>=2&&!String(o.pdf||'').trim())m.push('PDF بواسطة');
+  if(+o.stage>=3&&!String(o.design||'').trim())m.push('التصميم بواسطة');
+  return m;
+}
+function summary(){
+  var all=allOrders(),open=all.filter(function(x){return +x.o.stage!==5;}),done=all.length-open.length;
+  var lateL=all.filter(function(x){return late(x.o);});
+  var due=all.filter(function(x){return +x.o.stage!==5&&x.o.deadline&&x.o.deadline>=today()&&x.o.deadline<=plusDays(1);});
+  var miss=all.filter(function(x){return missingFields(x.o).length;});
+  var byStage=[0,0,0,0,0,0];all.forEach(function(x){byStage[Math.min(5,Math.max(1,+x.o.stage||1))]++;});
+  var fl=arr(typeof flRows!=='undefined'?flRows:[]).length;
+  var gis=arr(typeof gisPoints!=='undefined'?gisPoints:[]).length;
+  var ab=arr(typeof asbuiltList!=='undefined'?asbuiltList:[]).length;
+  var readyAb=all.filter(function(x){return +x.o.stage===4||+x.o.stage===5;}).length;
+  return 'شغل النهاردة يا أبو:\n'+
+    '• أوامر مفتوحة: '+open.length+' — خلصت: '+done+' — الكل: '+all.length+'\n'+
+    '• المراحل: مسح '+byStage[1]+'، PDF '+byStage[2]+'، تصميم '+byStage[3]+'، تسليم '+byStage[4]+'، تم '+byStage[5]+'\n'+
+    '• 🔴 متأخر: '+lateL.length+' — يستحق النهاردة/بكرة: '+due.length+' — ناقص بيانات: '+miss.length+'\n'+
+    '• FL: '+fl+' صف — نقط GIS: '+gis+' — As Built محفوظ: '+ab+' (جاهز للتوثيق من الأوامر: '+readyAb+')\n'+
+    'قولّي: «المتأخر» أو «الناقص» أو «دور على رقم الأمر».';
+}
+function listOrders(title,items,extra){
+  if(!items.length)return title+': مفيش حاجة دلوقتي ✅';
+  var html=title+' ('+items.length+'):\n'+items.slice(0,10).map(orderLine).join('\n');
+  if(items.length>10)html+='\n… ولسه '+(items.length-10)+' تانيين.';
+  if(extra)html+='\n'+extra(items);
+  html+='<br>'+items.slice(0,5).map(openOrderBtn).join('');
+  return html;
+}
+function searchOrders(q,raw){
+  var term=raw.replace(/^(دور|ابحث|بحث|هات|افتح|شوف|عاوز|عايز)\s+(على|عن)?\s*/,'').replace(/^(امر|أمر|اوردر|order)\s*/i,'').trim();
+  var nums=raw.match(/[0-9][0-9\-]{2,}/g);
+  if(nums&&nums.length)term=nums.sort(function(a,b){return b.length-a.length;})[0];
+  if(!term||term.length<2)return 'اكتب رقم الأمر أو المكان أو اسم العامل، مثال: «دور على 100100».';
+  var nt=norm(term);
+  var hits=allOrders().filter(function(x){
+    var o=x.o;var hay=norm([o.no,o.code,o.fl,o.conn,o.place,o.survey,o.pdf,o.design,o.delivery,o.note,stageName(o),x.list].concat(arr(o.ex)).join(' '));
+    return hay.indexOf(nt)>=0;
+  });
+  if(!hits.length)return 'ما لقيتش «'+esc(term)+'» في التوصيلات والمشاريع. جرّب رقم الأمر بالحرف.';
+  return listOrders('لقيت «'+esc(term)+'»',hits);
+}
+function workload(){
+  var counts={};
+  allOrders().filter(function(x){return +x.o.stage!==5;}).forEach(function(x){
+    [x.o.survey,x.o.pdf,x.o.design,x.o.delivery].forEach(function(n){n=String(n||'').trim();if(n)counts[n]=(counts[n]||0)+1;});
+  });
+  var rows=Object.keys(counts).map(function(k){return [k,counts[k]];}).sort(function(a,b){return b[1]-a[1];});
+  if(!rows.length)return 'مفيش شغل مفتوح متوزع على الفريق دلوقتي.';
+  return 'الشغل المفتوح على الفريق (ذكر الاسم في المسح/PDF/التصميم/التسليم):\n'+rows.slice(0,12).map(function(r){return '• '+esc(r[0])+': '+r[1];}).join('\n');
+}
+function flSummary(){
+  var rows=arr(typeof flRows!=='undefined'?flRows:[]),cols=arr(typeof flCols!=='undefined'?flCols:[]);
+  var eqIdx=[];cols.forEach(function(c,i){if(/RMU-EQ|FL-EQ|MP-EQ|TR-EQ/i.test(String(c)))eqIdx.push(i);});
+  var seen={},dups=0,empty=0;
+  rows.forEach(function(r){
+    var vals=eqIdx.map(function(i){return String((r||[])[i]==null?'':r[i]).trim();}).filter(Boolean);
+    if(eqIdx.length&&!vals.length)empty++;
+    vals.forEach(function(v){var k=norm(v).replace(/^0+(?=\d)/,'');if(seen[k])dups++;else seen[k]=1;});
+  });
+  return 'ملخص FL:\n• صفوف: '+rows.length+' — أعمدة: '+cols.length+'\n• أعمدة معدات معروفة: '+(eqIdx.length?eqIdx.map(function(i){return esc(cols[i]);}).join('، '):'مش ظاهرة بالاسم ده')+'\n• صفوف من غير رقم معدة في أعمدة المعدات: '+empty+'\n• قيم معدات مكررة: '+dups+(dups?' 🔴':' ✅')+'\n<button type="button" data-mgr-go="flPage">افتح FL</button>';
+}
+function gisSummary(){
+  var pts=arr(typeof gisPoints!=='undefined'?gisPoints:[]);
+  var linked=pts.filter(function(p){return String(p.equip||'').trim();}).length;
+  return 'ملخص GIS:\n• نقط محفوظة: '+pts.length+' — مربوطة بمعدة FL: '+linked+' — مش مربوطة: '+(pts.length-linked)+'\n<button type="button" data-mgr-go="arcgisPage">افتح GIS</button>';
+}
+function asbuiltSummary(){
+  var all=allOrders(),ready=all.filter(function(x){return +x.o.stage===4||+x.o.stage===5;});
+  var saved=arr(typeof asbuiltList!=='undefined'?asbuiltList:[]).length;
+  return 'ملخص As Built:\n• أوامر في تسليم/تم جاهزة للتوثيق: '+ready.length+'\n• سجلات As Built محفوظة: '+saved+'\n<button type="button" data-mgr-go="asbuiltPage">افتح As Built</button>';
+}
+function nav(q){
+  var map=[
+    [/كاد|cad/,'cadPage','فتحت الكاد، ومساعد الكاد هناك زي ما هو.'],
+    [/gis|ارك|أرك/,'arcgisPage','فتحت GIS.'],
+    [/خريطه|خريطة|ماب/,'mapPage','فتحت الخريطة.'],
+    [/تتبع|تراك/,'trackPage','فتحت التتبع.'],
+    [/\bfl\b|اف ال/,'flPage','فتحت FL.'],
+    [/اسبيلت|as ?built/,'asbuiltPage','فتحت As Built.'],
+    [/فريق|عمال/,'teamPage','فتحت الفريق.'],
+    [/محادثه|شات/,'chatPage','فتحت المحادثة.'],
+    [/تقرير|ريبورت/,'reportPage','فتحت التقرير.'],
+    [/اعدادات|إعدادات/,'settingsPage','فتحت الإعدادات.'],
+    [/جديد|اضافه|إضافة/,'addPage','فتحت إضافة جديد.'],
+    [/رئيسيه|رئيسية|داشبورد/,'mainPage','فتحت الرئيسية.']
+  ];
+  for(var i=0;i<map.length;i++){if(map[i][0].test(q)){try{go(map[i][1]);}catch(e){}return map[i][2];}}
+  if(/توصيلات/.test(q)){try{setList('توصيلات');go('homePage');}catch(e){}return 'فتحت التوصيلات.';}
+  if(/مشاريع/.test(q)){try{setList('مشاريع');go('homePage');}catch(e){}return 'فتحت المشاريع.';}
+  return null;
+}
+function answer(raw){
+  if(!mgr())return;
+  var q=norm(raw);
+  if(!q)return;
+  say(esc(raw),true);
+  var out=null;
+  if(/تقدر تعمل ايه|بتعمل ايه|مساعده|مساعدة|help|اوامرك/.test(q)){
+    out='أقدر محليًا ومن غير ما أبعت شغلك بره:\n• «شغل النهاردة» ملخص المراحل والمتأخر والناقص\n• «المتأخر» و«الناقص» و«يستحق بكرة»\n• «دور على 100100» أو مكان/عامل\n• «الشغل على مين» توزيع الفريق\n• «ملخص FL» و«ملخص GIS» و«ملخص As Built»\n• «افتح الخريطة/التقرير/الكاد» تنقّل بين القوائم\nمساعد الكاد لوحده جوه قائمة كاد زي ما هو.';
+  }else if(/شغل النهاردة|شغل اليوم|ملخص|النهاردة|اليوم|ترتيب الشغل/.test(q)&&!/fl|gis|اسبيلت|as ?built/.test(q)){
+    out=summary();
+  }else if(/متاخر|متأخر|عدى|فات/.test(q)){
+    out=listOrders('🔴 الأوامر المتأخرة',allOrders().filter(function(x){return late(x.o);}));
+  }else if(/ناقص|بيانات ناقصه|مش كامل/.test(q)){
+    var miss=allOrders().map(function(x){return {list:x.list,o:x.o,m:missingFields(x.o)};}).filter(function(x){return x.m.length;});
+    out=listOrders('⚠️ أوامر ناقصها بيانات',miss,function(items){return items.slice(0,5).map(function(x){return '• '+esc(x.o.no||'')+' ناقص: '+esc(x.m.join('، '));}).join('\n');});
+  }else if(/بكره|بكرة|يستحق|قرب|deadline/.test(q)){
+    out=listOrders('⏰ يستحق النهاردة أو بكرة',allOrders().filter(function(x){return +x.o.stage!==5&&x.o.deadline&&x.o.deadline>=today()&&x.o.deadline<=plusDays(1);}));
+  }else if(/على مين|توزيع|حمل|شغل الفريق|مين شغال/.test(q)){
+    out=workload();
+  }else if(/\bfl\b|اف ال|معدات fl/.test(q)&&/ملخص|كم|عدد|مكرر|ناقص/.test(q)){
+    out=flSummary();
+  }else if(/gis|نقط/.test(q)&&/ملخص|كم|عدد/.test(q)){
+    out=gisSummary();
+  }else if(/اسبيلت|as ?built|كميات/.test(q)&&/ملخص|كم|عدد|جاهز/.test(q)){
+    out=asbuiltSummary();
+  }else if(/^(افتح|روح|وديني|هات قايمه|هات قائمة)/.test(q)){
+    out=nav(q)||'أفتح أنهي قائمة؟ الخريطة، FL، GIS، الكاد، التقرير، الفريق…';
+  }else if(/دور|ابحث|بحث|هات امر|هات أمر|امر رقم|أمر رقم|[0-9]{4,}/.test(q)){
+    out=searchOrders(q,raw);
+  }else{
+    out=nav(q);
+    if(!out)out='فهمت إنك عاوز: «'+esc(raw)+'»\nجرّب: «شغل النهاردة»، «المتأخر»، «الناقص»، «دور على رقم الأمر»، أو «افتح التقرير». ولو عاوز رسم، مساعد الكاد جوه قائمة كاد.';
+  }
+  say(out);
+  renderChips();
+}
+function contextChips(){
+  var p=page();
+  if(p==='flPage')return ['ملخص FL','الناقص','شغل النهاردة'];
+  if(p==='arcgisPage')return ['ملخص GIS','ملخص FL','شغل النهاردة'];
+  if(p==='asbuiltPage')return ['ملخص As Built','المتأخر','شغل النهاردة'];
+  if(p==='teamPage')return ['الشغل على مين','المتأخر','شغل النهاردة'];
+  if(p==='reportPage')return ['شغل النهاردة','المتأخر','الناقص'];
+  if(p==='mapPage'||p==='trackPage')return ['شغل النهاردة','المتأخر','دور على أمر'];
+  return ['شغل النهاردة','المتأخر','الناقص','الشغل على مين','تقدر تعمل ايه'];
+}
+function renderChips(){
+  if(!mgr()){chips.innerHTML='';return;}
+  chips.innerHTML=contextChips().map(function(c){return '<button type="button" data-mgr-chip="'+esc(c)+'">'+esc(c)+'</button>';}).join('');
+}
+btn.addEventListener('click',function(){
+  if(!visible())return;
+  panel.classList.toggle('open');
+  if(panel.classList.contains('open')){
+    if(!log.children.length)say('أهلًا يا أبو، أنا مساعد راصد المحلي للمدير فقط. شغلك ما بيتبعتش بره.\n'+summary());
+    renderChips();setTimeout(function(){input.focus();},50);
+  }
+});
+document.getElementById('rasedMgrAiClose').addEventListener('click',function(){panel.classList.remove('open');});
+form.addEventListener('submit',function(e){e.preventDefault();var v=input.value.trim();if(!v)return;input.value='';answer(v);});
+chips.addEventListener('click',function(e){var b=e.target.closest('[data-mgr-chip]');if(b)answer(b.getAttribute('data-mgr-chip'));});
+log.addEventListener('click',function(e){
+  if(!mgr())return;
+  var g=e.target.closest('[data-mgr-go]');if(g){try{go(g.getAttribute('data-mgr-go'));}catch(err){}return;}
+  var b=e.target.closest('[data-mgr-open]');if(!b)return;
+  var parts=b.getAttribute('data-mgr-open').split('|');
+  try{
+    setList(parts[0]);go('homePage');
+    var s=document.getElementById('searchInput');if(s)s.value=parts[1];
+    if(typeof render==='function')render(parts[1]);
+    panel.classList.remove('open');
+  }catch(err){}
+});
+voiceBtn.addEventListener('click',function(){
+  if(!mgr())return;
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){say('الصوت مش متاح في المتصفح ده، اكتب طلبك وأنا أنفذه محليًا.');return;}
+  try{
+    var r=new SR();r.lang='ar-EG';r.interimResults=false;
+    voiceBtn.textContent='⏺️';
+    r.onresult=function(ev){var t=ev.results[0][0].transcript;input.value=t;answer(t);};
+    r.onend=function(){voiceBtn.textContent='🎙️';};
+    r.onerror=function(){voiceBtn.textContent='🎙️';say('ما سمعتش كويس، جرّب تاني أو اكتب.');};
+    r.start();
+  }catch(e){voiceBtn.textContent='🎙️';say('الصوت ما اشتغلش هنا، اكتب طلبك.');}
+});
+window.rasedManagerAssistant={answer:answer,visible:visible,summary:summary};
+visible();setInterval(visible,700);
+})();
+</script>
+
 </body>
 </html>
