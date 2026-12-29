@@ -1228,7 +1228,7 @@ document.addEventListener('submit',function(e){
 <div id="sideOverlay" class="sideOverlay" onclick="toggleMenu(false)"></div>
 <div id="sideMenu" class="sideMenu"><div style="display:flex;justify-content:space-between;align-items:center"><b>☰ القايمة</b><button onclick="toggleMenu(false)" style="background:#D32F2F;border:none;color:#fff;padding:6px 10px;border-radius:8px;cursor:pointer">✕</button></div><div id="sideLinks"></div><a onclick="openSettings()">⚙️ الإعدادات</a><div style="margin-top:14px;border-top:2px solid #FF7A00;padding-top:10px"><b>🎨 الثيمات - 16 لون</b><div class="themeSection">🌙 غامق</div><div class="themeRow"><button onclick="setTheme('dark')" style="background:#0A1628;color:#fff">غامق</button><button onclick="setTheme('blueDark')" style="background:#14365F;color:#fff">أزرق غامق</button><button onclick="setTheme('greenDark')" style="background:#14382A;color:#fff">أخضر غامق</button><button onclick="setTheme('orangeDark')" style="background:#2A1E0F;color:#FFB800">برتقالي غامق</button><button onclick="setTheme('purpleDark')" style="background:#2E1A4D;color:#fff">موف غامق</button><button onclick="setTheme('tealDark')" style="background:#0F4A4A;color:#fff">تركوازي غامق</button><button onclick="setTheme('redDark')" style="background:#4D1A1A;color:#fff">أحمر غامق</button><button onclick="setTheme('brownDark')" style="background:#3A2A14;color:#fff">بني غامق</button></div><div class="themeSection">☀️ فاتح</div><div class="themeRow"><button onclick="setTheme('light')" style="background:#fff;color:#000">فاتح</button><button onclick="setTheme('blueLight')" style="background:#DCE8FF;color:#0B1E3A">أزرق فاتح</button><button onclick="setTheme('greenLight')" style="background:#D6EDDE;color:#0A1F16">أخضر فاتح</button><button onclick="setTheme('orangeLight')" style="background:#FFEED6;color:#1A120A">برتقالي فاتح</button><button onclick="setTheme('purpleLight')" style="background:#E6DCFF;color:#1A0A2E">موف فاتح</button><button onclick="setTheme('tealLight')" style="background:#D0EDED;color:#062A2A">تركوازي فاتح</button><button onclick="setTheme('pinkLight')" style="background:#FFE0EC;color:#2A0A1E">وردي فاتح</button><button onclick="setTheme('grayLight')" style="background:#E2E8F0;color:#0F172A">رمادي فاتح</button></div></div></div>
 <div id="loginScreen" class="loginScreen"><div class="loginBox"><div style="font-size:36px;font-weight:900">📡 RASED <span style="color:#FF7A00">GIS</span></div><p style="color:#B8C6D9;margin:8px 0">Login <span style="width:10px;height:10px;border-radius:50%;background:#00C853;display:inline-block"></span> <small style="color:#7CFF9A">متصل</small></p><div style="background:#0A1628;border:1px solid #FF7A00;border-radius:12px;padding:10px;margin:10px 0"><b>Moaz Eljamal</b><br><small style="color:#B8C6D9">Eng. Elgamal - RASED GIS</small></div><div style="font-weight:800;color:#FFB800;margin:14px 0 8px">🔐 دخول بالحساب</div><label style="text-align:right">إيميل الحساب</label><input id="acctEmail" type="email" value="mmeljamal@gmail.com" autocomplete="username" onkeydown="if(event.key==='Enter') doAccountLogin()"><label style="text-align:right">باسورد الحساب</label><input id="acctPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter') doAccountLogin()"><button id="acctBtn" class="btn-green" style="width:100% !important;max-width:none;margin-top:12px;background:#1565C0 !important" onclick="doAccountLogin()">🔐 دخول بالحساب</button><br><button onclick="forgotAccountPass()" style="background:none;border:none;color:#FFB800;cursor:pointer;margin-top:10px;font-weight:700;text-decoration:underline">نسيت باسورد الحساب؟</button><p id="acctMsg" style="color:#FF1744;margin-top:8px"></p><div class="lockVer"></div><button onclick="hardReset()" style="background:none;border:1px solid #555;color:#888;padding:6px 10px;border-radius:8px;cursor:pointer;margin-top:10px;font-size:11px">لو مبيفتحش دوس هنا</button></div></div>
-<div id="mainApp" style="display:none"><div class="top"><button class="menuBtn" title="القايمة / Menu" aria-label="القايمة / Menu" onclick="toggleMenu(true)">☰</button><button class="themeBtn" title="الوضع الليلي / Night mode" aria-label="الوضع الليلي / Night mode" onclick="toggleThemeQuick()">🌙<span class="hdrWide"> / ☀️</span></button><div class="logo"><span class="logoIco">📡</span> RASED <span>GIS</span> <span class="connBadge" title="متصل / Online" style="font-size:11px;background:#00C853;padding:2px 8px;border-radius:10px">🟢 <span class="hdrWide">متصل</span></span></div><div class="creditLine" dir="rtl" style="font-size:11px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.6;text-align:center;padding:0 10px">تطوير وتصميم: Eng. Moaaz Elgamal - mmeljamal@gmail.com - جميع الحقوق محفوظة © 2026 <span id="pasteVerMark" style="color:#FFB800">• نسخة الأرك 2</span></div><div class="userCenter"><span id="currentUserName"></span><span class="hdrSep"> - </span><button title="خروج / Logout" onclick="doLogout()">خروج</button><span class="hdrSep"> | </span><span id="userBadge">مدير</span><span id="trackPill"></span></div><div class="topRow"><button id="topBack" title="رجوع / Back" aria-label="رجوع / Back" onclick="goBack()" style="display:none">⬅<span class="hdrWide"> رجوع / Back</span></button><button id="langBtn" data-nt="1" title="EN / عربي" aria-label="EN / عربي" onclick="toggleLang()">EN</button></div></div>
+<div id="mainApp" style="display:none"><div class="top"><button class="menuBtn" title="القايمة / Menu" aria-label="القايمة / Menu" onclick="toggleMenu(true)">☰</button><button class="themeBtn" title="الوضع الليلي / Night mode" aria-label="الوضع الليلي / Night mode" onclick="toggleThemeQuick()">🌙<span class="hdrWide"> / ☀️</span></button><div class="logo"><span class="logoIco">📡</span> RASED <span>GIS</span> <span class="connBadge" title="متصل / Online" style="font-size:11px;background:#00C853;padding:2px 8px;border-radius:10px">🟢 <span class="hdrWide">متصل</span></span></div><div class="creditLine" dir="rtl" style="font-size:11px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.6;text-align:center;padding:0 10px">تطوير وتصميم: Eng. Moaaz Elgamal - mmeljamal@gmail.com - جميع الحقوق محفوظة © 2026 <span id="pasteVerMark" style="color:#FFB800">• نسخة الأرك 3</span></div><div class="userCenter"><span id="currentUserName"></span><span class="hdrSep"> - </span><button title="خروج / Logout" onclick="doLogout()">خروج</button><span class="hdrSep"> | </span><span id="userBadge">مدير</span><span id="trackPill"></span></div><div class="topRow"><button id="topBack" title="رجوع / Back" aria-label="رجوع / Back" onclick="goBack()" style="display:none">⬅<span class="hdrWide"> رجوع / Back</span></button><button id="langBtn" data-nt="1" title="EN / عربي" aria-label="EN / عربي" onclick="toggleLang()">EN</button></div></div>
 <div id="mainPage"><div class="pageTitle"><h1>🏠 <span>الرئيسية / Dashboard</span></h1><button class="btn noPrint pPrintBtn" title="طباعة" onclick="printDash()">🖨️</button><p style="color:#B8C6D9;font-size:13px;margin-top:4px">لامة كل شغلك - توصيلات + مشاريع - مش تقرير، التقرير للاكسيل بس</p></div>
 <div class="dashTop"><div class="dashCard" onclick="dashOpen('all')"><b id="dashTotal">0</b><span>📦 إجمالي شغلي كله</span><div id="dashTotalPct" style="color:#FFB800;font-weight:900;margin-top:4px"></div></div><div class="dashCard" onclick="dashOpen('late')" style="border-color:#D32F2F"><b id="dashLate" style="color:#FF5252">0</b><span>🔴 المتأخر - عدى الـ Deadline</span><div id="dashLatePct" style="color:#FF8A80;font-weight:900;margin-top:4px"></div></div><div class="dashCard" onclick="dashOpen('done')" style="border-color:#00C853"><b id="dashDone" style="color:#00C853">0</b><span>✅ تم / Done</span><div id="dashDonePct" style="color:#7CFF9A;font-weight:900;margin-top:4px"></div></div></div>
 <div class="card"><b>📊 الدايرة البيانية - النسب % - كل شغلك</b><div class="pieWrap"><div><div id="pieChart" class="pie" onclick="pieClick(event)"><div class="pieCenter"><b id="pieCenterTotal" style="font-size:22px">0</b><span style="font-size:11px;color:#B8C6D9">أمر / Order</span><span id="pieCenterDone" style="font-size:11px;color:#00C853;font-weight:900"></span></div></div></div><div style="flex:1;min-width:220px" id="pieLegend"></div></div><div id="dashBars" style="margin-top:10px"></div></div>
@@ -1244,6 +1244,13 @@ document.addEventListener('submit',function(e){
 <div id="lockStatus">🔒 دوس على صف عشان يبان حالة القفل هنا</div><div class="tableWrap"><table id="mainTable"><thead><tr id="headRow"></tr></thead><tbody id="bodyRows"></tbody></table></div><div class="emptyClick" onclick="clearAllSelection()">👆 دوس هنا تشيل التظليل</div><p style="text-align:center;color:#7CFF9A" id="saveMsg"></p><div id="ordersList"></div></div>
 
 <div id="arcgisPage" style="display:none"><div class="pageTitle"><h1>🗺️ <span>GIS</span></h1></div>
+<div class="arcTabs" role="tablist" aria-label="GIS">
+<button type="button" class="arcTab" id="arcTab-table" role="tab" aria-selected="true" onclick="arcSecShow('table')">📌 جدول النقط</button>
+<button type="button" class="arcTab" id="arcTab-convert" role="tab" aria-selected="false" onclick="arcSecShow('convert')">🧭 المحول</button>
+<button type="button" class="arcTab" id="arcTab-export" role="tab" aria-selected="false" onclick="arcSecShow('export')">📤 التصدير</button>
+<button type="button" class="arcTab" id="arcTab-import" role="tab" aria-selected="false" onclick="arcSecShow('import')">📥 الاستيراد والسجل</button>
+</div>
+<div class="arcSec" id="arcSec-table">
 <div class="card" id="arcPtCard"><b>📌 جدول نقط GIS</b>
 <p style="color:var(--muted);font-size:13px">كل إحداثية تدخلها (واحدة، لصق جماعي، أو ملف) تنزل هنا صفًا وتتحفظ مع بيانات راصد. تقدر تبحث وتفلتر وترتب وتحدد وتحذف وتعدل وتزود وتطبع وتصدّر.</p>
 <div class="repRange"><div style="flex:2"><label>بحث في الجدول</label><input id="arcPtSearch" placeholder="🔍 رقم / معدة / أمر عمل / مكان / ملاحظة" oninput="arcPtRender()"></div>
@@ -1258,6 +1265,7 @@ document.addEventListener('submit',function(e){
 <button class="btn2" onclick="arcPtMiniToggle()">🗺️ خريطة صغيرة</button>
 <button class="btn2" onclick="arcPtPrint()">🖨️ طباعة الجدول</button>
 <button class="btn2" onclick="arcPtExportExcel()">📊 تصدير الجدول إكسيل</button>
+<button class="btn-green" id="arcPtExportSelBtn" style="display:none" onclick="arcPtExportDest()">📤 صدّر المحدد</button>
 <button class="btn-green" id="arcPtExportDestBtn" onclick="arcPtExportDest()">📤 تصدير الكل للوجهة</button>
 <button class="btn2" style="background:#D32F2F;color:#fff" onclick="arcPtDeleteSelected()">🗑️ حذف المحدد</button>
 </div>
@@ -1279,7 +1287,9 @@ document.addEventListener('submit',function(e){
 <div class="tableWrap" id="arcPtWrap"><table id="arcPtTable" class="repTbl"><thead id="arcPtHead"></thead><tbody id="arcPtBody"></tbody></table></div>
 <p style="color:var(--muted);font-size:12px">نسخ/لصق: حدد خلايا أو صفوف وCtrl+C، واللصق Ctrl+V داخل الجدول ينزّل صفوفًا جديدة بعد رسالة التكرار. تحديد نقطتين يوريك المسافة بينهم.</p>
 </div>
+</div>
 <div id="arcPtPrint" style="display:none"></div>
+<div class="arcSec" id="arcSec-convert" style="display:none">
 <div class="card"><b>🧭 محول الإحداثيات</b>
 <p style="color:var(--muted);font-size:13px">حط إحداثية واحدة بأي صيغة: درجات عشرية، DMS، UTM، أو رابط خرائط جوجل. التحويل فوري بين الكل.</p>
 <div class="repRange"><div style="flex:2"><label>الإحداثية</label><input id="arcCoordIn" placeholder="21.4858, 39.1925  أو  21°29'09&quot;N 39°11'33&quot;E" oninput="arcConvertOne()" onkeydown="if(event.key==='Enter'){event.preventDefault();arcConvertOne();arcPtAddOneFromConverter();}" onpaste="setTimeout(function(){arcConvertOne();if(_arcLast)arcPtAddOneFromConverter();},60)"></div>
@@ -1290,7 +1300,9 @@ document.addEventListener('submit',function(e){
 <textarea id="arcBulkIn" rows="4" style="width:100%" placeholder="RMU-1 21.4858,39.1925"></textarea>
 <div class="actions"><button class="btn-green" onclick="arcConvertBulk()">🔄 حوّل الكل وعاين</button></div>
 <div id="arcBulkOut"></div></div>
+</div>
 
+<div class="arcSec" id="arcSec-export" style="display:none">
 <div class="card"><b>📤 تصدير من راصد</b>
 <div class="repRange"><div><label>الوجهة</label><select id="arcDest" onchange="arcDestNote()"><option value="arcgis">ArcGIS Pro — إكسيل بحقول إنجليزية X/Y</option><option value="arcgiscsv">ArcGIS Pro — CSV بحقول إنجليزية X/Y</option><option value="autocad">AutoCAD — DXF نقاط + CSV ‏X,Y,Z</option><option value="civil">Civil 3D — ملف نقاط PNEZD</option><option value="earth">Google Earth — ملف KML</option></select></div>
 <div><label>النطاق</label><select id="arcScope"><option value="fl">معدات FL + إحداثيات الرسم</option><option value="orders">أوامر التوصيلات والمشاريع</option><option value="cables">الكوابل (بداية/نهاية/نوع/طول)</option></select></div>
@@ -1300,15 +1312,18 @@ document.addEventListener('submit',function(e){
 <div class="actions"><button class="btn2" onclick="arcReviewExport()">🔎 مراجعة قبل التصدير</button>
 <button class="btn-green" onclick="arcExport()">📤 تصدير</button>
 <button class="btn2" onclick="arcTemplate()">📋 قالب إكسيل جاهز</button></div></div>
+</div>
 
+<div class="arcSec" id="arcSec-import" style="display:none">
 <div class="card"><b>📥 ملف راجع / تحويل ملف لصيغة الوجهة</b>
-<p style="color:var(--muted);font-size:13px">ارفع إكسيل/CSV بأي صيغة إحداثيات، هيتحول تلقائيًا لصيغة الوجهة المختارة فوق، أو قارنه براصد وحدّث منه.</p>
+<p style="color:var(--muted);font-size:13px">ارفع إكسيل/CSV بأي صيغة إحداثيات، هيتحول تلقائيًا لصيغة الوجهة المختارة في قسم التصدير، أو قارنه براصد وحدّث منه.</p>
 <input type="file" id="arcFileIn" accept=".xlsx,.xls,.csv" onchange="arcFileChosen(this)">
 <div id="arcImportOut"></div>
 <div class="actions"><button class="btn-green" id="arcConvBtn" style="display:none" onclick="arcExportConverted()">📤 تنزيل الملف المحوّل</button>
 <button class="btn2" id="arcApplyBtn" style="display:none" onclick="arcApplyImport()">✅ تحديث راصد من الملف</button></div></div>
 
 <div class="card"><b>🧾 سجل التصدير</b><div id="arcLogList"></div></div>
+</div>
 </div>
 <div id="settingsPage" style="display:none"><div class="pageTitle"><h1>⚙️ <span>الإعدادات</span></h1></div><div id="settingsLocked" style="display:none" class="card"><b>🔒 الإعدادات مقفولة - المدير بس</b></div><div id="settingsBody"><div class="card" id="chatSettingsCard"><b>💬 إعدادات المحادثة</b><div class="setRow"><span style="flex:1">💬 المحادثة للعمال</span><span id="chatEnableState" style="font-size:12px;font-weight:900"></span><button type="button" id="chatEnableToggle" class="toggle" onclick="toggleSetting('enableChat')" aria-label="المحادثة للعمال"></button></div><div class="setRow"><span style="flex:1">🖼️ إرفاق الصور والملفات في المحادثة للعمال</span><span id="chatAttachState" style="font-size:12px;font-weight:900"></span><button type="button" id="chatAttachToggle" class="toggle" onclick="toggleSetting('chatAttach')" aria-label="إرفاق الصور والملفات في المحادثة للعمال"></button></div></div><div class="card" id="teamAccountsCard" style="display:none"><b>🔐 حسابات الفريق</b><p style="font-size:12px;margin:6px 0">اعمل حساب دخول لعامل من هنا. الإيميل لازم يبقى نفس إيميله في تبويب الفريق بالحرف، والباسورد مؤقت تديهوله وهو يغيره من «نسيت باسورد الحساب؟» لو إيميله حقيقي.</p><label>إيميل العامل</label><input id="newAcctEmail" type="email" autocomplete="off"><label>باسورد مؤقت</label><input id="newAcctPass" type="password" autocomplete="new-password"><div class="actions"><button class="btn-green" onclick="createWorkerAccount()">➕ إنشاء حساب عامل</button><button class="btn2" onclick="sendWorkerReset()">📧 إرسال رابط تغيير الباسورد</button></div><p id="acctAdminMsg" style="font-size:13px;min-height:18px"></p><p style="font-size:12px;color:#FFB800">تغيير إيميل عامل = اعمل حساب بالإيميل الجديد هنا وعدّل إيميله في تبويب الفريق. حذف أو إيقاف حساب قديم بيتم من Firebase Console (Authentication → Users)، مش من التطبيق.</p></div><div class="card"><b>🎨 الألوان</b><div id="colorSettings"></div></div><div class="card"><b>⚙️ مفاتيح</b><p style="font-size:12px;margin:6px 0 2px">فتح وقفل القوايم للعمال - انت كمدير تقدر تدخل أي قايمة دايماً</p><div id="toggleSettings"></div></div><div class="card keepOn"><b>🌐 اللغة / Language</b><select id="langSelect" onchange="setLang(this.value)"><option value="ar">عربي</option><option value="en">English</option></select></div><div class="card"><b>🔑 صلاحيات الفريق / Permissions</b><div id="permSettings"></div><div class="actions"><button class="btn2" onclick="permResetAll()">♻️ إعادة تعيين الصلاحيات الافتراضية</button></div></div><div class="card"><b>🔒 الأوامر المقفولة حاليا</b> <span class="lockVer"></span><div id="locksAdmin"></div></div><div class="card"><b>📑 القوايم: الأسماء والترتيب</b><div id="menuSettings"></div></div><div class="card"><b>✏️ أسماء الأعمدة</b><div id="colRenameSettings"></div></div><div class="card keepOn" id="exportCtlCard" style="display:none"><b>📦 تصدير كل الداتا إكسيل - المدير الأساسي بس</b><div id="exportCtlBody"></div></div><div class="card"><b>🔐 الحذف - هنا بس</b><div class="setRow"><span>الحذف للعمال</span><button id="settingsDeleteBtn" class="toggle" onclick="toggleSetting('deleteAllowed')"></button></div><p id="settingsDeleteLabel" style="color:#FFB800;font-size:12px"></p><div class="setRow"><span>قفل / فتح سريع</span><button id="deleteToggleBtn" onclick="toggleDeletePermission()" style="padding:10px 16px;border-radius:10px;font-weight:900;cursor:pointer;border:none">🔒</button></div><span id="deleteStatus" style="font-size:12px;color:#FF8A80"></span></div></div></div>
 <div id="mapPage" style="display:none"><div class="pageTitle"><h1>📍 <span>خريطة</span></h1></div><div class="card" style="display:flex;gap:8px;flex-wrap:wrap;align-items:start"><div style="flex:1;min-width:150px"><label>اختار القايمة</label><select id="mapListSelect" onchange="onMapListChosen(this.value)"><option value="توصيلات">التوصيلات / Small Works</option><option value="مشاريع">المشاريع</option><option value="الكل" selected>الكل</option></select></div><div style="flex:2;min-width:230px"><label>بحث بأمر العمل</label><div style="display:flex;gap:6px;align-items:center"><input id="mapOrderSearchInput" placeholder="🔍 رقم أمر العمل" autocomplete="off" enterkeyhint="search" aria-label="بحث برقم أمر العمل" style="flex:1;min-width:0;margin:0" oninput="onMapOrderSearchInput(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();runMapOrderSearch(true);}"><button type="button" onclick="runMapOrderSearch(true)" title="بحث" style="background:#FF7A00;border:none;color:#fff;padding:11px 13px;border-radius:10px;font-weight:900;cursor:pointer;white-space:nowrap;min-height:44px">🔍 بحث</button><button type="button" onclick="clearMapOrderSearch()" title="مسح البحث" aria-label="مسح البحث" style="background:#D32F2F;border:none;color:#fff;padding:11px 13px;border-radius:10px;font-weight:900;cursor:pointer;white-space:nowrap;min-height:44px">🧹 مسح</button></div><div id="mapOrderSearchMsg" style="font-size:12.5px;font-weight:700;line-height:1.7;min-height:20px;padding-top:2px;color:#FFB800"></div></div><div style="flex:2;min-width:190px"><label>اختار أمر العمل</label><select id="mapOrderSelect" onchange="onMapOrderChosen()"></select></div></div>
@@ -10615,10 +10630,14 @@ window._selGuardRestore=restore;
 <style>
 @media print{body.printGis *{visibility:hidden!important}body.printGis #arcPtPrint,body.printGis #arcPtPrint *{visibility:visible!important}body.printGis #arcPtPrint{position:absolute;left:0;top:0;width:100%;padding:12px;color:#000!important;background:#fff!important}body.printGis #arcPtPrint th,body.printGis #arcPtPrint td{color:#000!important;background:#fff!important;border-color:#888!important}}
 #arcPtTable td button{min-height:36px;min-width:36px;cursor:pointer}
+.arcTabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 12px 2px}
+.arcTab{flex:1;min-width:130px;min-height:48px;padding:10px 8px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:900;font-size:15px;cursor:pointer}
+.arcTab.arcTabOn{background:#FF7A00;border-color:#FF7A00;color:#fff}
+@media(max-width:640px){.arcTab{flex:1 1 42%;min-width:0;font-size:14px}}
 </style>
 <script>
 /* ===== GIS / ArcGIS list (2026-12-27) ===== */
-if(typeof EN_DICT!=='undefined')Object.assign(EN_DICT,{'محول الإحداثيات':'Coordinate converter','الإحداثية':'Coordinate','تلقائي من خط الطول':'Auto from longitude','نسخ النتيجة':'Copy result','تصدير من راصد':'Export from RASED','الوجهة':'Destination','النطاق':'Scope','أمر عمل واحد (اختياري)':'Single work order (optional)','رقم الأمر':'Order number','مراجعة قبل التصدير':'Review before export','تصدير':'Export','قالب إكسيل جاهز':'Ready Excel template','سجل التصدير':'Export log','معدات FL + إحداثيات الرسم':'FL equipment + drawing coordinates','أوامر التوصيلات والمشاريع':'Connection & project orders','الكوابل (بداية/نهاية/نوع/طول)':'Cables (start/end/type/length)','تنزيل الملف المحوّل':'Download converted file','تحديث راصد من الملف':'Update RASED from file','حوّل الكل وعاين':'Convert all & preview','الأرك برو':'GIS','جدول نقط GIS':'GIS points table','بحث في الجدول':'Search the table','فلترة':'Filter','الكل':'All','مرتبطة بمعدة FL':'Linked to FL equipment','مش مرتبطة':'Not linked','مكررة / قريبة جدًا':'Duplicate / very near','ترتيب':'Sort','الأحدث أولًا':'Newest first','الأقدم أولًا':'Oldest first','الرقم / الاسم':'No. / Name','نوع المعدة':'Equipment type','أمر العمل':'Work order','إضافة نقطة يدوية':'Add point manually','نسخ المحدد':'Copy selected','مسافة بين نقطتين':'Distance between two points','خريطة صغيرة':'Mini map','طباعة الجدول':'Print table','تصدير الجدول إكسيل':'Export table to Excel','حذف المحدد':'Delete selected','نقطة جديدة':'New point','رقم / اسم النقطة':'Point no. / name','ربط بمعدة FL (رقمها)':'Link to FL equipment (its number)','المكان':'Place','الإحداثية (أي صيغة)':'Coordinate (any format)','ملاحظة':'Note','حفظ النقطة':'Save point','إلغاء':'Cancel','نزّلها في جدول GIS':'Add it to the GIS table'});
+if(typeof EN_DICT!=='undefined')Object.assign(EN_DICT,{'محول الإحداثيات':'Coordinate converter','الإحداثية':'Coordinate','تلقائي من خط الطول':'Auto from longitude','نسخ النتيجة':'Copy result','تصدير من راصد':'Export from RASED','الوجهة':'Destination','النطاق':'Scope','أمر عمل واحد (اختياري)':'Single work order (optional)','رقم الأمر':'Order number','مراجعة قبل التصدير':'Review before export','تصدير':'Export','قالب إكسيل جاهز':'Ready Excel template','سجل التصدير':'Export log','معدات FL + إحداثيات الرسم':'FL equipment + drawing coordinates','أوامر التوصيلات والمشاريع':'Connection & project orders','الكوابل (بداية/نهاية/نوع/طول)':'Cables (start/end/type/length)','تنزيل الملف المحوّل':'Download converted file','تحديث راصد من الملف':'Update RASED from file','حوّل الكل وعاين':'Convert all & preview','الأرك برو':'GIS','جدول نقط GIS':'GIS points table','بحث في الجدول':'Search the table','فلترة':'Filter','الكل':'All','مرتبطة بمعدة FL':'Linked to FL equipment','مش مرتبطة':'Not linked','مكررة / قريبة جدًا':'Duplicate / very near','ترتيب':'Sort','الأحدث أولًا':'Newest first','الأقدم أولًا':'Oldest first','الرقم / الاسم':'No. / Name','نوع المعدة':'Equipment type','أمر العمل':'Work order','إضافة نقطة يدوية':'Add point manually','نسخ المحدد':'Copy selected','مسافة بين نقطتين':'Distance between two points','خريطة صغيرة':'Mini map','طباعة الجدول':'Print table','تصدير الجدول إكسيل':'Export table to Excel','حذف المحدد':'Delete selected','نقطة جديدة':'New point','رقم / اسم النقطة':'Point no. / name','ربط بمعدة FL (رقمها)':'Link to FL equipment (its number)','المكان':'Place','الإحداثية (أي صيغة)':'Coordinate (any format)','ملاحظة':'Note','حفظ النقطة':'Save point','إلغاء':'Cancel','نزّلها في جدول GIS':'Add it to the GIS table','جدول النقط':'Points table','المحول':'Converter','التصدير':'Export','الاستيراد والسجل':'Import & log','صدّر المحدد':'Export selected'});
 var arcExportLog=safeJSON('rased_arcLog_v1',[]); if(!Array.isArray(arcExportLog))arcExportLog=[];
 var _arcLast=null,_arcBulk=[],_arcImport=null;
 function arcT(ar,en){return (typeof LANG!=='undefined'&&LANG==='en')?en:ar;}
@@ -10979,7 +10998,7 @@ function arcPtRender(){
  if(!list.length){
   body.innerHTML='<tr><td colspan="11" style="text-align:center;padding:18px">'+(gisPoints.length
    ?arcT('لا توجد نتائج — امسح البحث أو الفلترة','No results — clear search/filter')
-   :arcT('لسه مفيش نقط — دخّل إحداثية تحت أو دوس «إضافة نقطة يدوية»','No points yet — enter a coordinate below or add one manually'))+'</td></tr>';
+   :arcT('لسه مفيش نقط — دخّل إحداثية من قسم المحول أو دوس «إضافة نقطة يدوية»','No points yet — enter a coordinate in the Converter section or add one manually'))+'</td></tr>';
  }else{
   body.innerHTML=list.map(function(p,i){
    var hit=arcPtLink(p,v.idx),f=v.flags[p.id]||{},utm='';
@@ -11009,6 +11028,9 @@ function arcPtRender(){
  if(eb)eb.textContent=arcPtSelected().length
   ?arcT('📤 تصدير المحدد ('+arcPtSelected().length+') للوجهة','📤 Export selected ('+arcPtSelected().length+') to destination')
   :arcT('📤 تصدير الكل للوجهة','📤 Export all to destination');
+ var sb=document.getElementById('arcPtExportSelBtn');
+ if(sb){var _selN=arcPtSelected().length;sb.style.display=_selN?'':'none';
+  sb.textContent=arcT('📤 صدّر المحدد ('+_selN+')','📤 Export selected ('+_selN+')');}
  arcPtEquipDatalist(v.idx);
  arcPtDistance(true);
  if(typeof tblEnhance==='function'){var w=document.getElementById('arcPtWrap');if(w)tblEnhance(w);}
@@ -11058,6 +11080,7 @@ function arcPtAddPoints(points,source,opts){
    p.src=source||p.src||'';p.by=currentUser?currentUser.name:'';p.at=now;
    gisPoints.push(p);_arcPtSel[p.id]=1;});
   autoSave();arcPtRender();
+  if(typeof arcSecShow==='function')arcSecShow('table');
   arcPtMsg('✅ '+arcT('نزل '+acc.length+' نقطة في الجدول واتحفظت','Added '+acc.length+' point(s) to the table and saved'));
  };
  if(opts.single&&points.length===1){
@@ -11288,10 +11311,27 @@ function arcPtOpenMainMap(id){
   }},750);
 }
 
+/* GIS sections (نسخة الأرك 3): table first (daily use), converter, export, import & log */
+var _arcSec='table';
+try{var _arcSecSaved=localStorage.getItem('rased_gisSec_v1');
+ if(['table','convert','export','import'].indexOf(_arcSecSaved)>=0)_arcSec=_arcSecSaved;}catch(e){}
+function arcSecShow(name){
+ if(['table','convert','export','import'].indexOf(name)<0)name='table';
+ _arcSec=name;
+ try{localStorage.setItem('rased_gisSec_v1',name);}catch(e){}
+ ['table','convert','export','import'].forEach(function(k){
+  var sec=document.getElementById('arcSec-'+k),tab=document.getElementById('arcTab-'+k);
+  if(sec)sec.style.display=(k===name)?'block':'none';
+  if(tab){tab.classList.toggle('arcTabOn',k===name);tab.setAttribute('aria-selected',k===name?'true':'false');}});
+ if(name==='table'){arcPtRender();
+  if(_arcPtMini)setTimeout(function(){_arcPtMini.invalidateSize();},60);}
+ if(name==='export')arcDestNote();
+ if(name==='import')arcRenderLog();
+}
 function renderArcgis(){
  var z=document.getElementById('arcZone');
  if(z&&z.options.length<2){for(var i=36;i<=42;i++){var o=document.createElement('option');o.value=i;o.textContent='Zone '+i+'N';z.appendChild(o);}}
- arcDestNote();arcRenderLog();arcConvertOne();arcPtRender();
+ arcDestNote();arcRenderLog();arcConvertOne();arcPtRender();arcSecShow(_arcSec);
 }
 </script>
 </body>
