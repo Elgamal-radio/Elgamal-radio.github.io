@@ -1268,6 +1268,20 @@ document.addEventListener('submit',function(e){
 <button class="btn-green" id="arcPtExportSelBtn" style="display:none" onclick="arcPtExportDest()">📤 صدّر المحدد</button>
 <button class="btn-green" id="arcPtExportDestBtn" onclick="arcPtExportDest()">📤 تصدير الكل للوجهة</button>
 <button class="btn2" style="background:#D32F2F;color:#fff" onclick="arcPtDeleteSelected()">🗑️ حذف المحدد</button>
+<button class="btn2" onclick="arcAttrFieldsToggle()">🧾 حقول الأتربيوت / Attribute Fields</button>
+</div>
+<div id="arcAttrPanel" style="display:none;border:2px solid #1565C0;border-radius:14px;padding:12px;margin:10px 0">
+<b>🧾 حقول الأتربيوت — Attribute Table زي ArcGIS Pro</b>
+<p style="color:var(--muted);font-size:13px">دي أعمدة زيادة على جدول النقط (الجهد، الحالة، المغذي، تاريخ التركيب، القدرة) تملاها لكل نقطة وتطلع في تصدير ArcGIS/CSV/إكسيل الجدول بنفس الاسم الإنجليزي. تقدر تضيف حقل من عندك أو تعدّل أو تحذف أي حقل. حذف الحقل يشيل العمود بس، والقيم المحفوظة في النقط ما بتتمسحش.</p>
+<div id="arcAttrFieldList"></div>
+<div class="repRange" style="margin-top:10px">
+<div><label>اسم الحقل بالعربي</label><input id="arcAttrFAr" placeholder="مثال: الشركة المصنعة"></div>
+<div><label>اسم الحقل بالإنجليزي (للأرك)</label><input id="arcAttrFEn" placeholder="MANUFACTURER" dir="ltr" style="text-transform:uppercase"></div>
+<div><label>نوع الحقل</label><select id="arcAttrFType" onchange="arcAttrTypeChanged()"><option value="text">نص</option><option value="number">رقم</option><option value="date">تاريخ</option><option value="choice">اختيار من قيم جاهزة</option></select></div>
+<div id="arcAttrChoicesWrap" style="display:none;flex:2"><label>القيم الجاهزة (افصل بينها بفاصلة)</label><input id="arcAttrFChoices" placeholder="قيمة 1, قيمة 2, قيمة 3"></div>
+</div>
+<div class="actions"><button class="btn-green" id="arcAttrFieldSaveBtn" onclick="arcAttrFieldSave()">➕ إضافة الحقل</button><button class="btn2" id="arcAttrFieldCancelBtn" style="display:none" onclick="arcAttrFieldEditCancel()">إلغاء التعديل</button></div>
+<div id="arcAttrMsg" style="font-weight:800;min-height:20px"></div>
 </div>
 <div id="arcPtDist" style="font-weight:900;color:#FFB800;margin:6px 0"></div>
 <div id="arcPtForm" style="display:none;border:2px solid #FF7A00;border-radius:14px;padding:12px;margin:10px 0">
@@ -1281,6 +1295,8 @@ document.addEventListener('submit',function(e){
 <div style="flex:2"><label>الإحداثية (أي صيغة)</label><input id="arcPtFCoord" placeholder="21.4858, 39.1925 أو DMS أو UTM أو رابط جوجل"></div>
 <div><label>ملاحظة</label><input id="arcPtFNote" placeholder="ملاحظة"></div>
 </div>
+<b style="display:block;margin-top:10px">🧾 الأتربيوت / Attributes</b>
+<div class="repRange" id="arcAttrFormFields"></div>
 <div class="actions"><button class="btn-green" onclick="arcPtFormSave()">💾 حفظ النقطة</button><button class="btn2" onclick="arcPtFormClose()">إلغاء</button></div>
 </div>
 <div id="arcPtMiniWrap" style="display:none;margin:10px 0"><div id="arcPtMiniMap" style="height:320px;border-radius:14px;overflow:hidden;border:1px solid var(--border)"></div></div>
@@ -5846,12 +5862,12 @@ function saveLocalSoon(){
  if(_saveLocalTimer) return;
  _saveLocalTimer=setTimeout(function(){_saveLocalTimer=null;saveLocal();},700);
 }
-function saveLocal(){if(_saveLocalTimer){clearTimeout(_saveLocalTimer);_saveLocalTimer=null;}syncList();try{localStorage.setItem('rased_orders_v4',JSON.stringify(connOrders));localStorage.setItem('rased_projects_v5',JSON.stringify(projOrders));localStorage.setItem('rased_team_v4',JSON.stringify(stripTeamPins(team)));localStorage.setItem('rased_cols_v4',JSON.stringify(cols));localStorage.setItem('rased_asbuilt_v4',JSON.stringify(asbuiltList));try{localStorage.setItem('rased_asbuiltDocs_v1',JSON.stringify(asbuiltDocs||{}));}catch(e){}localStorage.setItem('rased_logs_v4',JSON.stringify(logs));localStorage.setItem('rased_delete_allowed',deleteAllowed?'yes':'no');localStorage.setItem('rased_tracking_v7',JSON.stringify(trackingList));localStorage.setItem('rased_settings_v8',JSON.stringify(appSettings));localStorage.setItem('rased_asbuiltCols_v1',JSON.stringify(asbuiltCols));localStorage.setItem('rased_colw_v1',JSON.stringify(colW));localStorage.setItem('rased_colorder_v1',JSON.stringify(colOrder));localStorage.setItem('rased_flCols_v5',JSON.stringify(flCols));localStorage.setItem('rased_flRows_v5',JSON.stringify(flRows));localStorage.setItem('rased_mapDraw_v1',JSON.stringify(mapDrawData));try{localStorage.setItem('rased_arcLog_v1',JSON.stringify(typeof arcExportLog!=='undefined'?arcExportLog:[]));}catch(e){}try{localStorage.setItem('rased_gisPoints_v1',JSON.stringify(typeof gisPoints!=='undefined'?gisPoints:[]));}catch(e){}}catch(e){}}
+function saveLocal(){if(_saveLocalTimer){clearTimeout(_saveLocalTimer);_saveLocalTimer=null;}syncList();try{localStorage.setItem('rased_orders_v4',JSON.stringify(connOrders));localStorage.setItem('rased_projects_v5',JSON.stringify(projOrders));localStorage.setItem('rased_team_v4',JSON.stringify(stripTeamPins(team)));localStorage.setItem('rased_cols_v4',JSON.stringify(cols));localStorage.setItem('rased_asbuilt_v4',JSON.stringify(asbuiltList));try{localStorage.setItem('rased_asbuiltDocs_v1',JSON.stringify(asbuiltDocs||{}));}catch(e){}localStorage.setItem('rased_logs_v4',JSON.stringify(logs));localStorage.setItem('rased_delete_allowed',deleteAllowed?'yes':'no');localStorage.setItem('rased_tracking_v7',JSON.stringify(trackingList));localStorage.setItem('rased_settings_v8',JSON.stringify(appSettings));localStorage.setItem('rased_asbuiltCols_v1',JSON.stringify(asbuiltCols));localStorage.setItem('rased_colw_v1',JSON.stringify(colW));localStorage.setItem('rased_colorder_v1',JSON.stringify(colOrder));localStorage.setItem('rased_flCols_v5',JSON.stringify(flCols));localStorage.setItem('rased_flRows_v5',JSON.stringify(flRows));localStorage.setItem('rased_mapDraw_v1',JSON.stringify(mapDrawData));try{localStorage.setItem('rased_arcLog_v1',JSON.stringify(typeof arcExportLog!=='undefined'?arcExportLog:[]));}catch(e){}try{localStorage.setItem('rased_gisPoints_v1',JSON.stringify(typeof gisPoints!=='undefined'?gisPoints:[]));}catch(e){}try{localStorage.setItem('rased_gisAttrFields_v1',JSON.stringify({v:1,fields:typeof gisAttrFields!=='undefined'?gisAttrFields:[]}));}catch(e){}}catch(e){}}
 /* trackingList is deliberately NOT in the whole-app payload: it is written
    only by the tracking publish functions, so no device's save can erase
    live workers with a stale copy. fbRef.update() leaves it untouched. */
 function stripTeamPins(list){return (Array.isArray(list)?list:[]).map(function(t){var c=Object.assign({},t);delete c.pin;return c;});}
-function fbPayload(){asbuiltList=abNormList(asbuiltList);ensureAbPlaceCol(asbuiltCols);var p={orders:connOrders,projects:projOrders,team:stripTeamPins(team),cols:cols,asbuiltList:asbuiltList,asbuiltDocs:(typeof asbuiltDocs!=='undefined'?asbuiltDocs:{}),logs:logs,deleteAllowed:deleteAllowed,updatedAt:Date.now(),settings:appSettings,asbuiltCols:asbuiltCols,colW:colW,colOrder:colOrder,flCols:flCols,flRows:flRows,mapDrawingsData:mapDrawData,arcExportLog:(typeof arcExportLog!=='undefined'?arcExportLog:[]),gisPoints:(typeof gisPoints!=='undefined'?gisPoints:[])};
+function fbPayload(){asbuiltList=abNormList(asbuiltList);ensureAbPlaceCol(asbuiltCols);var p={orders:connOrders,projects:projOrders,team:stripTeamPins(team),cols:cols,asbuiltList:asbuiltList,asbuiltDocs:(typeof asbuiltDocs!=='undefined'?asbuiltDocs:{}),logs:logs,deleteAllowed:deleteAllowed,updatedAt:Date.now(),settings:appSettings,asbuiltCols:asbuiltCols,colW:colW,colOrder:colOrder,flCols:flCols,flRows:flRows,mapDrawingsData:mapDrawData,arcExportLog:(typeof arcExportLog!=='undefined'?arcExportLog:[]),gisPoints:(typeof gisPoints!=='undefined'?gisPoints:[]),gisAttrFields:{v:1,fields:(typeof gisAttrFields!=='undefined'?gisAttrFields:[])}};
  if(currentUser&&!isManagerUser()){delete p.settings;var pl=customPlaces();if(pl.length) p['settings/places']=pl;if(typeof appSettings.rowH==='number') p['settings/rowH']=appSettings.rowH;if(appSettings.flRowH&&typeof appSettings.flRowH==='object'&&Object.keys(appSettings.flRowH).length) p['settings/flRowH']=appSettings.flRowH;if(appSettings.hiddenCols&&typeof appSettings.hiddenCols==='object'&&Object.keys(appSettings.hiddenCols).length) p['settings/hiddenCols']=appSettings.hiddenCols;if(appSettings.menuNames&&typeof appSettings.menuNames==='object'&&Object.keys(appSettings.menuNames).length) p['settings/menuNames']=appSettings.menuNames;if(Array.isArray(appSettings.menuOrder)&&appSettings.menuOrder.length) p['settings/menuOrder']=appSettings.menuOrder;}
  return p;}
 /* Core signature of the app data, ignoring updatedAt / trackingList / locks
@@ -5945,7 +5961,7 @@ function applyTrackingFromFB(d,quiet){
  if(!quiet){saveLocalSoon();renderTracking();refreshMapIfVisible();}
 }
 
-function applyFBData(d,firstSnap){if(!d) return;isSyncingFromFB=true;try{connOrders=d.orders||connOrders;projOrders=d.projects||projOrders;team=d.team?stripTeamPins(d.team):team;if(currentUser){var _cu=team.find(function(t){return String(t.email).toLowerCase()===String(currentUser.email).toLowerCase();});if(_cu) currentUser=_cu;}cols=d.cols||cols;asbuiltList=abNormList(d.asbuiltList);if(d.asbuiltDocs&&typeof d.asbuiltDocs==='object'&&!Array.isArray(d.asbuiltDocs))asbuiltDocs=d.asbuiltDocs;abMergePendingAdds(firstSnap);logs=d.logs||[];if(typeof d.deleteAllowed==='boolean') deleteAllowed=d.deleteAllowed;applyTrackingFromFB(d,true);if(d.settings){var _prevSet=appSettings||{};var _prevPlaces=customPlaces().slice();appSettings=d.settings;SWITCH_KEYS.forEach(function(k){if(typeof appSettings[k]!=='boolean'&&typeof _prevSet[k]==='boolean') appSettings[k]=_prevSet[k];});appSettings.places=cleanPlaces(_prevPlaces.concat(cleanPlaces(appSettings.places)));}ensureSettings();appSettings.lang=LANG;if(d.asbuiltCols!==undefined){var _abc=abNormCols(d.asbuiltCols);if(_abc.length) asbuiltCols=_abc;}if(d.colW&&typeof d.colW==='object') colW=d.colW;if(Array.isArray(d.colOrder)) colOrder=d.colOrder;if(Array.isArray(d.flCols)&&d.flCols.length) flCols=d.flCols;if(Array.isArray(d.flRows)){if(JSON.stringify(d.flRows)!==JSON.stringify(flRows)) flSelectedRows.clear();flRows=d.flRows;}if(d.mapDrawingsData!==undefined) mapDrawData=cleanMapDrawData(d.mapDrawingsData);if(Array.isArray(d.arcExportLog)) arcExportLog=d.arcExportLog;if(Array.isArray(d.gisPoints)&&typeof arcPtNorm==='function'){gisPoints=arcPtNorm(d.gisPoints);if(pageShown('arcgisPage')&&typeof arcPtRender==='function')arcPtRender();}if(d.updatedAt) fbUpdatedAt=d.updatedAt;orders=getListByName(currentList);_orderColorCache=null;saveLocalSoon();applyRowH();if(currentUser){updateDeleteUI();renderBottomNav();applyStageColors();if(typeof chatSubscribeDMs==='function') chatSubscribeDMs();if(typeof chatApplyControls==='function') chatApplyControls();if(pageShown('homePage')||pageShown('teamPage')) render(currentSearch);else{markDirty('homePage');markDirty('teamPage');}renderFL();buildReportUI();renderAsBuilt();renderTracking();if(pageShown('mapPage')) refreshMapIfVisible();else markDirty('mapPage');renderDashboard();if(pageShown('settingsPage')) renderSettings();else markDirty('settingsPage');}}catch(e){}isSyncingFromFB=false;}
+function applyFBData(d,firstSnap){if(!d) return;isSyncingFromFB=true;try{connOrders=d.orders||connOrders;projOrders=d.projects||projOrders;team=d.team?stripTeamPins(d.team):team;if(currentUser){var _cu=team.find(function(t){return String(t.email).toLowerCase()===String(currentUser.email).toLowerCase();});if(_cu) currentUser=_cu;}cols=d.cols||cols;asbuiltList=abNormList(d.asbuiltList);if(d.asbuiltDocs&&typeof d.asbuiltDocs==='object'&&!Array.isArray(d.asbuiltDocs))asbuiltDocs=d.asbuiltDocs;abMergePendingAdds(firstSnap);logs=d.logs||[];if(typeof d.deleteAllowed==='boolean') deleteAllowed=d.deleteAllowed;applyTrackingFromFB(d,true);if(d.settings){var _prevSet=appSettings||{};var _prevPlaces=customPlaces().slice();appSettings=d.settings;SWITCH_KEYS.forEach(function(k){if(typeof appSettings[k]!=='boolean'&&typeof _prevSet[k]==='boolean') appSettings[k]=_prevSet[k];});appSettings.places=cleanPlaces(_prevPlaces.concat(cleanPlaces(appSettings.places)));}ensureSettings();appSettings.lang=LANG;if(d.asbuiltCols!==undefined){var _abc=abNormCols(d.asbuiltCols);if(_abc.length) asbuiltCols=_abc;}if(d.colW&&typeof d.colW==='object') colW=d.colW;if(Array.isArray(d.colOrder)) colOrder=d.colOrder;if(Array.isArray(d.flCols)&&d.flCols.length) flCols=d.flCols;if(Array.isArray(d.flRows)){if(JSON.stringify(d.flRows)!==JSON.stringify(flRows)) flSelectedRows.clear();flRows=d.flRows;}if(d.mapDrawingsData!==undefined) mapDrawData=cleanMapDrawData(d.mapDrawingsData);if(Array.isArray(d.arcExportLog)) arcExportLog=d.arcExportLog;if(d.gisAttrFields!==undefined&&typeof arcAttrFieldsNorm==='function'){gisAttrFields=arcAttrFieldsNorm(d.gisAttrFields);if(typeof arcAttrPanelRender==='function')arcAttrPanelRender();}if(Array.isArray(d.gisPoints)&&typeof arcPtNorm==='function'){gisPoints=arcPtNorm(d.gisPoints);if(pageShown('arcgisPage')&&typeof arcPtRender==='function')arcPtRender();}if(d.updatedAt) fbUpdatedAt=d.updatedAt;orders=getListByName(currentList);_orderColorCache=null;saveLocalSoon();applyRowH();if(currentUser){updateDeleteUI();renderBottomNav();applyStageColors();if(typeof chatSubscribeDMs==='function') chatSubscribeDMs();if(typeof chatApplyControls==='function') chatApplyControls();if(pageShown('homePage')||pageShown('teamPage')) render(currentSearch);else{markDirty('homePage');markDirty('teamPage');}renderFL();buildReportUI();renderAsBuilt();renderTracking();if(pageShown('mapPage')) refreshMapIfVisible();else markDirty('mapPage');renderDashboard();if(pageShown('settingsPage')) renderSettings();else markDirty('settingsPage');}}catch(e){}isSyncingFromFB=false;}
 var _fbListening=false,_fbFirstResolve=null,_fbFirstReject=null;
 function startFBDataListener(){if(_fbListening) return startFBDataListener._p;_fbListening=true;var _fbFirstPromise=new Promise(function(res,rej){_fbFirstResolve=res;_fbFirstReject=rej;});startFBDataListener._p=_fbFirstPromise;if(!(fbReady&&fbRef)){_fbFirstReject(new Error('firebase-not-ready'));return _fbFirstPromise;}fbRef.on('value',function(snap){var d=snap.val();var first=!fbLoaded;fbLoaded=true;if(first&&_fbFirstResolve){var _r=_fbFirstResolve;_fbFirstResolve=null;_fbFirstReject=null;setTimeout(_r,0);}if(!d){if(connOrders.length||projOrders.length||team.length>1){lastFBJson='';autoSave();}return;}var dd=Object.assign({},d);delete dd.locks;delete dd.chat;if(!Object.keys(dd).length){if(connOrders.length||projOrders.length){lastFBJson='';autoSave();}return;}fbHadData=((dd.orders||[]).length+(dd.projects||[]).length)>0;if(first){var off=safeJSON('r2OfflineStore',null);if(off&&off.pending&&off.base&&dd.updatedAt&&off.base===dd.updatedAt){fbUpdatedAt=dd.updatedAt;lastFBJson='';autoSave(true);return;}}if(!first&&(_autoSaveTimer||_autoSaveInFlight>0)){_deferredFB=dd;applyTrackingFromFB(dd);return;}
 var core=fbCoreSig(dd);
@@ -10753,15 +10769,18 @@ function arcExportPoints(points,label){
  if(!points.length)return alert(arcT('مفيش نقط بإحداثيات للتصدير','No points with coordinates'));
  var dest=arcDest(),base='GIS-'+label+'-'+arcStamp();
  if(dest==='arcgis'){
-  var rows=[['EQUIP_NO','EQUIP_TYPE','ORDER_NO','PLACE','LAT','LNG','X','Y','UTM_ZONE','EASTING','NORTHING','NOTE']];
+  var rows=[['EQUIP_NO','EQUIP_TYPE','ORDER_NO','PLACE','LAT','LNG','X','Y','UTM_ZONE','EASTING','NORTHING','NOTE'].concat(gisAttrFields.map(function(f){return f.en;}))];
   points.forEach(function(p){var u=arcLLtoUTM(p.lat,p.lng,arcZoneSel());
-   rows.push([p.name||'',p.type||'',p.orderNo||'',p.place||'',+p.lat.toFixed(7),+p.lng.toFixed(7),+p.lng.toFixed(7),+p.lat.toFixed(7),u.zone+u.hemi,+u.easting.toFixed(2),+u.northing.toFixed(2),p.note||'']);});
+   rows.push([p.name||'',p.type||'',p.orderNo||'',p.place||'',+p.lat.toFixed(7),+p.lng.toFixed(7),+p.lng.toFixed(7),+p.lat.toFixed(7),u.zone+u.hemi,+u.easting.toFixed(2),+u.northing.toFixed(2),p.note||'']
+    .concat(gisAttrFields.map(function(f){return arcAttrExportVal(p,f);})));});
   downloadXLSX(base+'.xlsx','GIS_Points',rows,{headerRows:[0],textCols:[0,2],autoFilter:true});
  }else if(dest==='arcgiscsv'){
   var q=function(x){return '"'+String(x==null?'':x).replace(/"/g,'""')+'"';};
-  var csv2='EQUIP_NO,EQUIP_TYPE,ORDER_NO,PLACE,LAT,LNG,X,Y,UTM_ZONE,EASTING,NORTHING,NOTE\n'+points.map(function(p){
+  var csv2='EQUIP_NO,EQUIP_TYPE,ORDER_NO,PLACE,LAT,LNG,X,Y,UTM_ZONE,EASTING,NORTHING,NOTE'
+   +(gisAttrFields.length?','+gisAttrFields.map(function(f){return f.en;}).join(','):'')+'\n'+points.map(function(p){
    var u=arcLLtoUTM(p.lat,p.lng,arcZoneSel());
-   return [q(p.name||''),q(p.type||''),q(p.orderNo||''),q(p.place||''),p.lat.toFixed(7),p.lng.toFixed(7),p.lng.toFixed(7),p.lat.toFixed(7),u.zone+u.hemi,u.easting.toFixed(2),u.northing.toFixed(2),q(p.note||'')].join(',');}).join('\n');
+   return [q(p.name||''),q(p.type||''),q(p.orderNo||''),q(p.place||''),p.lat.toFixed(7),p.lng.toFixed(7),p.lng.toFixed(7),p.lat.toFixed(7),u.zone+u.hemi,u.easting.toFixed(2),u.northing.toFixed(2),q(p.note||'')]
+    .concat(gisAttrFields.map(function(f){var v=arcAttrExportVal(p,f);return typeof v==='number'?v:q(v);})).join(',');}).join('\n');
   arcDownload(base+'.csv','\ufeff'+csv2,'text/csv');
  }else if(dest==='autocad'){
   var csv='X,Y,Z,NAME\n'+points.map(function(p){var u=arcLLtoUTM(p.lat,p.lng,arcZoneSel());return u.easting.toFixed(3)+','+u.northing.toFixed(3)+',0,"'+String(p.name||'').replace(/"/g,'""')+'"';}).join('\n');
@@ -10777,7 +10796,8 @@ function arcExportPoints(points,label){
   arcDownload(base+'-PNEZD.csv',txt,'text/csv');
  }else{
   var kml='<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>RASED GIS</name>\n'+
-   points.map(function(p){return '<Placemark><name>'+esc(p.name||'')+'</name><description>'+esc((p.type||'')+' '+(p.orderNo||''))+'</description><Point><coordinates>'+p.lng.toFixed(7)+','+p.lat.toFixed(7)+',0</coordinates></Point></Placemark>';}).join('\n')+
+   points.map(function(p){var _ad=gisAttrFields.filter(function(f){return arcAttrVal(p,f.en);}).map(function(f){return f.ar+': '+arcAttrVal(p,f.en);}).join(' | ');
+    return '<Placemark><name>'+esc(p.name||'')+'</name><description>'+esc((p.type||'')+' '+(p.orderNo||'')+(_ad?' | '+_ad:''))+'</description><Point><coordinates>'+p.lng.toFixed(7)+','+p.lat.toFixed(7)+',0</coordinates></Point></Placemark>';}).join('\n')+
    '\n</Document></kml>';
   arcDownload(base+'.kml',kml,'application/vnd.google-earth.kml+xml');
  }
@@ -10830,8 +10850,9 @@ function arcExport(){var r=arcReviewExport();
  arcExportPoints(r.points,arcOrderFilter()?('order-'+arcOrderFilter()):r.scope);}
 function arcTemplate(){
  if(!can('arcgis','export'))return alert(arcT('ماعندكش صلاحية تصدير','No export permission'));
- var rows=[['EQUIP_NO','EQUIP_TYPE','ORDER_NO','PLACE','LAT','LNG','X','Y','VOLTAGE','NOTE'],
-  ['مثال: 4020437269','RMU','254076716','أبها',18.2164,42.5053,42.5053,18.2164,'13.8kV','مثال — امسح الصف ده']];
+ var rows=[['EQUIP_NO','EQUIP_TYPE','ORDER_NO','PLACE','LAT','LNG','X','Y','NOTE'].concat(gisAttrFields.map(function(f){return f.en;})),
+  ['مثال: 4020437269','RMU','254076716','أبها',18.2164,42.5053,42.5053,18.2164,'مثال — امسح الصف ده']
+   .concat(gisAttrFields.map(function(f){return f.type==='choice'?(f.choices[0]||''):f.type==='date'?'2026-01-15':f.type==='number'?500:'مثال';}))];
  downloadXLSX('GIS-Template-'+arcStamp()+'.xlsx','GIS_Template',rows,{headerRows:[0],textCols:[0,2]});
  arcLog('template',0);
 }
@@ -10861,7 +10882,11 @@ function arcFileChosen(inp){
    if(isFinite(lat)&&isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180)c={lat:lat,lng:lng};
    else c=arcParseCoord(r.join(' '),arcZoneSel());
    var nm=iName>=0?String(r[iName]==null?'':r[iName]).trim():'';
-   if(c)pts.push({name:nm||'',type:iType>=0?String(r[iType]||''):'',orderNo:iOrder>=0?String(r[iOrder]||''):'',place:iPlace>=0?String(r[iPlace]||''):'',note:iNote>=0?String(r[iNote]||''):'',equip:iEquip>=0?String(r[iEquip]||''):'',lat:c.lat,lng:c.lng,row:ri+(hasHead?2:1)});
+   var _at={};if(hasHead)gisAttrFields.forEach(function(f){
+     var _i=head.findIndex(function(h){return h===f.en;});
+     if(_i<0)_i=(rows[0]||[]).findIndex(function(h){return String(h||'').trim()===f.ar;});
+     if(_i>=0&&String(r[_i]==null?'':r[_i]).trim()!=='')_at[f.en]=String(r[_i]).trim();});
+   if(c)pts.push({name:nm||'',type:iType>=0?String(r[iType]||''):'',orderNo:iOrder>=0?String(r[iOrder]||''):'',place:iPlace>=0?String(r[iPlace]||''):'',note:iNote>=0?String(r[iNote]||''):'',equip:iEquip>=0?String(r[iEquip]||''):'',attrs:_at,lat:c.lat,lng:c.lng,row:ri+(hasHead?2:1)});
    else bad.push({row:ri+(hasHead?2:1),text:r.join(' | ')});});
   _arcImport={points:pts,bad:bad};
   /* compare with existing FL equipment numbers */
@@ -10905,11 +10930,160 @@ function arcApplyImport(){
    old-version save (fbRef.update without the key) never wipes it. */
 var gisPoints=safeJSON('rased_gisPoints_v1',[]); if(!Array.isArray(gisPoints))gisPoints=[];
 var _arcPtSel={},_arcPtSort={key:'new',dir:1},_arcPtEditId=null,_arcPtMini=null,_arcPtMiniLayer=null,_arcPtMainMarker=null;
+/* ===== Attribute Table fields (2026-12-31) =====
+   Extra ArcGIS-Pro-style columns on the GIS points table only. Field
+   definitions live beside gisPoints (gisAttrFields); values live on each
+   point as p.attrs[EN_NAME]. Existing fields (name/type/order/place/note/
+   equip) are NOT duplicated here. */
+var ARC_ATTR_RESERVED={EQUIP_NO:1,EQUIP_TYPE:1,ORDER_NO:1,PLACE:1,LAT:1,LNG:1,X:1,Y:1,UTM_ZONE:1,EASTING:1,NORTHING:1,FL_EQUIP:1,NOTE:1,NAME:1,TYPE:1,ID:1,SRC:1,BY:1,AT:1,UPD:1,ATTRS:1};
+var ARC_ATTR_DEFAULTS=[
+ {en:'VOLTAGE_KV',ar:'الجهد (kV)',type:'choice',choices:['0.4','11','13.8','33','69','110','132','220','380']},
+ {en:'STATUS',ar:'الحالة',type:'choice',choices:['في الخدمة','تحت الإنشاء','خارج الخدمة','مخططة','تحت الصيانة']},
+ {en:'FEEDER',ar:'المغذي / الفيدر',type:'text',choices:[]},
+ {en:'INSTALL_DATE',ar:'تاريخ التركيب',type:'date',choices:[]},
+ {en:'CAPACITY_KVA',ar:'القدرة (kVA)',type:'number',choices:[]}];
+function arcAttrFieldsNorm(raw){
+ var list=null;
+ if(Array.isArray(raw))list=raw;
+ else if(raw&&typeof raw==='object'&&('fields' in raw||raw.v))list=Array.isArray(raw.fields)?raw.fields:[];
+ if(list===null)return ARC_ATTR_DEFAULTS.map(function(f){return{en:f.en,ar:f.ar,type:f.type,choices:f.choices.slice()};});
+ var seen={},out=[];
+ list.forEach(function(f){
+  if(!f)return;
+  var en=String(f.en||'').trim().toUpperCase();
+  if(!/^[A-Z][A-Z0-9_]{0,29}$/.test(en)||ARC_ATTR_RESERVED[en]||seen[en])return;
+  seen[en]=1;
+  var type=['text','number','date','choice'].indexOf(f.type)>=0?f.type:'text';
+  var choices=(Array.isArray(f.choices)?f.choices:[]).map(function(c){return String(c==null?'':c).trim();}).filter(Boolean).slice(0,100);
+  if(type==='choice'&&!choices.length)type='text';
+  out.push({en:en,ar:String(f.ar||en).trim().slice(0,60)||en,type:type,choices:choices});});
+ return out;
+}
+var gisAttrFields=arcAttrFieldsNorm(safeJSON('rased_gisAttrFields_v1',null));
+function arcAttrVal(p,en){return (p&&p.attrs&&p.attrs[en]!=null)?String(p.attrs[en]):'';}
+function arcAttrExportVal(p,f){
+ var v=arcAttrVal(p,f.en);
+ if(f.type==='number'&&v!==''&&isFinite(+v))return +v;
+ return v;
+}
+function arcAttrCleanAttrs(p){
+ var out={},src=(p&&p.attrs&&typeof p.attrs==='object'&&!Array.isArray(p.attrs))?p.attrs:{};
+ Object.keys(src).forEach(function(k){
+  var en=String(k).trim().toUpperCase();
+  if(!/^[A-Z][A-Z0-9_]{0,29}$/.test(en)||ARC_ATTR_RESERVED[en])return;
+  var v=src[k];if(v==null||typeof v==='object')return;
+  v=String(v).trim().slice(0,300);if(v!=='')out[en]=v;});
+ /* imported rows may carry attribute columns at top level */
+ gisAttrFields.forEach(function(f){
+  if(out[f.en]==null&&p&&p[f.en]!=null&&typeof p[f.en]!=='object'){
+   var v=String(p[f.en]).trim().slice(0,300);if(v!=='')out[f.en]=v;}});
+ return out;
+}
+var _arcAttrEditEn=null;
+function arcAttrMsg(t,err){var e=document.getElementById('arcAttrMsg');if(e){e.textContent=t||'';e.style.color=err?'#FF8A80':'#7CFF9A';}}
+function arcAttrTypeChanged(){
+ var t=(document.getElementById('arcAttrFType')||{}).value;
+ var w=document.getElementById('arcAttrChoicesWrap');if(w)w.style.display=(t==='choice')?'':'none';}
+function arcAttrFieldsToggle(){
+ var el=document.getElementById('arcAttrPanel');if(!el)return;
+ var show=el.style.display==='none';
+ el.style.display=show?'block':'none';
+ if(show)arcAttrPanelRender();}
+function arcAttrPanelRender(){
+ var el=document.getElementById('arcAttrFieldList');if(!el)return;
+ var typeAr={text:'نص',number:'رقم',date:'تاريخ',choice:'اختيار من قيم'};
+ if(!gisAttrFields.length){el.innerHTML='<p style="color:var(--muted)">لسه مفيش حقول أتربيوت — ضيف أول حقل من تحت.</p>';return;}
+ el.innerHTML=gisAttrFields.map(function(f){
+  return '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--border);padding:7px 0">'
+   +'<b>'+esc(f.ar)+'</b><span dir="ltr" style="color:#FFB800;font-weight:800">'+esc(f.en)+'</span>'
+   +'<small style="color:var(--muted)">'+esc(typeAr[f.type]||f.type)+(f.type==='choice'?' — '+esc(f.choices.join('، ')):'')+'</small>'
+   +'<span style="flex:1"></span>'
+   +'<button type="button" onclick="arcAttrFieldEdit(\''+f.en+'\')">✏️ تعديل</button>'
+   +'<button type="button" onclick="arcAttrFieldDelete(\''+f.en+'\')">🗑️ حذف</button></div>';}).join('');
+}
+function arcAttrFieldEdit(en){
+ var f=gisAttrFields.find(function(x){return x.en===en;});if(!f)return;
+ _arcAttrEditEn=en;
+ var set=function(id,v){var e=document.getElementById(id);if(e)e.value=v;};
+ set('arcAttrFAr',f.ar);set('arcAttrFEn',f.en);set('arcAttrFType',f.type);set('arcAttrFChoices',f.choices.join(', '));
+ arcAttrTypeChanged();
+ var b=document.getElementById('arcAttrFieldSaveBtn');if(b)b.textContent='💾 حفظ تعديل الحقل';
+ var c=document.getElementById('arcAttrFieldCancelBtn');if(c)c.style.display='';
+ arcAttrMsg('بتعدّل حقل «'+f.ar+'» ('+f.en+')');}
+function arcAttrFieldEditCancel(){
+ _arcAttrEditEn=null;
+ ['arcAttrFAr','arcAttrFEn','arcAttrFChoices'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});
+ var t=document.getElementById('arcAttrFType');if(t)t.value='text';arcAttrTypeChanged();
+ var b=document.getElementById('arcAttrFieldSaveBtn');if(b)b.textContent='➕ إضافة الحقل';
+ var c=document.getElementById('arcAttrFieldCancelBtn');if(c)c.style.display='none';
+ arcAttrMsg('');}
+function arcAttrAfterFieldsChanged(msg){
+ autoSave();arcAttrPanelRender();arcPtRender();
+ var form=document.getElementById('arcPtForm');
+ if(form&&form.style.display!=='none'){
+  var typed=arcAttrFormRead();
+  arcAttrFormRender({attrs:typed});}
+ arcAttrMsg(msg);}
+function arcAttrFieldSave(){
+ if(!arcPtGuard('edit'))return;
+ var get=function(id){var e=document.getElementById(id);return e?e.value.trim():'';};
+ var ar=get('arcAttrFAr'),en=get('arcAttrFEn').toUpperCase(),type=get('arcAttrFType')||'text';
+ var choices=get('arcAttrFChoices').split(/[,،\n]/).map(function(c){return c.trim();}).filter(Boolean);
+ if(!ar)return arcAttrMsg('اكتب اسم الحقل بالعربي الأول',true);
+ if(!/^[A-Z][A-Z0-9_]{0,29}$/.test(en))return arcAttrMsg('الاسم الإنجليزي لازم يبدأ بحرف إنجليزي وحروف/أرقام/شرطة سفلية بس، زي MANUFACTURER',true);
+ if(ARC_ATTR_RESERVED[en])return arcAttrMsg('الاسم ده مستخدم أصلًا في الجدول ('+en+') — اختار اسم تاني',true);
+ if(gisAttrFields.some(function(f){return f.en===en&&f.en!==_arcAttrEditEn;}))return arcAttrMsg('فيه حقل بنفس الاسم الإنجليزي '+en+' أصلًا',true);
+ if(type==='choice'&&!choices.length)return arcAttrMsg('حقل الاختيار محتاج قيم جاهزة — اكتبها مفصولة بفاصلة',true);
+ if(type!=='choice')choices=[];
+ var def={en:en,ar:ar.slice(0,60),type:type,choices:choices.slice(0,100)};
+ if(_arcAttrEditEn){
+  var i=gisAttrFields.findIndex(function(f){return f.en===_arcAttrEditEn;});
+  if(i<0)return arcAttrMsg('الحقل ما اتلقاش',true);
+  var oldEn=_arcAttrEditEn;
+  gisAttrFields[i]=def;
+  if(oldEn!==en)gisPoints.forEach(function(p){
+   if(p.attrs&&p.attrs[oldEn]!=null){p.attrs[en]=p.attrs[oldEn];delete p.attrs[oldEn];}});
+  arcAttrFieldEditCancel();
+  arcAttrAfterFieldsChanged('✅ اتعدّل الحقل «'+ar+'» ('+en+') واتحفظ');
+ }else{
+  gisAttrFields.push(def);
+  arcAttrFieldEditCancel();
+  arcAttrAfterFieldsChanged('✅ اتضاف الحقل «'+ar+'» ('+en+') — هتلاقيه عمود في الجدول وفي نموذج النقطة');
+ }}
+function arcAttrFieldDelete(en){
+ if(!arcPtGuard('edit'))return;
+ var f=gisAttrFields.find(function(x){return x.en===en;});if(!f)return;
+ if(!confirm('حذف حقل «'+f.ar+'» ('+en+') من الجدول والتصدير؟\nالقيم المحفوظة في النقط مش هتتمسح، ولو رجّعت حقل بنفس الاسم الإنجليزي هتظهر تاني.'))return;
+ gisAttrFields=gisAttrFields.filter(function(x){return x.en!==en;});
+ if(_arcAttrEditEn===en)arcAttrFieldEditCancel();
+ arcAttrAfterFieldsChanged('🗑️ اتحذف الحقل «'+f.ar+'» من الجدول والتصدير (القيم لسه محفوظة في النقط)');}
+function arcAttrFormRender(p){
+ var el=document.getElementById('arcAttrFormFields');if(!el)return;
+ if(!gisAttrFields.length){el.innerHTML='<small style="color:var(--muted)">مفيش حقول أتربيوت — ضيفها من زر «🧾 حقول الأتربيوت» فوق الجدول.</small>';return;}
+ el.innerHTML=gisAttrFields.map(function(f){
+  var v=arcAttrVal(p,f.en),label=esc(f.ar)+' <small dir="ltr" style="color:#FFB800">'+esc(f.en)+'</small>';
+  if(f.type==='choice'){
+   var opts=[''].concat(f.choices);
+   if(v&&opts.indexOf(v)<0)opts.push(v);
+   return '<div><label>'+label+'</label><select data-arc-attr="'+f.en+'">'
+    +opts.map(function(o){return '<option value="'+esc(o)+'"'+(o===v?' selected':'')+'>'+(o?esc(o):'—')+'</option>';}).join('')
+    +'</select></div>';}
+  var inputType=f.type==='number'?'number':f.type==='date'?'date':'text';
+  return '<div><label>'+label+'</label><input data-arc-attr="'+f.en+'" type="'+inputType+'"'
+   +(f.type==='number'?' step="any" inputmode="decimal"':'')+' value="'+esc(v)+'"></div>';}).join('');
+}
+function arcAttrFormRead(){
+ var out={};
+ document.querySelectorAll('#arcAttrFormFields [data-arc-attr]').forEach(function(e){
+  var v=String(e.value||'').trim();if(v!=='')out[e.getAttribute('data-arc-attr')]=v;});
+ return out;
+}
 function arcPtNorm(list){
  return (Array.isArray(list)?list:[]).filter(function(p){return p&&isFinite(+p.lat)&&isFinite(+p.lng);}).map(function(p,i){
   return {id:String(p.id||('gp'+i+'-'+Math.round(+p.lat*1e6))),name:String(p.name||''),type:String(p.type||''),
    orderNo:String(p.orderNo||''),place:String(p.place||''),lat:+p.lat,lng:+p.lng,note:String(p.note||''),
-   equip:String(p.equip||''),src:String(p.src||''),by:String(p.by||''),at:String(p.at||''),upd:String(p.upd||'')};});
+   equip:String(p.equip||''),src:String(p.src||''),by:String(p.by||''),at:String(p.at||''),upd:String(p.upd||''),
+   attrs:arcAttrCleanAttrs(p)};});
 }
 gisPoints=arcPtNorm(gisPoints);
 function arcPtMsg(t,err){var e=document.getElementById('arcPtMsg');if(e){e.textContent=t||'';e.style.color=err?'#FF8A80':'#7CFF9A';}}
@@ -10978,12 +11152,13 @@ function arcPtVisible(){
   if(filt==='dup'&&!(f.dup||f.near))return false;
   if(!q)return true;
   var utm='';try{utm=arcFmtAll(p,arcZoneSel()).utm;}catch(e){}
-  return arcPtKey([p.name,p.type,p.orderNo,p.place,p.equip,p.note,p.lat,p.lng,utm,hit?hit.equip:''].join(' ')).indexOf(q)>=0;});
+  return arcPtKey([p.name,p.type,p.orderNo,p.place,p.equip,p.note,p.lat,p.lng,utm,hit?hit.equip:''].concat(gisAttrFields.map(function(f){return f.ar+' '+f.en+' '+arcAttrVal(p,f.en);})).join(' ')).indexOf(q)>=0;});
  var k=_arcPtSort.key,dir=_arcPtSort.dir;
  list.sort(function(a,b){
   if(k==='name')return dir*String(a.name).localeCompare(String(b.name),'ar',{numeric:true});
   if(k==='type')return dir*String(a.type).localeCompare(String(b.type),'ar',{numeric:true});
   if(k==='order')return dir*String(a.orderNo).localeCompare(String(b.orderNo),'ar',{numeric:true});
+  if(k.indexOf('attr:')===0){var _en=k.slice(5);return dir*arcAttrVal(a,_en).localeCompare(arcAttrVal(b,_en),'ar',{numeric:true});}
   if(k==='old')return dir*String(a.at||'').localeCompare(String(b.at||''));
   return dir*String(b.at||'').localeCompare(String(a.at||''));});
  return {list:list,idx:idx,flags:flags};
@@ -11004,10 +11179,11 @@ function arcPtRender(){
  head.innerHTML='<tr><th style="white-space:nowrap"><input type="checkbox" id="arcPtSelAll" '+(list.length&&selVis===list.length?'checked':'')+' onchange="arcPtToggleAll(this.checked)"> '+arcT('م','No.')+'</th>'
   +th('name','رقم / اسم','No. / Name')+th('type','نوع معدة','Equip. type')+th('order','أمر عمل','Work order')
   +'<th>'+arcT('مكان','Place')+'</th><th>Lat</th><th>Lng</th><th>UTM</th><th>'+arcT('ربط معدة FL','FL link')+'</th>'
+   +gisAttrFields.map(function(f){return '<th title="'+esc(f.en)+'" style="cursor:pointer;white-space:nowrap" onclick="arcPtSortBy(\'attr:'+f.en+'\')">'+esc(arcT(f.ar,f.en))+(arcT('ar','en')==='ar'?'<br><small dir="ltr" style="color:#FFB800">'+esc(f.en)+'</small>':'')+arrow('attr:'+f.en)+'</th>';}).join('')
   +'<th>'+arcT('ملاحظة','Note')+'</th><th>'+arcT('إجراءات','Actions')+'</th></tr>';
  var sa=document.getElementById('arcPtSelAll');if(sa)sa.indeterminate=selVis>0&&selVis<list.length;
  if(!list.length){
-  body.innerHTML='<tr><td colspan="11" style="text-align:center;padding:18px">'+(gisPoints.length
+  body.innerHTML='<tr><td colspan="'+(11+gisAttrFields.length)+'" style="text-align:center;padding:18px">'+(gisPoints.length
    ?arcT('لا توجد نتائج — امسح البحث أو الفلترة','No results — clear search/filter')
    :arcT('لسه مفيش نقط — دخّل إحداثية من قسم المحول أو دوس «إضافة نقطة يدوية»','No points yet — enter a coordinate in the Converter section or add one manually'))+'</td></tr>';
  }else{
@@ -11023,7 +11199,9 @@ function arcPtRender(){
     +'<td style="white-space:nowrap"><b>'+esc(p.name)+'</b>'+warn+'</td>'
     +'<td>'+esc(p.type)+'</td><td>'+esc(p.orderNo)+'</td><td>'+esc(p.place)+'</td>'
     +'<td>'+p.lat.toFixed(7)+'</td><td>'+p.lng.toFixed(7)+'</td><td style="white-space:nowrap">'+esc(utm)+'</td>'
-    +'<td style="white-space:nowrap">'+link+'</td><td>'+esc(p.note)+'</td>'
+    +'<td style="white-space:nowrap">'+link+'</td>'
+    +gisAttrFields.map(function(f){return '<td style="white-space:nowrap">'+esc(arcAttrVal(p,f.en))+'</td>';}).join('')
+    +'<td>'+esc(p.note)+'</td>'
     +'<td style="white-space:nowrap">'
     +'<button type="button" title="'+arcT('تعديل الصف','Edit row')+'" onclick="arcPtFormOpen(\''+p.id+'\')">✏️</button> '
     +'<button type="button" title="'+arcT('نسخ الإحداثية بصيغ متعددة','Copy coordinate in all formats')+'" onclick="arcPtCopyFormats(\''+p.id+'\')">📋</button> '
@@ -11131,8 +11309,10 @@ function arcPtParseText(text){
        &&/\d+\.\d+/.test(cells[i])&&/\d+\.\d+/.test(cells[i+1])){li2=i;break;}}
    if(li2>=0){
     var off=/^\d{1,6}$/.test(cells[0])?1:0;
+     var _at={};gisAttrFields.forEach(function(f,fi){var _v=cells[li2+4+fi];if(_v)_at[f.en]=_v;});
     pts.push({name:cells[off]||'',type:cells[off+1]||'',orderNo:cells[off+2]||'',place:cells[off+3]||'',
-     lat:nums[li2],lng:nums[li2+1],equip:cells[li2+3]||'',note:cells[li2+4]||''});
+     lat:nums[li2],lng:nums[li2+1],equip:cells[li2+3]||'',attrs:_at,
+      note:cells[li2+4+gisAttrFields.length]||cells[li2+4]||''});
     return;}}
   var c=arcParseCoord(line,arcZoneSel());
   if(c&&Math.abs(c.lat)<=90&&Math.abs(c.lng)<=180){
@@ -11156,6 +11336,7 @@ function arcPtFormOpen(id){
  set('arcPtFName',p?p.name:'');set('arcPtFType',p?p.type:'');set('arcPtFEquip',p?p.equip:'');
  set('arcPtFOrder',p?p.orderNo:'');set('arcPtFPlace',p?p.place:'');
  set('arcPtFCoord',p?(p.lat.toFixed(7)+', '+p.lng.toFixed(7)):'');set('arcPtFNote',p?p.note:'');
+ arcAttrFormRender(p);
  var t=document.getElementById('arcPtFormTitle');
  if(t)t.textContent=p?arcT('✏️ تعديل نقطة','✏️ Edit point'):arcT('➕ نقطة جديدة','➕ New point');
  var f=document.getElementById('arcPtForm');if(f)f.style.display='block';
@@ -11174,7 +11355,8 @@ function arcPtFormSave(){
  var c=arcParseCoord(get('arcPtFCoord'),arcZoneSel());
  if(!c||Math.abs(c.lat)>90||Math.abs(c.lng)>180)return alert(arcT('الإحداثية مش مفهومة','Coordinate not recognized'));
  var data={name:get('arcPtFName'),type:get('arcPtFType'),equip:get('arcPtFEquip'),
-  orderNo:get('arcPtFOrder'),place:get('arcPtFPlace'),note:get('arcPtFNote'),lat:c.lat,lng:c.lng};
+  orderNo:get('arcPtFOrder'),place:get('arcPtFPlace'),note:get('arcPtFNote'),lat:c.lat,lng:c.lng,
+  attrs:arcAttrFormRead()};
  if(_arcPtEditId){
   if(!arcPtGuard('edit'))return;
   var p=gisPoints.find(function(x){return x.id===_arcPtEditId;});if(!p)return;
@@ -11203,9 +11385,13 @@ function arcPtDeleteSelected(){
 }
 function arcPtTSV(points){
  var head=[arcT('م','No.'),arcT('رقم / اسم','No. / Name'),arcT('نوع معدة','Equip. type'),arcT('أمر عمل','Work order'),
-  arcT('مكان','Place'),'Lat','Lng','UTM',arcT('ربط معدة FL','FL link'),arcT('ملاحظة','Note')];
+  arcT('مكان','Place'),'Lat','Lng','UTM',arcT('ربط معدة FL','FL link')]
+  .concat(gisAttrFields.map(function(f){return f.en;}))
+  .concat([arcT('ملاحظة','Note')]);
  var rows=points.map(function(p,i){var utm='';try{utm=arcFmtAll(p,arcZoneSel()).utm;}catch(e){}
-  return [i+1,p.name,p.type,p.orderNo,p.place,p.lat.toFixed(7),p.lng.toFixed(7),utm,p.equip||'',p.note]
+  return [i+1,p.name,p.type,p.orderNo,p.place,p.lat.toFixed(7),p.lng.toFixed(7),utm,p.equip||'']
+   .concat(gisAttrFields.map(function(f){return arcAttrVal(p,f.en);}))
+   .concat([p.note])
    .map(function(x){return String(x==null?'':x).replace(/[\t\r\n]/g,' ');}).join('\t');});
  return head.join('\t')+'\n'+rows.join('\n');
 }
@@ -11246,12 +11432,16 @@ function arcPtPrint(){
   try{utm=arcFmtAll(p,arcZoneSel()).utm;}catch(e){}
   return '<tr><td>'+(i+1)+'</td><td>'+esc(p.name)+'</td><td>'+esc(p.type)+'</td><td>'+esc(p.orderNo)+'</td><td>'
    +esc(p.place)+'</td><td>'+p.lat.toFixed(7)+'</td><td>'+p.lng.toFixed(7)+'</td><td>'+esc(utm)+'</td><td>'
-   +esc(hit?hit.equip:'')+'</td><td>'+esc(p.note)+'</td></tr>';}).join('');
+   +esc(hit?hit.equip:'')+'</td>'
+   +gisAttrFields.map(function(f){return '<td>'+esc(arcAttrVal(p,f.en))+'</td>';}).join('')
+   +'<td>'+esc(p.note)+'</td></tr>';}).join('');
  var el=document.getElementById('arcPtPrint');
  el.innerHTML='<h2 style="text-align:center">RASED GIS — '+arcT('جدول نقط GIS','GIS points table')+'</h2>'
   +'<p style="text-align:center">'+new Date().toLocaleString(arcT('ar-EG','en-GB'))+' • '+list.length+' '+arcT('نقطة','points')+'</p>'
   +'<table border="1" cellspacing="0" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr>'
-  +['م',arcT('رقم / اسم','No. / Name'),arcT('نوع معدة','Type'),arcT('أمر عمل','Order'),arcT('مكان','Place'),'Lat','Lng','UTM',arcT('معدة FL','FL equip.'),arcT('ملاحظة','Note')]
+  +['م',arcT('رقم / اسم','No. / Name'),arcT('نوع معدة','Type'),arcT('أمر عمل','Order'),arcT('مكان','Place'),'Lat','Lng','UTM',arcT('معدة FL','FL equip.')]
+    .concat(gisAttrFields.map(function(f){return esc(f.ar)+' ('+f.en+')';}))
+    .concat([arcT('ملاحظة','Note')])
    .map(function(h){return '<th>'+h+'</th>';}).join('')
   +'</tr></thead><tbody>'+rows+'</tbody></table>';
  el.style.display='block';document.body.classList.add('printGis');
@@ -11265,10 +11455,11 @@ function arcPtExportExcel(){
  var list=arcPtSelected().length?arcPtSelected():arcPtVisible().list;
  if(!list.length)return alert(arcT('مفيش صفوف للتصدير','No rows to export'));
  var idx=arcEquipIndex();
- var rows=[['EQUIP_NO','EQUIP_TYPE','ORDER_NO','PLACE','LAT','LNG','X','Y','UTM_ZONE','EASTING','NORTHING','FL_EQUIP','NOTE']];
+ var rows=[['EQUIP_NO','EQUIP_TYPE','ORDER_NO','PLACE','LAT','LNG','X','Y','UTM_ZONE','EASTING','NORTHING','FL_EQUIP','NOTE'].concat(gisAttrFields.map(function(f){return f.en;}))];
  list.forEach(function(p){var u=arcLLtoUTM(p.lat,p.lng,arcZoneSel()),hit=arcPtLink(p,idx);
   rows.push([p.name,p.type,p.orderNo,p.place,+p.lat.toFixed(7),+p.lng.toFixed(7),+p.lng.toFixed(7),+p.lat.toFixed(7),
-   u.zone+u.hemi,+u.easting.toFixed(2),+u.northing.toFixed(2),hit?hit.equip:(p.equip||''),p.note]);});
+   u.zone+u.hemi,+u.easting.toFixed(2),+u.northing.toFixed(2),hit?hit.equip:(p.equip||''),p.note]
+   .concat(gisAttrFields.map(function(f){return arcAttrExportVal(p,f);})));});
  downloadXLSX('GIS-Table-'+arcStamp()+'.xlsx','GIS_Points',rows,{headerRows:[0],textCols:[0,2,11],autoFilter:true});
  arcLog('table-excel',list.length);
 }
